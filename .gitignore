@@ -1,0 +1,14 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Raw and processed third-party data are never committed (download with src.data_fetch)
+data/
+
+# Smoke-test outputs and run logs
+smoke/
+logs/
+results/logs/

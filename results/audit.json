@@ -1,0 +1,114 @@
+{
+ "counts": {
+  "PASS": 15,
+  "FLAG": 6,
+  "FAIL": 0
+ },
+ "checks": [
+  {
+   "check": "no NaN or Inf in results/",
+   "status": "PASS",
+   "detail": "328538 CSV cells and all JSON files checked; offending files: none"
+  },
+  {
+   "check": "raw files match manifest SHA-256",
+   "status": "PASS",
+   "detail": "93/93 files"
+  },
+  {
+   "check": "checksums agree with OSF",
+   "status": "PASS",
+   "detail": "93/93 files"
+  },
+  {
+   "check": "at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv",
+   "status": "FLAG",
+   "detail": "259/260 fits; below 3: {'M_FullLinRI': 1}"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: benchmark3_group_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
+   "check": "larger nested model never fits worse: benchmark3_group_fits.csv",
+   "status": "PASS",
+   "detail": "largest NLL excess 3.3e-06"
+  },
+  {
+   "check": "M_Full parameters inside bounds: benchmark3_group_fits.csv",
+   "status": "FLAG",
+   "detail": "100% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+  },
+  {
+   "check": "at least 3 restarts within 1e-3 NLL: benchmark3_individual_fits.csv",
+   "status": "FLAG",
+   "detail": "1603/1615 fits; below 3: {'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2}"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: benchmark3_individual_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
+   "check": "larger nested model never fits worse: benchmark3_individual_fits.csv",
+   "status": "PASS",
+   "detail": "largest NLL excess 1.0e-05"
+  },
+  {
+   "check": "M_Full parameters inside bounds: benchmark3_individual_fits.csv",
+   "status": "FLAG",
+   "detail": "97% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+  },
+  {
+   "check": "at least 3 restarts within 1e-3 NLL: benchmark3_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "27/27 fits; below 3: none"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: benchmark3_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
+   "check": "larger nested model never fits worse: benchmark3_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "largest NLL excess -2.0e+01"
+  },
+  {
+   "check": "M_Full parameters inside bounds: benchmark3_pooled_fits.csv",
+   "status": "FLAG",
+   "detail": "67% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+  },
+  {
+   "check": "at least 3 restarts agree: Monte Carlo M_Full fits",
+   "status": "FLAG",
+   "detail": "7884/8000 fits"
+  },
+  {
+   "check": "every profile interval contains its estimate",
+   "status": "PASS",
+   "detail": "133/133 intervals; 0 profiles with a negative LR"
+  },
+  {
+   "check": "retention data held out: forecasts unchanged when test values are replaced by noise",
+   "status": "PASS",
+   "detail": "40/40 model fits identical in 8 participants"
+  },
+  {
+   "check": "stored retention scores are reproducible",
+   "status": "PASS",
+   "detail": "max RMSE difference 0.0e+00 s"
+  },
+  {
+   "check": "figures exist as 300 DPI PNG and PDF",
+   "status": "PASS",
+   "detail": "4/4"
+  },
+  {
+   "check": "figures are newer than the results they show",
+   "status": "PASS",
+   "detail": "modification times compared"
+  }
+ ]
+}
