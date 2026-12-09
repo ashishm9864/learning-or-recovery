@@ -70,6 +70,11 @@ def _schedules() -> dict[tuple[str, str], pd.Series]:
             out[(ds, c)] = pd.Series({b: r for b, (_, r) in _gr_blocks(ds, c).items()})
     out[("das_2025_exp1", "Breaks")] = pd.Series(dict(enumerate([0, 10, 10, 10, 3, 303, 10, 10, 10, 3, 303], 1)), dtype=float)
     out[("das_2025_exp1", "NoBreaks")] = pd.Series(dict(enumerate([0, 3, 303, 3, 303], 1)), dtype=float)
+    out[("das_2025_exp2", "Breaks")] = out[("das_2025_exp1", "Breaks")].copy()
+    out[("das_2025_exp2", "NoBreaks")] = out[("das_2025_exp1", "NoBreaks")].copy()
+    for e in ("das_2025_exp3", "das_2025_exp4"):
+        for c in ("Repeating", "Nonrepeating"):
+            out[(e, c)] = pd.Series(dict(enumerate([0] + [10] * 9, 1)), dtype=float)
     return out
 
 

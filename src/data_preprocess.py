@@ -29,6 +29,7 @@ real rest durations. Everything downstream only uses the columns listed above.
 """
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -40,7 +41,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "processed"
 PATTERN = (4, 1, 3, 2, 4)
 MAD_CUTOFF = 4.0
-MIN_TRAIN = {"gupta_rickard_2024": 40, "gupta_rickard_2022": 40, "das_2025_exp1": 5}
+MIN_TRAIN = {"gupta_rickard_2024": 40, "gupta_rickard_2022": 40, "das_2025_exp1": 5, "das_2025_exp2": 5,
+             "das_2025_exp3": 5, "das_2025_exp4": 5}
 COLS = ["dataset", "condition", "participant", "block", "phase", "rest_before", "pos", "y",
         "first", "post_error", "bad_keys"]
 
@@ -158,6 +160,102 @@ def load_das(log: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=COLS)
 
 
+# Das Exp. 2 (online, PsychoPy .xlsx): only these columns are ever read. Everything else in the
+# files (Prolific IDs, study/session IDs, free-text demographics, dates) is never loaded, so it
+# cannot reach data/processed/ or results/. The sheet is read by position because sheet names
+# contain Prolific IDs. Participants are labelled by the anonymous file name (see data_fetch).
+DAS2_COLUMNS = ("Experiment_block", "key_press_timings", "Sequence_CommaSep", "expName")
+
+
+def _das2_keys(row) -> tuple[np.ndarray, np.ndarray]:
+    t = np.array(ast.literal_eval(row.key_press_timings), float) if isinstance(row.key_press_timings, str) else np.array([])
+    k = ast.literal_eval(row.Sequence_CommaSep) if isinstance(row.Sequence_CommaSep, str) else []
+    n = min(len(t), len(k))
+    keys = np.array([int(x) if str(x) in ("1", "2", "3", "4") else -1 for x in k[:n]], int)
+    return keys, t[:n]
+
+
+def load_das2(log: dict) -> pd.DataFrame:
+    """Das et al. 2025, Experiment 2 (online). Same design as Experiment 1.
+
+    Every block's clock includes a 3 s countdown (tests) or the last 3 s of the rest (10 s
+    training periods); practice runs from 3 s, as in the authors' analysis script, and keys
+    pressed before that are not practice. No Breaks: the 30 s training period follows the
+    20 s test without a pause (practice from 0 s), so the two are one 50 s block, as in
+    Experiment 1. Rests: 10 s between training periods, 3 s countdown, 300 s + 3 s.
+    """
+    name = "das_2025_exp2"
+    rows, counts = [], {"Breaks": 0, "NoBreaks": 0}
+    tr = lambda b, r, ph: ([(b, 3.0)], r, ph)  # noqa: E731
+    plans = {"Breaks": [tr("training_block_1", 0.0, "train"), *[tr(f"training_block_{i}", 10.0, "train") for i in (2, 3, 4)],
+                        tr("training_block_5", 3.0, "train"), tr("test_1", 303.0, "test"),
+                        *[tr(f"training_block_{i}", 10.0, "test") for i in (6, 7, 8)], tr("training_block_9", 3.0, "test"),
+                        tr("test_2", 303.0, "test")],
+             "NoBreaks": [([("training_block_1", 3.0), ("training_block_4", 0.0)], 0.0, "train"), tr("training_block_5", 3.0, "train"),
+                          ([("test_1", 3.0), ("training_block_8", 0.0)], 303.0, "test"), tr("training_block_9", 3.0, "test"),
+                          tr("test_2", 303.0, "test")]}
+    for f in sorted((RAW / name).glob("*.xlsx")):
+        d = pd.read_excel(f, sheet_name=0, usecols=lambda c: c in DAS2_COLUMNS)
+        cond = "Breaks" if str(d.expName.dropna().iloc[0]).endswith("_Breaks") else "NoBreaks"
+        counts[cond] += 1
+        part = f"das2_{f.stem}"
+        blk = {r.Experiment_block: r for r in d[d.Experiment_block.notna()].itertuples()}
+        for b, (parts, rest, phase) in enumerate(plans[cond], 1):
+            K, T, offset = [], [], 0.0
+            for bname, start in parts:
+                k, t = _das2_keys(blk[bname])
+                ok = np.isfinite(t) & (t >= start)
+                K.append(k[ok])
+                T.append(t[ok] - start + offset)
+                offset += (20.0 if bname.startswith(("training_block_1", "test_")) else 0.0)
+            rows += [dict(dataset=name, condition=cond, participant=part, block=b, phase=phase, rest_before=rest, **r)
+                     for r in scan_block(np.concatenate(K), np.concatenate(T), start=0.0)]
+    log[name] = {c: dict(unique_ids=n, sessions=n) for c, n in counts.items()}
+    return pd.DataFrame(rows, columns=COLS)
+
+
+def scan_cued(cue: np.ndarray, key: np.ndarray, times: np.ndarray, start: float) -> list[dict]:
+    """Cued sequences (Das Exps 3-4): five-key chunks aligned to the cue stream, as in the
+    authors' script. A chunk is a correct sequence if every key matches its cue."""
+    rows, last_ok = [], -1
+    for c in range(len(key) // 5):
+        sl = slice(5 * c, 5 * c + 5)
+        if np.array_equal(key[sl], cue[sl]):
+            t0 = start if c == 0 else times[5 * c - 1]
+            rows.append(dict(pos=len(rows) + 1, y=times[5 * c + 4] - t0, first=not rows,
+                             post_error=c != last_ok + 1, bad_keys=False))
+            last_ok = c
+    return rows
+
+
+def load_das34(log: dict, exp: int) -> pd.DataFrame:
+    """Das et al. 2025, Experiments 3 (advance information) and 4 (no advance information).
+
+    Cued sequences (discrete sequence production), 10 trials of 10 s practice and 10 s rest.
+    Group 1 repeats 4-1-3-2-4; group 2 never repeats a sequence. Only the keypress fields of
+    the training trials are read; age, gender, handedness, consent and session date are not.
+    """
+    name = f"das_2025_exp{exp}"
+    rows, counts = [], {"Repeating": 0, "Nonrepeating": 0}
+    files = sorted((RAW / name).glob("*.mat"), key=lambda p: int("".join(filter(str.isdigit, p.stem))))
+    for f in files:
+        d = loadmat(f, squeeze_me=True, struct_as_record=False)["data"]
+        cond = "Repeating" if int(d.Group) == 1 else "Nonrepeating"
+        counts[cond] += 1
+        part, r = f"das{exp}_{f.stem}", d.srt
+        main = (np.atleast_1d(r.experiment) == 1) & (np.atleast_1d(r.condition_Training_Rest) == 1)
+        for t in range(1, 11):
+            m = main & (np.atleast_1d(r.trial) == t)
+            if not m.any():
+                continue
+            cue, key = np.atleast_1d(r.printedkey)[m].astype(int), np.atleast_1d(r.key)[m].astype(int)
+            rt, pt = np.atleast_1d(r.RT)[m].astype(float), np.atleast_1d(r.presentationtime)[m].astype(float)
+            rows += [dict(dataset=name, condition=cond, participant=part, block=t, phase="train",
+                          rest_before=0.0 if t == 1 else 10.0, **x) for x in scan_cued(cue, key, rt, pt[0])]
+    log[name] = {c: dict(unique_ids=n, sessions=n) for c, n in counts.items()}
+    return pd.DataFrame(rows, columns=COLS)
+
+
 def flag_outliers(d: pd.DataFrame, cutoff: float = MAD_CUTOFF) -> pd.Series:
     """Log-scale MAD rule within participant and phase, around the block median."""
     base = ~(d["first"] | d.post_error | d.bad_keys) & (d.y > 0)
@@ -173,7 +271,8 @@ def preprocess() -> pd.DataFrame:
     OUT.mkdir(parents=True, exist_ok=True)
     log: dict = {}
     d = pd.concat([load_gupta_rickard("gupta_rickard_2024", log),
-                   load_gupta_rickard("gupta_rickard_2022", log), load_das(log)], ignore_index=True)
+                   load_gupta_rickard("gupta_rickard_2022", log), load_das(log),
+                   load_das2(log), load_das34(log, 3), load_das34(log, 4)], ignore_index=True)
     raw = flag_outliers(d)
     d["outlier"] = raw & ~(d["first"] | d.post_error | d.bad_keys)
     # The same rule evaluated for first sequences (analysis_plan/01b): used only when first
