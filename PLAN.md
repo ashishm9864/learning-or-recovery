@@ -9,6 +9,20 @@ Written at the end of Task 0 (9 Dec 2026). Times are wall-clock estimates on thi
 - **The literature search found no competing identifiability or design paper.** Gupta & Rickard 2026 and Das et al. 2025 are the closest experimental work. Brooks et al. 2026 (Trends Cogn Sci) is the main opposing review and must be answered in the discussion.
 - **Data.** No public data set with within-person varied rests was found. G&R 2026 would provide one, but its data are not at the stated OSF location. Das Exps 3–4 test preplanning directly. **Decisions for the author (stop-and-ask):** (a) e-mail Gupta & Rickard for the 2026 data? (b) add Das Exps 2–4? (c) add OpenNeuro ds006502? Until answered, Tasks 1–4 use the three current data sets.
 
+## Author decisions, 9 Dec 2026 (evening)
+1. **First-sequence outlier rule:** sensitivity analysis only (plan 01b); the primary analysis does not change. All three scoring versions are reported.
+2. **Data:**
+   - Das Exp. 2 added, with recruitment IDs and free text dropped in memory at load time.
+   - Das Exps 3–4 added (they hold no identifiers).
+   - OpenNeuro ds006502 added: the same 4-1-3-2-4 task with 10 s rests, CC0, under 1 h of work.
+   - The author will contact Gupta & Rickard about the 2026 data. We contact no one.
+   - Das Exp. 5 (a pre-planning study) exists on OSF but was not requested and was not added.
+3. **G60 is the primary estimand everywhere** (the share of the remaining skill gap closed by a 60 s rest). κ and τc are reported only as derived values.
+4. **Task 2:**
+   - The simulations include a slow fatigue component that takes minutes to recover: two-timescale RI with a slow time constant in minutes. It is a rival explanation for the gain over the 300 s rest.
+   - Task 3's design must be able to tell it apart from offline learning.
+   - Because the 01b trigger fired, every rival in Tasks 2–3 also carries restart terms.
+
 ## Task 1: models (2–3 h work + ≤ 1 h compute)
 
 - `analysis_plan/01_models.md` (commit first).

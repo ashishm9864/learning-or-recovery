@@ -90,6 +90,8 @@ From (G60, s) we compute κ and τc, and from those any G(D): G10, G300, and so 
 
 Why this helps: when the data contain only one rest length, the gain at that length is pinned down even though the shape is not. The old (κ, τc) coordinates hid this; the new ones show which part is known (G at the trained rest length) and which is not (the shape s).
 
+**G60 is the number we report (decision of 9 Dec 2026).** Everywhere in the project, "how big is offline learning?" is answered with G60, in percent of the remaining gap, and in milliseconds where the remaining gap is known. κ and τc appear only as values worked out from (G60, s). They are never a headline number, because the data cannot pin them down.
+
 ### 3.3 Reactive inhibition: one or two timescales
 
 **Building up.** After every sequence typed, RI moves a fraction a of the way towards its maximum of 1:
