@@ -42,7 +42,7 @@ RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "processed"
 PATTERN = (4, 1, 3, 2, 4)
 MAD_CUTOFF = 4.0
 MIN_TRAIN = {"gupta_rickard_2024": 40, "gupta_rickard_2022": 40, "das_2025_exp1": 5, "das_2025_exp2": 5,
-             "das_2025_exp3": 5, "das_2025_exp4": 5}
+             "das_2025_exp3": 5, "das_2025_exp4": 5, "openneuro_ds006502": 40}
 COLS = ["dataset", "condition", "participant", "block", "phase", "rest_before", "pos", "y",
         "first", "post_error", "bad_keys"]
 
@@ -256,6 +256,30 @@ def load_das34(log: dict, exp: int) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=COLS)
 
 
+def load_ds006502(log: dict) -> pd.DataFrame:
+    """OpenNeuro ds006502 (Bönstrup, Buch & Cohen; CC0): day-1 training run, 36 trials of 10 s
+    practice of 4-1-3-2-4 with 10 s rests. Keys between StartPractice and StopPractice only."""
+    name, rows, n = "openneuro_ds006502", [], 0
+    for f in sorted((RAW / name).glob("*_events.tsv")):
+        e = pd.read_csv(f, sep="\t", usecols=["onset", "event_type", "keypress_id", "trial_number"])
+        e["trial_number"] = pd.to_numeric(e.trial_number, errors="coerce")
+        n += 1
+        part = f"on_{f.name.split('_')[0]}"
+        for t, g in e.dropna(subset=["trial_number"]).groupby("trial_number"):
+            st, sp = g[g.event_type == "StartPractice"].onset, g[g.event_type == "StopPractice"].onset
+            if st.empty:
+                continue
+            t0 = float(st.iloc[0])
+            t1 = float(sp.iloc[0]) if len(sp) else t0 + 10.0
+            k = g[(g.event_type == "KeyDown") & (g.onset >= t0) & (g.onset <= t1)]
+            keys = pd.to_numeric(k.keypress_id, errors="coerce").fillna(-1).astype(int).to_numpy()
+            rows += [dict(dataset=name, condition="Training", participant=part, block=int(t), phase="train",
+                          rest_before=0.0 if t == 1 else 10.0, **r)
+                     for r in scan_block(keys, k.onset.to_numpy(float), start=t0)]
+    log[name] = {"Training": dict(unique_ids=n, sessions=n)}
+    return pd.DataFrame(rows, columns=COLS)
+
+
 def flag_outliers(d: pd.DataFrame, cutoff: float = MAD_CUTOFF) -> pd.Series:
     """Log-scale MAD rule within participant and phase, around the block median."""
     base = ~(d["first"] | d.post_error | d.bad_keys) & (d.y > 0)
@@ -272,7 +296,7 @@ def preprocess() -> pd.DataFrame:
     log: dict = {}
     d = pd.concat([load_gupta_rickard("gupta_rickard_2024", log),
                    load_gupta_rickard("gupta_rickard_2022", log), load_das(log),
-                   load_das2(log), load_das34(log, 3), load_das34(log, 4)], ignore_index=True)
+                   load_das2(log), load_das34(log, 3), load_das34(log, 4), load_ds006502(log)], ignore_index=True)
     raw = flag_outliers(d)
     d["outlier"] = raw & ~(d["first"] | d.post_error | d.bad_keys)
     # The same rule evaluated for first sequences (analysis_plan/01b): used only when first

@@ -10,6 +10,7 @@ from .data_preprocess import OUT, RAW
 
 ROOT = RESULTS.parent
 DS = {"gupta_rickard_2024": "Gupta & Rickard 2024", "gupta_rickard_2022": "Gupta & Rickard 2022", "das_2025_exp1": "Das et al. 2025, Exp. 1"}
+DS_ALL = {**DS, "das_2025_exp2": "Das et al. 2025, Exp. 2", "das_2025_exp3": "Das et al. 2025, Exp. 3", "das_2025_exp4": "Das et al. 2025, Exp. 4", "openneuro_ds006502": "OpenNeuro ds006502 (day 1)"}
 NM = {"M_Full": "Full hybrid", "M_OnlineRI": "Online + RI", "M_OfflineOnly": "Offline only", "M_OfflineWithRI": "Offline + RI", "M_Descriptive": "Power law",
       "M_OnlineTwoRI": "Online + two-timescale RI", "M_FullTwoRI": "Hybrid + two-timescale RI", "M_FullLinRI": "Full hybrid, linear RI", "M_OnlineLinRI": "Online + linear RI",
       "M_FullInst": "Full hybrid, instantaneous offline step", "M_OfflineOnlyInst": "Offline only, instantaneous", "M_OfflineWithRIInst": "Offline + RI, instantaneous",
@@ -112,16 +113,17 @@ def render() -> str:
     rows = []
     for ds, groups in qc["groups"].items():
         for c, q in groups.items():
-            rows.append([DS[ds], c, q["sessions"], q["n_excluded"], q["n_analysed"], q["sequences"], f"{q['pct_use']:.0f}%", f"{q['median_y_s']:.2f}"])
+            rows.append([DS_ALL[ds], c, q["sessions"], q["n_excluded"], q["n_analysed"], q["sequences"], f"{q['pct_use']:.0f}%", f"{q['median_y_s']:.2f}"])
     P(table(["Data set", "Group", "Sessions in files", "Excluded", "Analysed", "Correct sequences", "Scored", "Median time (s)"], rows) + "\n")
     tot = {ds: (sum(q["sessions"] for q in v.values()), sum(q["n_analysed"] for q in v.values())) for ds, v in qc["groups"].items()}
-    P("Totals: " + "; ".join(f"{DS[k]}: {a} sessions, {b} analysed" for k, (a, b) in tot.items()) + ".\n")
+    P("Totals: " + "; ".join(f"{DS_ALL[k]}: {a} sessions, {b} analysed" for k, (a, b) in tot.items()) + ".\n")
     P("S = 5 sequences per block, M = 15 (2024); 10 or 30 is the rest in seconds. The 2022 blocks are time-limited. All Gupta & Rickard groups are tested after a 300 s rest.\n")
     mt = qc["rules"]["min_train"]
     P(f"**Exclusions.** Participants with fewer than {mt['gupta_rickard_2024']} scored training sequences are dropped ({mt['das_2025_exp1']} for Das, where the first practice period is short; Das is only analysed with dynamics shared across participants). "
       f"Not scored, but still counted as practice: the first sequence of a block, sequences right after an error, sequences with inconsistent key labels, and outliers beyond {qc['rules']['mad_cutoff']:.0f} scaled MADs on log time. Outlier limits are computed separately for training and test.\n")
     P("**Discrepancies with the papers.** The 2024 text reports N = 148 but its group sizes, and the files, sum to 168. The 2022 abstract reports 159; the files hold 160 IDs and 161 sessions. One ID occurs in two groups in each study, so participants are keyed by study, group and ID. "
-      "Das Experiment 2 was not downloaded because its files contain recruitment IDs and free-text demographics.\n")
+      "Das Experiments 2-4 were added on 9 Dec 2026 (analysis_plan/01c). Experiment 2 files contain recruitment IDs and free-text demographics: they are stored under anonymous names and read through a four-column whitelist, so neither ever enters the processed data or results. "
+      "The benchmark analyses in sections 2-4 below use only the first three data sets; Das Experiments 2-4 are analysed in results/task1_report.md.\n")
     files = [(k, f) for k, v in man["sources"].items() for f in v]
     P(f"**Files.** {len(files)} files, all verified against OSF's SHA-256. Full list: `data/raw/manifest.json`.\n")
     P("<details><summary>File names and checksums</summary>\n")

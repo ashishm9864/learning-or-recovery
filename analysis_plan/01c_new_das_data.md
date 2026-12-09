@@ -73,3 +73,26 @@ The analysis is identical to the Das Exp. 1 analysis in plans 01 and 01b. Nothin
   - Exp. 2 is a replication with a pre-specified analysis.
   - Exps 3–4 test pre-specified questions.
   - The rule version and any analysis added later are labelled exploratory.
+
+## Part C: OpenNeuro ds006502 (added 9 Dec 2026, written before any fit to these data)
+
+**Why it qualifies.** The author's condition was a comparable keypress task with real rests, added within 1 hour. ds006502 meets it:
+- **Task:** the same 4-1-3-2-4 sequence, typed with the left hand on a four-key pad.
+- **Rests:** day-1 training of 36 trials of 10 s practice with 10 s rests.
+- **Licence:** CC0 (Bönstrup, Buch & Cohen, NIH).
+
+**Data used.**
+- Behaviour only: the keypress events of the day-1 training run, 2.2 MB in total.
+- Checks: S3 MD5 of the pinned object version, plus a recorded SHA-256.
+- Analysed: 30 of 31 people (the same ≥ 40 usable training sequences rule as Gupta & Rickard).
+
+**Not used.** The day-2 and day-30 retests follow a night of sleep, which is a different process from a 5 min rest. They could be added later as an exploratory analysis.
+
+**Analysis.**
+- Pooled fits like the other pooled data sets: the 22-model family, three scoring versions and three scales.
+- There is no test block, so there is no forecast.
+- There is only one rest length (10 s), so G60 is not identified. It is reported as the range over the ridge ends.
+
+**Primary comparison.** ΔBIC(On_RI2_R1 − Hyb_RI2_R1), first not scored, time scale, ±10.
+
+**What would change the conclusion.** If this data set favours offline learning while the other fixed-rest data sets do not (or the reverse), the fixed-rest evidence is inconsistent across labs, and the paper says so.

@@ -229,7 +229,11 @@ def weighted(d: pd.DataFrame, scale: str, first: bool) -> tuple[list[M.Data], np
 
 
 def pooled_job(ds: str, first: bool, scale: str, phase: str) -> dict:
+    ds, _, cond = ds.partition("-")          # "das_2025_exp3-Repeating": one group of a data set (plan 01c, part B)
     d = load(ds, first)
+    if cond:
+        d = d[d.condition == cond]
+        ds = f"{ds}_{cond.lower()}"
     if SMOKE:
         keep = d.groupby("condition").participant.unique().map(lambda p: set(p[:COUNTS["individuals_per_cell"]]))
         d = d[[p in keep[c] for c, p in zip(d.condition, d.participant)]]
@@ -271,8 +275,16 @@ def job_id(job: tuple) -> str:
     return "_".join(str(x) for x in job)
 
 
+PART_B = tuple(f"das_2025_exp{e}-{c}" for e in (3, 4) for c in ("Repeating", "Nonrepeating"))   # plan 01c, part B
+
+
 def jobs() -> list[tuple]:
-    out = [("pooled", ds, first, sc, "all") for ds in DATASETS for first in SCORINGS for sc in SCALES]
+    # plan 01c: Das Exp. 2 replicates the Das Exp. 1 analysis; Exps 3-4 are fitted per group, time scale, no test
+    out = [("pooled", "das_2025_exp2", first, sc, "all") for first in SCORINGS for sc in SCALES]
+    out += [("pooled", "das_2025_exp2", first, "time", "train") for first in SCORINGS]
+    out += [("pooled", ds, first, "time", "all") for ds in PART_B for first in SCORINGS]
+    out += [("pooled", "openneuro_ds006502", first, sc, "all") for first in SCORINGS for sc in SCALES]       # plan 01c, part C
+    out += [("pooled", ds, first, sc, "all") for ds in DATASETS for first in SCORINGS for sc in SCALES]
     out += [("pooled", ds, first, "time", "train") for ds in DATASETS for first in SCORINGS]
     out += [("group", first, sc) for first in SCORINGS for sc in SCALES]
     for ds in GR:

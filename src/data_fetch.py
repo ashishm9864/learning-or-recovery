@@ -116,6 +116,41 @@ def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+# OpenNeuro ds006502 (CC0): behaviour only (keypress events of the day-1 training run). The
+# public S3 bucket gives each object's version id and MD5 (ETag); OpenNeuro publishes no
+# SHA-256 for these small text files, so the download is checked against the MD5 of the pinned
+# object version and its SHA-256 is recorded in the manifest.
+OPENNEURO = {"openneuro_ds006502": dict(dataset="ds006502", keep=r"sub-\d+/ses-meg1/meg/.*task-training.*_events\.tsv$")}
+S3 = "https://s3.amazonaws.com/openneuro.org"
+
+
+def fetch_openneuro(c: Client, name: str, src: dict, list_only: bool) -> list[dict]:
+    keys, token = [], None
+    while True:
+        q = f"{S3}?list-type=2&prefix={src['dataset']}/" + (f"&continuation-token={requests.utils.quote(token)}" if token else "")
+        x = c.get(q, None).text
+        keys += [k for k in re.findall(r"<Key>([^<]+)</Key>", x) if re.search(src["keep"], k)]
+        m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", x)
+        if not m:
+            break
+        token = m.group(1)
+    print(f"{name}: {len(keys)} data files")
+    if list_only:
+        return []
+    recs = []
+    for k in sorted(keys):
+        dest = RAW / name / Path(k).name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        head = c.s.head(f"{S3}/{k}", timeout=60)
+        etag, ver = head.headers.get("ETag", "").strip('"'), head.headers.get("x-amz-version-id")
+        if not (dest.exists() and hashlib.md5(dest.read_bytes()).hexdigest() == etag):
+            dest.write_bytes(c.get(f"{S3}/{k}" + (f"?versionId={ver}" if ver else ""), None).content)
+        b = dest.read_bytes()
+        recs.append(dict(file=str(dest.relative_to(ROOT)), s3_key=k, s3_version_id=ver, bytes=len(b), sha256=sha256(b),
+                         md5=hashlib.md5(b).hexdigest(), matches_osf=hashlib.md5(b).hexdigest() == etag))
+    return recs
+
+
 def fetch(list_only: bool = False) -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     c, manifest, failed = Client(), {}, {}
@@ -148,6 +183,16 @@ def fetch(list_only: bool = False) -> int:
                 raise ConnectionError("missing files or checksum mismatch")
             manifest[name] = recs
         except Exception as e:  # noqa: BLE001 - logged, and reported through the exit code
+            failed[name] = f"{type(e).__name__}: {e}"
+            print(f"{name}: FAILED {failed[name]}", file=sys.stderr)
+    for name, src in OPENNEURO.items():
+        try:
+            recs = fetch_openneuro(c, name, src, list_only)
+            if not list_only:
+                if not recs or any(not r["matches_osf"] for r in recs):
+                    raise ConnectionError("missing files or checksum (MD5) mismatch")
+                manifest[name] = recs
+        except Exception as e:  # noqa: BLE001
             failed[name] = f"{type(e).__name__}: {e}"
             print(f"{name}: FAILED {failed[name]}", file=sys.stderr)
     (RAW / "fetch_log.txt").write_text("\n".join(c.log + [f"FAILED {k}: {v}" for k, v in

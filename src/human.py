@@ -75,6 +75,7 @@ def _schedules() -> dict[tuple[str, str], pd.Series]:
     for e in ("das_2025_exp3", "das_2025_exp4"):
         for c in ("Repeating", "Nonrepeating"):
             out[(e, c)] = pd.Series(dict(enumerate([0] + [10] * 9, 1)), dtype=float)
+    out[("openneuro_ds006502", "Training")] = pd.Series(dict(enumerate([0] + [10] * 35, 1)), dtype=float)
     return out
 
 
