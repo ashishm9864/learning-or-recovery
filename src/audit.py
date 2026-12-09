@@ -14,7 +14,7 @@ import pandas as pd
 from PIL import Image
 
 from . import models as M
-from .config import FIGURES, RESULTS, save_json
+from .config import FIGURES, RESULTS, SMOKE, save_json
 from .data_preprocess import RAW
 from .fit_and_eval import holdout, phases
 from .human import load, series
@@ -58,7 +58,8 @@ def audit_finite() -> None:
         k = nonfinite(json.loads(f.read_text()))
         if k:
             bad[f.name] = k
-    ok("no NaN or Inf in results/", not bad, f"{n} CSV cells and all JSON files checked; offending files: {bad or 'none'}")
+    # With smoke-test counts (2-4 replicates) a correlation can be undefined; that is a FLAG there, a FAIL in a real run.
+    ok("no NaN or Inf in results/", not bad, f"{n} CSV cells and all JSON files checked; offending files: {bad or 'none'}", "FLAG" if SMOKE else "FAIL")
 
 
 def audit_checksums() -> None:
@@ -106,7 +107,8 @@ def audit_holdout() -> None:
     for ds in ("gupta_rickard_2024", "gupta_rickard_2022"):
         d = load(ds)
         for cond, dc in d.groupby("condition"):
-            ids = [(i, p) for i, ((_, p), _) in enumerate(d.groupby(["condition", "participant"])) if p in set(dc.participant)]
+            fitted = set(ref.index.get_level_values("participant"))      # all participants, or the smoke subset
+            ids = [(i, p) for i, ((_, p), _) in enumerate(d.groupby(["condition", "participant"])) if p in set(dc.participant) & fitted]
             seed, pid = ids[len(ids) // 2]
             g = d[d.participant == pid]
             s, (train, test) = series(g), phases(g)

@@ -9,11 +9,11 @@ import numpy as np
 from scipy.stats import ks_2samp
 
 from . import models as M
-from .config import SEED, TRUTH_FULL, TRUTH_OFFLINE_RI, TRUTH_ONLINE, noise, save_json
+from .config import COUNTS, SEED, TRUTH_FULL, TRUTH_OFFLINE_RI, TRUTH_ONLINE, noise, save_json
 
 BRK = M.make_breaks([10] * 12, [10.0] * 11)
 PROBES = [2, 5, 10, 30, 60, 120, 300]
-N_DRAWS = 200           # simulated group-level data sets per world for the jump distributions
+N_DRAWS = COUNTS["rival_draws"]  # simulated group-level data sets per world for the jump distributions
 WORLDS = {"OnlineRI": (M.M_ONLINE_RI, TRUTH_ONLINE), "Full": (M.M_FULL, TRUTH_FULL),
           "OfflineWithRI": (M.M_OFFLINE_RI, TRUTH_OFFLINE_RI)}
 RIVALS = (M.M_ONLINE_RI, M.M_OFFLINE_ONLY, M.M_OFFLINE_RI, M.M_FULL)

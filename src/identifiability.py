@@ -35,7 +35,7 @@ import pandas as pd
 from scipy.optimize import differential_evolution, minimize
 
 from . import models as M
-from .config import (N_JOBS, RESULTS, SEED, TRUTH_FULL, TRUTH_OFFLINE, TRUTH_ONLINE, draw_truth,
+from .config import (COUNTS, N_JOBS, RESULTS, SEED, TRUTH_FULL, TRUTH_OFFLINE, TRUTH_ONLINE, draw_truth,
                      noise, save_json)
 
 PARAMS = ("y_inf", "y_0", "eta", "kappa", "a", "beta", "tau_r", "tau_c")
@@ -138,7 +138,7 @@ def design_loss(rests: np.ndarray, kind: str, thetas: list[dict], sigma: float) 
 
 
 def optimise_design(kind: str, thetas: list[dict], sigma: float, budget: float = BUDGET,
-                    test: float | None = None, seed: int = SEED, maxiter: int = 250,
+                    test: float | None = None, seed: int = SEED, maxiter: int = COUNTS["design_maxiter"],
                     n_polish: int = 6) -> dict:
     """Differential evolution on repaired schedules, then multi-start SLSQP polishing."""
     n = N_BLOCKS - 1 - (test is not None)
@@ -187,7 +187,7 @@ def _t_search(a: tuple) -> tuple[float, float, list]:
     rng, n = np.random.default_rng(seed), N_BLOCKS - 1
     pop = np.vstack([np.array(starts)] + [repair(D_MIN + rng.exponential(27, n) * rng.integers(0, 2, n) * 2, budget)
                                          for _ in range(60 - len(starts))])
-    r = differential_evolution(f, [(D_MIN, D_MAX)] * n, init=pop, maxiter=250, seed=seed, polish=False, tol=1e-8)
+    r = differential_evolution(f, [(D_MIN, D_MAX)] * n, init=pop, maxiter=COUNTS["design_maxiter"], seed=seed, polish=False, tol=1e-8)
     x, v = r.x, r.fun
     for _ in range(3):
         q = minimize(f, x, method="Nelder-Mead", options=dict(maxfev=1500, xatol=1e-2, fatol=1e-5, adaptive=True))
@@ -198,7 +198,7 @@ def _t_search(a: tuple) -> tuple[float, float, list]:
     return expected_lr(x, sigma, n_starts=40), -float(r.fun), x.tolist()
 
 
-def optimise_t(ex, starts: list, sigma: float, budget: float = BUDGET, n_runs: int = 10) -> dict:
+def optimise_t(ex, starts: list, sigma: float, budget: float = BUDGET, n_runs: int = COUNTS["t_runs"]) -> dict:
     """T-optimal schedule: maximise the expected LR against the best-fitting M_OnlineRI.
 
     The surface has many local optima and an inner fit that fails looks like a good design, so
@@ -327,14 +327,14 @@ def recovery_table(mc: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------------------
-def run(n_mc: int = 200, n_prof: int = 40) -> None:
+def run(n_mc: int = COUNTS["mc_reps"], n_prof: int = COUNTS["profile_reps"]) -> None:
     sg, si = noise("group"), noise("individual")
     rng = np.random.default_rng(SEED)
     prior = [draw_truth(TRUTH_FULL, rng) for _ in range(40)]
     designs, opt = dict(DESIGNS), {}
     jobs = {"D4": dict(kind="compound", thetas=[TRUTH_FULL]), "D4d": dict(kind="d", thetas=[TRUTH_FULL]),
             "D4k": dict(kind="kappa", thetas=[TRUTH_FULL]),
-            "D4r": dict(kind="compound", thetas=prior, maxiter=60, n_polish=4),
+            "D4r": dict(kind="compound", thetas=prior, maxiter=min(60, COUNTS["design_maxiter"]), n_polish=4),
             "D4t": dict(kind="compound", thetas=[TRUTH_FULL], budget=200.0, test=300.0)}
     with ProcessPoolExecutor(N_JOBS) as ex:
         fut = {k: ex.submit(optimise_design, sigma=sg, **v) for k, v in jobs.items()}
@@ -371,7 +371,7 @@ def run(n_mc: int = 200, n_prof: int = 40) -> None:
         grid = np.unique(np.r_[0.0, 0.01, 0.02, 0.03, TRUTH_FULL["kappa"], np.linspace(0.04, 0.4, 13), np.linspace(0.45, 0.995, 10)])
         pj = [(d, designs[d], sg, r, grid) for d in ("D1", "D2", "D4") for r in range(n_prof)]
         prof = list(ex.map(_profile_job, pj, chunksize=2))
-        ks, ts = np.linspace(0.0, 0.99, 34), np.geomspace(5, 600, 30)
+        ks, ts = np.linspace(0.0, 0.99, COUNTS["contour_kappa"]), np.geomspace(5, 600, 30)
         cont = {d: np.array(list(ex.map(_contour_row, [(designs[d], sg, k, ts) for k in ks])))
                 for d in ("D1", "D2", "D4")}
         summ = {d: dict(median_ci_width=float(np.median([p["ci_hi"] - p["ci_lo"] for p in prof if p["design"] == d])),

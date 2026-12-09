@@ -14,9 +14,31 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS, FIGURES, PROCESSED = ROOT / "results", ROOT / "figures", ROOT / "data" / "processed"
+#: Smoke mode (BREAK_SMOKE=1, set by ``python -m src.run_all --smoke``): every step runs with
+#: small counts and writes to smoke/, so the real results are never overwritten.
+SMOKE = os.environ.get("BREAK_SMOKE") == "1"
+OUT_ROOT = ROOT / "smoke" if SMOKE else ROOT
+RESULTS, FIGURES, PROCESSED = OUT_ROOT / "results", OUT_ROOT / "figures", ROOT / "data" / "processed"
+LOGS = RESULTS / "logs"
 SEED = 20260101
 N_JOBS = max(1, (os.cpu_count() or 2) - 1)
+
+#: Every simulation, bootstrap and search count in one place: (full run, smoke run).
+_COUNTS = dict(
+    rival_draws=(200, 10),          # src.rival_worlds: simulated data sets per world for jump distributions
+    mc_reps=(200, 4),               # src.identifiability: Monte Carlo data sets per design x noise x generator
+    profile_reps=(40, 2),           # src.identifiability: profile-likelihood data sets per design
+    design_maxiter=(250, 8),        # src.identifiability: differential-evolution generations per design
+    t_runs=(10, 2),                 # src.identifiability: independent searches for the T-optimal design D5
+    contour_kappa=(34, 4),          # src.identifiability: kappa grid of the expected-LR contour
+    boot_group=(500, 4),            # src.fit_and_eval: cluster-bootstrap replicates, group means
+    boot_pooled=(200, 3),           # src.fit_and_eval: cluster-bootstrap replicates, pooled fits
+    cv_folds=(10, 3),               # src.fit_and_eval: folds of the held-out-participant test
+    individuals_per_cell=(10**9, 2),  # src.fit_and_eval / src.refit: participants per data set x condition
+    max_starts=(10**9, 3),          # src.models.fit: cap on random restarts
+    max_screen=(10**9, 30),         # src.models.fit: cap on screened random points
+)
+COUNTS = {k: v[1] if SMOKE else v[0] for k, v in _COUNTS.items()}
 
 TRUTH_ONLINE = dict(y_inf=0.95, y_0=1.75, eta=0.02, a=0.05, beta=0.30, tau_r=50.0)
 TRUTH_FULL = dict(y_inf=0.95, y_0=1.75, eta=0.01, kappa=0.15, a=0.05, beta=0.30, tau_r=50.0,
@@ -58,5 +80,5 @@ def save_json(name: str, obj) -> None:
         if isinstance(o, np.integer):
             return int(o)
         return float(o) if isinstance(o, np.floating) else o
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / name).write_text(json.dumps(clean(obj), indent=1, allow_nan=False))

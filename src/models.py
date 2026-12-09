@@ -36,6 +36,8 @@ from typing import Iterable, Sequence
 import numpy as np
 from scipy.optimize import minimize
 
+from .config import COUNTS
+
 try:
     from numba import njit
 except ImportError:  # pragma: no cover - numba is optional, results are identical
@@ -466,6 +468,7 @@ def fit(model: Model, data: Data | Iterable[Data], scale: str = "time", n_starts
     of nested models). Every local search is L-BFGS-B with exact gradients.
     """
     obj = Objective(model, [data] if isinstance(data, Data) else data, scale, fixed)
+    n_starts, n_screen = min(n_starts, COUNTS["max_starts"]), min(n_screen, COUNTS["max_screen"])
     if obj.n <= model.n_params:
         raise ValueError(f"{model.name}: {obj.n} observations for {model.n_params} parameters")
     rng = np.random.default_rng(seed)

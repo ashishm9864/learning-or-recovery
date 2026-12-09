@@ -1,0 +1,57 @@
+{
+ "1_gr2024_sessions": {
+  "summary": "168 sessions, 166 analysed",
+  "recomputed": "168 sessions, 166 analysed",
+  "match": true
+ },
+ "2_sigma_group": {
+  "summary": 0.067,
+  "recomputed": 0.0667,
+  "by_group": {
+   "S10": 0.0669,
+   "S30": 0.0538,
+   "M10": 0.0749,
+   "M30": 0.0664
+  },
+  "match": true
+ },
+ "3_joint_lr_kappa0": {
+  "summary": 81.7,
+  "recomputed": 81.7,
+  "nll_online": -909.6984150688232,
+  "nll_full": -950.5498708365016,
+  "full_theta": {
+   "eta": 0.0018137955521301736,
+   "kappa": 0.999,
+   "a": 0.064836747181321,
+   "tau_r": 0.5000000136876037,
+   "tau_c": 377.5315845029319
+  },
+  "match": true
+ },
+ "4_bic_picks_offline_only": {
+  "summary": 0.78,
+  "recount": 0.78,
+  "n_recount": 200,
+  "fresh_seeds": 0.757,
+  "n_fresh": 300,
+  "difference_in_se": -0.61,
+  "match": true
+ },
+ "5_power_D4_group": {
+  "summary": 0.68,
+  "recomputed": 0.68,
+  "threshold": 4.99,
+  "match": true
+ },
+ "6_das_full_vs_offlineRI": {
+  "summary": "+212 [+115, +325]",
+  "recomputed": "+212 [+113, +319]",
+  "match": true
+ },
+ "7_individual_full_at_bound": {
+  "summary": 0.97,
+  "recomputed": 0.966,
+  "match": true
+ }
+}

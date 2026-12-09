@@ -1,0 +1,44 @@
+"""Reproduce everything with one command.
+
+    python -m src.run_all                  full run (about 20 min on 10 cores, plus the Task 1 refit)
+    python -m src.run_all --smoke          every step with small counts, written to smoke/ (< 10 min)
+    python -m src.run_all --skip-download  reuse data/raw/ (checksums are still verified by the audit)
+
+Each step's output goes to <results>/logs/<step>.log. The test suite runs last, on the real results.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_worlds", "src.identifiability",
+         "src.fit_and_eval", "src.refit", "src.plots", "src.audit", "src.summarise", "src.task1_report"]
+
+
+def main(argv: list[str]) -> int:
+    smoke = "--smoke" in argv
+    env = {**os.environ, "BREAK_SMOKE": "1" if smoke else "0"}
+    logs = (ROOT / "smoke" / "results" / "logs") if smoke else (ROOT / "results" / "logs")
+    logs.mkdir(parents=True, exist_ok=True)
+    steps = [s for s in STEPS if not ("--skip-download" in argv and s == "src.data_fetch")]
+    steps = [s for s in steps if (ROOT / (s.replace(".", "/") + ".py")).exists()]
+    t0 = time.time()
+    for cmd in [["-m", s] for s in steps] + [["-m", "pytest", "-q"]]:
+        t, name = time.time(), cmd[1].split(".")[-1]
+        step_env = {**env, "BREAK_SMOKE": "0"} if name == "pytest" else env
+        with open(logs / f"{name}.log", "w") as log:
+            code = subprocess.run([sys.executable, *cmd], cwd=ROOT, env=step_env, stdout=log, stderr=subprocess.STDOUT).returncode
+        print(f"{name:16s} {'ok' if code == 0 else 'FAILED'} {time.time() - t:6.0f} s", flush=True)
+        if code:
+            print((logs / f"{name}.log").read_text()[-3000:])
+            return code
+    print(f"total {time.time() - t0:.0f} s{' (smoke)' if smoke else ''}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

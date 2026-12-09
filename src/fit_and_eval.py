@@ -34,7 +34,7 @@ from scipy.optimize import minimize, nnls
 from scipy.stats import kurtosis, skew, wilcoxon
 
 from . import models as M
-from .config import N_JOBS, RESULTS, SEED, save_json
+from .config import COUNTS, N_JOBS, RESULTS, SEED, save_json
 from .human import group_mean, load, series
 from .identifiability import profile
 
@@ -156,7 +156,7 @@ class TwoRI:
         tr = lambda th: np.array([np.log(th[q]) if q in self.LOGS else th[q] for q in self.names])  # noqa: E731
         rng = np.random.default_rng(seed)
         lo, hi = tr(self.LO), tr(self.HI)
-        x0 = [lo + (hi - lo) * rng.random(len(lo)) for _ in range(n_starts)]
+        x0 = [lo + (hi - lo) * rng.random(len(lo)) for _ in range(min(n_starts, COUNTS["max_starts"]))]
         x0 += [tr({"kappa": 0.01, "tau_c": 20.0, **t}) for t in seeds]
         rs = [minimize(lambda x: nll(self.solve(x, data)[0]), x, method="L-BFGS-B", bounds=self.bounds) for x in x0]
         best = min(rs, key=lambda r: r.fun)
@@ -307,7 +307,7 @@ def _participant_cv_job(a: tuple) -> list[dict]:
     return out
 
 
-def participant_cv(ex: ProcessPoolExecutor, sets: dict, n_folds: int = 10) -> None:
+def participant_cv(ex: ProcessPoolExecutor, sets: dict, n_folds: int = COUNTS["cv_folds"]) -> None:
     jobs = []
     for (ds, phase), (S, strata) in sets.items():
         fold, rng = np.empty(len(S), int), np.random.default_rng(SEED)
@@ -429,7 +429,8 @@ def individual_level(ex: ProcessPoolExecutor) -> None:
     jobs = []
     for ds in GR:
         d = load(ds)
-        jobs += [(ds, c, p, g, i) for i, ((c, p), g) in enumerate(d.groupby(["condition", "participant"]))]
+        keep = d.groupby("condition").participant.unique().map(lambda p: set(p[:COUNTS["individuals_per_cell"]]))
+        jobs += [(ds, c, p, g, i) for i, ((c, p), g) in enumerate(d.groupby(["condition", "participant"])) if p in keep[c]]
     out = list(ex.map(_individual_job, jobs, chunksize=2))
     fits, hold, res = (pd.DataFrame(list(itertools.chain(*x))) for x in zip(*out))
     fits["delta_bic"] = fits.bic - fits.groupby(["dataset", "participant"]).bic.transform("min")
@@ -494,7 +495,7 @@ def pooled_level(ex: ProcessPoolExecutor, n_boot: int) -> None:
     participant_cv(ex, sets)
 
 
-def run(n_boot_group: int = 500, n_boot_pooled: int = 200) -> None:
+def run(n_boot_group: int = COUNTS["boot_group"], n_boot_pooled: int = COUNTS["boot_pooled"]) -> None:
     with ProcessPoolExecutor(N_JOBS) as ex:
         group_level(ex, n_boot_group)
         individual_level(ex)

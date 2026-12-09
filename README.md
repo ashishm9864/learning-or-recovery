@@ -15,10 +15,10 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 ```bash
-.venv/bin/python run_all.py
+.venv/bin/python -m src.run_all
 ```
 
-`run_all.py --skip-download` reuses the files in `data/raw/`. Output of every step goes to `logs/`.
+`--skip-download` reuses the files in `data/raw/`. `--smoke` runs every step with small counts in about 2–5 minutes and writes to `smoke/`, never to the real results. Output of every step goes to `results/logs/`. All simulation and bootstrap counts are set in `COUNTS` in `src/config.py`. See `docs/CODEBASE.md` for what the code does.
 
 ## Layout
 
