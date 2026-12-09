@@ -974,7 +974,7 @@ The power law and Offline only have one parameter fewer per person, which matter
 
 ## 5. Audit
 
-34 passed, 11 flagged, 0 failed. A flag is a limitation to report, not a software error.
+34 passed, 12 flagged, 0 failed. A flag is a limitation to report, not a software error.
 
 | Status | Check | Detail |
 | --- | --- | --- |
@@ -1021,6 +1021,7 @@ The power law and Offline only have one parameter fewer per person, which matter
 | PASS | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv | 36 pairs; new better by > 0.01: 0, old better by > 0.01: 0 |
 | PASS | saved Task 1 group fit reproduces its NLL from its parameters | S10 Hyb_RI2_R1: file -255.366282, recomputed -255.366282 |
 | PASS | retention error of the no-change forecast recomputed from raw group means | max difference 1.7e-16 s |
+| FLAG | Task 2 report exists | results/task2_report.md missing (simulations not run yet) |
 | PASS | paper numbers come from existing results files | 734 numbers; missing sources: none |
 | PASS | paper numbers have values | empty: none |
 
