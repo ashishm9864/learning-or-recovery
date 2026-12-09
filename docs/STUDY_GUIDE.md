@@ -196,6 +196,7 @@ By the rule written in the plan, the ranking is **fragile**: no conclusion about
   - they help even more in the 2022 pooled fits (about +18,000), because they capture how slow the first sequence is;
   - in the 2024 pooled fits they make BIC worse (by about 1,100–1,300). A likely reason is the few extreme first sequences (up to 318.7 s), which no restart term can fit;
   - in Das the result depends on the model (−484 to +85).
+- **Single people (§6):** with first sequences scored, restart terms improve BIC by 10 or more for 83% (2024) and 91% (2022) of people. With first sequences not scored, they do so for about 1%. So restart effects are real and large, but they show up almost entirely in the first sequence of a block.
 - **Preplanning over 2 sequences instead of 1** beats preplanning over 1 by 10 or more BIC points in 2 of 8 fits, both with first sequences scored.
 
 **4.5 Two-timescale RI (§5, §6).**
