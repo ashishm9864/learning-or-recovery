@@ -180,7 +180,7 @@ def calibrate() -> None:
     # empirical-Bayes spread of eta and tau_r (method of moments)
     I = pd.read_csv(RESULTS / "task1_individual_fits.csv", low_memory=False)
     I = I[(I.dataset == "gupta_rickard_2024") & (I.model == "On_RI1_R1") & (I.scale == "time")
-          & ~I.first_scored.astype(bool) & ~I.first_rule.astype(bool)]
+          & ~I.first_scored.astype(bool) & ~(I.first_rule.astype(bool) if "first_rule" in I else False)]
     inside = {"eta": lambda v: (v > 1e-6) & (v < 0.45), "tau_r": lambda v: (v > 0.6) & (v < 900)}
     obs = {q_: _robust_sd(np.log(I[q_][inside[q_](I[q_])])) for q_ in inside}
     w = worlds["On_RI1_R1"]
@@ -200,7 +200,8 @@ def calibrate() -> None:
     save_json("task2_calibration.json", dict(
         source="gupta_rickard_2024, first sequences not scored, time scale, pooled fits", people=len(S),
         worlds=worlds, rho_ar=rho_ar, p_drop=p_drop, p_out=p_out, median_y_s=median_y,
-        spread=dict(observed_sd_log=obs, estimation_sd_log=within, between_sd_log=between,
+        spread=dict(observed_sd_log={k: v if np.isfinite(v) else None for k, v in obs.items()},       # None: too few fits (smoke)
+                    estimation_sd_log={k: v if np.isfinite(v) else None for k, v in within.items()}, between_sd_log=between,
                     note="robust (MAD) SD of log per-person estimates, On_RI1_R1 individual fits not at a bound; "
                          "between = sqrt(max(0, observed^2 - estimation^2)); G60 uses the eta spread"),
         slow_tau_r2=SLOW_TAU, seconds=time.time() - t0))

@@ -116,7 +116,7 @@ def main() -> None:
     D = S2.designs()
     dt = pd.DataFrame([dict(design=k, blocks=len(v) + 1, total_rest_s=sum(v), session_s=S2.session_length(k),
                             rests=" ".join(f"{x:g}" for x in np.round(v, 1))) for k, v in D.items()])
-    sp = cal["spread"]
+    sp = {k: {q: (np.nan if v is None else v) for q, v in d.items()} if isinstance(d, dict) else d for k, d in cal["spread"].items()}
     sec("1. Set-up", f"Calibration (`results/task2_calibration.json`, from {cal['people']} people of Gupta & Rickard 2024):\n"
         f"- AR(1) lag-1 correlation of residuals within blocks: ρ = {cal['rho_ar']:.2f}.\n"
         f"- Random drops (post-error, bad keys): {100 * cal['p_drop']:.1f}%. Outliers added: {100 * cal['p_out']:.1f}%, then the 4-MAD rule.\n"
@@ -288,15 +288,18 @@ def main() -> None:
         for (d, ri, e), x in PS[PS.effect_ms > 0].groupby(["design", "ri_true", "effect_ms"]):
             nn.append(dict(design=d, ri_true=ri, effect_ms=e, N80_RI2=n_for_power(x, "power_RI2"), N80_RI1=n_for_power(x, "power_RI1")))
         NN = pd.DataFrame(nn)
+        top = max(PS.N)
+        for c in ("N80_RI2", "N80_RI1"):      # "not reached" is written as text so that no Inf enters results/
+            NN[c] = [f"> {top}" if not np.isfinite(v) else f"{v:.0f}" for v in NN[c]]
         NN.to_csv(RESULTS / "task2_n80.csv", index=False)
         tab = PS[PS.effect_ms > 0].pivot_table(index=["ri_true", "effect_ms", "N"], columns="design", values="power_RI2").mul(100).round(0).reset_index()
-        n80 = NN.pivot_table(index=["ri_true", "effect_ms"], columns="design", values="N80_RI2").round(0).reset_index()
+        n80 = NN.pivot(index=["ri_true", "effect_ms"], columns="design", values="N80_RI2").reset_index()
         fps = PS[PS.effect_ms == 0][["design", "N", "ri_true", "n", "rej_lr_RI2", "rej_lr_RI1", "rej_bic_RI2", "rej_bic_RI1", "thr_RI2", "thr_RI1"]]
         sec("7. Sample-size curves (power to detect a 60 s gain of 25, 50 and 100 ms)",
             "τc = 30 s, τr = 50 s, restart on. Calibrated power (%) of the primary test (RI2 pair) by N:\n\n" + md(tab, 0) +
-            "\n\n**N needed for 80% power** (interpolated in log N; `inf` = not reached by N = 320):\n\n" + md(n80, 0) +
+            f"\n\n**N needed for 80% power** (interpolated in log N; `> {top}` = not reached):\n\n" + md(n80, 0) +
             "\n\nNull rows (effect 0): uncalibrated rejection rates and the calibrated thresholds:\n\n" + md(fps, 3))
-        summary["N80"] = NN.replace([np.inf], -1).to_dict("records")
+        summary["N80"] = NN.to_dict("records")
 
     # ------------------------------------------------------------------ profiles
     PR = raw("prof")
@@ -334,7 +337,8 @@ def main() -> None:
     if i is not None:
         block = txt[i - 1:i + 3]
         del txt[i - 1:i + 3]
-        txt[12:12] = block
+        j = txt.index("## 1. Set-up")
+        txt[j - 1:j - 1] = block
     (RESULTS / "task2_report.md").write_text("\n".join(txt) + "\n")
     save_json("task2_summary.json", json.loads(json.dumps(summary, default=float).replace("NaN", "null")))
     print("wrote results/task2_report.md")
