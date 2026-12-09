@@ -1,7 +1,7 @@
 {
  "counts": {
   "PASS": 34,
-  "FLAG": 11,
+  "FLAG": 12,
   "FAIL": 0
  },
  "checks": [
@@ -219,6 +219,11 @@
    "check": "retention error of the no-change forecast recomputed from raw group means",
    "status": "PASS",
    "detail": "max difference 1.7e-16 s"
+  },
+  {
+   "check": "Task 2 report exists",
+   "status": "FLAG",
+   "detail": "results/task2_report.md missing (simulations not run yet)"
   },
   {
    "check": "paper numbers come from existing results files",

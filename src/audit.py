@@ -227,8 +227,38 @@ def audit_task1() -> None:
     ok("retention error of the no-change forecast recomputed from raw group means", max(errs) < 1e-9, f"max difference {max(errs):.1e} s")
 
 
+def audit_task2() -> None:
+    """Task 2 simulations: completeness, LR sign, calibration continuity, nominal level of the calibrated test."""
+    from . import simulate2 as S2
+    if not (RESULTS / "task2_report.md").exists():
+        ok("Task 2 report exists", False, "results/task2_report.md missing (simulations not run yet)", "FLAG")
+        return
+    cal = json.loads(S2.CAL.read_text())
+    P = pd.read_csv(RESULTS / "task1_pooled_fits.csv", low_memory=False)
+    P = P[(P.dataset == "gupta_rickard_2024") & (P.condition == "all") & (P.scale == "time") & ~P.first_scored.astype(bool) & (P.coords == "G60")]
+    d = [abs(w["bic"] - float(P[P.model == m].bic.iloc[0])) for m, w in cal["worlds"].items() if (P.model == m).any()]
+    ok("Task 2 calibration worlds reproduce the Task 1 pooled BICs", bool(d) and max(d) < 1.0, f"{len(d)} worlds; max |ΔBIC| {max(d) if d else float('nan'):.3f}", "FLAG")
+    for part in ("conf", "ss", "prof", "pooled", "grid"):
+        f = S2.RAW / f"{part}.csv.gz"
+        if not f.exists():
+            ok(f"Task 2 part {part} collected", False, "missing", "FLAG")
+            continue
+        x = pd.read_csv(f, low_memory=False)
+        want = sum(len(u["Ns"]) * u["reps"] for u in S2.units(part))
+        ok(f"Task 2 part {part}: every planned study simulated", len(x) == want, f"{len(x)} of {want}")
+        lr = x.filter(like="lr_")
+        ok(f"Task 2 part {part}: LR >= 0", bool((lr.fillna(0) >= -1e-9).all().all()), f"{lr.size} values")
+    f = RESULTS / "task2_power_grid.csv"
+    if f.exists():
+        g = pd.read_csv(f)
+        null = g[g.kappa == 0]
+        fp = float((null.power_RI2 * null.n).sum() / null.n.sum())
+        ok("Task 2: calibrated test has about 5% false positives in null cells (by construction)", 0.02 <= fp <= 0.08, f"{100 * fp:.1f}%", "FLAG")
+
+
 def run() -> int:
-    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1, audit_paper_numbers):
+    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1, audit_task2,
+              audit_paper_numbers):
         f()
     n = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FLAG", "FAIL")}
     save_json("audit.json", dict(counts=n, checks=checks))

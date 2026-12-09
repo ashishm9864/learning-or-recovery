@@ -130,10 +130,48 @@ def plan01c(N: Numbers) -> None:
         N.add(f"t1c.pi_omega_corr.{LABEL_SHORT[r['fit']]}", r["corr_pi_omega"], src, "per-person correlation of pi and omega")
 
 
+def task2(N: Numbers) -> None:
+    """Task 2 simulations (analysis_plan/02_simulations.md). Skipped until results/task2_summary.json exists."""
+    f = RESULTS / "task2_summary.json"
+    if not f.exists():
+        return
+    src = "results/task2_summary.json"
+    s = json.loads(f.read_text())
+    for k, v in s["calibration"].items():
+        N.add(f"t2.calibration.{k}", v, "results/task2_calibration.json", "simulation calibration from G&R 2024 (see task2_report §1)")
+    if "Q1" in s:
+        q = s["Q1"]
+        N.add("t2.Q1.any_offline_D1_N40", q["any_offline_D1_N40"], src, "share of studies: BIC picks an offline model, truth On_RI1_R1, D1, N = 40")
+        N.add("t2.Q1.offline_only_D1_N40", q["offline_only_D1_N40"], src, "share of studies: BIC picks Off_none_R1 (truth On_RI1_R1, D1, N = 40)")
+        N.add("t2.Q1.n_D1_N40", q["n"], src, "simulated studies in that cell")
+        N.add("t2.Q1.verdict", q["verdict"], src, "held / weakened / failed (plan 02 §5)")
+        for n, v in q["by_N"].items():
+            N.add(f"t2.Q1.any_offline_D1_N{n}", v["any_offline"], src, f"as above, N = {n}")
+    if "Q2" in s:
+        N.add("t2.Q2.r_G60_D4_N40", s["Q2"]["r_G60_D4_N40"], src, "r(G60 estimate, truth), D4, N = 40, RI2 truth and analysis")
+        N.add("t2.Q2.verdict", s["Q2"]["verdict"], src, "plan 02 §5")
+    if "Q3" in s:
+        for d, v in s["Q3"]["power_N40"].items():
+            N.add(f"t2.Q3.power_N40.{d}", v, src, "calibrated power, headline cell (G60 = 0.13), two-timescale truth, RI2 test, N = 40")
+        N.add("t2.Q3.ranking_held", s["Q3"]["held"], src, "D4/D5 > D3 > D2 > D1 with steps > 2 MC SE")
+    if "Q4" in s:
+        N.add("t2.Q4.max_fp_RI1_D2D3_N40", s["Q4"]["max_fp_RI1_D2D3_N40"], src,
+              "false-positive rate of the one-timescale analysis (LR > 2.71) when slow fatigue is true, D2/D3, N = 40")
+        N.add("t2.Q4.separating_designs", ", ".join(s["Q4"]["separating_designs"]) or "none", src, "designs with ≥ 80% calibrated power at κ = 0.15")
+    if "fixed_rest_max_power_N40" in s:
+        N.add("t2.fixed_rest_max_power_N40", s["fixed_rest_max_power_N40"], src, "max calibrated power of D1/D1b, headline cell, N = 40")
+    f = RESULTS / "task2_n80.csv"
+    if f.exists():
+        for r in pd.read_csv(f).itertuples():
+            N.add(f"t2.N80.{r.design}.{r.ri_true}.{int(r.effect_ms)}ms", str(r.N80_RI2), "results/task2_n80.csv",
+                  "N for 80% calibrated power, RI2 test (text '> N' = not reached)")
+
+
 def main() -> None:
     N = Numbers()
     task1(N)
     plan01c(N)
+    task2(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")
 
