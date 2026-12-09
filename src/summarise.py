@@ -125,9 +125,9 @@ def render() -> str:
       "Das Experiments 2-4 were added on 9 Dec 2026 (analysis_plan/01c). Experiment 2 files contain recruitment IDs and free-text demographics: they are stored under anonymous names and read through a four-column whitelist, so neither ever enters the processed data or results. "
       "The benchmark analyses in sections 2-4 below use only the first three data sets; Das Experiments 2-4 are analysed in results/task1_report.md.\n")
     files = [(k, f) for k, v in man["sources"].items() for f in v]
-    P(f"**Files.** {len(files)} files, all verified against OSF's SHA-256. Full list: `data/raw/manifest.json`.\n")
+    P(f"**Files.** {len(files)} files, all verified against the repository's checksum (OSF: SHA-256; OpenNeuro: MD5 of the pinned S3 object version, with our SHA-256 recorded). Full list: `data/raw/manifest.json`.\n")
     P("<details><summary>File names and checksums</summary>\n")
-    P(table(["File", "OSF node", "Bytes", "SHA-256"], [[f"`{f['file'].replace('data/raw/', '')}`", f["osf_node"], f["bytes"], f"`{f['sha256']}`"] for _, f in files]))
+    P(table(["File", "Source", "Bytes", "SHA-256"], [[f"`{f['file'].replace('data/raw/', '')}`", f.get("osf_node") and f"OSF {f['osf_node']}" or f.get("repository"), f["bytes"], f"`{f['sha256']}`"] for _, f in files]))
     P("\n</details>\n")
 
     # ----------------------------------------------------------------------------- benchmark 1

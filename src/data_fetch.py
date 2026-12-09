@@ -147,7 +147,8 @@ def fetch_openneuro(c: Client, name: str, src: dict, list_only: bool) -> list[di
             dest.write_bytes(c.get(f"{S3}/{k}" + (f"?versionId={ver}" if ver else ""), None).content)
         b = dest.read_bytes()
         recs.append(dict(file=str(dest.relative_to(ROOT)), s3_key=k, s3_version_id=ver, bytes=len(b), sha256=sha256(b),
-                         md5=hashlib.md5(b).hexdigest(), matches_osf=hashlib.md5(b).hexdigest() == etag))
+                         repository=f"OpenNeuro {src['dataset']}", md5=hashlib.md5(b).hexdigest(),
+                         matches_source=hashlib.md5(b).hexdigest() == etag))
     return recs
 
 
@@ -189,7 +190,7 @@ def fetch(list_only: bool = False) -> int:
         try:
             recs = fetch_openneuro(c, name, src, list_only)
             if not list_only:
-                if not recs or any(not r["matches_osf"] for r in recs):
+                if not recs or any(not r["matches_source"] for r in recs):
                     raise ConnectionError("missing files or checksum (MD5) mismatch")
                 manifest[name] = recs
         except Exception as e:  # noqa: BLE001

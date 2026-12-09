@@ -71,7 +71,8 @@ def audit_checksums() -> None:
     root = RAW.parents[1]
     good = sum(hashlib.sha256((root / r["file"]).read_bytes()).hexdigest() == r["sha256"] for r in files)
     ok("raw files match manifest SHA-256", good == len(files) and not man["failed"], f"{good}/{len(files)} files")
-    ok("checksums agree with OSF", all(r["matches_osf"] for r in files), f"{sum(bool(r['matches_osf']) for r in files)}/{len(files)} files")
+    src_ok = [bool(r.get("matches_osf", r.get("matches_source"))) for r in files]
+    ok("checksums agree with the repository (OSF SHA-256; OpenNeuro MD5 of the pinned S3 version)", all(src_ok), f"{sum(src_ok)}/{len(files)} files")
 
 
 def audit_fits() -> None:

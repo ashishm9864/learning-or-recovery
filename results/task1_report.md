@@ -19,10 +19,10 @@ Each old model was also fitted with the old code. Differences in NLL between equ
 | group | M_OnlineRI | On_RI1_R0 | 30 | 0.000 | 0.000 | 0.000 |
 | group | M_OfflineWithRI | Off_RI1_R0 | 30 | 0.454 | 0.000 | 0.033 |
 | group | M_Descriptive | Pow_R0 | 30 | 0.000 | 0.000 | 0.000 |
-| pooled | M_Full | Hyb_RI1_R0 | 3 | 0.000 | 0.000 | 0.000 |
-| pooled | M_OnlineRI | On_RI1_R0 | 3 | 0.000 | 0.000 | 0.000 |
-| pooled | M_OfflineWithRI | Off_RI1_R0 | 3 | 0.000 | 0.000 | 0.000 |
-| pooled | M_Descriptive | Pow_R0 | 3 | 0.000 | 0.000 | 0.000 |
+| pooled | M_Full | Hyb_RI1_R0 | 9 | 0.000 | 0.000 | 0.000 |
+| pooled | M_OnlineRI | On_RI1_R0 | 9 | 0.000 | 0.000 | 0.000 |
+| pooled | M_OfflineWithRI | Off_RI1_R0 | 9 | 0.000 | 0.000 | 0.000 |
+| pooled | M_Descriptive | Pow_R0 | 9 | 0.000 | 0.000 | 0.000 |
 | individual | M_Full | Hyb_RI1_R0 | 323 | 2.264 | 0.019 | 0.028 |
 | individual | M_OnlineRI | On_RI1_R0 | 323 | 0.000 | 0.000 | 0.000 |
 | individual | M_OfflineWithRI | Off_RI1_R0 | 323 | 23.925 | 0.034 | 0.037 |
@@ -38,8 +38,14 @@ Old pipeline, joint 2024 group fit of M_Full: NLL -950.550; new code, Hyb_RI1_R0
 |---|---|---|---|---|
 | group (joint) | gupta_rickard_2024 | Hyb_RI2lin_R1 | +31.4 | offline favoured |
 | pooled | das_2025_exp1 | Pow_R0 | +78.7 | offline favoured |
+| pooled | das_2025_exp2 | M_OfflineOnly | +1207.8 | offline favoured |
+| pooled | das_2025_exp3_nonrepeating | Pow_R0 | +1.3 | inconclusive |
+| pooled | das_2025_exp3_repeating | Exp_R0 | +20.5 | offline favoured |
+| pooled | das_2025_exp4_nonrepeating | Exp_R0 | -10.9 | offline not favoured |
+| pooled | das_2025_exp4_repeating | Exp_R0 | +9.4 | inconclusive |
 | pooled | gupta_rickard_2022 | Hyb_RI2_R0 | +242.2 | offline favoured |
 | pooled | gupta_rickard_2024 | Hyb_RI2_R0 | +136.1 | offline favoured |
+| pooled | openneuro_ds006502 | Pow_R0 | +149.7 | offline favoured |
 
 ## 3. Ranking stability
 
@@ -59,6 +65,20 @@ One row per fitted data set and variant. `best` is the lowest-BIC model among th
 | pooled | das_2025_exp1 | yes | time | Exp_R0 | +212.4 | 9 | +37.7 | offline favoured | -12.1 | +46.9 | -2.7 | +37.7 | +32.6 | +32.6 | +33.5 | no |
 | pooled | das_2025_exp1 | yes | logtime | Exp_R0 | +121.7 | 12 | +26.4 | offline favoured | -10.4 | +26.4 | +70.0 | +26.4 | +35.5 | +67.6 | +88.8 | no |
 | pooled | das_2025_exp1 | yes | rate | Exp_R0 | +171.8 | 11 | +7.1 | inconclusive | -15.4 | +7.1 | +12.0 | +7.1 | +15.7 | +15.7 | +76.0 | no |
+| pooled | das_2025_exp2 | no | time | M_OfflineOnly | +841.7 | 12 | +1207.8 | offline favoured | +1082.1 | +1275.3 | +1120.2 | +1207.8 | +1476.8 | +1430.0 | +1198.5 | yes |
+| pooled | das_2025_exp2 | no | logtime | Pow_R0 | +233.3 | 11 | +856.0 | offline favoured | +581.5 | +562.9 | +1226.7 | +856.0 | +696.3 | +956.9 | +888.8 | yes |
+| pooled | das_2025_exp2 | no | rate | Exp_R0 | +226.0 | 11 | +337.4 | offline favoured | +203.9 | +231.0 | +429.3 | +337.4 | +325.3 | +439.4 | +342.6 | yes |
+| pooled | das_2025_exp2 | yes | time | Pow_R1 | +1069.4 | 4 | +696.3 | offline favoured | +120.7 | +751.8 | +3.2 | +696.3 | +893.2 | +893.2 | +584.6 | yes |
+| pooled | das_2025_exp2 | yes | logtime | Pow_R1 | +376.5 | 3 | +995.5 | offline favoured | +38.4 | +629.0 | +771.9 | +995.5 | +737.1 | +994.4 | +803.1 | yes |
+| pooled | das_2025_exp2 | yes | rate | Exp_R1 | +405.5 | 5 | +706.5 | offline favoured | +9.8 | +369.7 | -20.3 | +706.5 | +464.3 | +941.3 | +518.1 | no |
+| pooled | das_2025_exp3_nonrepeating | no | time | Pow_R0 | +2.5 | 20 | +1.3 | inconclusive | -3.0 | +1.3 | -3.0 | +1.3 | +1.4 | +1.4 | +3.3 | yes |
+| pooled | das_2025_exp3_nonrepeating | yes | time | Exp_R0 | +5.4 | 16 | +26.4 | offline favoured | +20.6 | +32.2 | +12.3 | +26.4 | +32.2 | +26.3 | +17.0 | yes |
+| pooled | das_2025_exp3_repeating | no | time | Exp_R0 | +54.9 | 14 | +20.5 | offline favoured | +23.0 | +29.7 | +19.0 | +20.5 | +31.6 | +23.6 | +13.4 | yes |
+| pooled | das_2025_exp3_repeating | yes | time | Hyb_RI1_R0 | +2.4 | 15 | +45.5 | offline favoured | +2.4 | +52.1 | +2.4 | +45.5 | +53.0 | +48.1 | +38.6 | yes |
+| pooled | das_2025_exp4_nonrepeating | no | time | Exp_R0 | +5.6 | 21 | -10.9 | offline not favoured | -10.9 | -10.9 | -10.9 | -10.9 | -10.9 | -10.9 | -10.9 | yes |
+| pooled | das_2025_exp4_nonrepeating | yes | time | Pow_R0 | +5.0 | 20 | -11.9 | offline not favoured | -11.9 | -11.9 | -11.9 | -11.9 | -7.5 | -7.4 | +7.6 | yes |
+| pooled | das_2025_exp4_repeating | no | time | Exp_R0 | +23.9 | 15 | +9.4 | inconclusive | +5.8 | +9.2 | +6.2 | +9.4 | +3.5 | +3.5 | +6.9 | yes |
+| pooled | das_2025_exp4_repeating | yes | time | Exp_R1 | +84.2 | 10 | -6.6 | inconclusive | -13.1 | -6.8 | -13.1 | -6.6 | -9.4 | -9.4 | -6.2 | yes |
 | pooled | gupta_rickard_2022 | no | time | Hyb_RI2_R0 | +67.2 | 8 | +242.2 | offline favoured | +250.5 | +320.5 | +198.8 | +242.2 | +336.3 | +257.2 | +245.2 | yes |
 | pooled | gupta_rickard_2022 | no | logtime | Hyb_RI2_R0 | +224.3 | 7 | +107.0 | offline favoured | +100.3 | +266.8 | +224.3 | +107.0 | +354.7 | +89.5 | +131.2 | yes |
 | pooled | gupta_rickard_2022 | no | rate | Hyb_RI2_R0 | +24.7 | 6 | +23.8 | offline favoured | +36.4 | +65.5 | +24.7 | +23.8 | +54.8 | +23.5 | +20.7 | yes |
@@ -71,6 +91,12 @@ One row per fitted data set and variant. `best` is the lowest-BIC model among th
 | pooled | gupta_rickard_2024 | yes | time | Exp_R0 | +1.4 | 17 | -18.8 | offline not favoured | -20.7 | -19.2 | -20.7 | -18.8 | -18.9 | -18.6 | -19.1 | yes |
 | pooled | gupta_rickard_2024 | yes | logtime | Hyb_RI2_R1 | +24.8 | 1 | +24.8 | offline favoured | -20.7 | +83.1 | -20.7 | +24.8 | +82.3 | +55.0 | +25.2 | no |
 | pooled | gupta_rickard_2024 | yes | rate | Hyb_RI2_R1 | +73.3 | 1 | +99.2 | offline favoured | -20.7 | +338.4 | -20.7 | +99.2 | +346.2 | +98.1 | +147.7 | no |
+| pooled | openneuro_ds006502 | no | time | Pow_R0 | +86.8 | 11 | +149.7 | offline favoured | +170.3 | +146.6 | +147.8 | +149.7 | +156.7 | +127.3 | +138.5 | yes |
+| pooled | openneuro_ds006502 | no | logtime | Pow_R0 | +89.3 | 7 | +16.0 | offline favoured | +39.3 | +5.6 | +3.8 | +16.0 | -10.3 | -4.0 | +14.8 | no |
+| pooled | openneuro_ds006502 | no | rate | Pow_R0 | +61.0 | 8 | -12.6 | offline not favoured | +20.8 | +20.8 | +49.6 | -12.6 | +85.5 | -2.9 | -11.4 | no |
+| pooled | openneuro_ds006502 | yes | time | Pow_R1 | +183.7 | 3 | +616.9 | offline favoured | +361.5 | +599.4 | +344.3 | +616.9 | +777.1 | +777.2 | +625.6 | yes |
+| pooled | openneuro_ds006502 | yes | logtime | Hyb_RI2_R1 | +65.9 | 1 | +201.8 | offline favoured | +77.6 | +161.5 | +64.2 | +201.8 | +199.6 | +191.2 | +185.3 | yes |
+| pooled | openneuro_ds006502 | yes | rate | Hyb_RI2_R1 | +10.2 | 1 | +10.2 | offline favoured | -12.1 | +47.5 | -4.3 | +10.2 | +53.4 | +12.8 | +15.3 | no |
 
 **Summary across the 6 scoring × scale variants:**
 
@@ -78,8 +104,14 @@ One row per fitted data set and variant. `best` is the lowest-BIC model among th
 |---|---|---|---|---|---|---|
 | group (joint) | gupta_rickard_2024 | 6 | no | Exp_R1, Hyb_RI2_R0, Hyb_RI2lin_R1 | no | inconclusive, offline favoured |
 | pooled | das_2025_exp1 | 6 | no | Exp_R0, Pow_R0 | no | inconclusive, offline favoured |
+| pooled | das_2025_exp2 | 6 | no | Exp_R0, Exp_R1, M_OfflineOnly, Pow_R0, Pow_R1 | yes | offline favoured |
+| pooled | das_2025_exp3_nonrepeating | 2 | no | Exp_R0, Pow_R0 | yes | inconclusive, offline favoured |
+| pooled | das_2025_exp3_repeating | 2 | no | Exp_R0, Hyb_RI1_R0 | yes | offline favoured |
+| pooled | das_2025_exp4_nonrepeating | 2 | no | Exp_R0, Pow_R0 | yes | offline not favoured |
+| pooled | das_2025_exp4_repeating | 2 | no | Exp_R0, Exp_R1 | no | inconclusive |
 | pooled | gupta_rickard_2022 | 6 | no | Hyb_RI2_R0, Hyb_RI2_R1, Hyb_RI2lin_R1, Pow_R1 | yes | offline favoured |
 | pooled | gupta_rickard_2024 | 6 | no | Exp_R0, Hyb_RI2_R0, Hyb_RI2_R1 | no | inconclusive, offline favoured, offline not favoured |
+| pooled | openneuro_ds006502 | 6 | no | Hyb_RI2_R1, Pow_R0, Pow_R1 | no | offline favoured, offline not favoured |
 
 ## 3b. Why scoring first sequences changes the ranking on the time scale
 
@@ -93,6 +125,10 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | gupta_rickard_2022 | position >= 2 | 34073 | 1.148 | 2.804 | 5.897 | 0.000 |
 | das_2025_exp1 | first of block | 469 | 2.402 | 5.703 | 14.853 | 0.004 |
 | das_2025_exp1 | position >= 2 | 3463 | 1.808 | 4.904 | 7.056 | 0.001 |
+| das_2025_exp2 | first of block | 2510 | 2.090 | 5.376 | 10.647 | 0.004 |
+| das_2025_exp2 | position >= 2 | 22914 | 1.435 | 3.518 | 7.562 | 0.000 |
+| openneuro_ds006502 | first of block | 998 | 1.610 | 6.057 | 9.818 | 0.019 |
+| openneuro_ds006502 | position >= 2 | 4592 | 1.257 | 3.103 | 6.625 | 0.002 |
 
 ## 3c. Three scoring versions: first sequences not scored, scored, and scored with the outlier rule
 
@@ -103,6 +139,8 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | gupta_rickard_2024 | 4195 | 2062 | 0.508 |
 | gupta_rickard_2022 | 4136 | 1984 | 0.520 |
 | das_2025_exp1 | 469 | 340 | 0.275 |
+| das_2025_exp2 | 2510 | 1597 | 0.364 |
+| openneuro_ds006502 | 998 | 724 | 0.275 |
 
 **Planned comparison and best model, by version** (ΔBIC(On_RI2_R1 − Hyb_RI2_R1); positive favours offline learning):
 
@@ -114,12 +152,22 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | pooled | das_2025_exp1 | time | +78.7 | +37.7 | +96.6 | Pow_R0 | Exp_R0 | Exp_R0 |
 | pooled | das_2025_exp1 | logtime | +27.2 | +26.4 | +52.8 | Exp_R0 | Exp_R0 | Exp_R0 |
 | pooled | das_2025_exp1 | rate | -0.6 | +7.1 | +10.9 | Exp_R0 | Exp_R0 | Exp_R0 |
+| pooled | das_2025_exp2 | time | +1207.8 | +696.3 | +1367.2 | M_OfflineOnly | Pow_R1 | Pow_R0 |
+| pooled | das_2025_exp2 | logtime | +856.0 | +995.5 | +1058.1 | Pow_R0 | Pow_R1 | Pow_R0 |
+| pooled | das_2025_exp2 | rate | +337.4 | +706.5 | +492.3 | Exp_R0 | Exp_R1 | Exp_R0 |
+| pooled | das_2025_exp3_nonrepeating | time | +1.3 | +26.4 | +8.3 | Pow_R0 | Exp_R0 | Pow_R0 |
+| pooled | das_2025_exp3_repeating | time | +20.5 | +45.5 | +35.7 | Exp_R0 | Hyb_RI1_R0 | Exp_R0 |
+| pooled | das_2025_exp4_nonrepeating | time | -10.9 | -11.9 | -11.4 | Exp_R0 | Pow_R0 | Exp_R0 |
+| pooled | das_2025_exp4_repeating | time | +9.4 | -6.6 | +19.6 | Exp_R0 | Exp_R1 | Exp_R0 |
 | pooled | gupta_rickard_2022 | time | +242.2 | +259.3 | +329.8 | Hyb_RI2_R0 | Pow_R1 | Hyb_RI2lin_R1 |
 | pooled | gupta_rickard_2022 | logtime | +107.0 | +439.1 | +124.6 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2lin_R1 |
 | pooled | gupta_rickard_2022 | rate | +23.8 | +64.1 | +43.7 | Hyb_RI2_R0 | Hyb_RI2lin_R1 | Hyb_RI2lin_R1 |
 | pooled | gupta_rickard_2024 | time | +136.1 | -18.8 | +164.4 | Hyb_RI2_R0 | Exp_R0 | Hyb_RI2_R1 |
 | pooled | gupta_rickard_2024 | logtime | -6.8 | +24.8 | -0.6 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2lin_R1 |
 | pooled | gupta_rickard_2024 | rate | -9.8 | +99.2 | +0.5 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2_R1 |
+| pooled | openneuro_ds006502 | time | +149.7 | +616.9 | +170.9 | Pow_R0 | Pow_R1 | Hyb_RI2_R2 |
+| pooled | openneuro_ds006502 | logtime | +16.0 | +201.8 | +23.6 | Pow_R0 | Hyb_RI2_R1 | Hyb_RI2_R1 |
+| pooled | openneuro_ds006502 | rate | -12.6 | +10.2 | -11.7 | Pow_R0 | Hyb_RI2_R1 | On_RI2_R1 |
 
 **Restart terms, by version** (ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1); positive = restart terms improve BIC):
 
@@ -131,12 +179,22 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | pooled | das_2025_exp1 | time | -481.6 | -282.1 | -783.8 |
 | pooled | das_2025_exp1 | logtime | -472.5 | -203.0 | -758.8 |
 | pooled | das_2025_exp1 | rate | -365.9 | -229.2 | -730.5 |
+| pooled | das_2025_exp2 | time | -2862.0 | +5785.3 | -3756.6 |
+| pooled | das_2025_exp2 | logtime | -2838.9 | +4528.2 | -4166.8 |
+| pooled | das_2025_exp2 | rate | -2659.7 | +2072.8 | -4233.2 |
+| pooled | das_2025_exp3_nonrepeating | time | -84.3 | -174.5 | -159.3 |
+| pooled | das_2025_exp3_repeating | time | -150.5 | -97.8 | -257.4 |
+| pooled | das_2025_exp4_nonrepeating | time | -84.5 | -107.5 | -117.5 |
+| pooled | das_2025_exp4_repeating | time | -109.8 | +292.3 | -137.9 |
 | pooled | gupta_rickard_2022 | time | -861.6 | +18783.6 | +2010.2 |
 | pooled | gupta_rickard_2022 | logtime | -696.4 | +23135.7 | +1606.8 |
 | pooled | gupta_rickard_2022 | rate | -392.7 | +18391.2 | +1326.0 |
 | pooled | gupta_rickard_2024 | time | -1347.7 | -1305.6 | +457.7 |
 | pooled | gupta_rickard_2024 | logtime | -1087.3 | +15953.4 | +333.2 |
 | pooled | gupta_rickard_2024 | rate | -1085.8 | +14793.9 | +116.9 |
+| pooled | openneuro_ds006502 | time | -195.2 | +1357.8 | +61.3 |
+| pooled | openneuro_ds006502 | logtime | -106.5 | +1953.7 | +238.6 |
+| pooled | openneuro_ds006502 | rate | -99.7 | +1644.7 | +264.3 |
 
 **Stability over all nine variants (exploratory; the plan-01 verdict in section 3 uses its six pre-specified variants):**
 
@@ -144,8 +202,14 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 |---|---|---|---|---|---|---|---|---|
 | group (joint) | gupta_rickard_2024 | 9 | no | no | yes | +31.4 | +15.5 | inconclusive, offline favoured |
 | pooled | das_2025_exp1 | 9 | no | no | yes | +78.7 | +96.6 | inconclusive, offline favoured |
+| pooled | das_2025_exp2 | 9 | no | yes | yes | +1207.8 | +1367.2 | offline favoured |
+| pooled | das_2025_exp3_nonrepeating | 3 | no | yes | yes | +1.3 | +8.3 | inconclusive, offline favoured |
+| pooled | das_2025_exp3_repeating | 3 | no | yes | yes | +20.5 | +35.7 | offline favoured |
+| pooled | das_2025_exp4_nonrepeating | 3 | no | yes | yes | -10.9 | -11.4 | offline not favoured |
+| pooled | das_2025_exp4_repeating | 3 | no | no | yes | +9.4 | +19.6 | inconclusive, offline favoured |
 | pooled | gupta_rickard_2022 | 9 | no | yes | yes | +242.2 | +329.8 | offline favoured |
 | pooled | gupta_rickard_2024 | 9 | no | no | yes | +136.1 | +164.4 | inconclusive, offline favoured, offline not favoured |
+| pooled | openneuro_ds006502 | 9 | no | no | yes | +149.7 | +170.9 | offline favoured, offline not favoured |
 
 **Individuals, by version** (time scale):
 
@@ -168,6 +232,9 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | pooled das_2025_exp1 | first not scored | +0.576 | Exp_R0 | +0.188 | +0.188 | +0.188 |
 | pooled das_2025_exp1 | first scored | +0.598 | Exp_R0 | +0.173 | +0.173 | +0.173 |
 | pooled das_2025_exp1 | first scored + rule | +0.600 | Exp_R0 | +0.202 | +0.202 | +0.202 |
+| pooled das_2025_exp2 | first not scored | +0.215 | Exp_R0 | +0.036 | +0.036 | +0.036 |
+| pooled das_2025_exp2 | first scored | +0.200 | Pow_R0 | +0.056 | +0.056 | +0.056 |
+| pooled das_2025_exp2 | first scored + rule | +0.223 | Exp_R0 | +0.044 | +0.044 | +0.044 |
 | pooled gupta_rickard_2022 | first not scored | +0.193 | Hyb_RI2_R0 | +0.163 | +0.163 | +0.163 |
 | pooled gupta_rickard_2022 | first scored | +0.084 | Pow_R1 | +0.064 | +0.064 | +0.064 |
 | pooled gupta_rickard_2022 | first scored + rule | +0.207 | Hyb_RI2lin_R1 | -0.051 | -0.051 | -0.044 |
@@ -185,44 +252,56 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | group (joint) | gupta_rickard_2024 | yes | +485.3 | +494.0 | +499.9 | +504.9 | +494.4 | +500.2 | +450.0 | +464.6 | +1.0 |
 | pooled | das_2025_exp1 | no | -458.0 | -505.4 | -255.2 | -270.7 | -430.9 | -481.6 | -550.0 | -543.9 | -489.7 |
 | pooled | das_2025_exp1 | yes | -220.3 | -322.4 | +85.3 | +44.9 | -161.2 | -282.1 | -484.4 | -393.1 | +24.2 |
+| pooled | das_2025_exp2 | no | -2845.3 | -2949.6 | -2309.0 | -2437.0 | -2652.1 | -2862.0 | -3280.5 | -3248.6 | -3072.3 |
+| pooled | das_2025_exp2 | yes | +5397.9 | +5092.2 | +7220.3 | +7222.1 | +6029.1 | +5785.3 | +3620.2 | +4488.1 | -96.6 |
+| pooled | das_2025_exp3_nonrepeating | no | -88.7 | -88.7 | -84.7 | -84.7 | -84.3 | -84.3 | -103.9 | -103.8 | -89.0 |
+| pooled | das_2025_exp3_nonrepeating | yes | -185.5 | -188.6 | -173.9 | -174.5 | -173.9 | -174.5 | -191.2 | -191.3 | -8.9 |
+| pooled | das_2025_exp3_repeating | no | -157.2 | -152.0 | -136.9 | -137.7 | -150.4 | -150.5 | -159.4 | -157.9 | -134.9 |
+| pooled | das_2025_exp3_repeating | yes | -147.5 | -140.9 | -55.7 | -55.7 | -97.8 | -97.8 | -31.9 | -23.0 | -63.2 |
+| pooled | das_2025_exp4_nonrepeating | no | -88.1 | -84.5 | -86.3 | -83.8 | -88.1 | -84.5 | -88.2 | -88.7 | -81.0 |
+| pooled | das_2025_exp4_nonrepeating | yes | -107.1 | -107.5 | -95.0 | -95.1 | -107.1 | -107.5 | -127.2 | -123.5 | +23.5 |
+| pooled | das_2025_exp4_repeating | no | -112.7 | -113.0 | -98.2 | -98.7 | -109.3 | -109.8 | -113.0 | -111.6 | -96.2 |
+| pooled | das_2025_exp4_repeating | yes | +286.0 | +285.8 | +371.5 | +371.1 | +292.3 | +292.3 | +185.5 | +261.3 | +3.7 |
 | pooled | gupta_rickard_2022 | no | -1276.4 | -905.1 | -1092.9 | -815.5 | -1206.4 | -861.6 | -1320.6 | -1299.6 | -1335.7 |
 | pooled | gupta_rickard_2022 | yes | +18418.2 | +18517.7 | +18854.2 | +18854.2 | +18730.5 | +18783.6 | +17692.8 | +17788.9 | -74.9 |
 | pooled | gupta_rickard_2024 | no | -1599.6 | -1354.2 | -1551.8 | -1345.2 | -1579.5 | -1347.7 | -1662.3 | -1643.8 | -1491.0 |
 | pooled | gupta_rickard_2024 | yes | -1110.4 | -1307.6 | -1091.5 | -1290.3 | -1108.9 | -1305.6 | -1117.6 | -1098.8 | +19.9 |
+| pooled | openneuro_ds006502 | no | -180.5 | -197.1 | -203.5 | -189.9 | -204.2 | -195.2 | -224.6 | -205.3 | -182.7 |
+| pooled | openneuro_ds006502 | yes | +1107.4 | +1085.2 | +1419.0 | +1421.0 | +1345.2 | +1357.8 | +1136.9 | +1014.0 | +13.1 |
 
 ## 5. Full BIC table (primary variant)
 
 BIC minus the best ranked model in each column (0 = best). Old models are listed for continuity.
 
-| model | group G&R 2024 | pooled Das | pooled G&R 2022 | pooled G&R 2024 |
-|---|---|---|---|---|
-| Exp_R0 | +529.5 | +2.8 | +2355.9 | +1008.7 |
-| Exp_R1 | +562.5 | +546.7 | +3655.5 | +2652.5 |
-| Pow_R0 | +653.3 | +0.0 | +2092.2 | +1822.2 |
-| Pow_R1 | +686.3 | +550.0 | +3412.8 | +3484.4 |
-| On_RI1_R0 | +168.1 | +393.9 | +317.7 | +340.9 |
-| On_RI1_R1 | +200.4 | +851.9 | +1594.1 | +1940.6 |
-| On_RI2_R0 | +43.8 | +362.8 | +198.8 | +129.6 |
-| On_RI2_R1 | +38.6 | +868.2 | +1103.8 | +1483.8 |
-| On_RI2_R2 | +55.8 | +1360.3 | +2442.5 | +2959.3 |
-| On_RI1lin_R1 | +192.2 | +868.0 | +1583.2 | +1928.2 |
-| On_RI2lin_R1 | +35.2 | +883.5 | +1098.9 | +1519.4 |
-| Off_RI1_R0 | +127.6 | +801.8 | +244.5 | +354.8 |
-| Off_RI1_R1 | +140.4 | +1057.0 | +1337.3 | +1906.6 |
-| Off_RI2_R0 | +47.5 | +802.6 | +265.3 | +232.7 |
-| Off_RI2_R1 | +62.9 | +1073.3 | +1080.9 | +1578.0 |
-| Hyb_RI1_R0 | +99.5 | +342.3 | +67.2 | +192.6 |
-| Hyb_RI1_R1 | +111.3 | +773.2 | +1273.6 | +1772.2 |
-| Hyb_RI2_R0 | +0.8 | +308.0 | +0.0 | +0.0 |
-| Hyb_RI2_R1 | +7.1 | +789.5 | +861.6 | +1347.7 |
-| Hyb_RI2_R2 | +22.4 | +1279.2 | +2197.3 | +2838.7 |
-| Hyb_RI1lin_R1 | +117.6 | +776.5 | +1246.9 | +1757.2 |
-| Hyb_RI2lin_R1 | +0.0 | +792.8 | +841.7 | +1361.6 |
-| M_Descriptive | +653.3 | +0.0 | +2092.2 | +1822.2 |
-| M_OfflineOnly | +279.3 | +295.1 | +1485.3 | +770.8 |
-| M_OnlineRI | +168.1 | +393.9 | +317.7 | +340.9 |
-| M_OfflineWithRI | +127.6 | +801.8 | +244.5 | +354.8 |
-| M_Full | +99.5 | +342.3 | +67.2 | +192.6 |
+| model | group G&R 2024 | pooled Das 1 | pooled Das 2 | pooled Das 3 nonrep | pooled Das 3 rep | pooled Das 4 nonrep | pooled Das 4 rep | pooled G&R 2022 | pooled G&R 2024 | pooled ds006502 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Exp_R0 | +529.5 | +2.8 | +1036.4 | +7.1 | +0.0 | +0.0 | +0.0 | +2355.9 | +1008.7 | +150.2 |
+| Exp_R1 | +562.5 | +546.7 | +4285.0 | +110.8 | +157.9 | +88.7 | +111.6 | +3655.5 | +2652.5 | +355.5 |
+| Pow_R0 | +653.3 | +0.0 | +841.7 | +0.0 | +66.3 | +5.6 | +38.6 | +2092.2 | +1822.2 | +0.0 |
+| Pow_R1 | +686.3 | +550.0 | +4122.2 | +103.9 | +225.7 | +93.8 | +151.6 | +3412.8 | +3484.4 | +224.6 |
+| On_RI1_R0 | +168.1 | +393.9 | +3371.4 | +101.5 | +77.9 | +77.1 | +66.2 | +317.7 | +340.9 | +265.4 |
+| On_RI1_R1 | +200.4 | +851.9 | +6216.7 | +190.2 | +235.1 | +165.2 | +178.9 | +1594.1 | +1940.6 | +445.9 |
+| On_RI2_R0 | +43.8 | +362.8 | +3162.1 | +113.3 | +86.9 | +86.6 | +78.4 | +198.8 | +129.6 | +234.6 |
+| On_RI2_R1 | +38.6 | +868.2 | +6111.8 | +202.0 | +238.9 | +171.1 | +191.4 | +1103.8 | +1483.8 | +431.7 |
+| On_RI2_R2 | +55.8 | +1360.3 | +9174.7 | +293.0 | +366.7 | +252.2 | +285.1 | +2442.5 | +2959.3 | +603.1 |
+| On_RI1lin_R1 | +192.2 | +868.0 | +6510.2 | +184.3 | +230.4 | +159.7 | +183.0 | +1583.2 | +1928.2 | +484.4 |
+| On_RI2lin_R1 | +35.2 | +883.5 | +6467.4 | +196.1 | +234.7 | +165.6 | +195.5 | +1098.9 | +1519.4 | +461.3 |
+| Off_RI1_R0 | +127.6 | +801.8 | +3067.3 | +98.6 | +97.8 | +84.7 | +111.5 | +244.5 | +354.8 | +113.1 |
+| Off_RI1_R1 | +140.4 | +1057.0 | +5376.2 | +183.4 | +234.7 | +171.0 | +209.6 | +1337.3 | +1906.6 | +316.6 |
+| Off_RI2_R0 | +47.5 | +802.6 | +2864.9 | +110.4 | +109.3 | +94.8 | +123.5 | +265.3 | +232.7 | +130.0 |
+| Off_RI2_R1 | +62.9 | +1073.3 | +5301.9 | +195.2 | +247.0 | +178.6 | +222.2 | +1080.9 | +1578.0 | +319.8 |
+| Hyb_RI1_R0 | +99.5 | +342.3 | +2289.3 | +104.5 | +54.9 | +88.0 | +60.4 | +67.2 | +192.6 | +95.1 |
+| Hyb_RI1_R1 | +111.3 | +773.2 | +4941.4 | +188.9 | +205.4 | +176.1 | +169.7 | +1273.6 | +1772.2 | +299.3 |
+| Hyb_RI2_R0 | +0.8 | +308.0 | +2041.9 | +116.3 | +67.9 | +97.5 | +72.2 | +0.0 | +0.0 | +86.8 |
+| Hyb_RI2_R1 | +7.1 | +789.5 | +4904.0 | +200.7 | +218.4 | +182.0 | +182.0 | +861.6 | +1347.7 | +282.0 |
+| Hyb_RI2_R2 | +22.4 | +1279.2 | +7976.2 | +289.7 | +353.3 | +263.1 | +278.2 | +2197.3 | +2838.7 | +464.6 |
+| Hyb_RI1lin_R1 | +117.6 | +776.5 | +5033.4 | +182.9 | +198.8 | +170.6 | +179.5 | +1246.9 | +1757.2 | +327.7 |
+| Hyb_RI2lin_R1 | +0.0 | +792.8 | +5037.4 | +194.7 | +211.1 | +176.5 | +192.0 | +841.7 | +1361.6 | +334.0 |
+| M_Descriptive | +653.3 | +0.0 | +841.7 | +0.0 | +66.3 | +5.6 | +38.6 | +2092.2 | +1822.2 | +0.0 |
+| M_OfflineOnly | +279.3 | +295.1 | +0.0 | +2.5 | +68.7 | +6.6 | +23.9 | +1485.3 | +770.8 | +158.9 |
+| M_OnlineRI | +168.1 | +393.9 | +3371.4 | +101.5 | +77.9 | +77.1 | +66.2 | +317.7 | +340.9 | +265.4 |
+| M_OfflineWithRI | +127.6 | +801.8 | +3067.3 | +98.6 | +97.8 | +84.7 | +111.5 | +244.5 | +354.8 | +113.1 |
+| M_Full | +99.5 | +342.3 | +2289.3 | +104.5 | +54.9 | +88.0 | +60.4 | +67.2 | +192.6 | +95.1 |
 
 ## 6. Individual fits (time scale)
 
@@ -371,31 +450,31 @@ Criterion from the plan: a model removes the underprediction if |mean first-bloc
 
 **7e. Pooled per-person forecasts** (mean over people of each person's first-test-block error; first sequence not scored; `ΔBIC train` = BIC of the pooled training fit minus the best):
 
-| model | Das | Das ΔBIC train | G&R 2022 | G&R 2022 ΔBIC train | G&R 2024 | G&R 2024 ΔBIC train |
-|---|---|---|---|---|---|---|
-| Persistence | +0.576 | – | +0.193 | – | +0.131 | – |
-| Exp_R0 | +0.188 | +0.000 | +0.164 | +538.649 | +0.138 | +0.000 |
-| Exp_R1 | +0.194 | +462.123 | +0.164 | +1899.499 | +0.138 | +1626.687 |
-| Pow_R0 | +0.149 | +51.904 | +0.153 | +265.947 | +0.147 | +534.551 |
-| Pow_R1 | +0.149 | +516.722 | +0.154 | +1649.424 | +0.147 | +2175.793 |
-| On_RI1_R0 | +0.046 | +369.066 | +0.124 | +283.546 | -0.137 | +429.840 |
-| On_RI1_R1 | +0.129 | +773.020 | +0.126 | +1676.862 | -0.029 | +1914.841 |
-| On_RI2_R0 | +0.170 | +382.558 | +0.189 | +125.418 | +0.137 | +310.617 |
-| On_RI2_R1 | +0.129 | +786.946 | +0.168 | +1263.686 | +0.133 | +1725.799 |
-| On_RI2_R2 | +0.095 | +1198.665 | +0.182 | +2499.427 | +0.154 | +3176.614 |
-| On_RI1lin_R1 | +0.113 | +785.742 | -0.134 | +1663.444 | +0.028 | +1949.649 |
-| On_RI2lin_R1 | +0.113 | +799.669 | +0.122 | +1313.964 | +0.134 | +1710.747 |
-| Off_RI1_R0 | +0.120 | +700.263 | +0.150 | +1155.845 | -0.175 | +589.798 |
-| Off_RI1_R1 | -0.061 | +922.363 | -0.135 | +1355.706 | -0.233 | +1994.877 |
-| Off_RI2_R0 | +0.197 | +713.904 | +0.135 | +129.493 | -0.181 | +579.723 |
-| Off_RI2_R1 | +0.007 | +935.396 | -0.041 | +1220.535 | -0.162 | +1980.961 |
-| Hyb_RI1_R0 | -0.092 | +375.312 | -0.105 | +68.673 | -0.180 | +306.489 |
-| Hyb_RI1_R1 | +0.028 | +767.100 | -0.163 | +1294.275 | -0.205 | +1809.575 |
-| Hyb_RI2_R0 | +0.177 | +385.838 | +0.163 | +0.000 | -0.126 | +308.675 |
-| Hyb_RI2_R1 | +0.028 | +781.027 | -0.046 | +1049.523 | +0.073 | +1722.831 |
-| Hyb_RI2_R2 | +0.261 | +1176.499 | -0.037 | +2331.922 | +0.132 | +3157.195 |
-| Hyb_RI1lin_R1 | +0.060 | +774.067 | -0.169 | +1269.774 | -0.383 | +1854.610 |
-| Hyb_RI2lin_R1 | +0.139 | +787.129 | -0.053 | +1038.961 | +0.063 | +1705.665 |
+| model | Das 1 | Das 1 ΔBIC train | Das 2 | Das 2 ΔBIC train | G&R 2022 | G&R 2022 ΔBIC train | G&R 2024 | G&R 2024 ΔBIC train |
+|---|---|---|---|---|---|---|---|---|
+| Persistence | +0.576 | – | +0.215 | – | +0.193 | – | +0.131 | – |
+| Exp_R0 | +0.188 | +0.000 | +0.036 | +0.000 | +0.164 | +538.649 | +0.138 | +0.000 |
+| Exp_R1 | +0.194 | +462.123 | +0.035 | +2951.817 | +0.164 | +1899.499 | +0.138 | +1626.687 |
+| Pow_R0 | +0.149 | +51.904 | +0.036 | +255.216 | +0.153 | +265.947 | +0.147 | +534.551 |
+| Pow_R1 | +0.149 | +516.722 | +0.034 | +3225.531 | +0.154 | +1649.424 | +0.147 | +2175.793 |
+| On_RI1_R0 | +0.046 | +369.066 | -0.041 | +2026.937 | +0.124 | +283.546 | -0.137 | +429.840 |
+| On_RI1_R1 | +0.129 | +773.020 | -0.014 | +4650.469 | +0.126 | +1676.862 | -0.029 | +1914.841 |
+| On_RI2_R0 | +0.170 | +382.558 | -0.041 | +2044.859 | +0.189 | +125.418 | +0.137 | +310.617 |
+| On_RI2_R1 | +0.129 | +786.946 | -0.014 | +4668.392 | +0.168 | +1263.686 | +0.133 | +1725.799 |
+| On_RI2_R2 | +0.095 | +1198.665 | -0.031 | +7336.569 | +0.182 | +2499.427 | +0.154 | +3176.614 |
+| On_RI1lin_R1 | +0.113 | +785.742 | +0.051 | +4840.920 | -0.134 | +1663.444 | +0.028 | +1949.649 |
+| On_RI2lin_R1 | +0.113 | +799.669 | +0.051 | +4858.842 | +0.122 | +1313.964 | +0.134 | +1710.747 |
+| Off_RI1_R0 | +0.120 | +700.263 | +0.056 | +2699.324 | +0.150 | +1155.845 | -0.175 | +589.798 |
+| Off_RI1_R1 | -0.061 | +922.363 | -0.273 | +4669.325 | -0.135 | +1355.706 | -0.233 | +1994.877 |
+| Off_RI2_R0 | +0.197 | +713.904 | +0.119 | +2716.029 | +0.135 | +129.493 | -0.181 | +579.723 |
+| Off_RI2_R1 | +0.007 | +935.396 | -0.027 | +4676.533 | -0.041 | +1220.535 | -0.162 | +1980.961 |
+| Hyb_RI1_R0 | -0.092 | +375.312 | -0.063 | +1866.472 | -0.105 | +68.673 | -0.180 | +306.489 |
+| Hyb_RI1_R1 | +0.028 | +767.100 | -0.001 | +4365.637 | -0.163 | +1294.275 | -0.205 | +1809.575 |
+| Hyb_RI2_R0 | +0.177 | +385.838 | -0.005 | +1880.171 | +0.163 | +0.000 | -0.126 | +308.675 |
+| Hyb_RI2_R1 | +0.028 | +781.027 | +0.098 | +4374.301 | -0.046 | +1049.523 | +0.073 | +1722.831 |
+| Hyb_RI2_R2 | +0.261 | +1176.499 | +0.099 | +7015.245 | -0.037 | +2331.922 | +0.132 | +3157.195 |
+| Hyb_RI1lin_R1 | +0.060 | +774.067 | -0.016 | +4390.686 | -0.169 | +1269.774 | -0.383 | +1854.610 |
+| Hyb_RI2lin_R1 | +0.139 | +787.129 | +0.096 | +4365.397 | -0.053 | +1038.961 | +0.063 | +1705.665 |
 
 ## 8. Parameters at bounds: old (κ, τc) vs new (G60, s) coordinates
 
@@ -431,6 +510,41 @@ Share of fits (first sequence not scored, time scale). `no_offline`: G60 (κ) at
 | pooled | das_2025_exp1 | M_Full | kappa | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | pooled | das_2025_exp1 | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 | pooled | das_2025_exp1 | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp2 | Hyb_RI1_R0 | G60 | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | das_2025_exp2 | Hyb_RI1_R1 | G60 | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | das_2025_exp2 | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp2 | Hyb_RI2_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp2 | M_Full | kappa | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | das_2025_exp2 | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp2 | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI1_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI2_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | M_Full | kappa | 1 | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_nonrepeating | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | Hyb_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | Hyb_RI1_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | Hyb_RI2_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | M_Full | kappa | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp3_repeating | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI1_R0 | G60 | 1 | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI1_R1 | G60 | 1 | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI2_R0 | G60 | 1 | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI2_R1 | G60 | 1 | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | M_Full | kappa | 1 | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | das_2025_exp4_nonrepeating | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_nonrepeating | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | Hyb_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | Hyb_RI1_R1 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | Hyb_RI2_R1 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | M_Full | kappa | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| pooled | das_2025_exp4_repeating | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 | pooled | gupta_rickard_2022 | Hyb_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
 | pooled | gupta_rickard_2022 | Hyb_RI1_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
 | pooled | gupta_rickard_2022 | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
@@ -445,6 +559,13 @@ Share of fits (first sequence not scored, time scale). `no_offline`: G60 (κ) at
 | pooled | gupta_rickard_2024 | M_Full | kappa | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
 | pooled | gupta_rickard_2024 | M_OfflineWithRI | kappa | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
 | pooled | gupta_rickard_2024 | Off_RI1_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI1_R0 | G60 | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI1_R1 | G60 | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI2_R0 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI2_R1 | G60 | 1 | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| pooled | openneuro_ds006502 | M_Full | kappa | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | openneuro_ds006502 | M_OfflineWithRI | kappa | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| pooled | openneuro_ds006502 | Off_RI1_R0 | G60 | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 ## 9. Size of offline learning
 
@@ -462,6 +583,31 @@ G = % of the remaining skill gap closed by a rest of 10, 60 or 300 s; ms = G × 
 | pooled | das_2025_exp1 | Hyb_RI2_R0 | +14.53 | +17.36 | +17.36 | +0.17 | +5.51 | +0.37 | +54.80 | +53.11 | +63.45 | +63.45 |
 | pooled | das_2025_exp1 | Hyb_RI2_R1 | +16.39 | +16.39 | +16.39 | +0.16 | +0.50 | +0.00 | +78.66 | +59.94 | +59.94 | +59.94 |
 | pooled | das_2025_exp1 | Hyb_RI2_R2 | +16.64 | +16.64 | +16.64 | +0.17 | +0.50 | +0.00 | +81.10 | +63.43 | +63.43 | +63.43 |
+| pooled | das_2025_exp2 | Hyb_RI1_R0 | +26.86 | +27.53 | +27.53 | +0.28 | +2.69 | +0.28 | +1082.06 | +52.83 | +54.15 | +54.15 |
+| pooled | das_2025_exp2 | Hyb_RI1_R1 | +29.64 | +29.70 | +29.70 | +0.30 | +1.61 | +0.20 | +1275.30 | +54.19 | +54.30 | +54.30 |
+| pooled | das_2025_exp2 | Hyb_RI2_R0 | +23.83 | +24.43 | +24.43 | +0.24 | +2.70 | +0.28 | +1120.20 | +74.52 | +76.39 | +76.39 |
+| pooled | das_2025_exp2 | Hyb_RI2_R1 | +25.48 | +25.75 | +25.75 | +0.26 | +2.20 | +0.25 | +1207.82 | +74.39 | +75.19 | +75.19 |
+| pooled | das_2025_exp2 | Hyb_RI2_R2 | +25.27 | +25.55 | +25.55 | +0.26 | +2.22 | +0.25 | +1198.48 | +75.17 | +76.01 | +76.01 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI1_R0 | +48.63 | +48.63 | +48.63 | +0.49 | +0.76 | +0.08 | -3.01 | +0.36 | +0.36 | +0.36 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI1_R1 | +35.25 | +38.08 | +38.08 | +0.38 | +3.85 | +0.37 | +1.33 | +1.30 | +1.40 | +1.40 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI2_R0 | +48.63 | +48.64 | +48.64 | +0.49 | +1.19 | +0.17 | -3.01 | +0.36 | +0.36 | +0.36 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI2_R1 | +35.25 | +86.45 | +91.36 | +0.91 | +20.51 | +0.91 | +1.33 | +1.30 | +3.18 | +3.36 |
+| pooled | das_2025_exp3_nonrepeating | Hyb_RI2_R2 | +33.78 | +38.00 | +38.00 | +0.38 | +4.55 | +0.40 | +3.33 | +1.13 | +1.27 | +1.27 |
+| pooled | das_2025_exp3_repeating | Hyb_RI1_R0 | +10.40 | +10.40 | +10.40 | +0.10 | +0.53 | +0.01 | +22.95 | +12.21 | +12.21 | +12.21 |
+| pooled | das_2025_exp3_repeating | Hyb_RI1_R1 | +11.62 | +43.14 | +58.82 | +0.59 | +45.51 | +0.84 | +29.71 | +15.74 | +58.45 | +79.69 |
+| pooled | das_2025_exp3_repeating | Hyb_RI2_R0 | +10.34 | +10.34 | +10.34 | +0.10 | +0.63 | +0.03 | +18.99 | +12.12 | +12.12 | +12.12 |
+| pooled | das_2025_exp3_repeating | Hyb_RI2_R1 | +11.62 | +11.62 | +11.62 | +0.12 | +0.50 | +0.00 | +20.52 | +15.74 | +15.74 | +15.74 |
+| pooled | das_2025_exp3_repeating | Hyb_RI2_R2 | +9.16 | +9.16 | +9.16 | +0.09 | +1.02 | +0.10 | +13.36 | +9.70 | +9.70 | +9.70 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI1_R0 | +0.00 | +0.00 | +0.00 | +0.00 | +31.62 | +0.50 | -10.91 | +0.00 | +0.00 | +0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI1_R1 | +0.00 | +0.00 | +0.00 | +0.00 | +31.62 | +0.50 | -10.91 | +0.00 | +0.00 | +0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI2_R0 | +0.00 | +0.00 | +0.00 | +0.00 | +2000.00 | +1.00 | -10.91 | +0.00 | +0.00 | +0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI2_R1 | +0.00 | +0.00 | +0.00 | +0.00 | +31.62 | +0.50 | -10.91 | +0.00 | +0.00 | +0.00 |
+| pooled | das_2025_exp4_nonrepeating | Hyb_RI2_R2 | +0.00 | +0.00 | +0.00 | +0.00 | +31.62 | +0.50 | -10.91 | +0.00 | +0.00 | +0.00 |
+| pooled | das_2025_exp4_repeating | Hyb_RI1_R0 | +16.15 | +16.15 | +16.15 | +0.16 | +0.50 | +0.00 | +5.83 | +1.67 | +1.67 | +1.67 |
+| pooled | das_2025_exp4_repeating | Hyb_RI1_R1 | +17.72 | +17.72 | +17.72 | +0.18 | +0.50 | +0.00 | +9.22 | +1.81 | +1.81 | +1.81 |
+| pooled | das_2025_exp4_repeating | Hyb_RI2_R0 | +16.19 | +16.19 | +16.19 | +0.16 | +0.50 | +0.00 | +6.25 | +1.71 | +1.71 | +1.71 |
+| pooled | das_2025_exp4_repeating | Hyb_RI2_R1 | +17.72 | +17.72 | +17.72 | +0.18 | +0.50 | +0.00 | +9.40 | +1.84 | +1.84 | +1.84 |
+| pooled | das_2025_exp4_repeating | Hyb_RI2_R2 | +17.05 | +17.05 | +17.05 | +0.17 | +0.50 | +0.00 | +6.92 | +1.66 | +1.66 | +1.66 |
 | pooled | gupta_rickard_2022 | Hyb_RI1_R0 | +4.16 | +6.27 | +6.28 | +0.06 | +9.22 | +0.39 | +250.46 | +3.54 | +5.33 | +5.34 |
 | pooled | gupta_rickard_2022 | Hyb_RI1_R1 | +5.81 | +6.89 | +6.89 | +0.07 | +5.41 | +0.32 | +320.45 | +4.70 | +5.58 | +5.58 |
 | pooled | gupta_rickard_2022 | Hyb_RI2_R0 | +3.56 | +5.82 | +5.84 | +0.06 | +10.64 | +0.40 | +198.78 | +2.17 | +3.55 | +3.57 |
@@ -472,6 +618,11 @@ G = % of the remaining skill gap closed by a rest of 10, 60 or 300 s; ms = G × 
 | pooled | gupta_rickard_2024 | Hyb_RI2_R0 | +3.32 | +11.78 | +15.32 | +0.15 | +41.03 | +0.64 | +129.59 | +0.89 | +3.15 | +4.10 |
 | pooled | gupta_rickard_2024 | Hyb_RI2_R1 | +3.41 | +12.14 | +15.82 | +0.16 | +41.20 | +0.65 | +136.12 | +0.84 | +2.97 | +3.87 |
 | pooled | gupta_rickard_2024 | Hyb_RI2_R2 | +3.31 | +12.09 | +16.15 | +0.16 | +43.58 | +0.65 | +120.58 | +0.80 | +2.92 | +3.90 |
+| pooled | openneuro_ds006502 | Hyb_RI1_R0 | +26.50 | +26.57 | +26.57 | +0.27 | +1.67 | +0.20 | +170.28 | +0.00 | +0.00 | +0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI1_R1 | +26.77 | +26.77 | +26.77 | +0.27 | +0.86 | +0.09 | +146.55 | +0.00 | +0.00 | +0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI2_R0 | +24.77 | +53.93 | +55.53 | +0.56 | +16.92 | +0.70 | +147.80 | +0.00 | +0.00 | +0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI2_R1 | +25.36 | +27.89 | +27.89 | +0.28 | +4.17 | +0.36 | +149.69 | +0.00 | +0.00 | +0.00 |
+| pooled | openneuro_ds006502 | Hyb_RI2_R2 | +25.03 | +37.77 | +37.83 | +0.38 | +9.23 | +0.53 | +138.49 | +0.00 | +0.00 | +0.00 |
 
 ## 10. Fit quality
 
@@ -481,4 +632,91 @@ G = % of the remaining skill gap closed by a rest of 10, 60 or 300 s; ms = G × 
 |---|---|---|---|---|
 | group | 880 | 0.994 | 1 | 1.000 |
 | individual | 14212 | 0.984 | 1 | 1.000 |
-| pooled | 528 | 0.989 | 1 | 1.000 |
+| pooled | 1012 | 0.988 | 1 | 1.000 |
+
+## 11. New data (plan 01c, parts A and C): Das Exp. 2 replication and OpenNeuro ds006502
+
+Das Exp. 2 (online, 346 people) repeats the Das Exp. 1 analysis exactly; ds006502 (30 people, 36 × 10 s practice / 10 s rest) is an independent fixed-rest data set. Planned comparison and best model by scoring version:
+
+| dataset | scale | ΔBIC(On−Hyb): first not scored | ΔBIC(On−Hyb): first scored | ΔBIC(On−Hyb): first scored + rule | best: first not scored | best: first scored | best: first scored + rule |
+|---|---|---|---|---|---|---|---|
+| Das 1 | time | +78.7 | +37.7 | +96.6 | Pow_R0 | Exp_R0 | Exp_R0 |
+| Das 1 | logtime | +27.2 | +26.4 | +52.8 | Exp_R0 | Exp_R0 | Exp_R0 |
+| Das 1 | rate | -0.6 | +7.1 | +10.9 | Exp_R0 | Exp_R0 | Exp_R0 |
+| Das 2 | time | +1207.8 | +696.3 | +1367.2 | M_OfflineOnly | Pow_R1 | Pow_R0 |
+| Das 2 | logtime | +856.0 | +995.5 | +1058.1 | Pow_R0 | Pow_R1 | Pow_R0 |
+| Das 2 | rate | +337.4 | +706.5 | +492.3 | Exp_R0 | Exp_R1 | Exp_R0 |
+| ds006502 | time | +149.7 | +616.9 | +170.9 | Pow_R0 | Pow_R1 | Hyb_RI2_R2 |
+| ds006502 | logtime | +16.0 | +201.8 | +23.6 | Pow_R0 | Hyb_RI2_R1 | Hyb_RI2_R1 |
+| ds006502 | rate | -12.6 | +10.2 | -11.7 | Pow_R0 | Hyb_RI2_R1 | On_RI2_R1 |
+
+**Forecast of the first test block after the 300 s rest (Das)**, by version:
+
+| fit | version | persistence | best_training_model | its_error | min_error_within_10 | max_error_within_10 |
+|---|---|---|---|---|---|---|
+| Das 1 | first not scored | +0.576 | Exp_R0 | +0.188 | +0.188 | +0.188 |
+| Das 1 | first scored | +0.598 | Exp_R0 | +0.173 | +0.173 | +0.173 |
+| Das 1 | first scored + rule | +0.600 | Exp_R0 | +0.202 | +0.202 | +0.202 |
+| Das 2 | first not scored | +0.215 | Exp_R0 | +0.036 | +0.036 | +0.036 |
+| Das 2 | first scored | +0.200 | Pow_R0 | +0.056 | +0.056 | +0.056 |
+| Das 2 | first scored + rule | +0.223 | Exp_R0 | +0.044 | +0.044 | +0.044 |
+
+**Size of offline learning (Hyb_RI2_R1, time scale, %).** G60 is the primary estimand. Where only one rest length was trained, only G10 is identified and G60 is shown at both ends of the ridge (step, s = 0; slowest, s = 1):
+
+| dataset | scoring | G10_pct | G60_pct | G60_ridge_step_pct | G60_ridge_slow_pct | identified |
+|---|---|---|---|---|---|---|
+| Das 1 | first not scored | 16.4 | 16.4 | – | – | G60 |
+| Das 2 | first not scored | 25.5 | 25.8 | – | – | G60 |
+| ds006502 | first not scored | 25.4 | – | 25.4 | 82.7 | only G10 (one rest length) |
+| Das 3 rep | first scored | 15.6 | – | 15.6 | 63.9 | only G10 (one rest length) |
+| Das 3 nonrep | first scored | 36.1 | – | 36.1 | 93.1 | only G10 (one rest length) |
+| Das 4 rep | first scored | 12.5 | – | 12.5 | 55.0 | only G10 (one rest length) |
+| Das 4 nonrep | first scored | 2.5 | – | 2.5 | 14.3 | only G10 (one rest length) |
+
+## 12. Das Exps 3 and 4 (plan 01c, part B): restart and preplanning
+
+Cued sequences, 10 trials of 10 s practice / 10 s rest; separate pooled fits for each experiment × group (time scale). Exp. 3 shows the next sequence during the rest (advance information); Exp. 4 shows XXXXX. Primary version for part B: **first scored**.
+
+**B1 and B3. Restart terms and offline learning, by fit and version.** `restart_*` = ΔBIC(R0 − R1) (positive = restart terms help); `offline_On_minus_Hyb_RI2_R1` positive = offline learning favoured (in Nonrepeating groups no sequence can be consolidated):
+
+| fit | version | people | best | restart_Hyb_RI2 | restart_On_RI2 | offline_On_minus_Hyb_RI2_R1 |
+|---|---|---|---|---|---|---|
+| Das 3 nonrep | first not scored | 18 | Pow_R0 | -84.3 | -88.7 | +1.3 |
+| Das 3 nonrep | first scored | 18 | Exp_R0 | -174.5 | -188.6 | +26.4 |
+| Das 3 nonrep | first scored + rule | 18 | Pow_R0 | -159.3 | -170.7 | +8.3 |
+| Das 3 rep | first not scored | 24 | Exp_R0 | -150.5 | -152.0 | +20.5 |
+| Das 3 rep | first scored | 24 | Hyb_RI1_R0 | -97.8 | -140.9 | +45.5 |
+| Das 3 rep | first scored + rule | 24 | Exp_R0 | -257.4 | -264.2 | +35.7 |
+| Das 4 nonrep | first not scored | 17 | Exp_R0 | -84.5 | -84.5 | -10.9 |
+| Das 4 nonrep | first scored | 17 | Pow_R0 | -107.5 | -107.5 | -11.9 |
+| Das 4 nonrep | first scored + rule | 17 | Exp_R0 | -117.5 | -117.5 | -11.4 |
+| Das 4 rep | first not scored | 18 | Exp_R0 | -109.8 | -113.0 | +9.4 |
+| Das 4 rep | first scored | 18 | Exp_R1 | +292.3 | +285.8 | -6.6 |
+| Das 4 rep | first scored + rule | 18 | Exp_R0 | -137.9 | -155.9 | +19.6 |
+
+**B2. Preplanning offset π per person (On_RI2_R1, first scored; s; negative = faster first sequence).** Exp. 4 − Exp. 3, Welch t-test, 95% bootstrap CI (5,000 resamples, seed 11):
+
+| group | role | n_exp3 | n_exp4 | mean_pi_exp3 | mean_pi_exp4 | diff_exp4_minus_exp3 | ci_lo | ci_hi | welch_t | p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| nonrepeating | primary | 18 | 17 | -0.182 | -1.895 | -1.712 | -3.532 | -0.086 | -1.888 | +0.077 |
+| nonrepeating | primary (rule version, exploratory) | 18 | 17 | -0.028 | -11.858 | -11.831 | -23.500 | -1.543 | -2.020 | +0.060 |
+| repeating | secondary | 24 | 18 | +0.060 | +0.300 | +0.239 | +0.079 | +0.414 | +2.722 | +0.010 |
+| repeating | secondary (rule version, exploratory) | 24 | 18 | +0.016 | +0.099 | +0.083 | -0.001 | +0.171 | +1.872 | +0.069 |
+
+**The planned B2 statistic is not informative.** At the first position of a block the preplanning offset π and the warm-up size ω enter together (P = W = 1), and per person they are nearly collinear:
+
+| fit | corr_pi_omega | share_abs_pi_over_1s | median_pi | median_pi_plus_omega |
+|---|---|---|---|---|
+| Das 3 nonrep | -0.79 | +0.00 | -0.12 | +0.18 |
+| Das 3 rep | -0.56 | +0.04 | +0.14 | +0.22 |
+| Das 4 nonrep | -1.00 | +0.35 | +0.05 | +0.86 |
+| Das 4 rep | +0.16 | +0.00 | +0.23 | +0.40 |
+
+**B2, exploratory (added after seeing the collinearity above):** the identified total first-position effect π + ω, and a model-free measure (per person, median over blocks of log(first sequence / median of the block's later sequences); positive = first sequence slower). Exp. 4 − Exp. 3, Welch t-test and bootstrap CI as above:
+
+| group | measure | n_exp3 | n_exp4 | mean_exp3 | mean_exp4 | diff_exp4_minus_exp3 | ci_lo | ci_hi | welch_t | p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| nonrepeating | π + ω (model, s) | 18 | 17 | +0.349 | +1.384 | +1.035 | +0.390 | +1.754 | +2.852 | +0.009 |
+| nonrepeating | log(first / median of later sequences), model-free | 18 | 17 | -0.006 | +0.103 | +0.108 | +0.050 | +0.171 | +3.529 | +0.001 |
+| repeating | π + ω (model, s) | 24 | 18 | +0.297 | +0.520 | +0.223 | -0.042 | +0.541 | +1.434 | +0.164 |
+| repeating | log(first / median of later sequences), model-free | 24 | 18 | +0.070 | +0.178 | +0.108 | +0.036 | +0.181 | +2.912 | +0.006 |

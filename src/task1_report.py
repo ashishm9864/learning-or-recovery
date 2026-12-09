@@ -23,6 +23,26 @@ VERSION = {(False, False): "first not scored", (True, False): "first scored", (T
 VORDER = list(VERSION.values())
 
 
+LABEL = {"gupta_rickard_2024": "G&R 2024", "gupta_rickard_2022": "G&R 2022", "das_2025_exp1": "Das 1", "das_2025_exp2": "Das 2",
+         "das_2025_exp3_repeating": "Das 3 rep", "das_2025_exp3_nonrepeating": "Das 3 nonrep", "das_2025_exp4_repeating": "Das 4 rep",
+         "das_2025_exp4_nonrepeating": "Das 4 nonrep", "openneuro_ds006502": "ds006502"}
+PART_B = ["das_2025_exp3_repeating", "das_2025_exp3_nonrepeating", "das_2025_exp4_repeating", "das_2025_exp4_nonrepeating"]
+
+
+def dlabel(ds: str) -> str:
+    return LABEL.get(ds, ds)
+
+
+def g60_ridge(G10: float, d: float = 10.0) -> tuple[float, float]:
+    """With one rest length d only G(d) is identified: G60 at the step end (s = 0) and slow end (s = 1)."""
+    from scipy.optimize import brentq
+    if not np.isfinite(G10) or G10 <= 0:
+        return 0.0, 0.0
+    hi = M.gain({"G60": M.GBOUNDS["G60"][1], "s": 1.0}, d)
+    slow = M.GBOUNDS["G60"][1] if G10 >= hi else brentq(lambda g: M.gain({"G60": g, "s": 1.0}, d) - G10, 0.0, M.GBOUNDS["G60"][1])
+    return G10, slow
+
+
 def verdict(d: float) -> str:
     return "offline favoured" if d >= THRESH else ("offline not favoured" if d <= -THRESH else "inconclusive")
 
@@ -122,7 +142,7 @@ def main() -> None:
     # ------------------------------------------------------------------ first-sequence times (explains the first-scored variants)
     from .human import load
     fd = []
-    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1"):
+    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502"):
         d = load(ds, True)
         d = d[d.use & d.phase.isin(["train", "test"])]
         for lab, x in (("first of block", d[d["first"]]), ("position >= 2", d[~d["first"]])):
@@ -165,7 +185,7 @@ def main() -> None:
                           verdicts=", ".join(sorted(set(x.verdict)))))
     STAB9 = pd.DataFrame(stab9)
     rem = []
-    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1"):
+    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502"):
         a, b = load(ds, True), load(ds, "rule")
         na, nb = int((a.use & a["first"]).sum()), int((b.use & b["first"]).sum())
         rem.append(dict(dataset=ds, first_scored_without_rule=na, first_kept_by_rule=nb, removed_share=1 - nb / na))
@@ -218,7 +238,7 @@ def main() -> None:
         if fs or sc != "time":
             continue
         b = x.drop_duplicates("model").set_index("model").bic
-        full[f"{'group' if lvl.startswith('group') else 'pooled'} {ds.replace('gupta_rickard_', 'G&R ').replace('das_2025_exp1', 'Das')}"] = b - b.reindex(RANKED).min()
+        full[f"{'group' if lvl.startswith('group') else 'pooled'} {dlabel(ds)}"] = b - b.reindex(RANKED).min()
     FR = pd.DataFrame(full)
     FR = FR.reindex([m for m in RET_ORDER if m in FR.index] + [m for m in FR.index if m not in RET_ORDER])
     FR.index.name = "model"
@@ -274,7 +294,7 @@ def main() -> None:
         b = ptb[ptb.dataset == ds].set_index("model").bic
         ppw[f"{ds} ΔBIC train"] = ppw.model.map(b - b.min())
     ppw = ppw[["model", *sorted(ppw.columns[1:])]]
-    ppw.columns = ["model", *[c.replace("gupta_rickard_", "G&R ").replace("das_2025_exp1", "Das") for c in ppw.columns[1:]]]
+    ppw.columns = ["model", *[dlabel(c.replace(" ΔBIC train", "")) + (" ΔBIC train" if c.endswith("ΔBIC train") else "") for c in ppw.columns[1:]]]
     RB.to_csv(RESULTS / "task1_retention_bias.csv", index=False)
     pp.to_csv(RESULTS / "task1_retention_bias_pooled.csv", index=False)
     mean_col = "mean"
@@ -336,6 +356,81 @@ def main() -> None:
                        frac_tau_order_ok=float(((x.tau_r2 > x.tau_r1) | x.tau_r2.isna()).mean())))
     FQ = pd.DataFrame(fq)
     summary["fit_quality"] = FQ.to_dict("records")
+
+    # ------------------------------------------------------------------ plan 01c: new data
+    from scipy import stats
+    A = V3[V3.dataset.isin(["das_2025_exp1", "das_2025_exp2", "openneuro_ds006502"])].copy()
+    A["dataset"] = A.dataset.map(dlabel)
+    WA = A.pivot_table(index=["dataset", "scale"], columns="version", values=["primary_dbic", "best"], aggfunc="first").reset_index()
+    WA = WA.sort_values(["dataset", "scale"], key=lambda c: c.map(so) if c.name == "scale" else c)
+    tab11 = pd.DataFrame({"dataset": WA.dataset, "scale": WA.scale, **{f"ΔBIC(On−Hyb): {v}": WA[("primary_dbic", v)] for v in VORDER},
+                          **{f"best: {v}": WA[("best", v)] for v in VORDER}})
+    ret11 = RET3[RET3.fit.str.contains("das_2025_exp1|das_2025_exp2")].copy()
+    ret11["fit"] = ret11.fit.str.replace("pooled ", "").map(dlabel)
+    sz11 = []
+    for ds in ("das_2025_exp1", "das_2025_exp2", "openneuro_ds006502", *PART_B):
+        x = P3[(P3.dataset == ds) & (P3.condition == "all") & (P3.scale == "time") & (P3.version == ("first scored" if ds in PART_B else "first not scored"))
+               & (P3.model == "Hyb_RI2_R1")]
+        if len(x):
+            r = x.iloc[0]
+            one = ds in PART_B or ds == "openneuro_ds006502"
+            lo, hi = g60_ridge(r.G10) if one else (r.G60, r.G60)
+            sz11.append(dict(dataset=dlabel(ds), scoring="first scored" if ds in PART_B else "first not scored", G10_pct=100 * r.G10,
+                             G60_pct=100 * r.G60 if not one else np.nan, G60_ridge_step_pct=100 * lo if one else np.nan,
+                             G60_ridge_slow_pct=100 * hi if one else np.nan, identified="G60" if not one else "only G10 (one rest length)"))
+    SZ11 = pd.DataFrame(sz11)
+    # part B
+    b1 = []
+    for (ds, ver), x in P3[P3.dataset.isin(PART_B) & (P3.condition == "all") & (P3.coords == "G60")].groupby(["dataset", "version"]):
+        b = x.drop_duplicates("model").set_index("model").bic
+        rr_ = rank_row(x)
+        b1.append(dict(fit=dlabel(ds), version=ver, people=int(x.participants.iloc[0]), best=rr_["best"],
+                       restart_Hyb_RI2=b.get("Hyb_RI2_R0") - b.get("Hyb_RI2_R1"), restart_On_RI2=b.get("On_RI2_R0") - b.get("On_RI2_R1"),
+                       offline_On_minus_Hyb_RI2_R1=b.get("On_RI2_R1") - b.get("Hyb_RI2_R1")))
+    B1 = pd.DataFrame(b1).sort_values(["fit", "version"], key=lambda c: c.map(VORDER.index) if c.name == "version" else c)
+    L = pd.read_csv(RESULTS / "task1_pooled_linear.csv", dtype={"participant": str})
+    L["first_rule"] = L.first_rule.astype(bool)
+    rng = np.random.default_rng(11)
+    b2 = []
+    for grp, role in (("nonrepeating", "primary"), ("repeating", "secondary")):
+        for rule in (False, True):
+            x = L[(L.model == "On_RI2_R1") & L.first_scored.astype(bool) & (L.first_rule == rule)]
+            a3 = x[x.dataset == f"das_2025_exp3_{grp}"].pi.to_numpy()
+            a4 = x[x.dataset == f"das_2025_exp4_{grp}"].pi.to_numpy()
+            t = stats.ttest_ind(a4, a3, equal_var=False)
+            boots = [rng.choice(a4, a4.size).mean() - rng.choice(a3, a3.size).mean() for _ in range(5000)]
+            b2.append(dict(group=grp, role=role + (" (rule version, exploratory)" if rule else ""), n_exp3=a3.size, n_exp4=a4.size,
+                           mean_pi_exp3=a3.mean(), mean_pi_exp4=a4.mean(), diff_exp4_minus_exp3=a4.mean() - a3.mean(),
+                           ci_lo=np.percentile(boots, 2.5), ci_hi=np.percentile(boots, 97.5), welch_t=t.statistic, p=t.pvalue))
+    B2 = pd.DataFrame(b2)
+    xo = L[(L.model == "On_RI2_R1") & L.first_scored.astype(bool) & ~L.first_rule]
+    PIW = pd.DataFrame([dict(fit=dlabel(ds), corr_pi_omega=np.corrcoef(g.pi, g.omega)[0, 1], share_abs_pi_over_1s=(g.pi.abs() > 1).mean(),
+                             median_pi=g.pi.median(), median_pi_plus_omega=(g.pi + g.omega).median()) for ds, g in xo.groupby("dataset")])
+
+    def welch(a3, a4, label):
+        t = stats.ttest_ind(a4, a3, equal_var=False)
+        boots = [rng.choice(a4, a4.size).mean() - rng.choice(a3, a3.size).mean() for _ in range(5000)]
+        return dict(measure=label, n_exp3=a3.size, n_exp4=a4.size, mean_exp3=a3.mean(), mean_exp4=a4.mean(), diff_exp4_minus_exp3=a4.mean() - a3.mean(),
+                    ci_lo=np.percentile(boots, 2.5), ci_hi=np.percentile(boots, 97.5), welch_t=t.statistic, p=t.pvalue)
+
+    b2x = []
+    for grp in ("nonrepeating", "repeating"):
+        tot = {e: (xo[xo.dataset == f"das_2025_exp{e}_{grp}"].pi + xo[xo.dataset == f"das_2025_exp{e}_{grp}"].omega).to_numpy() for e in (3, 4)}
+        b2x.append({"group": grp, **welch(tot[3], tot[4], "π + ω (model, s)")})
+        mf = {}
+        for e in (3, 4):
+            d = load(f"das_2025_exp{e}", True)
+            d = d[(d.condition == grp.capitalize()) & d.use]
+            later = d[~d["first"]].groupby(["participant", "block"]).y.median()
+            fst = d[d["first"]].set_index(["participant", "block"]).y
+            r = np.log(fst / later.reindex(fst.index)).dropna()
+            mf[e] = r.groupby(level=0).median().to_numpy()
+        b2x.append({"group": grp, **welch(mf[3], mf[4], "log(first / median of later sequences), model-free")})
+    B2X = pd.DataFrame(b2x)
+    summary["plan01c"] = dict(partA_C=A.to_dict("records"), retention=ret11.to_dict("records"),
+                              offline_size=[{k: v for k, v in r.items() if not (isinstance(v, float) and np.isnan(v))} for r in SZ11.to_dict("records")],
+                              B1=B1.to_dict("records"), B2=B2.to_dict("records"), B2_exploratory=B2X.to_dict("records"),
+                              pi_omega=PIW.to_dict("records"))
 
     # ------------------------------------------------------------------ write the report
     def sec(title, body):
@@ -419,6 +514,24 @@ def main() -> None:
     sec("9. Size of offline learning", "G = % of the remaining skill gap closed by a rest of 10, 60 or 300 s; ms = G × the median remaining gap at the end of training "
         "(pooled fits only). Point estimates only; intervals come in Task 4.\n\n" + md(SZ, 2))
     sec("10. Fit quality", "`frac_agree3`: share of fits where at least 3 restarts reached the best optimum. `frac_tau_order_ok`: τr2 > τr1 in two-timescale fits.\n\n" + md(FQ, 3, False))
+    sec("11. New data (plan 01c, parts A and C): Das Exp. 2 replication and OpenNeuro ds006502",
+        "Das Exp. 2 (online, 346 people) repeats the Das Exp. 1 analysis exactly; ds006502 (30 people, 36 × 10 s practice / 10 s rest) is an "
+        "independent fixed-rest data set. Planned comparison and best model by scoring version:\n\n" + md(tab11, 1) +
+        "\n\n**Forecast of the first test block after the 300 s rest (Das)**, by version:\n\n" + md(ret11, 3) +
+        "\n\n**Size of offline learning (Hyb_RI2_R1, time scale, %).** G60 is the primary estimand. Where only one rest length was trained, "
+        "only G10 is identified and G60 is shown at both ends of the ridge (step, s = 0; slowest, s = 1):\n\n" + md(SZ11, 1, False))
+    sec("12. Das Exps 3 and 4 (plan 01c, part B): restart and preplanning",
+        "Cued sequences, 10 trials of 10 s practice / 10 s rest; separate pooled fits for each experiment × group (time scale). "
+        "Exp. 3 shows the next sequence during the rest (advance information); Exp. 4 shows XXXXX. Primary version for part B: **first scored**.\n\n"
+        "**B1 and B3. Restart terms and offline learning, by fit and version.** `restart_*` = ΔBIC(R0 − R1) (positive = restart terms help); "
+        "`offline_On_minus_Hyb_RI2_R1` positive = offline learning favoured (in Nonrepeating groups no sequence can be consolidated):\n\n" + md(B1, 1) +
+        "\n\n**B2. Preplanning offset π per person (On_RI2_R1, first scored; s; negative = faster first sequence).** Exp. 4 − Exp. 3, "
+        "Welch t-test, 95% bootstrap CI (5,000 resamples, seed 11):\n\n" + md(B2, 3) +
+        "\n\n**The planned B2 statistic is not informative.** At the first position of a block the preplanning offset π and the warm-up "
+        "size ω enter together (P = W = 1), and per person they are nearly collinear:\n\n" + md(PIW, 2) +
+        "\n\n**B2, exploratory (added after seeing the collinearity above):** the identified total first-position effect π + ω, and a "
+        "model-free measure (per person, median over blocks of log(first sequence / median of the block's later sequences); positive = "
+        "first sequence slower). Exp. 4 − Exp. 3, Welch t-test and bootstrap CI as above:\n\n" + md(B2X, 3))
     (RESULTS / "task1_report.md").write_text("\n".join(txt))
     (RESULTS / "task1_summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print("\n".join(txt[:5]), "...", flush=True)

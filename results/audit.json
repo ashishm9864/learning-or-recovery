@@ -8,17 +8,17 @@
   {
    "check": "no NaN or Inf in results/",
    "status": "PASS",
-   "detail": "664058 CSV cells and all JSON files checked; offending files: none"
+   "detail": "961938 CSV cells and all JSON files checked; offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
    "status": "PASS",
-   "detail": "529/529 files"
+   "detail": "560/560 files"
   },
   {
-   "check": "checksums agree with OSF",
+   "check": "checksums agree with the repository (OSF SHA-256; OpenNeuro MD5 of the pinned S3 version)",
    "status": "PASS",
-   "detail": "529/529 files"
+   "detail": "560/560 files"
   },
   {
    "check": "at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv",
@@ -103,7 +103,7 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_pooled_fits.csv",
    "status": "FLAG",
-   "detail": "797/807 fits; below 3: {'Hyb_RI2_R2': 2, 'Hyb_RI2lin_R1': 1, 'Off_RI1_R1': 1, 'Off_RI2_R0': 1, 'Off_RI2_R1': 1, 'On_RI1_R1': 2, 'On_RI2_R0': 1, 'On_RI2_R2': 1}"
+   "detail": "1546/1563 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI2_R1': 1, 'Hyb_RI2_R2': 3, 'Hyb_RI2lin_R1': 1, 'Off_RI1_R0': 1, 'Off_RI1_R1': 1, 'Off_RI2_R0': 2, 'Off_RI2_R1': 1, 'On_RI1_R1': 2, 'On_RI2_R0': 2, 'On_RI2_R1': 1, 'On_RI2_R2': 1}"
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_pooled_fits.csv",
@@ -193,22 +193,22 @@
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "792 new-model fits; rows with a missing value: 0"
+   "detail": "1518 new-model fits; rows with a missing value: 0"
   },
   {
    "check": "two-timescale fits have tau_r1 < tau_r2: task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "360 fits"
+   "detail": "690 fits"
   },
   {
    "check": "nested models never fit worse (NLL): task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "2556 nested pairs; violations > 1e-3: 0"
+   "detail": "4899 nested pairs; violations > 1e-3: 0"
   },
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "12 pairs; new better by > 0.01: 0, old better by > 0.01: 0"
+   "detail": "36 pairs; new better by > 0.01: 0, old better by > 0.01: 0"
   },
   {
    "check": "saved Task 1 group fit reproduces its NLL from its parameters",
@@ -223,7 +223,7 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "343 numbers; missing sources: none"
+   "detail": "734 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",

@@ -247,7 +247,12 @@ def pooled_job(ds: str, first: bool, scale: str, phase: str) -> dict:
                 rows[[r["model"] for r in rows].index(f.model)]["gap_end_s"] = gap_end(f, S, train)
         if scale == "time" and not first:
             rows += [orow(f, **key) for f in M.fit_all(OLD5, S, scale, 8, 3, retry=True).values()]
-        return dict(fits=rows)
+        out = dict(fits=rows)
+        if cond:        # plan 01c part B: per-person linear terms (B2 compares the preplanning offset pi)
+            out["linear"] = [dict(dataset=ds, **skey(first), scale=scale, model=m, participant=s.label,
+                                  **{c: float(v) for c, v in zip(M.LIN, fits[m].linear[j])})
+                             for m in ("On_RI2_R1", "Hyb_RI2_R1", "On_RI1_R1", "Hyb_RI1_R1") for j, s in enumerate(S)]
+        return out
     T = [s.masked(np.isin(s.block, list(tr))) for s, tr in zip(S, train)]
     fits = M.gfit_all(ALLG, T, scale, n_starts=8, seed=4)
     rows, ret = [grow(f, **key) for f in fits.values()], []
@@ -297,7 +302,7 @@ def jobs() -> list[tuple]:
 
 
 def collect() -> None:
-    parts = {"fits": {}, "retention": {}}
+    parts = {"fits": {}, "retention": {}, "linear": {}}
     for f in sorted(CKPT.glob("*.pkl")):
         out = pickle.loads(f.read_bytes())
         lvl = f.stem.split("_")[0]
@@ -314,6 +319,8 @@ def collect() -> None:
         frame(rows).to_csv(RESULTS / f"task1_{lvl}_fits.csv", index=False)
     for lvl, rows in parts["retention"].items():
         frame(rows).to_csv(RESULTS / f"task1_{lvl}_retention.csv", index=False)
+    for lvl, rows in parts["linear"].items():
+        frame(rows).to_csv(RESULTS / f"task1_{lvl}_linear.csv", index=False)
 
 
 def run(only: str | None = None, pilot: int = 0) -> None:
