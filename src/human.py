@@ -39,7 +39,7 @@ def series(g: pd.DataFrame, scale: str = "time") -> M.Data:
     g = g.sort_values(["block", "pos"])
     sched = SCHEDULES[(g.dataset.iloc[0], g.condition.iloc[0])]
     y = np.where(g.use, TRANSFORM[scale](g.y.where(g.y > 0)), np.nan)
-    return M.Data(rest_vector(g, sched), y, block=g.block.to_numpy(), label=str(g.participant.iloc[0]))
+    return M.Data(rest_vector(g, sched), y, block=g.block.to_numpy(), label=str(g.participant.iloc[0]), pos=g.pos.to_numpy())
 
 
 def group_mean(g: pd.DataFrame, scale: str = "time", weights: pd.Series | None = None) -> M.Data:
@@ -53,7 +53,8 @@ def group_mean(g: pd.DataFrame, scale: str = "time", weights: pd.Series | None =
     w = np.ones(len(u)) if weights is None else u.participant.map(weights).to_numpy(float)
     v = pd.DataFrame(dict(block=u.block, pos=u.pos, wy=w * TRANSFORM[scale](u.y), w=w)).groupby(["block", "pos"]).sum()
     m = (v.wy / v.w.where(v.w > 0)).reindex(pd.MultiIndex.from_frame(grid))
-    return M.Data(rest_vector(grid, sched), m.to_numpy(), block=grid.block.to_numpy(), label=g.condition.iloc[0])
+    return M.Data(rest_vector(grid, sched), m.to_numpy(), block=grid.block.to_numpy(), label=g.condition.iloc[0],
+                  pos=grid.pos.to_numpy())
 
 
 def _schedules() -> dict[tuple[str, str], pd.Series]:

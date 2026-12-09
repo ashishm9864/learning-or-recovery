@@ -91,6 +91,7 @@ class Data:
     w: np.ndarray | None = None
     block: np.ndarray | None = None
     label: str = ""
+    pos: np.ndarray | None = None   # position within the block (1 = first sequence)
 
     def __post_init__(self) -> None:
         self.brk = np.ascontiguousarray(self.brk, float)
@@ -100,8 +101,13 @@ class Data:
         self.y, self.w = np.where(np.isfinite(y), y, 0.0), w
         if self.block is None:
             self.block = np.cumsum(self.brk > 0)
-        if not len(self.brk) == len(self.y) == len(self.w) == len(self.block):
-            raise ValueError("brk, y, w and block must have equal length")
+        if self.pos is None:
+            new = np.r_[True, self.block[1:] != self.block[:-1]] if len(self.block) else np.zeros(0, bool)
+            start = np.maximum.accumulate(np.where(new, np.arange(len(new)), 0))
+            self.pos = np.arange(len(new)) - start + 1
+        self.pos = np.ascontiguousarray(self.pos, float)
+        if not len(self.brk) == len(self.y) == len(self.w) == len(self.block) == len(self.pos):
+            raise ValueError("brk, y, w, block and pos must have equal length")
 
     @property
     def n(self) -> int:
@@ -109,7 +115,7 @@ class Data:
 
     def masked(self, keep: np.ndarray) -> "Data":
         """Copy in which only observations with keep=True enter the likelihood."""
-        return Data(self.brk, self.y, np.where(keep, self.w, 0.0), self.block, self.label)
+        return Data(self.brk, self.y, np.where(keep, self.w, 0.0), self.block, self.label, self.pos)
 
 
 def break_lengths(data: Iterable[Data]) -> set[float]:
@@ -532,3 +538,500 @@ def micro_gains(y: np.ndarray, brk: np.ndarray) -> tuple[np.ndarray, np.ndarray]
     first = np.flatnonzero(np.r_[True, brk[1:] > 0])
     last = np.r_[first[1:] - 1, len(y) - 1]
     return y[last[:-1]] - y[first[1:]], y[first] - y[last]
+
+
+# ======================================================================================
+# Task 1: general model family (restart terms, G60 parameterisation, two-timescale RI)
+# ======================================================================================
+"""
+y_k = y_inf + A U_k + beta I_k + pi P_k + omega W_k + eps_k   (time scale; on the rate scale
+the U, I and W columns change sign). P_k = 1 for the first kp sequences of every block,
+W_k = exp(-(j_k - 1)/lam) at position j_k. I = (1 - phi) I1 + phi I2, two copies of the RI
+recursion with recovery times tau_r1 and tau_r2 = rho tau_r1 (rho >= 1.5). Offline learning
+is searched as G60 = kappa (1 - e^{-60/tau_c}) and a shape s in [0, 1] that places log tau_c
+between 0.5 s and the largest tau_c allowed by kappa <= 0.999 (at most 2000 s).
+"""
+#: Natural (kernel) parameters, in kernel order.
+NAT = ("eta", "kappa", "tau_c", "a", "tau_r1", "tau_r2", "phi", "lam", "alpha")
+#: Searched parameters, in search order.
+GPARS = ("eta", "G60", "s", "a", "tau_r", "rho", "phi", "lam", "alpha")
+GBOUNDS = {"eta": (1e-9, 0.5), "G60": (0.0, 0.998), "s": (0.0, 1.0), "a": (1e-3, 0.95),
+           "tau_r": (0.5, 1000.0), "rho": (1.5, 1000.0), "phi": (0.0, 1.0), "lam": (0.2, 30.0),
+           "alpha": (1e-3, 5.0)}
+GLOG = {"eta", "a", "tau_r", "rho", "lam", "alpha"}
+GSTART = {"eta": (1e-3, 0.2), "G60": (0.0, 0.6), "s": (0.0, 1.0), "a": (5e-3, 0.6),
+          "tau_r": (2.0, 200.0), "rho": (2.0, 100.0), "phi": (0.05, 0.95), "lam": (0.5, 5.0),
+          "alpha": (0.02, 2.0)}
+#: Values that switch a term off (or a neutral start for parameters with no "off" value).
+GDEFAULT = {"eta": 1e-9, "G60": 0.0, "s": 0.5, "a": 0.1, "tau_r": 20.0, "rho": 10.0,
+            "phi": 0.0, "lam": 1.0, "alpha": 0.5}
+TAU_C_MIN, TAU_C_CAP, KAPPA_MAX, G_REF = 0.5, 2000.0, 0.999, 60.0
+LIN = ("y_inf", "A", "beta", "pi", "omega")
+RI_CODE = {"none": 0, "RI1": 1, "RI2": 1, "RI1lin": 2, "RI2lin": 2}
+
+
+@dataclass(frozen=True)
+class GModel:
+    """learn: online | offline | hybrid | power; ri: none | RI1 | RI2 | RI1lin | RI2lin;
+    kp: 0 = no restart terms, otherwise preplanning on the first kp sequences + warm-up."""
+    learn: str
+    ri: str
+    kp: int = 0
+
+    @property
+    def name(self) -> str:
+        r = f"R{self.kp}"
+        if self.learn == "power":
+            return f"Pow_{r}"
+        if self.learn == "online" and self.ri == "none":
+            return f"Exp_{r}"
+        return f"{dict(online='On', offline='Off', hybrid='Hyb')[self.learn]}_{self.ri}_{r}"
+
+    @property
+    def has_ri(self) -> bool:
+        return self.ri != "none"
+
+    @property
+    def two(self) -> bool:
+        return self.ri.startswith("RI2")
+
+    @property
+    def offline(self) -> bool:
+        return self.learn in ("offline", "hybrid")
+
+    @property
+    def free(self) -> tuple[str, ...]:
+        f = []
+        if self.learn in ("online", "hybrid"):
+            f.append("eta")
+        if self.offline:
+            f += ["G60", "s"]
+        if self.ri in ("RI1", "RI2"):
+            f.append("a")
+        if self.has_ri:
+            f.append("tau_r")
+        if self.two:
+            f += ["rho", "phi"]
+        if self.kp:
+            f.append("lam")
+        if self.learn == "power":
+            f.append("alpha")
+        return tuple(f)
+
+
+def _family() -> dict[str, GModel]:
+    out = [GModel(l, r, k) for l in ("online", "offline", "hybrid") for r in ("RI1", "RI2") for k in (0, 1)]
+    out += [GModel("power", "none", k) for k in (0, 1)] + [GModel("online", "none", k) for k in (0, 1)]
+    out += [GModel(l, r, 1) for r in ("RI1lin", "RI2lin") for l in ("online", "hybrid")]
+    out += [GModel(l, "RI2", 2) for l in ("online", "hybrid")]
+    return {m.name: m for m in out}
+
+
+GFAMILY = _family()
+#: The 12 models of the main family.
+MAIN12 = tuple(GModel(l, r, k).name for l in ("online", "offline", "hybrid") for r in ("RI1", "RI2") for k in (0, 1))
+#: Old models and their equivalents in the new family (same likelihood, other coordinates).
+OLD_EQUIV = {"M_Full": "Hyb_RI1_R0", "M_OnlineRI": "On_RI1_R0", "M_OfflineWithRI": "Off_RI1_R0",
+             "M_Descriptive": "Pow_R0", "M_DescriptiveExp": "Exp_R0"}
+
+
+def offline_coords(G60: float, s: float) -> tuple[float, float, np.ndarray]:
+    """kappa, tau_c and the Jacobian d(kappa, tau_c)/d(G60, s)."""
+    L0, Lcap = np.log(TAU_C_MIN), np.log(TAU_C_CAP)
+    Lmax, dL, G60 = Lcap, 0.0, max(float(G60), 0.0)
+    z = 1.0 - G60 / KAPPA_MAX
+    f = -np.log1p(-G60 / KAPPA_MAX)
+    if f > G_REF / TAU_C_CAP:          # the cap kappa <= KAPPA_MAX binds before tau_c = TAU_C_CAP
+        Lmax, dL = np.log(G_REF / f), -1.0 / (KAPPA_MAX * z * f)
+    tau = float(np.exp(L0 + s * (Lmax - L0)))
+    e = np.exp(-G_REF / tau)
+    q = 1.0 - e
+    kappa = min(G60 / q, KAPPA_MAX)
+    dtau_dG, dtau_ds = tau * s * dL, tau * (Lmax - L0)
+    dk_dtau = G60 * e * G_REF / (tau**2 * q**2)
+    J = np.array([[1.0 / q + dk_dtau * dtau_dG, dk_dtau * dtau_ds], [dtau_dG, dtau_ds]])
+    return kappa, tau, J
+
+
+def g_from_kappa(kappa: float, tau_c: float) -> tuple[float, float]:
+    """Inverse map: (kappa, tau_c) -> (G60, s)."""
+    G60 = kappa * (1 - np.exp(-G_REF / tau_c))
+    L0, Lmax = np.log(TAU_C_MIN), np.log(TAU_C_CAP)
+    f = -np.log1p(-G60 / KAPPA_MAX)
+    if f > G_REF / TAU_C_CAP:
+        Lmax = np.log(G_REF / f)
+    return float(G60), float(np.clip((np.log(tau_c) - L0) / (Lmax - L0), 0.0, 1.0))
+
+
+def gain(theta: dict, d: float) -> float:
+    """Offline gain G(D): fraction of the remaining skill gap closed by a rest of d s."""
+    if theta.get("G60", 0.0) <= 0:
+        return 0.0
+    k, t, _ = offline_coords(theta["G60"], theta["s"])
+    return float(k * (1 - np.exp(-d / t)))
+
+
+def natural(model: GModel, th: dict[str, float]) -> tuple[np.ndarray, np.ndarray]:
+    """Kernel parameter vector (NAT order) and its Jacobian wrt the searched parameters
+    (model.free order, natural units, not log)."""
+    free = model.free
+    p, J = np.zeros(9), np.zeros((9, len(free)))
+    col = {q: i for i, q in enumerate(free)}
+    p[2], p[4], p[5], p[7] = 1.0, 1.0, 1.0, 1.0
+    if "eta" in col:
+        p[0], J[0, col["eta"]] = th["eta"], 1.0
+    if model.offline:
+        k, t, Jo = offline_coords(th["G60"], th["s"])
+        p[1], p[2] = k, t
+        J[1, col["G60"]], J[1, col["s"]] = Jo[0]
+        J[2, col["G60"]], J[2, col["s"]] = Jo[1]
+    if "a" in col:
+        p[3], J[3, col["a"]] = th["a"], 1.0
+    if model.has_ri:
+        p[4] = p[5] = th["tau_r"]
+        J[4, col["tau_r"]] = J[5, col["tau_r"]] = 1.0
+        if model.two:
+            p[5], p[6] = th["rho"] * th["tau_r"], th["phi"]
+            J[5, col["tau_r"]], J[5, col["rho"]], J[6, col["phi"]] = th["rho"], th["tau_r"], 1.0
+    if model.kp:
+        p[7], J[7, col["lam"]] = th["lam"], 1.0
+    if model.learn == "power":
+        p[8], J[8, col["alpha"]] = th["alpha"], 1.0
+    return p, J
+
+
+@njit(cache=True)
+def _gstates(brk, pos, p, power, ri, kp):
+    """Design columns X = (1, U, I, P, W) of one series and the derivatives
+    D = (dU/deta, dU/dkappa, dU/dtau_c, dI/da, dI/dtau_r1, dI/dtau_r2, dI/dphi, dW/dlam, dU/dalpha).
+    ri: 0 none, 1 saturating accrual I <- I + a(1 - I), 2 linear accrual I <- I + 1."""
+    eta, kappa, tau_c, a, t1, t2, phi, lam, alpha = p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]
+    n = brk.shape[0]
+    X, D = np.zeros((n, 5)), np.zeros((n, 9))
+    u, ue, uk, uc = 1.0, 0.0, 0.0, 0.0
+    i1, i2, i1a, i2a, i1r, i2r = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    for k in range(n):
+        if k > 0:
+            ue, uk, uc = (1 - eta) * ue - u, (1 - eta) * uk, (1 - eta) * uc
+            u = (1 - eta) * u
+            if ri == 1:
+                i1a, i1r = (1 - a) * i1a + (1 - i1), (1 - a) * i1r
+                i2a, i2r = (1 - a) * i2a + (1 - i2), (1 - a) * i2r
+                i1, i2 = i1 + a * (1 - i1), i2 + a * (1 - i2)
+            elif ri == 2:
+                i1, i2 = i1 + 1.0, i2 + 1.0
+        d = brk[k]
+        if d > 0:
+            e = np.exp(-d / tau_c)
+            g = 1 - kappa * (1 - e)
+            ue, uk, uc = g * ue, g * uk - (1 - e) * u, g * uc + kappa * e * d / tau_c**2 * u
+            u = g * u
+            r1, r2 = np.exp(-d / t1), np.exp(-d / t2)
+            i1a, i1r = r1 * i1a, r1 * i1r + i1 * r1 * d / t1**2
+            i2a, i2r = r2 * i2a, r2 * i2r + i2 * r2 * d / t2**2
+            i1, i2 = r1 * i1, r2 * i2
+        X[k, 0] = 1.0
+        if power:
+            X[k, 1] = (k + 1.0) ** (-alpha)
+            D[k, 8] = -np.log(k + 1.0) * X[k, 1]
+        else:
+            X[k, 1], D[k, 0], D[k, 1], D[k, 2] = u, ue, uk, uc
+        if ri > 0:
+            X[k, 2] = (1 - phi) * i1 + phi * i2
+            D[k, 3] = (1 - phi) * i1a + phi * i2a
+            D[k, 4], D[k, 5], D[k, 6] = (1 - phi) * i1r, phi * i2r, i2 - i1
+        if kp > 0:
+            j = pos[k] - 1.0
+            X[k, 3] = 1.0 if pos[k] <= kp else 0.0
+            X[k, 4] = np.exp(-j / lam)
+            D[k, 7] = X[k, 4] * j / lam**2
+    return X, D
+
+
+@njit(cache=True)
+def _solve_subn(G, h, idx, m, nc):
+    """Normal equations restricted to columns idx[:m] (diagonal scaling + Cholesky)."""
+    c = np.zeros(nc)
+    M, v, sd = np.empty((m, m)), np.empty(m), np.empty(m)
+    for p in range(m):
+        if G[idx[p], idx[p]] <= 1e-14:
+            return False, c
+        sd[p] = np.sqrt(G[idx[p], idx[p]])
+    for p in range(m):
+        v[p] = h[idx[p]] / sd[p]
+        for q in range(m):
+            M[p, q] = G[idx[p], idx[q]] / (sd[p] * sd[q])
+    L = np.zeros((m, m))
+    for p in range(m):
+        for q in range(p + 1):
+            s = M[p, q]
+            for r in range(q):
+                s -= L[p, r] * L[q, r]
+            if p == q:
+                if s <= 1e-11:
+                    return False, c
+                L[p, p] = np.sqrt(s)
+            else:
+                L[p, q] = s / L[q, q]
+    for p in range(m):
+        for r in range(p):
+            v[p] -= L[p, r] * v[r]
+        v[p] /= L[p, p]
+    for p in range(m - 1, -1, -1):
+        for r in range(p + 1, m):
+            v[p] -= L[r, p] * v[r]
+        v[p] /= L[p, p]
+    for p in range(m):
+        c[idx[p]] = v[p] / sd[p]
+    return True, c
+
+
+@njit(cache=True)
+def _glinear(X, y, w, inc, nonneg):
+    """Weighted least squares over the included columns with c_j >= 0 where nonneg[j]:
+    exact, by enumerating active sets. Returns the coefficients (0 for excluded columns)."""
+    n, nc = X.shape
+    G, h, yy = np.zeros((nc, nc)), np.zeros(nc), 0.0
+    for k in range(n):
+        if w[k] > 0:
+            for p in range(nc):
+                if inc[p]:
+                    h[p] += w[k] * X[k, p] * y[k]
+                    for q in range(nc):
+                        if inc[q]:
+                            G[p, q] += w[k] * X[k, p] * X[k, q]
+            yy += w[k] * y[k] ** 2
+    cols = np.empty(nc, np.int64)
+    mc = 0
+    for p in range(nc):
+        if inc[p]:
+            cols[mc] = p
+            mc += 1
+    best, cbest = yy, np.zeros(nc)
+    idx = np.empty(nc, np.int64)
+    for s in range(1, 1 << mc):
+        m = 0
+        for b in range(mc):
+            if (s >> b) & 1:
+                idx[m] = cols[b]
+                m += 1
+        ok, c = _solve_subn(G, h, idx, m, nc)
+        if not ok:
+            continue
+        feas = True
+        for b in range(m):
+            if nonneg[idx[b]] and c[idx[b]] < 0:
+                feas = False
+        if not feas:
+            continue
+        rss = yy
+        for b in range(m):
+            rss -= c[idx[b]] * h[idx[b]]
+        if rss < best:
+            best, cbest = rss, c
+    return cbest
+
+
+@njit(cache=True)
+def _grss(brk, y, w, pos, off, p, power, ri, kp, inc, nonneg, sign):
+    """Concentrated weighted RSS summed over series (shared p, own linear coefficients),
+    its gradient wrt the NAT parameters and the coefficients (one row per series)."""
+    ns = off.shape[0] - 1
+    g, coef, total = np.zeros(9), np.zeros((ns, 5)), 0.0
+    for s in range(ns):
+        a, b = off[s], off[s + 1]
+        X, D = _gstates(brk[a:b], pos[a:b], p, power, ri, kp)
+        for k in range(b - a):
+            X[k, 1] *= sign
+            X[k, 2] *= sign
+            X[k, 4] *= sign
+        c = _glinear(X, y[a:b], w[a:b], inc, nonneg)
+        coef[s] = c
+        for k in range(b - a):
+            wk = w[a + k]
+            if wk > 0:
+                r = y[a + k]
+                for q in range(5):
+                    r -= X[k, q] * c[q]
+                total += wk * r * r
+                f = -2.0 * wk * r * sign
+                g[0] += f * c[1] * D[k, 0]
+                g[1] += f * c[1] * D[k, 1]
+                g[2] += f * c[1] * D[k, 2]
+                g[8] += f * c[1] * D[k, 8]
+                for q in range(3, 7):
+                    g[q] += f * c[2] * D[k, q]
+                g[7] += f * c[4] * D[k, 7]
+    return total, g, coef
+
+
+def gpredict(model: GModel, th: dict[str, float], lin: Sequence[float], brk, pos=None,
+             scale: str = "time") -> np.ndarray:
+    """Noise-free prediction for one series; ``lin`` = (y_inf, A, beta, pi, omega)."""
+    d = Data(brk, np.zeros(len(brk)), pos=pos)
+    p, _ = natural(model, th)
+    X, _ = _gstates(d.brk, d.pos, p, model.learn == "power", RI_CODE[model.ri], model.kp)
+    sign = -1.0 if scale == "rate" else 1.0
+    X[:, [1, 2, 4]] *= sign
+    return X @ np.asarray(lin, float)
+
+
+def gsimulate(model: GModel, th: dict, lin, brk, sigma: float, rng: np.random.Generator,
+              pos=None, scale: str = "time") -> np.ndarray:
+    return gpredict(model, th, lin, brk, pos, scale) + rng.normal(0.0, sigma, len(brk))
+
+
+@dataclass
+class GFit:
+    model: str
+    theta: dict[str, float]         # searched parameters
+    linear: list[tuple]             # (y_inf, A, beta, pi, omega) per series
+    sigma: float
+    nll: float
+    n: int
+    k: int
+    start_nlls: np.ndarray = field(repr=False)
+    scale: str = "time"
+    n_series: int = 1
+    redundant: int = 0
+
+    aic = Fit.aic
+    bic = Fit.bic
+    n_agree = Fit.n_agree
+
+    def derived(self) -> dict[str, float]:
+        """kappa, tau_c, G10, G60, G300, tau_r1, tau_r2 where defined."""
+        th, out = self.theta, {}
+        if "G60" in th:
+            out["kappa"], out["tau_c"], _ = offline_coords(th["G60"], th["s"])
+            out.update({f"G{d}": gain(th, d) for d in (10, 30, 60, 300)})
+        if "tau_r" in th:
+            out["tau_r1"] = th["tau_r"]
+            out["tau_r2"] = th["tau_r"] * th["rho"] if "rho" in th else np.nan
+        return out
+
+    def predict(self, d: Data, j: int = 0) -> np.ndarray:
+        return gpredict(gmodel(self.model), self.theta, self.linear[j], d.brk, d.pos, self.scale)
+
+
+class GObjective:
+    """Concentrated Gaussian NLL of a GModel over its free (searched) parameters.
+
+    Several series share the dynamics and sigma and have their own linear coefficients.
+    Weights are precision multipliers (Var = sigma^2 / w)."""
+
+    def __init__(self, model: GModel, data, scale: str = "time", fixed: dict | None = None) -> None:
+        data = [data] if isinstance(data, Data) else list(data)
+        self.model, self.scale, self.data = model, scale, data
+        self.brk = np.concatenate([d.brk for d in data])
+        self.y = np.concatenate([d.y for d in data])
+        self.w = np.concatenate([d.w for d in data])
+        self.pos = np.concatenate([d.pos for d in data])
+        self.off = np.r_[0, np.cumsum([len(d.y) for d in data])].astype(np.int64)
+        self.sign = -1.0 if scale == "rate" else 1.0
+        free_int = scale == "logtime"
+        self.inc = np.array([True, True, model.has_ri, model.kp > 0, model.kp > 0])
+        self.nonneg = np.array([not free_int, True, True, False, True])
+        self.fixed = {k: v for k, v in (fixed or {}).items() if k in model.free}
+        self.names = [q for q in model.free if q not in self.fixed]
+        self.n = int((self.w > 0).sum())
+        self.logw = float(np.log(self.w[self.w > 0]).sum())
+        self.bounds = [tuple(np.log(b) if q in GLOG else b for b in GBOUNDS[q]) for q in self.names]
+        self.redundant = int({"G60", "s"} <= set(self.names) and len(break_lengths(data)) == 1)
+        self.floor = max(1e-26 * float((self.w * self.y**2).sum()), 1e-300)
+        # linear columns with a nonzero entry on scored observations, per series
+        n_lin = 0
+        for d in data:
+            m = d.w > 0
+            n_lin += 2 + int(model.has_ri) + (2 if model.kp else 0) - int(model.kp > 0 and not (d.pos[m] <= model.kp).any())
+        self.n_lin = n_lin
+        self.k = len(self.names) + 1 + n_lin - self.redundant
+        self.args = (model.learn == "power", RI_CODE[model.ri], model.kp)
+
+    def theta(self, x) -> dict[str, float]:
+        return {**self.fixed, **{q: float(np.exp(v)) if q in GLOG else float(v) for q, v in zip(self.names, x)}}
+
+    def rss(self, x):
+        th = self.theta(x)
+        p, J = natural(self.model, {**GDEFAULT, **th})
+        r, g, coef = _grss(self.brk, self.y, self.w, self.pos, self.off, p, *self.args, self.inc, self.nonneg, self.sign)
+        gfree = J.T @ g
+        idx = [self.model.free.index(q) for q in self.names]
+        gx = np.array([gfree[i] * (th[q] if q in GLOG else 1.0) for i, q in zip(idx, self.names)])
+        return max(r, self.floor), gx, coef
+
+    def __call__(self, x):
+        r, g, _ = self.rss(np.asarray(x, float))
+        nll = 0.5 * self.n * (np.log(2 * np.pi * r / self.n) + 1) - 0.5 * self.logw
+        return nll, 0.5 * self.n * g / r
+
+    def to_x(self, th: dict) -> np.ndarray:
+        lo, hi = np.array(self.bounds).T if self.names else (np.zeros(0), np.zeros(0))
+        v = [np.log(max(th[q], 1e-300)) if q in GLOG else th[q] for q in self.names]
+        return np.clip(np.array(v, float), lo, hi)
+
+
+def gfit(model: GModel, data, scale: str = "time", n_starts: int = 12, seed: int = 0,
+         fixed: dict | None = None, seeds=(), n_screen: int = 200) -> GFit:
+    """Multi-start maximum likelihood (as ``fit``): half the starts random, half the best
+    of ``n_screen`` screened points, plus ``seeds``; L-BFGS-B with exact gradients."""
+    _REGISTRY.setdefault(model.name, model)
+    obj = GObjective(model, data, scale, fixed)
+    n_starts, n_screen = min(n_starts, COUNTS["max_starts"]), min(n_screen, COUNTS["max_screen"])
+    if obj.n <= obj.k:
+        raise ValueError(f"{model.name}: {obj.n} observations for {obj.k} parameters")
+    rng = np.random.default_rng(seed)
+    if not obj.names:
+        xs, fs = [np.zeros(0)], [obj(np.zeros(0))[0]]
+    else:
+        lo = np.array([np.log(GSTART[q][0]) if q in GLOG else GSTART[q][0] for q in obj.names])
+        hi = np.array([np.log(GSTART[q][1]) if q in GLOG else GSTART[q][1] for q in obj.names])
+        pool = lo + (hi - lo) * rng.random((max(n_screen, n_starts), len(lo)))
+        half = n_starts // 2
+        vals = np.array([obj(x)[0] for x in pool[half:]])
+        starts = list(pool[:half]) + list(pool[half:][np.argsort(vals)[: n_starts - half]])
+        starts += [obj.to_x({**GDEFAULT, **s}) for s in seeds]
+        xs, fs = [], []
+        for x0 in starts:
+            r = minimize(obj, x0, jac=True, method="L-BFGS-B", bounds=obj.bounds,
+                         options={"maxiter": 1000, "ftol": 1e-12, "gtol": 1e-7})
+            xs.append(r.x)
+            fs.append(float(r.fun))
+    b = int(np.argmin(fs))
+    rss, _, coef = obj.rss(xs[b])
+    return GFit(model.name, obj.theta(xs[b]), [tuple(map(float, c)) for c in coef], float(np.sqrt(rss / obj.n)),
+                fs[b], obj.n, obj.k, np.array(fs), scale, len(obj.data), obj.redundant)
+
+
+def nested_in(small: GModel, big: GModel) -> bool:
+    """True if ``small`` is a special case of ``big`` (switching terms off in ``big``)."""
+    if small == big:
+        return False
+    learn = small.learn == big.learn or (big.learn == "hybrid" and small.learn in ("online", "offline"))
+    ri = small.ri in (big.ri, "none") or (small.ri, big.ri) in (("RI1", "RI2"), ("RI1lin", "RI2lin"))
+    return learn and ri and small.kp in (0, big.kp) and (small.learn == "power") == (big.learn == "power")
+
+
+def gfit_all(models, data, scale: str = "time", n_starts: int = 12, seed: int = 0, retry: bool = True,
+             extra_seeds: dict | None = None, **kw) -> dict[str, GFit]:
+    """Fit several GModels, smallest first. Each is also started from the optima of the
+    (up to) three best fitted models nested in it, so a larger model never ends worse than a
+    model nested in it. ``retry``: 5x restarts if fewer than 3 restarts reached the optimum."""
+    out: dict[str, GFit] = {}
+    for m in sorted(models, key=lambda m: (len(m.free), m.name)):
+        sub = sorted((f for f in out.values() if nested_in(gmodel(f.model), m)), key=lambda f: f.nll)[:3]
+        sd = [f.theta for f in sub] + list((extra_seeds or {}).get(m.name, []))
+        f = gfit(m, data, scale, n_starts, seed, seeds=sd, **kw)
+        if retry and f.n_agree < 3:
+            f2 = gfit(m, data, scale, 5 * n_starts, seed + 1, seeds=[*sd, f.theta], **{**kw, "n_screen": 1000})
+            f = f2 if f2.nll <= f.nll else f
+        out[m.name] = f
+    return out
+
+
+_REGISTRY: dict[str, GModel] = dict(GFAMILY)
+
+
+def gmodel(name: str) -> GModel:
+    """Look up a GModel by name (family members and any model fitted in this process)."""
+    return _REGISTRY[name]
