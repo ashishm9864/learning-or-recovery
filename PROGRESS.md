@@ -115,3 +115,83 @@ Task 2 (simulation engine v2), in this order:
 2. Write `analysis_plan/02_simulation.md`.
 3. Build the simulator on `M.gsimulate`, adding cohorts of N people, AR(1) residuals (lag-1 about 0.3) and several truths, including two-timescale RI and restart terms.
 4. Time a pilot, then launch the big runs with nohup, logging to `results/logs/`.
+
+---
+
+## Session 2 — 9 Dec 2026, evening (Tasks 1 follow-up and Task 2)
+
+**Task.** Act on the author's four decisions (pasted 9 Dec):
+1. first-sequence outlier rule as a sensitivity analysis only;
+2. add Das Exps 2–4 and check OpenNeuro ds006502;
+3. G60 is the primary estimand;
+4. Task 2, with a slow fatigue rival.
+
+### What changed
+- **Decision 1 (plan 01b, commits before e2d57bc).**
+  - The 4-MAD rule is applied to first sequences only in the version "first scored + rule"; the primary analysis is unchanged.
+  - All three versions are reported in `results/task1_report.md` §3c and `results/task1_three_versions.csv`.
+  - The rule removes about half of first sequences (51% / 52% / 28%).
+  - The 01b trigger fired: restart terms help by +457.7 in 2024 pooled with the rule. So every rival in Tasks 2–3 carries restart terms.
+- **Decision 2 (plan 01c, committed before fitting: 16e3f56 for parts A and B, dac317b for part C).**
+  - Das Exp. 2: 346 of 358 people analysed. Privacy: anonymous file names (OSF file id hash) and a 4-column whitelist read by sheet position, so IDs and free text are never loaded or written.
+  - Das Exps 3–4: no identifiers (checked). Fitted per experiment × group.
+  - ds006502: CC0, same task, 36 × 10 s / 10 s rests. Only the day-1 events files (2.2 MB) are downloaded, checked against the MD5 of the pinned S3 version. 30 of 31 people analysed. Took about 20 min, under the 1 h limit.
+  - Das Exp. 5 exists on the node but was not requested and not added.
+  - Results: `results/task1_report.md` §11–12 (commit a3e3dc7).
+- **Decision 3 (8a6b696).** G60 is the primary estimand in the report, PLAN.md, the study guide and paper numbers. κ and τc are labelled derived.
+- **Decision 4 / Task 2.**
+  - Plan `analysis_plan/02_simulations.md` (c59472f), committed before any run; addendum after the timing pilot (30a57c8).
+  - Engine `src/simulate2.py`; report `src/task2_report.py`; tests `tests/test_simulate2.py` (7 tests).
+  - Paper numbers and audit hooks (97f4e04).
+  - Both steps added to `src/run_all.py`.
+
+### Key numbers
+- **Das Exp. 2,** ΔBIC(On − Hyb) by scoring version, time scale (`results/task1_report.md` §11; **uncalibrated**):
+
+  | Version | ΔBIC |
+  |---|---|
+  | first not scored | +1207.8 |
+  | first scored | +696.3 |
+  | first scored + rule | +1367.2 |
+
+  - Forecast error for the test after the 300 s rest: +0.036 s (Das Exp. 1: +0.188 s).
+- **ds006502:**
+  - ΔBIC +149.7 (time scale) and −12.6 (keys/s): the answer depends on the scale.
+  - G10 = 25%; G60 is not identified (25–83% along the ridge).
+- **Das Exps 3–4 (§12):**
+  - Restart terms worsen BIC in 11 of 12 fits.
+  - The offline term "wins" by 26.4 in Exp. 3 Nonrepeating with first sequences scored, where nothing sequence-specific can be consolidated: a warning that the offline term can absorb other effects.
+  - The planned B2 test of π is uninformative, because π and ω are collinear (r = −1.00 in Exp. 4 Nonrepeating).
+  - Exploratory model-free measure: the first sequence is relatively slower when the next sequence is hidden during the rest. Log ratio +0.108; p = 0.001 (Nonrepeating) and 0.006 (Repeating). This supports restart effect (c).
+- **Task 2 calibration** (`results/task2_calibration.json`):
+  - AR(1) ρ = 0.42; drops 9.5%; outliers 3.7%.
+  - Between-person SD of log η = 1.12 and of log τr = 0.82.
+  - The calibration worlds reproduce the Task 1 BICs exactly.
+- **Effect sizes.** The gain in ms is now defined after the first block, because at the end of training it is not monotonic in G60. 25 / 50 / 100 ms correspond to G60 ≈ 0.035 / 0.07 / 0.14.
+- **Audit:** 34 PASS, 12 FLAG, 0 FAIL. The new FLAG is "Task 2 report missing" until the runs finish. 188 tests pass.
+
+### Running now (launched 20:19 with nohup)
+`results/logs/run_task2.sh` runs these parts in order, each logged to `results/logs/task2_<part>.log`, with checkpoints in `results/task2_ckpt/` so that a restart resumes:
+
+| Part | Estimated time |
+|---|---|
+| conf | ~35 min |
+| ss | ~100 min |
+| prof | ~5 min |
+| pooled | ~25 min |
+| grid, one-timescale truths | ~95 min |
+| grid, two-timescale truths | ~95 min |
+
+The chain then collects the raw rows and writes `results/task2_report.md`. When everything is done, `results/logs/task2_done.txt` appears.
+
+### Open problems
+1. The large Das Exp. 2 ΔBIC is uncalibrated. Task 2 (Q1) and Task 4 decide how much it means.
+2. Restart terms in Exps 3–4: the per-person π and ω are not separately identified. A hierarchical model (Task 4) may help.
+3. The between-person spread of G60 is assumed equal to that of η (it cannot be estimated individually). This is stated in plan 02.
+
+### Exact next step
+1. Check `results/logs/task2_done.txt`. If it is missing, read the last lines of each `results/logs/task2_*.log` and rerun `results/logs/run_task2.sh` (it resumes from the checkpoints).
+2. When it exists, run `python -m src.paper_numbers`, `python -m src.audit` and `python -m src.summarise`.
+3. Read `results/task2_report.md`, especially the verdict table. Update `docs/STUDY_GUIDE.md` §5 with the results, and commit the `results/task2_*` files (not `task2_raw/`).
+4. If a verdict overturns a headline ("claim overturned", or Q1 failed), stop and ask the author (CLAUDE.md §4).
+5. Then Task 3: design against the rival set including slow fatigue (two-timescale RI with τr2 ≈ 180 s) and restart terms.
