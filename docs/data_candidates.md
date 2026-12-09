@@ -17,6 +17,9 @@
 | Gupta & Rickard 2024 | OSF j3uc8, public, licence none stated, 4 CSV files of keypresses | 4 groups: 12 or 36 trials with 10 or 30 s breaks; 300 s rest; test | In use: 166/168 sessions |
 | Gupta & Rickard 2022 | OSF khaqv, public, licence none stated, 4 CSV files | Same structure; 10 s test warm-up | In use: 157/161 |
 | Das et al. 2025, Exp. 1 | OSF 5d6ew (view-only link from the paper; node not public), licence none stated, 85 `.mat` files | With breaks (3 × 10 s practice / 10 s rest) vs no breaks; 3 s countdowns; 300 s washouts; 20 s tests | In use: 70/85 |
+| Das et al. 2025, Exp. 2 (online) | Same node; 358 `.xlsx` files | Same design as Exp. 1 (Prolific) | **Added 9 Dec 2026 (author decision).** Stored under anonymous names; read through a 4-column whitelist; IDs and free text never loaded. In use: 346 people. Plan 01c, part A. |
+| Das et al. 2025, Exps 3–4 | Same node; `Finaldata#.mat` (no identifiers: checked) | 10 × 10 s practice / 10 s rest, cued; Repeating vs Nonrepeating; Exp. 3 shows the next sequence in the rest, Exp. 4 does not | **Added 9 Dec 2026.** Fitted per experiment × group. Plan 01c, part B. |
+| OpenNeuro ds006502 (Bönstrup, Buch & Cohen) | CC0; only the day-1 training `events.tsv` files (2.2 MB of 95.8 GB); checked against the MD5 of the pinned S3 object version | 36 × 10 s practice / 10 s rest of 4-1-3-2-4 | **Added 9 Dec 2026.** Keypress events are present. In use: 30/31. Plan 01c, part C. Day-2/day-30 retests not used (sleep). |
 
 ## Candidates
 
@@ -38,9 +41,7 @@
 ## Summary for planning
 
 1. **Highest value: Gupta & Rickard 2026.** It has two rest lengths within the same people and a common test, but its data are not where the paper says. Getting it means contacting the authors, so the author must decide.
-2. **Readily available, same licence as data already in use: Das Exps 3–4 (and 2).**
-   - Exps 3–4 test the restart (preplanning) account directly.
-   - Exp. 2 multiplies N but needs ID stripping.
-   - Adding them is a science decision for the author.
-3. **CC0 and easy to cite: OpenNeuro ds006502.** It is a fixed-rest replication data set, useful for the restart model and for showing the fixed-rest problem in another lab's data.
-4. **None of the public data sets** has varied rest lengths within a person, except possibly G&R 2026. This supports the paper's main recommendation: the decisive experiment has not yet been run.
+2. **Das Exps 2–4 and OpenNeuro ds006502 were added on 9 Dec 2026** (author decision; plan 01c).
+3. **Not added: Das Exp. 5** (a planning-window study). It is available on the same node but was not requested.
+4. **Gupta & Rickard 2026:** the author will contact the authors. We contact no one.
+5. **None of the public data sets** has varied rest lengths within a person, except possibly G&R 2026. This supports the paper's main recommendation: the decisive experiment has not yet been run.

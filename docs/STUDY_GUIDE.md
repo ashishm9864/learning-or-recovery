@@ -6,8 +6,9 @@ Contents:
 1. The question in one page
 2. The data
 3. The models (Task 1)
-4. Task 1 results
-5. Likely questions and answers
+4. Task 1 results (4.10: the new data sets)
+5. Task 2: simulations
+6. Likely questions and answers
 
 ---
 
@@ -31,6 +32,17 @@ All three predict a jump after a rest. This project asks which experiments can t
 | Gupta & Rickard 2024 | 166 | Four groups: short (S) or long (M) blocks, with 10 s or 30 s rests (S10, S30, M10, M30). After training: a 300 s rest, then a test. |
 | Gupta & Rickard 2022 | 157 | Same structure, from an earlier study. |
 | Das et al. 2025, Exp. 1 | 70 | Training with 10 s rests ("Breaks") or without rests ("NoBreaks"), with 5-minute washouts and 20 s tests. |
+| Das et al. 2025, Exp. 2 (added 9 Dec) | 346 | The same design as Exp. 1, run online. |
+| Das et al. 2025, Exps 3 and 4 (added 9 Dec) | 18–24 per group | 10 trials of 10 s cued typing with 10 s rests. "Repeating" groups type one sequence again and again; "Nonrepeating" groups get a new sequence every trial, so there is no single sequence to consolidate. In Exp. 3 the next sequence is shown during the rest, so people can plan it; in Exp. 4 it is hidden (XXXXX). |
+| OpenNeuro ds006502 (added 9 Dec) | 30 | 36 trials of 10 s typing (4-1-3-2-4) with 10 s rests; from the NIH lab that first described micro-offline gains. |
+
+**Privacy (Das Exp. 2).** These files contain Prolific recruitment IDs, in the file names, the sheet names and some columns, plus free-text answers.
+- The download script saves each file under a random-looking code made from its OSF file number, so the original file names never reach our disk.
+- The loader reads only 4 named columns (block name, key times, the typed sequence, the group). Nothing else is ever loaded into memory.
+- So no ID and no free text can reach any processed file or result.
+- Exps 3–4 and ds006502 contain no identifiers. We checked.
+
+**Why add data after seeing results?** The author decided to add them (9 Dec). For each new data set, the analysis plan (`analysis_plan/01c_new_das_data.md`) was committed before any model was fitted to it.
 
 Words used throughout:
 - A **sequence** is one complete typing of the 5-key pattern. Our measurement y is the time it took, in seconds.
@@ -253,15 +265,76 @@ For G&R the millisecond gains are small because little skill gap is left by the 
 
 The Das pattern, a full "offline" gain after even a 3 s pause, is what a restart or pause effect would look like, not slow consolidation. This is an interpretation, not a test.
 
+**4.10 The new data sets (plan 01c; report §11–12).**
+
+*Das Exp. 2 (346 people), first sequences not scored, time scale:*
+- The planned comparison ΔBIC(On − Hyb) is +1208, so the hybrid model fits much better than online learning alone. On the other scales it is +856 (log time) and +337 (keys per second).
+- The single best model is "Offline only" (time scale) or a descriptive curve (other scales).
+- Read this with care. BIC is not calibrated yet, and with 346 people even a tiny misfit gives a huge BIC difference. Benchmark 1 also showed that BIC leans towards offline learning in fixed-rest designs. Task 2 checks this by simulation.
+- The forecast of the test after the 300 s rest is much better than in Exp. 1: an error of +0.04 s instead of +0.19 s.
+
+*ds006502 (30 people):*
+- ΔBIC(On − Hyb) is +150 on the time scale.
+- It is −13 on keys per second, so the answer depends on the scale again.
+- With one rest length, only G10 (25% of the remaining gap closed by a 10 s rest) is identified. G60 could be anywhere from 25% to 83%.
+
+*Das Exps 3–4 (part B):*
+- **Restart terms:** they made BIC worse in 11 of 12 fits. The exception is Exp. 4 Repeating with first sequences scored (+292).
+- **A warning sign:** in Exp. 3 Nonrepeating (a new sequence every trial, so nothing sequence-specific can be consolidated), the offline term still "wins" by 26 BIC when first sequences are scored. A model term called "offline learning" can absorb something that is not offline learning. In Exp. 4 Nonrepeating it loses (−12).
+- **The planned preplanning test (B2) did not work.** It compared π, the first-sequence offset, between Exp. 3 and Exp. 4 (p = 0.08). The two first-position terms π and ω cannot be told apart per person: their correlation is −1.00 in Exp. 4 Nonrepeating. We say so openly.
+- **What we did instead (exploratory, because it was chosen after seeing the data):** a model-free measure, how much slower the first sequence of a trial is than the rest of that trial.
+  - When the next sequence was hidden during the rest (Exp. 4), the first sequence was relatively slower by about 11% (log ratio +0.108).
+  - The difference holds in the Nonrepeating groups (p = 0.001) and the Repeating groups (p = 0.006).
+  - This fits the idea that people plan the first sequence during the rest when they can see it. It is evidence for restart effect (c).
+
 ---
 
-## 5. Likely questions and answers
+## 5. Task 2: simulations (running overnight, 9–10 Dec)
+
+**Why.** The earlier simulations were too tidy:
+- one "average person" with clean noise;
+- one data set per comparison;
+- only 40 profiles.
+
+Task 2 simulates whole studies that look like the real ones:
+- **N different people.** Each gets learning numbers drawn from the spread measured in the 2024 data. That spread was corrected for the part caused just by estimation noise, the "empirical-Bayes" step.
+- **Noise that is correlated from one sequence to the next.** The lag-1 correlation is 0.42 within a block, as in the real residuals.
+- **The same cleaning as the real data.** About 9.5% of sequences are dropped at random (errors). 3.7% are made very slow (outliers), then removed by the same 4-MAD rule. First sequences are not scored.
+
+**The new rival: slow fatigue.** Two-timescale RI has a fast part and a slow part that takes minutes to recover (180 s, as fitted to the 2024 data). Without any learning, slow fatigue makes people faster after a long rest. That could explain the gain after the 300 s rest that no model predicted (§4.7). Task 2 asks how often an analysis that ignores slow fatigue misreads it as offline learning, and whether any design can tell the two apart.
+
+**What is measured.** Every percentage comes with its Monte Carlo error (± one SE).
+- **Q1.** Does BIC still pick an offline model when the truth has none (the old 78% result)?
+- **Q2.** How well is G60 recovered?
+- **Q3.** Power to detect offline learning by design and N. The threshold is set by simulation so that false alarms are exactly 5%.
+- **Q4.** The slow-fatigue question above.
+- **Q5.** Designs compared fairly, at the same total rest or the same session length.
+
+**The gain in milliseconds.** We use the gain from a 60 s rest after the first block: G60 × A × U₁ × 1000. Early in practice there is still a lot to learn, so this is where offline gains could be large. It is also the same in every design.
+- 25 ms needs G60 ≈ 0.035; 50 ms needs about 0.07; 100 ms needs about 0.14.
+- The 2024 fits give G60 = 0.12–0.17, about 85–120 ms.
+
+The results, and which earlier findings held or failed, will be added here when the runs finish (`results/task2_report.md`).
+
+---
+
+## 6. Likely questions and answers
 
 **Q: Why not just look at whether people are faster after the rest?**
 A: All three explanations predict that. Only the pattern across different rest lengths, block lengths and positions in a block can separate them, and only if the experiment is designed for it.
 
 **Q: What is G60, in one sentence?**
 A: The fraction of the remaining skill gap that a 60-second rest closes through offline learning. For example 10% means that if you were 0.5 s from your best time, a 60 s rest would make you 0.05 s faster through learning alone.
+
+**Q: Your Das Exp. 2 analysis gives ΔBIC of over 1,000 for offline learning. Isn't that decisive?**
+A: No. With hundreds of people, BIC turns even a tiny systematic misfit into a large number. Our simulations show that BIC leans towards offline learning in fixed-rest designs even when there is none. Task 2 measures how far by simulation, and the calibrated test is in Task 4.
+
+**Q: How did you protect the privacy of the online participants (Das Exp. 2)?**
+A: The files carry Prolific IDs and free-text answers.
+- The files are saved under anonymous codes.
+- Only 4 named columns are read.
+- So IDs and free text never enter memory, processed data or results.
+- Raw data are never committed to the repository.
 
 **Q: Why did you change from κ and τc to G60 and s?**
 A: With one rest length the data determine only the gain at that rest length, not κ and τc separately. The new coordinates separate the part the data can determine (the gain) from the part they cannot (the shape).

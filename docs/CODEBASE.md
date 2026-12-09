@@ -19,6 +19,9 @@ Written in Task 0 (9 Dec 2026) by reading `src/` and `tests/` at commit `2c4bc09
 | Audit | `src/audit.py` | `results/audit.json`; exit 1 on any FAIL | ~1 min |
 | Summary | `src/summarise.py` | `RESULTS_SUMMARY.md` | ~2 s |
 | Task 1 report | `src/task1_report.py` | `results/task1_report.md` | ~2 s |
+| Task 2 simulations | `src/simulate2.py` | `results/task2_calibration.json`, `results/task2_raw/*.csv.gz` (git-ignored) | ~6 h on 9 workers (see §11) |
+| Task 2 report | `src/task2_report.py` | `results/task2_report.md`, `task2_*.csv`, `task2_summary.json` | ~1 min |
+| Paper numbers | `src/paper_numbers.py` | `results/paper_numbers.json` | ~1 s |
 | Tests | `pytest` | — | ~10 s |
 
 `--smoke` sets `BREAK_SMOKE=1`: every step runs with the small counts in `src/config.py` (`COUNTS`) and writes to `smoke/results`, `smoke/figures`, `smoke/RESULTS_SUMMARY.md`, never to the real outputs. The smoke run of the pre-Task-1 pipeline took about 2 minutes. The test suite always runs on the real results.
@@ -168,3 +171,47 @@ Kernel vs brute-force difference equations; closed forms; state invariants; mono
 ## 10. Audit (`src/audit.py`)
 
 PASS / FLAG / FAIL checks: no NaN or Inf in results; raw files match the manifest and OSF hashes; at least 3 restarts agree (FLAG); AIC/BIC recomputed; nested models never fit worse; Full-hybrid parameters inside bounds (FLAG); profile intervals contain their estimates; retention forecasts unchanged when test values are replaced by noise; stored retention scores reproducible; figures exist at 300 dpi and are newer than the results.
+
+## 11. Task 2: simulation engine v2 (`src/simulate2.py`, `src/task2_report.py`)
+
+The plan is `analysis_plan/02_simulations.md` (committed before the runs, with an addendum after the timing pilot).
+
+**Calibration** (`--calibrate`). Seven "worlds" are fitted pooled to Gupta & Rickard 2024 (first sequences not scored, time scale): Exp_R1, Off_none_R1, On_RI1_R1, Off_RI1_R1, Hyb_RI1_R1, On_RI2_R1, Hyb_RI2_R1. Their BICs equal those of Task 1. The calibration estimates:
+- the AR(1) correlation of within-block residuals;
+- the drop and outlier rates (from `qc_summary.json`);
+- the between-person spreads of log η and log τr: observed spread² minus estimation-noise spread², where the estimation noise comes from 100 simulated people with identical true values.
+
+**One simulated study** (`simulate`):
+- N people, with linear terms and noise SD resampled jointly from a world;
+- person factors on η and τr (keeping the median) and on G60 (keeping the mean);
+- AR(1) noise that restarts at every block;
+- random drops, slow outliers, the 4-MAD rule, and first sequences not scored.
+
+**Analysis.**
+- `group_data` gives group means weighted by the number of people contributing.
+- `pooled_data` gives per-person series with the precision weights of `src.refit.weighted`.
+- `test_pairs` fits On vs Hyb (RI1 and RI2, both with restart terms). It returns the LR, ΔBIC, the G60 estimate and the gain in ms.
+- `selection` picks the lowest BIC among 8 models.
+- `profile` profiles G60 over an 11-point grid.
+
+**Parts** (`--part`):
+
+| Part | What it runs |
+|---|---|
+| grid | 192 truth cells × 8 designs × N 10/40/160 |
+| ss | sample size: 25/50/100 ms × N 10–320 |
+| conf | model recovery |
+| prof | profiles |
+| pooled | pooled fits for N ≤ 40 |
+
+Each unit is checkpointed in `results/task2_ckpt/<part>/`. `--collect` writes `results/task2_raw/<part>.csv.gz`. `--only` runs a subset of units: the grid is split into two jobs by RI form. The overnight chain is `results/logs/run_task2.sh`.
+
+**Gain in ms.** The gain of a 60 s rest taken after the first block, G60 × A × U₁ × 1000. It does not depend on the design and is linear in G60.
+
+**Tests** (`tests/test_simulate2.py`):
+- AR(1) moments and the restart at each block;
+- the scoring rules;
+- the effect sizes hit their targets;
+- the slow component of two-timescale truths;
+- simulate-then-fit recovery in an easy case;
+- profile intervals contain the estimate.
