@@ -500,11 +500,11 @@ The power law and Offline only have one parameter fewer per person, which matter
 
 ## 5. Audit
 
-15 passed, 6 flagged, 0 failed. A flag is a limitation to report, not a software error.
+32 passed, 11 flagged, 0 failed. A flag is a limitation to report, not a software error.
 
 | Status | Check | Detail |
 | --- | --- | --- |
-| PASS | no NaN or Inf in results/ | 328538 CSV cells and all JSON files checked; offending files: none |
+| PASS | no NaN or Inf in results/ | 534331 CSV cells and all JSON files checked; offending files: none |
 | PASS | raw files match manifest SHA-256 | 93/93 files |
 | PASS | checksums agree with OSF | 93/93 files |
 | FLAG | at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv | 259/260 fits; below 3: {'M_FullLinRI': 1} |
@@ -519,12 +519,34 @@ The power law and Offline only have one parameter fewer per person, which matter
 | PASS | AIC/BIC recomputed from NLL, k, n: benchmark3_pooled_fits.csv | max discrepancy 0.0e+00 |
 | PASS | larger nested model never fits worse: benchmark3_pooled_fits.csv | largest NLL excess -2.0e+01 |
 | FLAG | M_Full parameters inside bounds: benchmark3_pooled_fits.csv | 67% of M_Full fits have a parameter at a bound (a symptom of weak identifiability) |
+| FLAG | at least 3 restarts within 1e-3 NLL: task1_group_fits.csv | 1023/1030 fits; below 3: {'Hyb_RI1_R1': 1, 'Hyb_RI2_R1': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R2': 1} |
+| PASS | AIC/BIC recomputed from NLL, k, n: task1_group_fits.csv | max discrepancy 0.0e+00 |
+| FLAG | at least 3 restarts within 1e-3 NLL: task1_individual_fits.csv | 15581/15827 fits; below 3: {'Exp_R0': 1, 'Hyb_RI1_R0': 15, 'Hyb_RI1_R1': 15, 'Hyb_RI1lin_R1': 4, 'Hyb_RI2_R0': 15, 'Hyb_RI2_R1': 23, 'Hyb_RI2_R2': 14, 'Hyb_RI2lin_R1': 9, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 14, 'Off_RI1_R1': 12, 'Off_RI2_R0': 18, 'Off_RI2_R1': 21, 'On_RI1_R0': 8, 'On_RI1_R1': 7, 'On_RI1lin_R1': 1, 'On_RI2_R0': 8, 'On_RI2_R1': 21, 'On_RI2_R2': 17, 'On_RI2lin_R1': 8, 'Pow_R0': 1, 'Pow_R1': 2} |
+| PASS | AIC/BIC recomputed from NLL, k, n: task1_individual_fits.csv | max discrepancy 0.0e+00 |
+| FLAG | at least 3 restarts within 1e-3 NLL: task1_pooled_fits.csv | 537/543 fits; below 3: {'Hyb_RI2_R2': 2, 'Off_RI1_R1': 1, 'Off_RI2_R0': 1, 'On_RI1_R1': 2} |
+| PASS | AIC/BIC recomputed from NLL, k, n: task1_pooled_fits.csv | max discrepancy 0.0e+00 |
 | FLAG | at least 3 restarts agree: Monte Carlo M_Full fits | 7884/8000 fits |
 | PASS | every profile interval contains its estimate | 133/133 intervals; 0 profiles with a negative LR |
 | PASS | retention data held out: forecasts unchanged when test values are replaced by noise | 40/40 model fits identical in 8 participants |
 | PASS | stored retention scores are reproducible | max RMSE difference 0.0e+00 s |
 | PASS | figures exist as 300 DPI PNG and PDF | 4/4 |
 | PASS | figures are newer than the results they show | modification times compared |
+| PASS | Task 1 result files exist | missing: none |
+| PASS | Task 1 report has ranking-stability and retention-bias tables | sections 3 and 7 |
+| PASS | Task 1 fits have finite free parameters and likelihoods: task1_group_fits.csv | 880 new-model fits; rows with a missing value: 0 |
+| PASS | two-timescale fits have tau_r1 < tau_r2: task1_group_fits.csv | 400 fits |
+| PASS | nested models never fit worse (NLL): task1_group_fits.csv | 2840 nested pairs; violations > 1e-3: 0 |
+| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv | 120 pairs; new better by > 0.01: 0, old better by > 0.01: 1 |
+| PASS | Task 1 fits have finite free parameters and likelihoods: task1_individual_fits.csv | 14212 new-model fits; rows with a missing value: 0 |
+| PASS | two-timescale fits have tau_r1 < tau_r2: task1_individual_fits.csv | 6460 fits |
+| PASS | nested models never fit worse (NLL): task1_individual_fits.csv | 45866 nested pairs; violations > 1e-3: 0 |
+| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv | 1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21 |
+| PASS | Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv | 528 new-model fits; rows with a missing value: 0 |
+| PASS | two-timescale fits have tau_r1 < tau_r2: task1_pooled_fits.csv | 240 fits |
+| PASS | nested models never fit worse (NLL): task1_pooled_fits.csv | 1704 nested pairs; violations > 1e-3: 0 |
+| PASS | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv | 12 pairs; new better by > 0.01: 0, old better by > 0.01: 0 |
+| PASS | saved Task 1 group fit reproduces its NLL from its parameters | S10 Hyb_RI2_R1: file -255.366282, recomputed -255.366282 |
+| PASS | retention error of the no-change forecast recomputed from raw group means | max difference 1.7e-16 s |
 
 ## 6. Limitations
 

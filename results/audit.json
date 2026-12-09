@@ -1,14 +1,14 @@
 {
  "counts": {
-  "PASS": 15,
-  "FLAG": 6,
+  "PASS": 32,
+  "FLAG": 11,
   "FAIL": 0
  },
  "checks": [
   {
    "check": "no NaN or Inf in results/",
    "status": "PASS",
-   "detail": "328538 CSV cells and all JSON files checked; offending files: none"
+   "detail": "534331 CSV cells and all JSON files checked; offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -81,6 +81,36 @@
    "detail": "67% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
   },
   {
+   "check": "at least 3 restarts within 1e-3 NLL: task1_group_fits.csv",
+   "status": "FLAG",
+   "detail": "1023/1030 fits; below 3: {'Hyb_RI1_R1': 1, 'Hyb_RI2_R1': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R2': 1}"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: task1_group_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
+   "check": "at least 3 restarts within 1e-3 NLL: task1_individual_fits.csv",
+   "status": "FLAG",
+   "detail": "15581/15827 fits; below 3: {'Exp_R0': 1, 'Hyb_RI1_R0': 15, 'Hyb_RI1_R1': 15, 'Hyb_RI1lin_R1': 4, 'Hyb_RI2_R0': 15, 'Hyb_RI2_R1': 23, 'Hyb_RI2_R2': 14, 'Hyb_RI2lin_R1': 9, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 14, 'Off_RI1_R1': 12, 'Off_RI2_R0': 18, 'Off_RI2_R1': 21, 'On_RI1_R0': 8, 'On_RI1_R1': 7, 'On_RI1lin_R1': 1, 'On_RI2_R0': 8, 'On_RI2_R1': 21, 'On_RI2_R2': 17, 'On_RI2lin_R1': 8, 'Pow_R0': 1, 'Pow_R1': 2}"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: task1_individual_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
+   "check": "at least 3 restarts within 1e-3 NLL: task1_pooled_fits.csv",
+   "status": "FLAG",
+   "detail": "537/543 fits; below 3: {'Hyb_RI2_R2': 2, 'Off_RI1_R1': 1, 'Off_RI2_R0': 1, 'On_RI1_R1': 2}"
+  },
+  {
+   "check": "AIC/BIC recomputed from NLL, k, n: task1_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "max discrepancy 0.0e+00"
+  },
+  {
    "check": "at least 3 restarts agree: Monte Carlo M_Full fits",
    "status": "FLAG",
    "detail": "7884/8000 fits"
@@ -109,6 +139,86 @@
    "check": "figures are newer than the results they show",
    "status": "PASS",
    "detail": "modification times compared"
+  },
+  {
+   "check": "Task 1 result files exist",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "check": "Task 1 report has ranking-stability and retention-bias tables",
+   "status": "PASS",
+   "detail": "sections 3 and 7"
+  },
+  {
+   "check": "Task 1 fits have finite free parameters and likelihoods: task1_group_fits.csv",
+   "status": "PASS",
+   "detail": "880 new-model fits; rows with a missing value: 0"
+  },
+  {
+   "check": "two-timescale fits have tau_r1 < tau_r2: task1_group_fits.csv",
+   "status": "PASS",
+   "detail": "400 fits"
+  },
+  {
+   "check": "nested models never fit worse (NLL): task1_group_fits.csv",
+   "status": "PASS",
+   "detail": "2840 nested pairs; violations > 1e-3: 0"
+  },
+  {
+   "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv",
+   "status": "FLAG",
+   "detail": "120 pairs; new better by > 0.01: 0, old better by > 0.01: 1"
+  },
+  {
+   "check": "Task 1 fits have finite free parameters and likelihoods: task1_individual_fits.csv",
+   "status": "PASS",
+   "detail": "14212 new-model fits; rows with a missing value: 0"
+  },
+  {
+   "check": "two-timescale fits have tau_r1 < tau_r2: task1_individual_fits.csv",
+   "status": "PASS",
+   "detail": "6460 fits"
+  },
+  {
+   "check": "nested models never fit worse (NLL): task1_individual_fits.csv",
+   "status": "PASS",
+   "detail": "45866 nested pairs; violations > 1e-3: 0"
+  },
+  {
+   "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv",
+   "status": "FLAG",
+   "detail": "1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21"
+  },
+  {
+   "check": "Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "528 new-model fits; rows with a missing value: 0"
+  },
+  {
+   "check": "two-timescale fits have tau_r1 < tau_r2: task1_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "240 fits"
+  },
+  {
+   "check": "nested models never fit worse (NLL): task1_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "1704 nested pairs; violations > 1e-3: 0"
+  },
+  {
+   "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv",
+   "status": "PASS",
+   "detail": "12 pairs; new better by > 0.01: 0, old better by > 0.01: 0"
+  },
+  {
+   "check": "saved Task 1 group fit reproduces its NLL from its parameters",
+   "status": "PASS",
+   "detail": "S10 Hyb_RI2_R1: file -255.366282, recomputed -255.366282"
+  },
+  {
+   "check": "retention error of the no-change forecast recomputed from raw group means",
+   "status": "PASS",
+   "detail": "max difference 1.7e-16 s"
   }
  ]
 }

@@ -1,0 +1,270 @@
+# Study guide
+
+This guide is for the author. It explains every model, equation, figure and result in plain language, and lists questions a judge or reviewer might ask, with answers. It grows with each task. Numbers quoted here come from files in `results/`; the file is named next to each number so you can check it.
+
+Contents:
+1. The question in one page
+2. The data
+3. The models (Task 1)
+4. Task 1 results
+5. Likely questions and answers
+
+---
+
+## 1. The question in one page
+
+People practise typing a short finger sequence (for example 4-1-3-2-4) as fast and accurately as they can, in short blocks with rests between them. Right after a rest they are often faster than just before it. This jump is called a **micro-offline gain**.
+
+There are three explanations:
+- **(a) Learning during the rest** ("offline consolidation"). The brain keeps improving the skill while the hands rest.
+- **(b) Recovery from reactive inhibition (RI).** Typing builds up a temporary slowing, a bit like fatigue. Rest lets it fade, so you are faster again, but nothing new was learned.
+- **(c) Restart effects.** During a rest you can plan the first movements (which makes the first sequence fast), and after a pause you may need a few sequences to get back into rhythm ("warm-up decrement", which makes the first sequences slow).
+
+All three predict a jump after a rest. This project asks which experiments can tell them apart, tests the models on public data, and designs a decisive experiment.
+
+---
+
+## 2. The data
+
+| Data set | People analysed | Design |
+|---|---|---|
+| Gupta & Rickard 2024 | 166 | Four groups: short (S) or long (M) blocks, with 10 s or 30 s rests (S10, S30, M10, M30). After training: a 300 s rest, then a test. |
+| Gupta & Rickard 2022 | 157 | Same structure, from an earlier study. |
+| Das et al. 2025, Exp. 1 | 70 | Training with 10 s rests ("Breaks") or without rests ("NoBreaks"), with 5-minute washouts and 20 s tests. |
+
+Words used throughout:
+- A **sequence** is one complete typing of the 5-key pattern. Our measurement y is the time it took, in seconds.
+- A **block** is a stretch of typing between two rests. Position j = 1 is the first sequence of a block.
+- **Scoring rule.** In the source papers, the first sequence of each block is not used ("not scored") because its time includes the reaction to the start signal. We keep that as the main rule and repeat everything with first sequences scored.
+- **Training** is everything before the 300 s rest. The **test** is everything after it.
+
+---
+
+## 3. The models (Task 1)
+
+### 3.1 The big picture
+
+Every model says that the time for sequence k is
+
+  **y_k = y∞ + A·U_k + β·I_k + π·P_k + ω·W_k + noise**
+
+Read it as a sum of five parts:
+
+| Part | Meaning | Sign |
+|---|---|---|
+| y∞ | The best possible time (the "floor") | ≥ 0 |
+| A·U_k | Time lost because the skill is not yet perfect. U is the **remaining skill gap**: 1 at the start, falling towards 0 with learning. A is the gap in seconds at the start. | A ≥ 0 |
+| β·I_k | Time lost to **reactive inhibition** I (temporary slowing from typing). β is its cost in seconds when I is at its maximum of 1. | β ≥ 0 |
+| π·P_k | **Preplanning**: P_k = 1 for the first k_p sequences of each block, 0 otherwise. π can be negative (planning during the rest makes them faster) or positive (the reaction to the start signal makes them slower). | any sign |
+| ω·W_k | **Warm-up decrement**: W_k = exp(−(j−1)/λ) at position j. It is 1 at the start of a block and fades with each sequence. λ says how many sequences it takes to fade. | ω ≥ 0 |
+
+"Noise" is random variation: Gaussian with standard deviation σ.
+
+The five numbers y∞, A, β, π, ω enter the formula as plain multipliers. For any choice of the other parameters, the best values of these five can be found exactly by weighted least squares, with the sign rules in the table. This trick is called **variable projection**: the computer only has to search over the remaining "dynamic" parameters, which makes fitting fast and reliable.
+
+### 3.2 Skill: online and offline learning
+
+The skill gap U changes in two ways.
+
+**Online learning (during typing).** After every sequence typed,
+
+  U ← (1 − η)·U
+
+so each sequence closes a fraction η of the remaining gap. With η = 0.01, each sequence closes 1% of what is left.
+
+**Offline learning (during a rest of D seconds).**
+
+  U ← U·(1 − G(D)),  with G(D) = κ·(1 − e^(−D/τc))
+
+G(D) is the fraction of the remaining gap closed by the rest:
+- κ is the largest possible gain from a very long rest (between 0 and 0.999);
+- τc is the time constant in seconds: how quickly the gain builds up during the rest.
+
+**The identifiability problem.** If an experiment only ever uses rests of one length, say 10 s, the data only show the single number G(10). Many pairs (κ, τc) give the same G(10): a large κ with slow build-up, or a small κ with fast build-up. These pairs form a **ridge**, so κ and τc cannot be estimated separately. That is why, in earlier fits, κ often sat at the edge of its allowed range.
+
+**The fix (reparameterisation).** We search instead over:
+- **G60** = G(60 s): the fraction of the remaining skill gap closed by a 60 s rest. **Unit: a fraction of the remaining gap, reported in percent.** G60 = 0.15 means a 60 s rest closes 15% of the remaining gap.
+- **s**, a "shape" number between 0 and 1. s = 0 means the gain is instantaneous (any rest gives the full G60). s = 1 means the slowest build-up allowed. In between, log τc moves evenly between 0.5 s and the largest τc allowed.
+
+From (G60, s) we compute κ and τc, and from those any G(D): G10, G300, and so on. To turn a gain into milliseconds: gain in ms = G × (remaining gap A·U at the end of training) × 1000.
+
+Why this helps: when the data contain only one rest length, the gain at that length is pinned down even though the shape is not. The old (κ, τc) coordinates hid this; the new ones show which part is known (G at the trained rest length) and which is not (the shape s).
+
+### 3.3 Reactive inhibition: one or two timescales
+
+**Building up.** After every sequence typed, RI moves a fraction a of the way towards its maximum of 1:
+
+  I ← I + a·(1 − I)   ("saturating accrual")
+
+**Fading during a rest of D seconds:**
+
+  I ← I·e^(−D/τr)
+
+τr is the recovery time constant. After a rest of τr seconds about 63% of the inhibition has gone; after 3τr about 95%.
+
+**Two timescales (RI2).** There may be a fast part that clears in a few seconds and a slow part that needs minutes. We keep two copies, I1 and I2, that build up the same way but fade with different time constants: τr1 for the fast part, τr2 for the slow part. The total is
+
+  I = (1 − φ)·I1 + φ·I2
+
+φ is the share of the slow part. To keep "fast" and "slow" from swapping places, we write τr2 = ρ·τr1 with ρ ≥ 1.5, so τr1 < τr2 always.
+
+**Linear accrual (sensitivity check).** Instead of saturating, RI grows by the same amount after every sequence (I ← I + 1). Models with this form have "lin" in their name.
+
+### 3.4 Restart effects
+
+These are what happens at the start of every block, including the first block of the session.
+
+- **Preplanning (π on the first k_p sequences).** k_p = 1 is the main version; k_p = 2 is a sensitivity check. When the first sequence of a block is not scored, k_p = 1 has no effect on the likelihood, and π is not counted as a parameter.
+- **Warm-up decrement (ω, λ).** Extra time ω at position 1, fading as exp(−(j−1)/λ). With λ = 1.5, it falls to 51% at position 2 and 26% at position 3.
+
+### 3.5 The model family and their names
+
+| Part of the name | Meaning |
+|---|---|
+| `On` | Online learning only (G60 = 0) |
+| `Off` | Offline learning only (η = 0) |
+| `Hyb` | Both ("hybrid") |
+| `RI1` / `RI2` | One / two RI timescales, saturating accrual |
+| `RI1lin` / `RI2lin` | Same with linear accrual |
+| `R0` | No restart terms |
+| `R1` / `R2` | Restart terms with preplanning on the first 1 / 2 sequences |
+| `Exp` | Exponential learning curve: online learning, no RI, ignores rests |
+| `Pow` | Power-law learning curve U = (k+1)^(−α): ignores rests |
+
+The 12 main models are {On, Off, Hyb} × {RI1, RI2} × {R0, R1}. There are also the baselines (Pow_R0, Pow_R1, Exp_R0, Exp_R1), linear-accrual versions (On/Hyb × RI1lin/RI2lin, with R1), and k_p = 2 versions (On_RI2_R2, Hyb_RI2_R2): 22 models in total.
+
+The five old models are the same as some new ones, in old coordinates:
+- M_Full = Hyb_RI1_R0;
+- M_OnlineRI = On_RI1_R0;
+- M_OfflineWithRI = Off_RI1_R0;
+- M_Descriptive = Pow_R0;
+- M_OfflineOnly = offline learning with no RI and no restart.
+
+Equivalent models give the same best likelihood; this is checked by tests and by the audit.
+
+**Nested models.** A model is "nested" in a bigger one if switching off a term in the bigger one gives the smaller one. For example, On_RI2_R1 is Hyb_RI2_R1 with G60 = 0. A bigger model can never fit worse than a model nested in it, and the fitting code makes sure of that by starting the bigger model at the smaller model's best fit.
+
+### 3.6 How the models are fitted and compared
+
+- **Likelihood.** For given parameters, the model predicts each y. The likelihood measures how probable the observed data are under the model, assuming Gaussian noise. We maximise it with a gradient-based search (L-BFGS-B) from many starting points ("multi-start"). The gradient is computed exactly. A fit is trusted more when at least 3 starting points reach the same best value.
+- **Group means, individuals, pooled.**
+  - Group means: average the 2024 participants at each block and position, then fit one curve per group, or all four groups together sharing the dynamics ("joint").
+  - Individuals: one fit per person.
+  - Pooled: all people of a data set share the dynamic parameters but each person has their own y∞, A, β, π, ω. Each person's noise level is estimated without any model, from how much successive sequences in the same block differ, and used as a weight.
+- **AIC and BIC** reward good fit and penalise extra parameters:
+  - BIC = 2·NLL + k·ln(n), where NLL is the negative log-likelihood, k the number of parameters and n the number of observations;
+  - lower is better;
+  - a BIC difference of 10 or more is conventionally "strong".
+
+  We count only parameters that actually affect the scored data. When only one rest length is scored, the shape s is not counted, because it has no effect.
+- **Why our BIC numbers are "uncalibrated".** BIC assumes that the parameter can move freely on both sides of the value being tested. But "no offline learning" means G60 = 0, which is at the edge of the allowed range (gains cannot be negative). Also, successive residuals are correlated (lag-1 autocorrelation about 0.3), while BIC assumes independent noise. Both make BIC overstate the evidence. Task 4 calibrates the test by simulation.
+
+---
+
+## 4. Task 1 results
+
+All numbers are from `results/task1_report.md` (section numbers in brackets) and the CSV files next to it. BIC differences are **uncalibrated** (see 3.6).
+
+**4.1 The new code reproduces the old models.** The old Full hybrid fitted to the 2024 group means has NLL −950.550 with the old code and −950.550 with the new code (§1). Equivalent models agree in all pooled fits and in 119 of 120 group pairs; in the one exception (an Offline + RI fit) the old code found a better optimum by 0.45 NLL units. In individual fits the two codes sometimes stop at different local optima (38 of 1,292 pairs differ by more than 0.01). This shows that one person's data often have several equally good-looking solutions.
+
+**4.2 The planned main comparison favours offline learning, but it is not stable (§2, §3).** The planned test compares the richest online model (On_RI2_R1) with the same model plus offline learning (Hyb_RI2_R1), in pooled fits.
+
+With the main scoring rule and the time scale, ΔBIC(online − hybrid) is:
+
+| Data set | ΔBIC(On − Hyb) | Verdict |
+|---|---|---|
+| G&R 2024 | +136 | offline favoured |
+| G&R 2022 | +242 | offline favoured |
+| Das | +79 | offline favoured |
+
+But the verdict changes with the analysis choices:
+- **G&R 2024:** −7 on log time and −10 on keys per second (inconclusive), and −19 with first sequences scored on the time scale.
+- **G&R 2022:** keeps the same sign in all six variants.
+- **Das:** inconclusive on keys per second (−0.6 with first sequences not scored, +7 with them scored). In every variant the best model is a plain power-law or exponential curve. In the main variant the models with RI actually fit the data better (Online + RI has NLL 654 against 750 for the power law), but every one of them loses by at least 308 BIC points. The reason is that RI adds one coefficient per person, about 70 extra parameters, and BIC charges for each. So in Das the online-versus-hybrid comparison is between two models that BIC ranks below a plain curve.
+- **The best model** differs between variants in every data set.
+
+By the rule written in the plan, the ranking is **fragile**: no conclusion about offline learning should rest on which model has the lowest BIC.
+
+**4.3 Why scoring first sequences matters so much (§3b).** First sequences include the reaction to the start signal and sometimes long pauses. The slowest first sequence in the 2024 data took 318.7 s. About 1.8% of first sequences are more than 3 times the person's median, against 0.06% of later sequences (`results/task1_first_sequence_times.csv`). On the time scale a handful of such values dominate the fit. On the keys-per-second scale they shrink to near zero, which is why the keys-per-second results look different. Whether to remove extreme first sequences is a change of exclusion rule, so it is left to the author's decision.
+
+**4.4 Restart terms (§4).**
+- **First sequences not scored:** the restart terms do not help.
+  - In the 2024 group means they change BIC by −33 to +5.
+  - In every pooled fit they make BIC worse, by 255 (Das) to 1,662 (2024), because each person gets their own warm-up size ω and BIC charges for each one.
+- **First sequences scored:**
+  - they help a lot in the 2024 group means (+450 to +505);
+  - they help even more in the 2022 pooled fits (about +18,000), because they capture how slow the first sequence is;
+  - in the 2024 pooled fits they make BIC worse (by about 1,100–1,300). A likely reason is the few extreme first sequences (up to 318.7 s), which no restart term can fit;
+  - in Das the result depends on the model (−484 to +85).
+- **Preplanning over 2 sequences instead of 1** beats preplanning over 1 by 10 or more BIC points in 2 of 8 fits, both with first sequences scored.
+
+**4.5 Two-timescale RI (§5, §6).**
+- In the pooled fits of both Gupta & Rickard data sets, the best model in the main variant is Hyb_RI2_R0: hybrid learning, two RI timescales, no restart terms.
+- The two timescales come out as a fast one at the lower bound (0.5 s: fully recovered in any rest) and a slow one of about 3 minutes for 2024 (τr2 = 176 s) and 6 minutes for 2022 (361 s) (`results/task1_pooled_fits.csv`).
+- When only the training blocks are fitted (the group forecasts in 4.7), the slow component is switched off (φ = 0) in every fit.
+- For single people, two timescales help in only 1–2% of cases.
+
+This model is exploratory (it was suggested by an earlier fit).
+
+**4.6 Individuals (§6).**
+- In single-person fits (main scoring rule), offline learning is favoured for only 1% (2024) and 4% (2022) of people. It is disfavoured for 39% and 27%.
+- The most common best models are the simplest ones: Online + RI (34–39% of people) and the exponential curve (24–30%).
+
+**4.7 The 300 s rest is still unexplained (§7).**
+- The models are fitted to training only and then asked to predict the test. In the joint group forecast every model predicts a first test block that is about **0.15 s slower** than what people actually did, averaged over the four groups (`results/task1_retention_bias.csv`). The figure is 0.20 s over all test blocks.
+- Simply assuming "no change since the end of training" gives almost the same error (+0.14 s). The models predict hardly any extra improvement from a 300 s rest.
+- Adding two-timescale RI, restart terms or offline learning changes the mean error by less than 0.001 s (§7b). **No term removes the underprediction.**
+- Why: in the training-only fits, RI recovers within half a second (τr1 at its 0.5 s lower bound), the slow RI component is switched off, and the hybrid models' offline gain is tiny (G60 ≤ 0.012). So no model expects a 300 s rest to do anything that a 10–30 s rest does not already do. Training alone does not contain the information needed to forecast the long rest.
+- Fits to a single group are worse still. Models that fit the training data about equally well (within 10 BIC) forecast anything from 1 s too fast to 0.25 s too slow (§7c). One group's training data cannot pin down what happens after a long rest.
+
+**4.8 Parameters at bounds (§8).**
+- The new coordinates did **not** reduce the share of fits with a parameter at a bound. In 2024 single-person fits it is 97% for the old Full hybrid and 97% for the same model in new coordinates.
+- What they do show: where the shape sits at a bound, the gain G60 is strictly inside its range in 97–100% of fits. The data say how big the gain is at the trained rest length, but not how it builds up over time.
+- Breakdown for the 2024 hybrid single-person fits:
+  - G60 = 0 (no offline gain) in 31%;
+  - shape at a bound in 46%;
+  - η at its floor (no online learning) in 42%;
+  - an RI parameter at a bound in 74%.
+
+**4.9 How big would offline learning be? (§9).** Pooled Hyb_RI2_R1 fits, point estimates only (intervals come in Task 4):
+
+| Data set | G60 | Gain at end of training | How it builds up |
+|---|---|---|---|
+| G&R 2024 | 12% of the remaining gap | about 3 ms per 60 s rest | builds up over about 40 s |
+| G&R 2022 | 6% | about 3 ms | builds up over about 8 s |
+| Das | 16% | about 60 ms | instantaneous (s = 0): the same gain after a 3 s countdown as after a 10 s rest |
+
+For G&R the millisecond gains are small because little skill gap is left by the end of training.
+
+The Das pattern, a full "offline" gain after even a 3 s pause, is what a restart or pause effect would look like, not slow consolidation. This is an interpretation, not a test.
+
+---
+
+## 5. Likely questions and answers
+
+**Q: Why not just look at whether people are faster after the rest?**
+A: All three explanations predict that. Only the pattern across different rest lengths, block lengths and positions in a block can separate them, and only if the experiment is designed for it.
+
+**Q: What is G60, in one sentence?**
+A: The fraction of the remaining skill gap that a 60-second rest closes through offline learning. For example 10% means that if you were 0.5 s from your best time, a 60 s rest would make you 0.05 s faster through learning alone.
+
+**Q: Why did you change from κ and τc to G60 and s?**
+A: With one rest length the data determine only the gain at that rest length, not κ and τc separately. The new coordinates separate the part the data can determine (the gain) from the part they cannot (the shape).
+
+**Q: Is two-timescale RI a real thing or did you add it because it fits better?**
+A: We added it partly because an earlier, exploratory fit suggested it. So it is labelled exploratory. There is an independent reason: classic work on reminiscence found both fast and slow recovery after massed practice (for example Eysenck 1965, listed in `docs/related_work.md`). We do not claim that two timescales are proven.
+
+**Q: Why keep the first sequence of each block out of the main analysis?**
+A: The source papers did, and changing the main outcome after seeing the data would be a choice made with hindsight. Now that the restart terms model the first sequences, we also fit with them scored, as a planned sensitivity analysis.
+
+**Q: Your main comparison favours offline learning in all three data sets. Isn't that evidence for consolidation?**
+A: Not yet. The same comparison flips sign when the response is measured as log time or keys per second, or when first sequences are scored. In Das the plain curves beat every model with RI. BIC also overstates evidence here (boundary, correlated residuals). We call the in-sample ranking fragile and leave the verdict to the calibrated test in Task 4.
+
+**Q: Did the new models explain the big improvement over the 300 s rest?**
+A: No. All models fitted to training underpredict the first test block by about 0.15 s, about as much as assuming no change at all. Two-timescale RI, restart terms and offline learning each move the forecast by less than a millisecond. It remains an open result.
+
+**Q: The reparameterisation was meant to fix parameters at bounds. Did it?**
+A: No, and we report that. The share of fits at a bound is unchanged (97%). What it does show is which quantity is identified: the gain at the trained rest length (G60 is inside its range in 97–100% of those fits), not the shape of the build-up.
+
+**Q: Are BIC differences of 50 or 100 decisive?**
+A: Not on their own. BIC is not calibrated here (boundary at G60 = 0, correlated residuals) and its verdict changes with the scoring rule and response scale. The calibrated test is Task 4.

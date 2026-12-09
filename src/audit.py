@@ -21,6 +21,7 @@ from .human import load, series
 
 FIGS = ("fig1_rival_worlds", "fig2_identifiability", "fig3_optimal_design", "fig4_human_fits")
 FIT_TABLES = ("benchmark3_group_fits.csv", "benchmark3_individual_fits.csv", "benchmark3_pooled_fits.csv")
+T1_FITS = ("task1_group_fits.csv", "task1_individual_fits.csv", "task1_pooled_fits.csv")
 checks: list[dict] = []
 
 
@@ -48,6 +49,8 @@ def nonfinite(o) -> int:
 def audit_finite() -> None:
     bad, n = {}, 0
     for f in sorted(RESULTS.glob("*.csv")):
+        if f.name in T1_FITS:      # empty cells = parameter not in the model; checked structurally in audit_task1
+            continue
         d = pd.read_csv(f)
         num = d.select_dtypes("number").to_numpy(float)
         k = int(d.isna().sum().sum() + np.isinf(num).sum())
@@ -72,12 +75,14 @@ def audit_checksums() -> None:
 
 
 def audit_fits() -> None:
-    for t in FIT_TABLES:
+    for t in (*FIT_TABLES, *T1_FITS):
         d = pd.read_csv(RESULTS / t)
         low = d[d.n_agree < 3]
         ok(f"at least 3 restarts within 1e-3 NLL: {t}", low.empty, f"{len(d) - len(low)}/{len(d)} fits; below 3: {low.groupby('model').size().to_dict() or 'none'}", "FLAG")
         ic = np.abs(d.bic - (2 * d.nll + d.k * np.log(d.n))).max() + np.abs(d.aic - (2 * d.nll + 2 * d.k)).max()
         ok(f"AIC/BIC recomputed from NLL, k, n: {t}", ic < 1e-6, f"max discrepancy {ic:.1e}")
+        if t in T1_FITS:           # nesting and bounds of the Task 1 family: audit_task1
+            continue
         key = [c for c in ("dataset", "scale", "first_seq_scored", "condition", "participant") if c in d]
         w, worst = d.pivot(index=key, columns="model", values="nll"), -np.inf
         for big, small in (("M_Full", "M_OnlineRI"), ("M_Full", "M_OfflineOnly"), ("M_Full", "M_OfflineWithRI"), ("M_FullTwoRI", "M_OnlineTwoRI")):
@@ -141,8 +146,74 @@ def audit_figures() -> None:
     ok("figures are newer than the results they show", not bad and min((FIGURES / f"{f}.png").stat().st_mtime for f in FIGS) > newest, "modification times compared")
 
 
+def audit_task1() -> None:
+    """Task 1 refit: files, structure, nesting, equivalence with the old code, recomputation."""
+    need = [*T1_FITS, "task1_group_retention.csv", "task1_pooled_retention.csv", "task1_ranking_stability.csv",
+            "task1_retention_bias.csv", "task1_bounds.csv", "task1_report.md"]
+    miss = [f for f in need if not (RESULTS / f).exists()]
+    ok("Task 1 result files exist", not miss, f"missing: {miss or 'none'}")
+    if miss:
+        return
+    rep = (RESULTS / "task1_report.md").read_text()
+    ok("Task 1 report has ranking-stability and retention-bias tables", "## 3. Ranking stability" in rep and "## 7. Retention" in rep, "sections 3 and 7")
+    keys = ["level", "dataset", "participant", "first_scored", "scale", "condition"]
+    tabs = {t: pd.read_csv(RESULTS / t, dtype={"participant": str}) for t in T1_FITS}
+    for t, d in tabs.items():
+        new = d[d.coords == "G60"]
+        bad = 0
+        for name, x in new.groupby("model"):
+            m = M.gmodel(name)
+            cols = [*m.free, "nll", "bic", "aic", "sigma"]
+            bad += int((~np.isfinite(x[cols].to_numpy(float))).any(axis=1).sum())
+        ok(f"Task 1 fits have finite free parameters and likelihoods: {t}", bad == 0, f"{len(new)} new-model fits; rows with a missing value: {bad}")
+        two = new[new.ri.isin(["RI2", "RI2lin"])]
+        ok(f"two-timescale fits have tau_r1 < tau_r2: {t}", bool((two.tau_r2 > two.tau_r1).all()), f"{len(two)} fits")
+        k = [c for c in keys if c in d]
+        viol, pairs = 0, 0
+        for _, x in new.groupby(k, dropna=False):
+            nll = x.set_index("model").nll
+            for a in nll.index:
+                for b in nll.index:
+                    if M.nested_in(M.gmodel(a), M.gmodel(b)):
+                        pairs += 1
+                        viol += int(nll[b] > nll[a] + 1e-3)
+        ok(f"nested models never fit worse (NLL): {t}", viol == 0, f"{pairs} nested pairs; violations > 1e-3: {viol}", "FLAG")
+        dd = []
+        for old, nw in M.OLD_EQUIV.items():
+            a, b = d[d.model == old].set_index(k).nll, d[d.model == nw].set_index(k).nll
+            j = a.index.intersection(b.index)
+            dd += list((b[j] - a[j]).to_numpy())
+        dd = np.array(dd)
+        ok(f"old and new code agree on equivalent models (|dNLL| <= 0.01): {t}", bool(len(dd)) and (np.abs(dd) <= 0.01).all(),
+           f"{len(dd)} pairs; new better by > 0.01: {(dd < -0.01).sum()}, old better by > 0.01: {(dd > 0.01).sum()}", "FLAG")
+    # recompute one saved fit from its parameters
+    g = tabs["task1_group_fits.csv"]
+    r = g[(g.model == "Hyb_RI2_R1") & (g.condition == "S10") & ~g.first_scored & (g.scale == "time")].iloc[0]
+    from .human import group_mean
+    d24 = load("gupta_rickard_2024")
+    data = group_mean(d24[d24.condition == "S10"])
+    m = M.GFAMILY["Hyb_RI2_R1"]
+    obj = M.GObjective(m, data)
+    nll = obj(obj.to_x({q: r[q] for q in m.free}))[0]
+    ok("saved Task 1 group fit reproduces its NLL from its parameters", abs(nll - r.nll) < 1e-6, f"S10 Hyb_RI2_R1: file {r.nll:.6f}, recomputed {nll:.6f}")
+    # recompute the persistence forecast from the raw group means
+    ret = pd.read_csv(RESULTS / "task1_group_retention.csv")
+    errs = []
+    for c in ("S10", "S30", "M10", "M30"):
+        gc = d24[d24.condition == c]
+        tr, te = phases(gc)
+        D = group_mean(gc)
+        tb = sorted(tr)
+        last = np.isin(D.block, tb[-2 if len(tb) < 20 else -6:]) & (D.w > 0)
+        first = (D.block == min(b for b in te if ((D.block == b) & (D.w > 0)).any())) & (D.w > 0)
+        mine = D.y[last].mean() - D.y[first].mean()
+        f = ret[(ret.fit == "joint") & (ret.condition == c) & (ret.model == "Persistence") & ~ret.first_scored].bias_first.iloc[0]
+        errs.append(abs(mine - f))
+    ok("retention error of the no-change forecast recomputed from raw group means", max(errs) < 1e-9, f"max difference {max(errs):.1e} s")
+
+
 def run() -> int:
-    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures):
+    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1):
         f()
     n = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FLAG", "FAIL")}
     save_json("audit.json", dict(counts=n, checks=checks))

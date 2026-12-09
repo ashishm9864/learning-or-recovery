@@ -129,11 +129,37 @@ Seeds: `SEED = 20260101` in `src/config.py`; every job derives its generator fro
 
 ## 8. Task 1 additions
 
-See `results/task1_report.md` and `analysis_plan/01_models.md`. Summary of the code:
+See `analysis_plan/01_models.md` (the plan) and `results/task1_report.md` (the results). Summary of the code:
 
-- `src/models.py`, second half: a general kernel (`_gstates`, `_glinear`, `_grss`) and `GModel`, with restart terms (preplanning offset on the first k sequences of each block, warm-up decrement ω e^{−(j−1)/λ}), two-timescale RI (τr1 < τr2 = ρ τr1, slow weight φ) and the (G60, shape) parameterisation of offline learning. The old kernel and old models are unchanged.
-- `src/refit.py`: Task 1 refits (group means, individuals, pooled), ranking stability, retention forecasts, bound counts.
-- `src/task1_report.py`: writes `results/task1_report.md` from the result files.
+- **`src/models.py`, second half ("Task 1: general model family").**
+  - `GModel(learn, ri, kp)` and `GFAMILY`, the 22 models, named `On_RI2_R1` and so on.
+  - Kernel `_gstates`: design columns (1, U, I, P, W) and their derivatives for one series.
+  - `_glinear`: exact constrained least squares over the 5 linear columns, by active-set enumeration.
+  - `_grss`: all series in one numba call, giving the RSS, the gradient with respect to the natural parameters (η, κ, τc, a, τr1, τr2, φ, λ, α), and the coefficients.
+  - `natural()`: maps the searched parameters (η, G60, s, a, τr, ρ, φ, λ, α) to the natural ones, with the Jacobian.
+  - `offline_coords()` / `g_from_kappa()`: the G60 ↔ (κ, τc) maps. `gain(theta, D)` gives G(D).
+  - `GObjective`, `gfit`, `gfit_all`: fitting. `gfit_all` seeds each model with the three best fitted models nested in it (`nested_in`).
+  - `GFit.predict(data, j)` and `gpredict`, `gsimulate`.
+  - `Data` gained a `pos` field (position within the block). The old kernel and old models are unchanged.
+- **`src/refit.py`.** 676 checkpointed jobs (`results/task1_ckpt/*.pkl`), written to `results/task1_{group,individual,pooled}_fits.csv` and `results/task1_{group,pooled}_retention.csv`.
+  - `--only group|individual|pooled` reruns one kind; `--collect` rebuilds the CSVs from the checkpoints.
+  - Pooled precision weights come from successive within-block differences (no model involved).
+  - Retention forecasts use training-only fits. Per-group fits are shown at both ends of the (G60, s) ridge.
+- **`src/task1_report.py`.** Writes `results/task1_report.md` and its tables: `task1_ranking_stability.csv`, `task1_bic_primary.csv`, `task1_retention_bias*.csv`, `task1_retention_spread.csv`, `task1_bounds.csv`, `task1_offline_size.csv`, `task1_summary.json`.
+- **`tests/test_gmodels.py`** (88 tests):
+  - gradients against finite differences;
+  - the new kernel reproduces the old one;
+  - G60 round trip and Jacobian;
+  - τ ordering;
+  - least squares against BVLS;
+  - parameter counts;
+  - nesting;
+  - simulate-then-fit recovery for every model.
+- **`src/audit.py`, `audit_task1`.**
+  - Files and report sections exist.
+  - Finite parameters; τr1 < τr2.
+  - Nested models never fit worse; old and new code agree on equivalent models.
+  - One saved fit is recomputed from its parameters, and the no-change forecast is recomputed from raw group means.
 
 ## 9. Tests (`tests/`)
 
