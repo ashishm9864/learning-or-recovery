@@ -149,10 +149,17 @@ def gap_end(f: M.GFit, S: list[M.Data], train: list[set]) -> float:
 
 
 # ------------------------------------------------------------------------------ jobs
+SCORINGS = (False, True, "rule")     # first not scored (primary) / scored / scored + 4-MAD rule (plan 01b)
+
+
+def skey(first: bool | str) -> dict:
+    return dict(first_scored=bool(first), first_rule=first == "rule")
+
+
 def group_job(first: bool, scale: str) -> dict:
     d = load("gupta_rickard_2024", first)
     D = {c: group_mean(d[d.condition == c], scale) for c in CONDS}
-    key = dict(level="group", dataset="gupta_rickard_2024", first_scored=first, scale=scale)
+    key = dict(level="group", dataset="gupta_rickard_2024", **skey(first), scale=scale)
     P = {c: phases(d[d.condition == c]) for c in CONDS}
     rows, ret = [], []
     for c, data in [*D.items(), ("joint", list(D.values()))]:
@@ -165,7 +172,7 @@ def group_job(first: bool, scale: str) -> dict:
         rows += new + [orow(f, **key, condition=c) for f in old.values()]
     if scale == "time":
         T = {c: D[c].masked(np.isin(D[c].block, list(P[c][0]))) for c in CONDS}
-        rk = dict(dataset="gupta_rickard_2024", first_scored=first)
+        rk = dict(dataset="gupta_rickard_2024", **skey(first))
         for c in CONDS:
             tf = M.gfit_all(ALLG, T[c], scale, n_starts=16, seed=2)
             rows += [grow(f, **key, condition=f"{c}_train_only") for f in tf.values()]
@@ -189,7 +196,7 @@ def group_job(first: bool, scale: str) -> dict:
 def individual_job(ds: str, cond: str, pid: str, g: pd.DataFrame, first: bool, seed: int) -> dict:
     d, (train, test) = series(g), phases(g)
     d = d.masked(np.isin(d.block, list(train | test)))
-    key = dict(level="individual", dataset=ds, condition=cond, participant=pid, first_scored=first, scale="time")
+    key = dict(level="individual", dataset=ds, condition=cond, participant=pid, **skey(first), scale="time")
     fits = M.gfit_all(ALLG, d, "time", n_starts=12, seed=seed)
     rows = [grow(f, **key) for f in fits.values()]
     if not first:      # old coordinates, for the bounds comparison (as in benchmark 3)
@@ -227,7 +234,7 @@ def pooled_job(ds: str, first: bool, scale: str, phase: str) -> dict:
         keep = d.groupby("condition").participant.unique().map(lambda p: set(p[:COUNTS["individuals_per_cell"]]))
         d = d[[p in keep[c] for c, p in zip(d.condition, d.participant)]]
     S, strata, train, test = weighted(d, scale, first)
-    key = dict(level="pooled", dataset=ds, first_scored=first, scale=scale, condition=phase, participants=len(S))
+    key = dict(level="pooled", dataset=ds, **skey(first), scale=scale, condition=phase, participants=len(S))
     if phase == "all":
         fits = M.gfit_all(ALLG, S, scale, n_starts=8, seed=3)
         rows = [grow(f, **key) for f in fits.values()]
@@ -242,7 +249,7 @@ def pooled_job(ds: str, first: bool, scale: str, phase: str) -> dict:
     rows, ret = [grow(f, **key) for f in fits.values()], []
     for f in fits.values():
         rows[[r["model"] for r in rows].index(f.model)]["gap_end_s"] = gap_end(f, T, train)
-    rk = dict(dataset=ds, first_scored=first, fit="pooled")
+    rk = dict(dataset=ds, **skey(first), fit="pooled")
     for j, s in enumerate(S):
         for f in fits.values():
             ret.append(forecast(s, f.predict(s, j), test[j], **rk, condition=strata[j], participant=s.label, model=f.model))
@@ -260,16 +267,16 @@ def _run(job: tuple) -> tuple[str, dict, float]:
 
 def job_id(job: tuple) -> str:
     if job[0] == "individual":
-        return f"individual_{job[1]}_{job[3]}_{'F' if job[5] else 'N'}"
+        return f"individual_{job[1]}_{job[3]}_{ {False: 'N', True: 'F', 'rule': 'R'}[job[5]] }"
     return "_".join(str(x) for x in job)
 
 
 def jobs() -> list[tuple]:
-    out = [("pooled", ds, first, sc, "all") for ds in DATASETS for first in (False, True) for sc in SCALES]
-    out += [("pooled", ds, first, "time", "train") for ds in DATASETS for first in (False, True)]
-    out += [("group", first, sc) for first in (False, True) for sc in SCALES]
+    out = [("pooled", ds, first, sc, "all") for ds in DATASETS for first in SCORINGS for sc in SCALES]
+    out += [("pooled", ds, first, "time", "train") for ds in DATASETS for first in SCORINGS]
+    out += [("group", first, sc) for first in SCORINGS for sc in SCALES]
     for ds in GR:
-        for first in (False, True):
+        for first in SCORINGS:
             d = load(ds, first)
             keep = d.groupby("condition").participant.unique().map(lambda p: set(p[:COUNTS["individuals_per_cell"]]))
             out += [("individual", ds, c, p, g, first, i) for i, ((c, p), g) in enumerate(d.groupby(["condition", "participant"]))
@@ -284,10 +291,17 @@ def collect() -> None:
         lvl = f.stem.split("_")[0]
         for k, v in out.items():
             parts[k].setdefault(lvl, []).extend(v)
+    def frame(rows: list) -> pd.DataFrame:
+        df = pd.DataFrame(rows)
+        if "first_scored" in df:
+            df["first_rule"] = df.get("first_rule", False)
+            df["first_rule"] = df.first_rule.fillna(False).astype(bool)
+        return df
+
     for lvl, rows in parts["fits"].items():
-        pd.DataFrame(rows).to_csv(RESULTS / f"task1_{lvl}_fits.csv", index=False)
+        frame(rows).to_csv(RESULTS / f"task1_{lvl}_fits.csv", index=False)
     for lvl, rows in parts["retention"].items():
-        pd.DataFrame(rows).to_csv(RESULTS / f"task1_{lvl}_retention.csv", index=False)
+        frame(rows).to_csv(RESULTS / f"task1_{lvl}_retention.csv", index=False)
 
 
 def run(only: str | None = None, pilot: int = 0) -> None:

@@ -73,3 +73,21 @@ The ranking-stability verdict of plan 01 §5 stays defined on its six pre-specif
 - **If the first-scored variant now agrees with the primary result.** That is, the variant matches the primary result in sign on the time scale for G&R 2024 and has ΔBIC ≥ +10 where the primary has ≥ +10. Then the Task 1 sign flip was driven by a few extreme first sequences, and the paper says so. The ranking is still called fragile if the log-time or keys/s variants keep disagreeing.
 - **If the rule removes the flip but restart terms then help pooled BIC by ≥ 10 in G&R 2024.** Then the restart account gains support, and Task 3's design must include restart terms in every rival.
 - **If nothing changes.** The fragility is not an outlier artefact, and the Task 1 conclusion stands.
+
+## Addendum (9 Dec 2026, written after preprocessing and before any fit)
+
+The rule applied exactly as written removes much more than the extreme tail. It removes:
+
+| Data set | First sequences removed |
+|---|---|
+| G&R 2024 | 2,133 of 4,195 (51%) |
+| G&R 2022 | 2,152 of 4,136 (52%) |
+| Das Exp. 1 | 129 of 469 (28%) |
+
+The removal shares are in `data/processed/qc_summary.json` (`pct_first_outlier_of_first`).
+
+The reason: first sequences are systematically slower than the later sequences of their block (start latency, warm-up). The rule measures distance from the median of those later sequences, in units of their own narrow spread, so ordinary slow first sequences fail it.
+
+The rule is therefore not a mild filter for extreme values. It drops the slower half of first sequences and keeps a sample biased towards fast first sequences, which shrinks any restart (warm-up) effect by construction.
+
+The analysis is run as specified, and the results must be read with this in mind. No alternative rule is added without the author's decision.

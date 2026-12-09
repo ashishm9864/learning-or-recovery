@@ -15,6 +15,8 @@ Rules (a flagged sequence still advances practice, it only leaves the likelihood
   bad_keys    the source labels do not give exactly five correct keys
   outlier     |log y - block median| > 4 scaled MADs. The MAD is computed per participant
               and phase, so test data never influence the treatment of training data.
+  first_outlier  the same rule evaluated for first sequences (sensitivity analysis only,
+              analysis_plan/01b); first sequences are never scored in the primary analysis.
 Participants with fewer than 40 usable training sequences are excluded (fewer than 5 for Das,
 where only 70 s of practice precede the first 5 min break; Das data are therefore analysed with
 dynamics pooled across participants and never with individual fits).
@@ -172,7 +174,11 @@ def preprocess() -> pd.DataFrame:
     log: dict = {}
     d = pd.concat([load_gupta_rickard("gupta_rickard_2024", log),
                    load_gupta_rickard("gupta_rickard_2022", log), load_das(log)], ignore_index=True)
-    d["outlier"] = flag_outliers(d) & ~(d["first"] | d.post_error | d.bad_keys)
+    raw = flag_outliers(d)
+    d["outlier"] = raw & ~(d["first"] | d.post_error | d.bad_keys)
+    # The same rule evaluated for first sequences (analysis_plan/01b): used only when first
+    # sequences are scored as a sensitivity analysis; never part of the primary analysis.
+    d["first_outlier"] = raw & d["first"]
     d["use"] = ~(d["first"] | d.post_error | d.bad_keys | d.outlier) & ~d.phase.str.contains("warmup")
     n = d[d.use & (d.phase == "train")].groupby(["dataset", "participant"]).size()
     n = n.reindex(pd.MultiIndex.from_frame(d[["dataset", "participant"]].drop_duplicates()), fill_value=0)
@@ -187,6 +193,7 @@ def preprocess() -> pd.DataFrame:
                  sequences=int(main.sum()),
                  **{f"pct_{k}": round(100 * float(g[k][main].mean()), 2)
                     for k in ("first", "post_error", "bad_keys", "outlier", "use")},
+                 pct_first_outlier_of_first=round(100 * float(g.first_outlier[main & g["first"]].mean()), 2),
                  median_y_s=round(float(g.y[g.use].median()), 4))
         summary.setdefault(ds, {})[c] = s
     d = d[~d.participant.isin(drop)]

@@ -10,17 +10,21 @@ from .config import PROCESSED
 TRANSFORM = {"time": lambda y: y, "logtime": np.log, "rate": lambda y: 5.0 / y}
 
 
-def load(dataset: str, keep_first: bool = False) -> pd.DataFrame:
+def load(dataset: str, keep_first: bool | str = False) -> pd.DataFrame:
     """Sequences of one data set in temporal order.
 
     The 10 s warm-up before training is dropped (as in the source papers); it is at most a
     few sequences. The warm-up before the 2022 test stays as practice but is never scored.
-    ``keep_first`` scores the first sequence of every block (sensitivity analysis).
+    ``keep_first`` scores the first sequence of every block (sensitivity analysis). With
+    ``keep_first="rule"`` the 4-MAD outlier rule is applied to them too (analysis_plan/01b).
     """
     d = pd.read_csv(PROCESSED / "sequences.csv", dtype={"participant": str})
     d = d[(d.dataset == dataset) & (d.phase != "warmup")].copy()
     if keep_first:
-        d["use"] = d.use | (d["first"] & ~d.post_error & ~d.bad_keys & (d.y > 0) & ~d.phase.str.contains("warmup"))
+        ok = d["first"] & ~d.post_error & ~d.bad_keys & (d.y > 0) & ~d.phase.str.contains("warmup")
+        if keep_first == "rule":
+            ok &= ~d.first_outlier.astype(bool)
+        d["use"] = d.use | ok
     return d.sort_values(["condition", "participant", "block", "pos"]).reset_index(drop=True)
 
 
