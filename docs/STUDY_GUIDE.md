@@ -185,7 +185,19 @@ But the verdict changes with the analysis choices:
 
 By the rule written in the plan, the ranking is **fragile**: no conclusion about offline learning should rest on which model has the lowest BIC.
 
-**4.3 Why scoring first sequences matters so much (§3b).** First sequences include the reaction to the start signal and sometimes long pauses. The slowest first sequence in the 2024 data took 318.7 s. About 1.8% of first sequences are more than 3 times the person's median, against 0.06% of later sequences (`results/task1_first_sequence_times.csv`). On the time scale a handful of such values dominate the fit. On the keys-per-second scale they shrink to near zero, which is why the keys-per-second results look different. Whether to remove extreme first sequences is a change of exclusion rule, so it is left to the author's decision.
+**4.3 Why scoring first sequences matters so much (§3b).** First sequences include the reaction to the start signal and sometimes long pauses. The slowest first sequence in the 2024 data took 318.7 s. About 1.8% of first sequences are more than 3 times the person's median, against 0.06% of later sequences (`results/task1_first_sequence_times.csv`). On the time scale a handful of such values dominate the fit. On the keys-per-second scale they shrink to near zero, which is why the keys-per-second results look different. Whether to remove extreme first sequences is a change of exclusion rule, so the author decided it (9 Dec): see 4.3b.
+
+**4.3b First sequences scored with the outlier rule (§3c; a sensitivity analysis decided after seeing the data).**
+
+The author chose to apply the same 4-MAD rule used for all other sequences to first sequences. The rule compares each first sequence with the median of the later sequences in its block. First sequences are normally slower than those, so the rule removes about half of them: 51% (2024), 52% (2022) and 28% (Das). It is therefore not a mild filter for a few extreme values. It keeps the faster first sequences and so shrinks any warm-up effect.
+
+With the rule:
+- **On the time scale the sign flip disappears.** G&R 2024 pooled ΔBIC(On − Hyb) is +164, against −19 without the rule; the 2024 group means give +15.5, against −7. So the earlier flip was caused by a few extreme first sequences.
+- **Log time and keys per second stay inconclusive for G&R 2024** (−0.6 and +0.5). The ranking is still fragile.
+- **Restart terms now clearly help in G&R:** +458 for 2024 pooled on the time scale and +2,010 for 2022. They do not help in Das. As the plan says in advance, this means every rival in the Task 3 design must include restart terms.
+- **The 300 s rest is still underpredicted.** The joint group forecast error is +0.13 s, against +0.15 s without scoring first sequences.
+
+All numbers are in `results/task1_three_versions.csv` and `results/paper_numbers.json` (keys `t1b.*`).
 
 **4.4 Restart terms (§4).**
 - **First sequences not scored:** the restart terms do not help.

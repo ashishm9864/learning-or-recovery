@@ -146,6 +146,20 @@ def audit_figures() -> None:
     ok("figures are newer than the results they show", not bad and min((FIGURES / f"{f}.png").stat().st_mtime for f in FIGS) > newest, "modification times compared")
 
 
+def audit_paper_numbers() -> None:
+    """results/paper_numbers.json: every entry names an existing results file and has a value."""
+    f = RESULTS / "paper_numbers.json"
+    if not f.exists():
+        ok("paper numbers file exists", False, "results/paper_numbers.json missing")
+        return
+    d = json.loads(f.read_text())
+    root = RESULTS.parent
+    bad_src = sorted({v["source"] for v in d.values() if not (root / v["source"]).exists()})
+    empty = [k for k, v in d.items() if v["value"] is None]
+    ok("paper numbers come from existing results files", not bad_src, f"{len(d)} numbers; missing sources: {bad_src or 'none'}")
+    ok("paper numbers have values", not empty, f"empty: {empty[:10] or 'none'}")
+
+
 def audit_task1() -> None:
     """Task 1 refit: files, structure, nesting, equivalence with the old code, recomputation."""
     need = [*T1_FITS, "task1_group_retention.csv", "task1_pooled_retention.csv", "task1_ranking_stability.csv",
@@ -156,7 +170,7 @@ def audit_task1() -> None:
         return
     rep = (RESULTS / "task1_report.md").read_text()
     ok("Task 1 report has ranking-stability and retention-bias tables", "## 3. Ranking stability" in rep and "## 7. Retention" in rep, "sections 3 and 7")
-    keys = ["level", "dataset", "participant", "first_scored", "scale", "condition"]
+    keys = ["level", "dataset", "participant", "first_scored", "first_rule", "scale", "condition"]
     tabs = {t: pd.read_csv(RESULTS / t, dtype={"participant": str}) for t in T1_FITS}
     for t, d in tabs.items():
         new = d[d.coords == "G60"]
@@ -213,7 +227,7 @@ def audit_task1() -> None:
 
 
 def run() -> int:
-    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1):
+    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1, audit_paper_numbers):
         f()
     n = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FLAG", "FAIL")}
     save_json("audit.json", dict(counts=n, checks=checks))

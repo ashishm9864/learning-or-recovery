@@ -19,6 +19,8 @@ RET_ORDER = ["Persistence", "Exp_R0", "Exp_R1", "Pow_R0", "Pow_R1", "On_RI1_R0",
              "On_RI1lin_R1", "On_RI2lin_R1", "Off_RI1_R0", "Off_RI1_R1", "Off_RI2_R0", "Off_RI2_R1", "Hyb_RI1_R0", "Hyb_RI1_R1",
              "Hyb_RI2_R0", "Hyb_RI2_R1", "Hyb_RI2_R2", "Hyb_RI1lin_R1", "Hyb_RI2lin_R1"]
 THRESH, RET_TOL = 10.0, 0.03
+VERSION = {(False, False): "first not scored", (True, False): "first scored", (True, True): "first scored + rule"}
+VORDER = list(VERSION.values())
 
 
 def verdict(d: float) -> str:
@@ -76,6 +78,11 @@ def main() -> None:
     GR = pd.read_csv(RESULTS / "task1_group_retention.csv")
     GR["train_bic"] = pd.to_numeric(GR.train_bic, errors="coerce")       # 'no_fit' for the no-change reference
     PR = pd.read_csv(RESULTS / "task1_pooled_retention.csv", dtype={"participant": str})
+    for D in (F, I, P, GR, PR):
+        D["first_rule"] = D["first_rule"].fillna(False).astype(bool) if "first_rule" in D else False
+        D["version"] = [VERSION[(bool(a), bool(b))] for a, b in zip(D.first_scored, D.first_rule)]
+    F3, I3, P3, GR3, PR3 = F, I, P, GR, PR                 # all three scoring versions (section 3c)
+    F, I, P, GR, PR = (D[~D.first_rule].copy() for D in (F3, I3, P3, GR3, PR3))   # sections 1-10: plan 01 variants only
     summary, txt = {}, []
 
     # ------------------------------------------------------------------ continuity
@@ -125,6 +132,70 @@ def main() -> None:
     FD = pd.DataFrame(fd)
     FD.to_csv(RESULTS / "task1_first_sequence_times.csv", index=False)
     summary["first_sequence_max_s"] = {r.dataset: float(r.max_s) for r in FD[FD.sequences == "first of block"].itertuples()}
+
+    # ------------------------------------------------------------------ three scoring versions (analysis_plan/01b)
+    sets3 = {}
+    for (ver, sc), x in F3[F3.condition == "joint"].groupby(["version", "scale"]):
+        sets3[("group (joint)", "gupta_rickard_2024", ver, sc)] = x
+    for (ds, ver, sc), x in P3[P3.condition == "all"].groupby(["dataset", "version", "scale"]):
+        sets3[("pooled", ds, ver, sc)] = x
+    v3 = []
+    for (lvl, ds, ver, sc), x in sets3.items():
+        r3 = rank_row(x)
+        b = x.drop_duplicates("model").set_index("model").bic
+        v3.append(dict(level=lvl, dataset=ds, scale=sc, version=ver, best=r3["best"], primary_dbic=r3["primary_dbic"], verdict=r3["verdict"],
+                       restart_dbic=b.get("Hyb_RI2_R0", np.nan) - b.get("Hyb_RI2_R1", np.nan)))
+    V3 = pd.DataFrame(v3)
+    V3.to_csv(RESULTS / "task1_three_versions.csv", index=False)
+    so = {"time": 0, "logtime": 1, "rate": 2}
+    W3 = V3.pivot_table(index=["level", "dataset", "scale"], columns="version", values=["primary_dbic", "best", "restart_dbic"], aggfunc="first")
+    W3 = W3.reset_index().sort_values(["level", "dataset", "scale"], key=lambda c: c.map(so) if c.name == "scale" else c)
+    tab3a = pd.DataFrame({"level": W3.level, "dataset": W3.dataset, "scale": W3.scale,
+                          **{f"ΔBIC(On−Hyb): {v}": W3[("primary_dbic", v)] for v in VORDER},
+                          **{f"best: {v}": W3[("best", v)] for v in VORDER}})
+    tab3b = pd.DataFrame({"level": W3.level, "dataset": W3.dataset, "scale": W3.scale,
+                          **{f"ΔBIC(R0−R1), Hyb_RI2: {v}": W3[("restart_dbic", v)] for v in VORDER}})
+    stab9 = []
+    for (lvl, ds), x in V3.groupby(["level", "dataset"], sort=False):
+        p0 = x[(x.version == VORDER[0]) & (x.scale == "time")].primary_dbic.iloc[0]
+        pr = x[(x.version == VORDER[2]) & (x.scale == "time")].primary_dbic.iloc[0]
+        stab9.append(dict(level=lvl, dataset=ds, variants=len(x), same_best_all=x.best.nunique() == 1,
+                          same_sign_primary_all=len({np.sign(v) for v in x.primary_dbic}) == 1,
+                          rule_time_same_sign_as_primary=np.sign(pr) == np.sign(p0), primary_time=p0, rule_time=pr,
+                          verdicts=", ".join(sorted(set(x.verdict)))))
+    STAB9 = pd.DataFrame(stab9)
+    rem = []
+    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1"):
+        a, b = load(ds, True), load(ds, "rule")
+        na, nb = int((a.use & a["first"]).sum()), int((b.use & b["first"]).sum())
+        rem.append(dict(dataset=ds, first_scored_without_rule=na, first_kept_by_rule=nb, removed_share=1 - nb / na))
+    REM = pd.DataFrame(rem)
+    ind3 = []
+    for (ds, ver), x in I3[I3.coords == "G60"].groupby(["dataset", "version"]):
+        w = x.pivot(index="participant", columns="model", values="bic")
+        d = w["On_RI2_R1"] - w["Hyb_RI2_R1"]
+        ind3.append(dict(dataset=ds, version=ver, people=len(w), frac_offline_favoured=(d >= THRESH).mean(),
+                         frac_not_favoured=(d <= -THRESH).mean(), frac_restart_helps=((w["Hyb_RI2_R0"] - w["Hyb_RI2_R1"]) >= THRESH).mean()))
+    IND3 = pd.DataFrame(ind3).sort_values(["dataset", "version"], key=lambda c: c.map(VORDER.index) if c.name == "version" else c)
+    ret3 = []
+    J3 = GR3[GR3.fit == "joint"]
+    for ver, x in J3.groupby("version"):
+        m = x.groupby("model").bias_first.mean()
+        tb3 = x[x.model != "Persistence"].groupby("model").train_bic.first().astype(float)
+        best = tb3.idxmin()
+        ok10 = tb3[tb3 - tb3.min() <= THRESH].index
+        ret3.append(dict(fit="joint group (2024)", version=ver, persistence=m.get("Persistence"), best_training_model=best, its_error=m[best],
+                         min_error_within_10=m[ok10].min(), max_error_within_10=m[ok10].max()))
+    for (ds, ver), x in PR3.groupby(["dataset", "version"]):
+        m = x.groupby("model").bias_first.mean()
+        tb3 = P3[(P3.condition == "train") & (P3.dataset == ds) & (P3.version == ver) & (P3.coords == "G60")].set_index("model").bic
+        best = tb3.idxmin()
+        ok10 = [k for k in tb3[tb3 - tb3.min() <= THRESH].index if k in m]
+        ret3.append(dict(fit=f"pooled {ds}", version=ver, persistence=m.get("Persistence"), best_training_model=best, its_error=m.get(best),
+                         min_error_within_10=m[ok10].min(), max_error_within_10=m[ok10].max()))
+    RET3 = pd.DataFrame(ret3).sort_values(["fit", "version"], key=lambda c: c.map(VORDER.index) if c.name == "version" else c)
+    summary["first_rule"] = dict(removed=REM.to_dict("records"), versions=V3.to_dict("records"), stability9=STAB9.to_dict("records"),
+                                 individuals=IND3.to_dict("records"), retention=RET3.to_dict("records"))
 
     # ------------------------------------------------------------------ restart terms
     rr = []
@@ -265,7 +336,6 @@ def main() -> None:
                        frac_tau_order_ok=float(((x.tau_r2 > x.tau_r1) | x.tau_r2.isna()).mean())))
     FQ = pd.DataFrame(fq)
     summary["fit_quality"] = FQ.to_dict("records")
-    (RESULTS / "task1_summary.json").write_text(json.dumps(summary, indent=1, default=float))
 
     # ------------------------------------------------------------------ write the report
     def sec(title, body):
@@ -298,6 +368,17 @@ def main() -> None:
         "other sequences is not applied to them) have a long right tail. A few extreme times dominate a Gaussian likelihood on the time scale; "
         "on the keys/s scale a 300 s sequence becomes 0.02 keys/s, close to the other values. Whether to apply the outlier rule to first sequences "
         "is an exclusion-rule decision left to the author (CLAUDE.md §4); no such variant was run.\n\n" + md(FD, 3, False))
+    sec("3c. Three scoring versions: first sequences not scored, scored, and scored with the outlier rule",
+        "**Sensitivity analysis decided after seeing the data** (`analysis_plan/01b_first_sequence_outliers.md`). The primary analysis is "
+        "`first not scored`. `first scored + rule` applies the same 4-MAD outlier rule used for all other sequences to first sequences. "
+        "Because first sequences are systematically slower than the rest of their block, the rule removes far more than the extreme tail:\n\n" +
+        md(REM, 3, False) +
+        "\n\n**Planned comparison and best model, by version** (ΔBIC(On_RI2_R1 − Hyb_RI2_R1); positive favours offline learning):\n\n" + md(tab3a, 1) +
+        "\n\n**Restart terms, by version** (ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1); positive = restart terms improve BIC):\n\n" + md(tab3b, 1) +
+        "\n\n**Stability over all nine variants (exploratory; the plan-01 verdict in section 3 uses its six pre-specified variants):**\n\n" +
+        md(STAB9, 1) + "\n\n**Individuals, by version** (time scale):\n\n" + md(IND3, 2, False) +
+        "\n\n**Forecast of the first test block after the 300 s rest, by version** (mean error, s; positive = improvement underpredicted; "
+        "training-best model and the range over models within ΔBIC ≤ 10 of it):\n\n" + md(RET3, 3))
     sec("4. Restart terms", "ΔBIC(R0 − R1): positive = restart terms (preplanning + warm-up) improve BIC. Time scale.\n\n" + md(RR, 1))
     sec("5. Full BIC table (primary variant)", "BIC minus the best ranked model in each column (0 = best). Old models are listed for continuity.\n\n" +
         md(FR.reset_index(), 1))
@@ -339,6 +420,7 @@ def main() -> None:
         "(pooled fits only). Point estimates only; intervals come in Task 4.\n\n" + md(SZ, 2))
     sec("10. Fit quality", "`frac_agree3`: share of fits where at least 3 restarts reached the best optimum. `frac_tau_order_ok`: τr2 > τr1 in two-timescale fits.\n\n" + md(FQ, 3, False))
     (RESULTS / "task1_report.md").write_text("\n".join(txt))
+    (RESULTS / "task1_summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print("\n".join(txt[:5]), "...", flush=True)
 
 

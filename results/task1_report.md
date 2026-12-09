@@ -94,6 +94,87 @@ Scored first sequences (planned rule: first sequences scored unless they follow 
 | das_2025_exp1 | first of block | 469 | 2.402 | 5.703 | 14.853 | 0.004 |
 | das_2025_exp1 | position >= 2 | 3463 | 1.808 | 4.904 | 7.056 | 0.001 |
 
+## 3c. Three scoring versions: first sequences not scored, scored, and scored with the outlier rule
+
+**Sensitivity analysis decided after seeing the data** (`analysis_plan/01b_first_sequence_outliers.md`). The primary analysis is `first not scored`. `first scored + rule` applies the same 4-MAD outlier rule used for all other sequences to first sequences. Because first sequences are systematically slower than the rest of their block, the rule removes far more than the extreme tail:
+
+| dataset | first_scored_without_rule | first_kept_by_rule | removed_share |
+|---|---|---|---|
+| gupta_rickard_2024 | 4195 | 2062 | 0.508 |
+| gupta_rickard_2022 | 4136 | 1984 | 0.520 |
+| das_2025_exp1 | 469 | 340 | 0.275 |
+
+**Planned comparison and best model, by version** (ΔBIC(On_RI2_R1 − Hyb_RI2_R1); positive favours offline learning):
+
+| level | dataset | scale | ΔBIC(On−Hyb): first not scored | ΔBIC(On−Hyb): first scored | ΔBIC(On−Hyb): first scored + rule | best: first not scored | best: first scored | best: first scored + rule |
+|---|---|---|---|---|---|---|---|---|
+| group (joint) | gupta_rickard_2024 | time | +31.4 | -7.3 | +15.5 | Hyb_RI2lin_R1 | Exp_R1 | Hyb_RI2lin_R1 |
+| group (joint) | gupta_rickard_2024 | logtime | +37.3 | +34.0 | +34.9 | Hyb_RI2lin_R1 | Hyb_RI2lin_R1 | Hyb_RI2lin_R1 |
+| group (joint) | gupta_rickard_2024 | rate | +36.7 | +40.4 | +39.1 | Hyb_RI2_R0 | Hyb_RI2lin_R1 | Hyb_RI2lin_R1 |
+| pooled | das_2025_exp1 | time | +78.7 | +37.7 | +96.6 | Pow_R0 | Exp_R0 | Exp_R0 |
+| pooled | das_2025_exp1 | logtime | +27.2 | +26.4 | +52.8 | Exp_R0 | Exp_R0 | Exp_R0 |
+| pooled | das_2025_exp1 | rate | -0.6 | +7.1 | +10.9 | Exp_R0 | Exp_R0 | Exp_R0 |
+| pooled | gupta_rickard_2022 | time | +242.2 | +259.3 | +329.8 | Hyb_RI2_R0 | Pow_R1 | Hyb_RI2lin_R1 |
+| pooled | gupta_rickard_2022 | logtime | +107.0 | +439.1 | +124.6 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2lin_R1 |
+| pooled | gupta_rickard_2022 | rate | +23.8 | +64.1 | +43.7 | Hyb_RI2_R0 | Hyb_RI2lin_R1 | Hyb_RI2lin_R1 |
+| pooled | gupta_rickard_2024 | time | +136.1 | -18.8 | +164.4 | Hyb_RI2_R0 | Exp_R0 | Hyb_RI2_R1 |
+| pooled | gupta_rickard_2024 | logtime | -6.8 | +24.8 | -0.6 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2lin_R1 |
+| pooled | gupta_rickard_2024 | rate | -9.8 | +99.2 | +0.5 | Hyb_RI2_R0 | Hyb_RI2_R1 | Hyb_RI2_R1 |
+
+**Restart terms, by version** (ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1); positive = restart terms improve BIC):
+
+| level | dataset | scale | ΔBIC(R0−R1), Hyb_RI2: first not scored | ΔBIC(R0−R1), Hyb_RI2: first scored | ΔBIC(R0−R1), Hyb_RI2: first scored + rule |
+|---|---|---|---|---|---|
+| group (joint) | gupta_rickard_2024 | time | -6.3 | +500.2 | +1117.5 |
+| group (joint) | gupta_rickard_2024 | logtime | +1.7 | +1859.0 | +1376.3 |
+| group (joint) | gupta_rickard_2024 | rate | -14.4 | +1736.6 | +1437.6 |
+| pooled | das_2025_exp1 | time | -481.6 | -282.1 | -783.8 |
+| pooled | das_2025_exp1 | logtime | -472.5 | -203.0 | -758.8 |
+| pooled | das_2025_exp1 | rate | -365.9 | -229.2 | -730.5 |
+| pooled | gupta_rickard_2022 | time | -861.6 | +18783.6 | +2010.2 |
+| pooled | gupta_rickard_2022 | logtime | -696.4 | +23135.7 | +1606.8 |
+| pooled | gupta_rickard_2022 | rate | -392.7 | +18391.2 | +1326.0 |
+| pooled | gupta_rickard_2024 | time | -1347.7 | -1305.6 | +457.7 |
+| pooled | gupta_rickard_2024 | logtime | -1087.3 | +15953.4 | +333.2 |
+| pooled | gupta_rickard_2024 | rate | -1085.8 | +14793.9 | +116.9 |
+
+**Stability over all nine variants (exploratory; the plan-01 verdict in section 3 uses its six pre-specified variants):**
+
+| level | dataset | variants | same_best_all | same_sign_primary_all | rule_time_same_sign_as_primary | primary_time | rule_time | verdicts |
+|---|---|---|---|---|---|---|---|---|
+| group (joint) | gupta_rickard_2024 | 9 | no | no | yes | +31.4 | +15.5 | inconclusive, offline favoured |
+| pooled | das_2025_exp1 | 9 | no | no | yes | +78.7 | +96.6 | inconclusive, offline favoured |
+| pooled | gupta_rickard_2022 | 9 | no | yes | yes | +242.2 | +329.8 | offline favoured |
+| pooled | gupta_rickard_2024 | 9 | no | no | yes | +136.1 | +164.4 | inconclusive, offline favoured, offline not favoured |
+
+**Individuals, by version** (time scale):
+
+| dataset | version | people | frac_offline_favoured | frac_not_favoured | frac_restart_helps |
+|---|---|---|---|---|---|
+| gupta_rickard_2022 | first not scored | 157 | 0.04 | 0.27 | 0.01 |
+| gupta_rickard_2022 | first scored | 157 | 0.03 | 0.51 | 0.91 |
+| gupta_rickard_2022 | first scored + rule | 157 | 0.04 | 0.31 | 0.57 |
+| gupta_rickard_2024 | first not scored | 166 | 0.01 | 0.39 | 0.01 |
+| gupta_rickard_2024 | first scored | 166 | 0.01 | 0.67 | 0.83 |
+| gupta_rickard_2024 | first scored + rule | 166 | 0.01 | 0.49 | 0.45 |
+
+**Forecast of the first test block after the 300 s rest, by version** (mean error, s; positive = improvement underpredicted; training-best model and the range over models within ΔBIC ≤ 10 of it):
+
+| fit | version | persistence | best_training_model | its_error | min_error_within_10 | max_error_within_10 |
+|---|---|---|---|---|---|---|
+| joint group (2024) | first not scored | +0.143 | On_RI1_R0 | +0.154 | +0.154 | +0.154 |
+| joint group (2024) | first scored | -0.274 | On_RI1lin_R1 | -0.262 | -0.402 | -0.259 |
+| joint group (2024) | first scored + rule | +0.107 | On_RI1_R1 | +0.130 | +0.130 | +0.130 |
+| pooled das_2025_exp1 | first not scored | +0.576 | Exp_R0 | +0.188 | +0.188 | +0.188 |
+| pooled das_2025_exp1 | first scored | +0.598 | Exp_R0 | +0.173 | +0.173 | +0.173 |
+| pooled das_2025_exp1 | first scored + rule | +0.600 | Exp_R0 | +0.202 | +0.202 | +0.202 |
+| pooled gupta_rickard_2022 | first not scored | +0.193 | Hyb_RI2_R0 | +0.163 | +0.163 | +0.163 |
+| pooled gupta_rickard_2022 | first scored | +0.084 | Pow_R1 | +0.064 | +0.064 | +0.064 |
+| pooled gupta_rickard_2022 | first scored + rule | +0.207 | Hyb_RI2lin_R1 | -0.051 | -0.051 | -0.044 |
+| pooled gupta_rickard_2024 | first not scored | +0.131 | Exp_R0 | +0.138 | +0.138 | +0.138 |
+| pooled gupta_rickard_2024 | first scored | -1.803 | Exp_R1 | -1.798 | -1.798 | -1.798 |
+| pooled gupta_rickard_2024 | first scored + rule | +0.139 | Exp_R0 | +0.148 | +0.148 | +0.148 |
+
 ## 4. Restart terms
 
 ΔBIC(R0 − R1): positive = restart terms (preplanning + warm-up) improve BIC. Time scale.

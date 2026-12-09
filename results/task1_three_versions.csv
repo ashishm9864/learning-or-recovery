@@ -1,0 +1,37 @@
+level,dataset,scale,version,best,primary_dbic,verdict,restart_dbic
+group (joint),gupta_rickard_2024,logtime,first not scored,Hyb_RI2lin_R1,37.26248310134997,offline favoured,1.6742037400726986
+group (joint),gupta_rickard_2024,rate,first not scored,Hyb_RI2_R0,36.74011406481213,offline favoured,-14.374072860330102
+group (joint),gupta_rickard_2024,time,first not scored,Hyb_RI2lin_R1,31.425079424352816,offline favoured,-6.287194209435484
+group (joint),gupta_rickard_2024,logtime,first scored,Hyb_RI2lin_R1,33.98215927684805,offline favoured,1859.0428639279196
+group (joint),gupta_rickard_2024,rate,first scored,Hyb_RI2lin_R1,40.351999356447266,offline favoured,1736.633055160274
+group (joint),gupta_rickard_2024,time,first scored,Exp_R1,-7.265280105231341,inconclusive,500.1577242589858
+group (joint),gupta_rickard_2024,logtime,first scored + rule,Hyb_RI2lin_R1,34.916714235694144,offline favoured,1376.3299622099971
+group (joint),gupta_rickard_2024,rate,first scored + rule,Hyb_RI2lin_R1,39.11399257463461,offline favoured,1437.56359105502
+group (joint),gupta_rickard_2024,time,first scored + rule,Hyb_RI2lin_R1,15.508076734320412,offline favoured,1117.4988541175735
+pooled,das_2025_exp1,logtime,first not scored,Exp_R0,27.233222121252766,offline favoured,-472.52134644006037
+pooled,das_2025_exp1,rate,first not scored,Exp_R0,-0.6016209876579524,inconclusive,-365.8619904256666
+pooled,das_2025_exp1,time,first not scored,Pow_R0,78.658719963551,offline favoured,-481.5779633763832
+pooled,das_2025_exp1,logtime,first scored,Exp_R0,26.44140804382414,offline favoured,-202.98597702018492
+pooled,das_2025_exp1,rate,first scored,Exp_R0,7.105539795305049,inconclusive,-229.21676167753685
+pooled,das_2025_exp1,time,first scored,Exp_R0,37.65595517542806,offline favoured,-282.0533307412279
+pooled,das_2025_exp1,logtime,first scored + rule,Exp_R0,52.76081786644272,offline favoured,-758.8158229856954
+pooled,das_2025_exp1,rate,first scored + rule,Exp_R0,10.879173853804787,offline favoured,-730.4718944229653
+pooled,das_2025_exp1,time,first scored + rule,Exp_R0,96.62903455299602,offline favoured,-783.7893759153117
+pooled,gupta_rickard_2022,logtime,first not scored,Hyb_RI2_R0,107.02784392481044,offline favoured,-696.3864553528438
+pooled,gupta_rickard_2022,rate,first not scored,Hyb_RI2_R0,23.77694173992495,offline favoured,-392.7169442613813
+pooled,gupta_rickard_2022,time,first not scored,Hyb_RI2_R0,242.1953823165495,offline favoured,-861.6442361129994
+pooled,gupta_rickard_2022,logtime,first scored,Hyb_RI2_R1,439.12438158681107,offline favoured,23135.68978076053
+pooled,gupta_rickard_2022,rate,first scored,Hyb_RI2lin_R1,64.11181021765515,offline favoured,18391.19775221878
+pooled,gupta_rickard_2022,time,first scored,Pow_R1,259.3113204634574,offline favoured,18783.646867701143
+pooled,gupta_rickard_2022,logtime,first scored + rule,Hyb_RI2lin_R1,124.6124896626061,offline favoured,1606.7810130813414
+pooled,gupta_rickard_2022,rate,first scored + rule,Hyb_RI2lin_R1,43.71984716168663,offline favoured,1325.9809508781036
+pooled,gupta_rickard_2022,time,first scored + rule,Hyb_RI2lin_R1,329.8204862310613,offline favoured,2010.1885791687764
+pooled,gupta_rickard_2024,logtime,first not scored,Hyb_RI2_R0,-6.7808824314815865,inconclusive,-1087.3395948262514
+pooled,gupta_rickard_2024,rate,first not scored,Hyb_RI2_R0,-9.781388700845127,inconclusive,-1085.8091428050757
+pooled,gupta_rickard_2024,time,first not scored,Hyb_RI2_R0,136.1203775803715,offline favoured,-1347.6987302240323
+pooled,gupta_rickard_2024,logtime,first scored,Hyb_RI2_R1,24.83081309046247,offline favoured,15953.380047816989
+pooled,gupta_rickard_2024,rate,first scored,Hyb_RI2_R1,99.16020178269537,offline favoured,14793.927272192115
+pooled,gupta_rickard_2024,time,first scored,Exp_R0,-18.761731509905076,offline not favoured,-1305.6322466762795
+pooled,gupta_rickard_2024,logtime,first scored + rule,Hyb_RI2lin_R1,-0.5667162528479821,inconclusive,333.15360942809457
+pooled,gupta_rickard_2024,rate,first scored + rule,Hyb_RI2_R1,0.5200920721836155,inconclusive,116.89659662352642
+pooled,gupta_rickard_2024,time,first scored + rule,Hyb_RI2_R1,164.37075379895123,offline favoured,457.65399956360216

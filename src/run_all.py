@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_worlds", "src.identifiability",
-         "src.fit_and_eval", "src.refit", "src.task1_report", "src.plots", "src.audit", "src.summarise"]
+         "src.fit_and_eval", "src.refit", "src.task1_report", "src.paper_numbers", "src.plots", "src.audit", "src.summarise"]
 
 
 def main(argv: list[str]) -> int:

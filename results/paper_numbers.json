@@ -1,0 +1,1717 @@
+{
+ "t1.continuity.joint_nll_old": {
+  "value": -950.5498708365229,
+  "source": "results/task1_summary.json",
+  "note": "old code, joint 2024 group fit, M_Full NLL"
+ },
+ "t1.continuity.joint_nll_new": {
+  "value": -950.5498708365227,
+  "source": "results/task1_summary.json",
+  "note": "new code, same model (Hyb_RI1_R0) NLL"
+ },
+ "t1.primary.group.gr2024.dbic": {
+  "value": 31.425079424352816,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1), first not scored, time scale (uncalibrated)"
+ },
+ "t1.primary.group.gr2024.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model, primary variant"
+ },
+ "t1.primary.pooled.das1.dbic": {
+  "value": 78.658719963551,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1), first not scored, time scale (uncalibrated)"
+ },
+ "t1.primary.pooled.das1.best": {
+  "value": "Pow_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model, primary variant"
+ },
+ "t1.primary.pooled.gr2022.dbic": {
+  "value": 242.1953823165495,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1), first not scored, time scale (uncalibrated)"
+ },
+ "t1.primary.pooled.gr2022.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model, primary variant"
+ },
+ "t1.primary.pooled.gr2024.dbic": {
+  "value": 136.1203775803715,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1), first not scored, time scale (uncalibrated)"
+ },
+ "t1.primary.pooled.gr2024.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model, primary variant"
+ },
+ "t1.first_seq.max_s.gr2024": {
+  "value": 318.672,
+  "source": "results/task1_summary.json",
+  "note": "slowest scored first sequence (s)"
+ },
+ "t1.first_seq.max_s.gr2022": {
+  "value": 20.234,
+  "source": "results/task1_summary.json",
+  "note": "slowest scored first sequence (s)"
+ },
+ "t1.first_seq.max_s.das1": {
+  "value": 14.8528,
+  "source": "results/task1_summary.json",
+  "note": "slowest scored first sequence (s)"
+ },
+ "t1.individual.gr2022.not_scored.people": {
+  "value": 157,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: people"
+ },
+ "t1.individual.gr2022.not_scored.frac_offline_favoured": {
+  "value": 0.044585987261146494,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_offline_favoured"
+ },
+ "t1.individual.gr2022.not_scored.frac_not_favoured": {
+  "value": 0.27388535031847133,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_not_favoured"
+ },
+ "t1.individual.gr2022.not_scored.frac_restart_helps": {
+  "value": 0.012738853503184714,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_restart_helps"
+ },
+ "t1.individual.gr2022.not_scored.frac_two_timescale_helps": {
+  "value": 0.006369426751592357,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_two_timescale_helps"
+ },
+ "t1.individual.gr2022.scored.people": {
+  "value": 157,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: people"
+ },
+ "t1.individual.gr2022.scored.frac_offline_favoured": {
+  "value": 0.025477707006369428,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_offline_favoured"
+ },
+ "t1.individual.gr2022.scored.frac_not_favoured": {
+  "value": 0.5095541401273885,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_not_favoured"
+ },
+ "t1.individual.gr2022.scored.frac_restart_helps": {
+  "value": 0.910828025477707,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_restart_helps"
+ },
+ "t1.individual.gr2022.scored.frac_two_timescale_helps": {
+  "value": 0.012738853503184714,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_two_timescale_helps"
+ },
+ "t1.individual.gr2024.not_scored.people": {
+  "value": 166,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: people"
+ },
+ "t1.individual.gr2024.not_scored.frac_offline_favoured": {
+  "value": 0.012048192771084338,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_offline_favoured"
+ },
+ "t1.individual.gr2024.not_scored.frac_not_favoured": {
+  "value": 0.39156626506024095,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_not_favoured"
+ },
+ "t1.individual.gr2024.not_scored.frac_restart_helps": {
+  "value": 0.006024096385542169,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_restart_helps"
+ },
+ "t1.individual.gr2024.not_scored.frac_two_timescale_helps": {
+  "value": 0.024096385542168676,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_two_timescale_helps"
+ },
+ "t1.individual.gr2024.scored.people": {
+  "value": 166,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: people"
+ },
+ "t1.individual.gr2024.scored.frac_offline_favoured": {
+  "value": 0.012048192771084338,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_offline_favoured"
+ },
+ "t1.individual.gr2024.scored.frac_not_favoured": {
+  "value": 0.6686746987951807,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_not_favoured"
+ },
+ "t1.individual.gr2024.scored.frac_restart_helps": {
+  "value": 0.8253012048192772,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_restart_helps"
+ },
+ "t1.individual.gr2024.scored.frac_two_timescale_helps": {
+  "value": 0.006024096385542169,
+  "source": "results/task1_summary.json",
+  "note": "individual fits, time scale: frac_two_timescale_helps"
+ },
+ "t1.retention.joint.mean_bias_first.Persistence": {
+  "value": 0.14307993877954706,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Exp_R0": {
+  "value": 0.15369672362000422,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Exp_R1": {
+  "value": 0.15369672390634967,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Pow_R0": {
+  "value": 0.14932051233231472,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Pow_R1": {
+  "value": 0.14932051233267069,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI1_R0": {
+  "value": 0.15356218630606763,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI1_R1": {
+  "value": 0.15357321033217047,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI2_R0": {
+  "value": 0.15356218645832137,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI2_R1": {
+  "value": 0.15357321071205393,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI2_R2": {
+  "value": 0.15357360924261093,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI1lin_R1": {
+  "value": 0.1534601090773407,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.On_RI2lin_R1": {
+  "value": 0.1534601090773407,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Off_RI1_R0": {
+  "value": 0.14298308253553021,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Off_RI1_R1": {
+  "value": 0.1429830826001634,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Off_RI2_R0": {
+  "value": 0.1429830821462641,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Off_RI2_R1": {
+  "value": 0.14298308248543437,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI1_R0": {
+  "value": 0.1538949700524198,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI1_R1": {
+  "value": 0.153908247661566,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI2_R0": {
+  "value": 0.15389497002336727,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI2_R1": {
+  "value": 0.1539082476154743,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI2_R2": {
+  "value": 0.1539054269421081,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI1lin_R1": {
+  "value": 0.15383675176086511,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.mean_bias_first.Hyb_RI2lin_R1": {
+  "value": 0.15383675192068222,
+  "source": "results/task1_summary.json",
+  "note": "joint 2024 group forecast, mean first-test-block error (s), first not scored"
+ },
+ "t1.retention.joint.models_within_tol": {
+  "value": "none",
+  "source": "results/task1_summary.json",
+  "note": "models with |mean first-block error| <= 0.03 s"
+ },
+ "t1.retention.joint_train_only_max_phi": {
+  "value": 0.0,
+  "source": "results/task1_summary.json",
+  "note": "training-only joint fits (why terms do not change the forecast)"
+ },
+ "t1.retention.joint_train_only_max_tau_r1": {
+  "value": 0.5,
+  "source": "results/task1_summary.json",
+  "note": "training-only joint fits (why terms do not change the forecast)"
+ },
+ "t1.retention.joint_train_only_max_G60_hybrid": {
+  "value": 0.011890639355632556,
+  "source": "results/task1_summary.json",
+  "note": "training-only joint fits (why terms do not change the forecast)"
+ },
+ "t1.retention.joint_train_only_max_G60_offline_only": {
+  "value": 0.1510380460324006,
+  "source": "results/task1_summary.json",
+  "note": "training-only joint fits (why terms do not change the forecast)"
+ },
+ "t1.bounds.gr2024.old_M_Full_any": {
+  "value": 0.9698795180722891,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.bounds.gr2024.new_Hyb_RI1_R0_any": {
+  "value": 0.9698795180722891,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.bounds.gr2024.new_Hyb_RI2_R1_any": {
+  "value": 0.9879518072289156,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.bounds.gr2022.old_M_Full_any": {
+  "value": 0.9617834394904459,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.bounds.gr2022.new_Hyb_RI1_R0_any": {
+  "value": 0.9681528662420382,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.bounds.gr2022.new_Hyb_RI2_R1_any": {
+  "value": 1.0,
+  "source": "results/task1_summary.json",
+  "note": "share of individual fits with any parameter at a bound"
+ },
+ "t1.fit_quality.group.frac_agree3": {
+  "value": 0.9943181818181818,
+  "source": "results/task1_summary.json",
+  "note": "share of fits with >= 3 agreeing restarts"
+ },
+ "t1.fit_quality.individual.frac_agree3": {
+  "value": 0.9835350408105826,
+  "source": "results/task1_summary.json",
+  "note": "share of fits with >= 3 agreeing restarts"
+ },
+ "t1.fit_quality.pooled.frac_agree3": {
+  "value": 0.9886363636363636,
+  "source": "results/task1_summary.json",
+  "note": "share of fits with >= 3 agreeing restarts"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.G60_pct": {
+  "value": 14.67945376171845,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.G10_pct": {
+  "value": 2.611398823252452,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.shape_s": {
+  "value": 1.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.derived_kappa": {
+  "value": 0.9989999999999994,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.derived_tau_c_s": {
+  "value": 377.5315190536395,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R0.G60_ms": {
+  "value": 29.739311593994916,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.G60_pct": {
+  "value": 14.680683488418028,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.G10_pct": {
+  "value": 2.6116328026448326,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.shape_s": {
+  "value": 1.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.derived_kappa": {
+  "value": 0.9989999999999992,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.derived_tau_c_s": {
+  "value": 377.4972436030878,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI1_R1.G60_ms": {
+  "value": 29.737309488629613,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.G60_pct": {
+  "value": 15.233716330234873,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.G10_pct": {
+  "value": 2.717144337336764,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.shape_s": {
+  "value": 1.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.derived_kappa": {
+  "value": 0.999,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.derived_tau_c_s": {
+  "value": 362.6424356668238,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R0.G60_ms": {
+  "value": 11.248112408389522,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.G60_pct": {
+  "value": 11.333909930898981,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.G10_pct": {
+  "value": 2.9195835552208407,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.shape_s": {
+  "value": 0.6696357797907414,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.derived_kappa": {
+  "value": 0.16373082982470713,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.derived_tau_c_s": {
+  "value": 50.91663895579935,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R1.G60_ms": {
+  "value": 9.79963785834239,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.G60_pct": {
+  "value": 11.46305624342174,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.G10_pct": {
+  "value": 2.9398767034256488,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.shape_s": {
+  "value": 0.6724897285643657,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.derived_kappa": {
+  "value": 0.16661046021821946,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.derived_tau_c_s": {
+  "value": 51.51092482474919,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.group.gr2024.Hyb_RI2_R2.G60_ms": {
+  "value": 9.768087598624922,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.G60_pct": {
+  "value": 14.553874180784131,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.G10_pct": {
+  "value": 14.550915589254851,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.shape_s": {
+  "value": 0.12892498337000266,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.derived_kappa": {
+  "value": 0.14553874180784132,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.derived_tau_c_s": {
+  "value": 1.176346146937334,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R0.G60_ms": {
+  "value": 56.03551906007487,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.G60_pct": {
+  "value": 16.39343560452393,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.G10_pct": {
+  "value": 16.393435570734542,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.shape_s": {
+  "value": 0.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.derived_kappa": {
+  "value": 0.1639343560452393,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.derived_tau_c_s": {
+  "value": 0.5,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI1_R1.G60_ms": {
+  "value": 59.93795276465085,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.G60_pct": {
+  "value": 17.357166104849384,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.G10_pct": {
+  "value": 14.526994126726695,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.shape_s": {
+  "value": 0.37252148093732135,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.derived_kappa": {
+  "value": 0.1735749249911921,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.derived_tau_c_s": {
+  "value": 5.513981793050255,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R0.G60_ms": {
+  "value": 63.453554620492504,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.G60_pct": {
+  "value": 16.39343560452393,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.G10_pct": {
+  "value": 16.393435570734542,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.shape_s": {
+  "value": 0.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.derived_kappa": {
+  "value": 0.1639343560452393,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.derived_tau_c_s": {
+  "value": 0.5,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R1.G60_ms": {
+  "value": 59.93795276465085,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.G60_pct": {
+  "value": 16.63897151793064,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.G10_pct": {
+  "value": 16.638971483635164,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.shape_s": {
+  "value": 0.0,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.derived_kappa": {
+  "value": 0.16638971517930637,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.derived_tau_c_s": {
+  "value": 0.5,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.das1.Hyb_RI2_R2.G60_ms": {
+  "value": 63.431105739008785,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.G60_pct": {
+  "value": 6.26626833531512,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.G10_pct": {
+  "value": 4.15506126927496,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.shape_s": {
+  "value": 0.38730105477672494,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.derived_kappa": {
+  "value": 0.06275609682870778,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.derived_tau_c_s": {
+  "value": 9.216624689329022,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R0.G60_ms": {
+  "value": 5.331913467839401,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.G60_pct": {
+  "value": 6.892022774492386,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.G10_pct": {
+  "value": 5.806991149578625,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.shape_s": {
+  "value": 0.3206757638120097,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.derived_kappa": {
+  "value": 0.06892127762550801,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.derived_tau_c_s": {
+  "value": 5.409282642776106,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI1_R1.G60_ms": {
+  "value": 5.5772665711604015,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.G60_pct": {
+  "value": 5.820633823023105,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.G10_pct": {
+  "value": 3.56014941442611,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.shape_s": {
+  "value": 0.4022601162211644,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.derived_kappa": {
+  "value": 0.058413552047925484,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.derived_tau_c_s": {
+  "value": 10.635371256458665,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R0.G60_ms": {
+  "value": 3.552900522490742,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.G60_pct": {
+  "value": 5.942799304575614,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.G10_pct": {
+  "value": 4.207818000123715,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.shape_s": {
+  "value": 0.36799010138366994,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.derived_kappa": {
+  "value": 0.059465149198887415,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.derived_tau_c_s": {
+  "value": 8.13226719985082,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R1.G60_ms": {
+  "value": 2.8045336386215567,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.G60_pct": {
+  "value": 5.894823757104915,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.G10_pct": {
+  "value": 4.218920041870128,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.shape_s": {
+  "value": 0.36475215685867934,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.derived_kappa": {
+  "value": 0.05897963260343651,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.derived_tau_c_s": {
+  "value": 7.959356578223335,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2022.Hyb_RI2_R2.G60_ms": {
+  "value": 2.648588043624424,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.G60_pct": {
+  "value": 15.754298017723354,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.G10_pct": {
+  "value": 4.717845754951069,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.shape_s": {
+  "value": 0.6524476057390537,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.derived_kappa": {
+  "value": 0.1939904609737769,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.derived_tau_c_s": {
+  "value": 35.88652725658631,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R0.G60_ms": {
+  "value": 2.9041002098376447,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.G60_pct": {
+  "value": 17.183557082598103,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.G10_pct": {
+  "value": 5.2914233623312485,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.shape_s": {
+  "value": 0.6532162609928193,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.derived_kappa": {
+  "value": 0.2071048053579656,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.derived_tau_c_s": {
+  "value": 33.89420847576766,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI1_R1.G60_ms": {
+  "value": 2.828583406849484,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.G60_pct": {
+  "value": 11.777290112137214,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.G10_pct": {
+  "value": 3.315576729249367,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.shape_s": {
+  "value": 0.6421649905931208,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.derived_kappa": {
+  "value": 0.15328873874113366,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.derived_tau_c_s": {
+  "value": 41.030000807919734,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R0.G60_ms": {
+  "value": 3.1516123269541447,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.G60_pct": {
+  "value": 12.143174114975462,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.G10_pct": {
+  "value": 3.4122302580627326,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.shape_s": {
+  "value": 0.645849188063841,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.derived_kappa": {
+  "value": 0.15834534931543368,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.derived_tau_c_s": {
+  "value": 41.20318421211818,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R1.G60_ms": {
+  "value": 2.9720738830767766,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.G60_pct": {
+  "value": 12.085004187793395,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 (primary estimand): % of the remaining skill gap closed by a 60 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.G10_pct": {
+  "value": 3.3145919808338156,
+  "source": "results/task1_offline_size.csv",
+  "note": "G10: % closed by a 10 s rest"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.shape_s": {
+  "value": 0.6535529393019354,
+  "source": "results/task1_offline_size.csv",
+  "note": "shape s (0 = instantaneous step, 1 = slowest admissible)"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.derived_kappa": {
+  "value": 0.16164032906889725,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.derived_tau_c_s": {
+  "value": 43.575209964950986,
+  "source": "results/task1_offline_size.csv",
+  "note": "derived from G60 and s, not estimated directly"
+ },
+ "t1.offline_size.pooled.gr2024.Hyb_RI2_R2.G60_ms": {
+  "value": 2.9217994661250617,
+  "source": "results/task1_offline_size.csv",
+  "note": "G60 × median remaining gap at end of training (ms per sequence)"
+ },
+ "t1b.removed_share.gr2024": {
+  "value": 0.5084624553039332,
+  "source": "results/task1_summary.json",
+  "note": "share of scored first sequences removed by the 4-MAD rule"
+ },
+ "t1b.removed_share.gr2022": {
+  "value": 0.5203094777562862,
+  "source": "results/task1_summary.json",
+  "note": "share of scored first sequences removed by the 4-MAD rule"
+ },
+ "t1b.removed_share.das1": {
+  "value": 0.2750533049040512,
+  "source": "results/task1_summary.json",
+  "note": "share of scored first sequences removed by the 4-MAD rule"
+ },
+ "t1b.group.gr2024.logtime.not_scored.dbic": {
+  "value": 37.26248310134997,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.logtime.not_scored.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.logtime.not_scored.restart_dbic": {
+  "value": 1.6742037400726986,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.not_scored.dbic": {
+  "value": 36.74011406481213,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.rate.not_scored.restart_dbic": {
+  "value": -14.374072860330102,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.not_scored.dbic": {
+  "value": 31.425079424352816,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.not_scored.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.time.not_scored.restart_dbic": {
+  "value": -6.287194209435484,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.logtime.scored.dbic": {
+  "value": 33.98215927684805,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.logtime.scored.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.logtime.scored.restart_dbic": {
+  "value": 1859.0428639279196,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.scored.dbic": {
+  "value": 40.351999356447266,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.scored.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.rate.scored.restart_dbic": {
+  "value": 1736.633055160274,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.scored.dbic": {
+  "value": -7.265280105231341,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.scored.best": {
+  "value": "Exp_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.time.scored.restart_dbic": {
+  "value": 500.1577242589858,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.logtime.scored_rule.dbic": {
+  "value": 34.916714235694144,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.logtime.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.logtime.scored_rule.restart_dbic": {
+  "value": 1376.3299622099971,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.scored_rule.dbic": {
+  "value": 39.11399257463461,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.rate.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.rate.scored_rule.restart_dbic": {
+  "value": 1437.56359105502,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.scored_rule.dbic": {
+  "value": 15.508076734320412,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.group.gr2024.time.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.group.gr2024.time.scored_rule.restart_dbic": {
+  "value": 1117.4988541175735,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.not_scored.dbic": {
+  "value": 27.233222121252766,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.not_scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.logtime.not_scored.restart_dbic": {
+  "value": -472.52134644006037,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.not_scored.dbic": {
+  "value": -0.6016209876579524,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.not_scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.rate.not_scored.restart_dbic": {
+  "value": -365.8619904256666,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.not_scored.dbic": {
+  "value": 78.658719963551,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.not_scored.best": {
+  "value": "Pow_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.time.not_scored.restart_dbic": {
+  "value": -481.5779633763832,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.scored.dbic": {
+  "value": 26.44140804382414,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.logtime.scored.restart_dbic": {
+  "value": -202.98597702018492,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.scored.dbic": {
+  "value": 7.105539795305049,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.rate.scored.restart_dbic": {
+  "value": -229.21676167753685,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.scored.dbic": {
+  "value": 37.65595517542806,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.time.scored.restart_dbic": {
+  "value": -282.0533307412279,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.scored_rule.dbic": {
+  "value": 52.76081786644272,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.logtime.scored_rule.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.logtime.scored_rule.restart_dbic": {
+  "value": -758.8158229856954,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.scored_rule.dbic": {
+  "value": 10.879173853804787,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.rate.scored_rule.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.rate.scored_rule.restart_dbic": {
+  "value": -730.4718944229653,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.scored_rule.dbic": {
+  "value": 96.62903455299602,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.das1.time.scored_rule.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.das1.time.scored_rule.restart_dbic": {
+  "value": -783.7893759153117,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.not_scored.dbic": {
+  "value": 107.02784392481044,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.logtime.not_scored.restart_dbic": {
+  "value": -696.3864553528438,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.not_scored.dbic": {
+  "value": 23.77694173992495,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.rate.not_scored.restart_dbic": {
+  "value": -392.7169442613813,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.not_scored.dbic": {
+  "value": 242.1953823165495,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.time.not_scored.restart_dbic": {
+  "value": -861.6442361129994,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.scored.dbic": {
+  "value": 439.12438158681107,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.scored.best": {
+  "value": "Hyb_RI2_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.logtime.scored.restart_dbic": {
+  "value": 23135.68978076053,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.scored.dbic": {
+  "value": 64.11181021765515,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.scored.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.rate.scored.restart_dbic": {
+  "value": 18391.19775221878,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.scored.dbic": {
+  "value": 259.3113204634574,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.scored.best": {
+  "value": "Pow_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.time.scored.restart_dbic": {
+  "value": 18783.646867701143,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.scored_rule.dbic": {
+  "value": 124.6124896626061,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.logtime.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.logtime.scored_rule.restart_dbic": {
+  "value": 1606.7810130813414,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.scored_rule.dbic": {
+  "value": 43.71984716168663,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.rate.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.rate.scored_rule.restart_dbic": {
+  "value": 1325.9809508781036,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.scored_rule.dbic": {
+  "value": 329.8204862310613,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2022.time.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2022.time.scored_rule.restart_dbic": {
+  "value": 2010.1885791687764,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.not_scored.dbic": {
+  "value": -6.7808824314815865,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.logtime.not_scored.restart_dbic": {
+  "value": -1087.3395948262514,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.not_scored.dbic": {
+  "value": -9.781388700845127,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.rate.not_scored.restart_dbic": {
+  "value": -1085.8091428050757,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.not_scored.dbic": {
+  "value": 136.1203775803715,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.not_scored.best": {
+  "value": "Hyb_RI2_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.time.not_scored.restart_dbic": {
+  "value": -1347.6987302240323,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.scored.dbic": {
+  "value": 24.83081309046247,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.scored.best": {
+  "value": "Hyb_RI2_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.logtime.scored.restart_dbic": {
+  "value": 15953.380047816989,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.scored.dbic": {
+  "value": 99.16020178269537,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.scored.best": {
+  "value": "Hyb_RI2_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.rate.scored.restart_dbic": {
+  "value": 14793.927272192115,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.scored.dbic": {
+  "value": -18.761731509905076,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.scored.best": {
+  "value": "Exp_R0",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.time.scored.restart_dbic": {
+  "value": -1305.6322466762795,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.scored_rule.dbic": {
+  "value": -0.5667162528479821,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.logtime.scored_rule.best": {
+  "value": "Hyb_RI2lin_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.logtime.scored_rule.restart_dbic": {
+  "value": 333.15360942809457,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.scored_rule.dbic": {
+  "value": 0.5200920721836155,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.rate.scored_rule.best": {
+  "value": "Hyb_RI2_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.rate.scored_rule.restart_dbic": {
+  "value": 116.89659662352642,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.scored_rule.dbic": {
+  "value": 164.37075379895123,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(On_RI2_R1 − Hyb_RI2_R1)"
+ },
+ "t1b.pooled.gr2024.time.scored_rule.best": {
+  "value": "Hyb_RI2_R1",
+  "source": "results/task1_summary.json",
+  "note": "lowest-BIC model"
+ },
+ "t1b.pooled.gr2024.time.scored_rule.restart_dbic": {
+  "value": 457.65399956360216,
+  "source": "results/task1_summary.json",
+  "note": "ΔBIC(Hyb_RI2_R0 − Hyb_RI2_R1)"
+ },
+ "t1b.individual.gr2022.not_scored.frac_offline_favoured": {
+  "value": 0.044585987261146494,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2022.not_scored.frac_not_favoured": {
+  "value": 0.27388535031847133,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2022.not_scored.frac_restart_helps": {
+  "value": 0.012738853503184714,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.individual.gr2022.scored.frac_offline_favoured": {
+  "value": 0.025477707006369428,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2022.scored.frac_not_favoured": {
+  "value": 0.5095541401273885,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2022.scored.frac_restart_helps": {
+  "value": 0.910828025477707,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.individual.gr2022.scored_rule.frac_offline_favoured": {
+  "value": 0.044585987261146494,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2022.scored_rule.frac_not_favoured": {
+  "value": 0.31210191082802546,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2022.scored_rule.frac_restart_helps": {
+  "value": 0.5732484076433121,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.individual.gr2024.not_scored.frac_offline_favoured": {
+  "value": 0.012048192771084338,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2024.not_scored.frac_not_favoured": {
+  "value": 0.39156626506024095,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2024.not_scored.frac_restart_helps": {
+  "value": 0.006024096385542169,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.individual.gr2024.scored.frac_offline_favoured": {
+  "value": 0.012048192771084338,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2024.scored.frac_not_favoured": {
+  "value": 0.6686746987951807,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2024.scored.frac_restart_helps": {
+  "value": 0.8253012048192772,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.individual.gr2024.scored_rule.frac_offline_favoured": {
+  "value": 0.012048192771084338,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_offline_favoured"
+ },
+ "t1b.individual.gr2024.scored_rule.frac_not_favoured": {
+  "value": 0.4939759036144578,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_not_favoured"
+ },
+ "t1b.individual.gr2024.scored_rule.frac_restart_helps": {
+  "value": 0.4457831325301205,
+  "source": "results/task1_summary.json",
+  "note": "individual fits: frac_restart_helps"
+ },
+ "t1b.retention.joint.not_scored.best_model_error": {
+  "value": 0.15356218630606763,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.joint.not_scored.persistence_error": {
+  "value": 0.14307993877954706,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.joint.scored.best_model_error": {
+  "value": -0.2619185027172326,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.joint.scored.persistence_error": {
+  "value": -0.2738215698027669,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.joint.scored_rule.best_model_error": {
+  "value": 0.1298532965690663,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.joint.scored_rule.persistence_error": {
+  "value": 0.10659788832674394,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.das1.not_scored.best_model_error": {
+  "value": 0.18843396480591207,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.das1.not_scored.persistence_error": {
+  "value": 0.5758291581510185,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.das1.scored.best_model_error": {
+  "value": 0.17269812606135748,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.das1.scored.persistence_error": {
+  "value": 0.5978048925474346,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.das1.scored_rule.best_model_error": {
+  "value": 0.20199003598383033,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.das1.scored_rule.persistence_error": {
+  "value": 0.6001060120141227,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2022.not_scored.best_model_error": {
+  "value": 0.16332499411691392,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2022.not_scored.persistence_error": {
+  "value": 0.19329033764262965,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2022.scored.best_model_error": {
+  "value": 0.0635831126165684,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2022.scored.persistence_error": {
+  "value": 0.08355560068781706,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2022.scored_rule.best_model_error": {
+  "value": -0.05089064811532177,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2022.scored_rule.persistence_error": {
+  "value": 0.20662328376874994,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2024.not_scored.best_model_error": {
+  "value": 0.13795355073139645,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2024.not_scored.persistence_error": {
+  "value": 0.13103128082100143,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2024.scored.best_model_error": {
+  "value": -1.7975491760725926,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2024.scored.persistence_error": {
+  "value": -1.8029017012678399,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ },
+ "t1b.retention.gr2024.scored_rule.best_model_error": {
+  "value": 0.14772982385943956,
+  "source": "results/task1_summary.json",
+  "note": "mean first-test-block error of the training-best model (s)"
+ },
+ "t1b.retention.gr2024.scored_rule.persistence_error": {
+  "value": 0.138661855658167,
+  "source": "results/task1_summary.json",
+  "note": "no-change reference error (s)"
+ }
+}

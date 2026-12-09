@@ -1,6 +1,6 @@
 {
  "counts": {
-  "PASS": 32,
+  "PASS": 34,
   "FLAG": 11,
   "FAIL": 0
  },
@@ -8,17 +8,17 @@
   {
    "check": "no NaN or Inf in results/",
    "status": "PASS",
-   "detail": "534331 CSV cells and all JSON files checked; offending files: none"
+   "detail": "664058 CSV cells and all JSON files checked; offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
    "status": "PASS",
-   "detail": "93/93 files"
+   "detail": "529/529 files"
   },
   {
    "check": "checksums agree with OSF",
    "status": "PASS",
-   "detail": "93/93 files"
+   "detail": "529/529 files"
   },
   {
    "check": "at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv",
@@ -83,7 +83,7 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_group_fits.csv",
    "status": "FLAG",
-   "detail": "1023/1030 fits; below 3: {'Hyb_RI1_R1': 1, 'Hyb_RI2_R1': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R2': 1}"
+   "detail": "1532/1545 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI1_R1': 3, 'Hyb_RI2_R1': 2, 'Hyb_RI2_R2': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R0': 1, 'On_RI2_R2': 1}"
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_group_fits.csv",
@@ -93,7 +93,7 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_individual_fits.csv",
    "status": "FLAG",
-   "detail": "15581/15827 fits; below 3: {'Exp_R0': 1, 'Hyb_RI1_R0': 15, 'Hyb_RI1_R1': 15, 'Hyb_RI1lin_R1': 4, 'Hyb_RI2_R0': 15, 'Hyb_RI2_R1': 23, 'Hyb_RI2_R2': 14, 'Hyb_RI2lin_R1': 9, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 14, 'Off_RI1_R1': 12, 'Off_RI2_R0': 18, 'Off_RI2_R1': 21, 'On_RI1_R0': 8, 'On_RI1_R1': 7, 'On_RI1lin_R1': 1, 'On_RI2_R0': 8, 'On_RI2_R1': 21, 'On_RI2_R2': 17, 'On_RI2lin_R1': 8, 'Pow_R0': 1, 'Pow_R1': 2}"
+   "detail": "22572/22933 fits; below 3: {'Exp_R0': 1, 'Exp_R1': 1, 'Hyb_RI1_R0': 21, 'Hyb_RI1_R1': 20, 'Hyb_RI1lin_R1': 6, 'Hyb_RI2_R0': 27, 'Hyb_RI2_R1': 37, 'Hyb_RI2_R2': 20, 'Hyb_RI2lin_R1': 15, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 20, 'Off_RI1_R1': 20, 'Off_RI2_R0': 28, 'Off_RI2_R1': 32, 'On_RI1_R0': 10, 'On_RI1_R1': 12, 'On_RI1lin_R1': 1, 'On_RI2_R0': 11, 'On_RI2_R1': 30, 'On_RI2_R2': 22, 'On_RI2lin_R1': 12, 'Pow_R0': 1, 'Pow_R1': 2}"
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_individual_fits.csv",
@@ -103,7 +103,7 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_pooled_fits.csv",
    "status": "FLAG",
-   "detail": "537/543 fits; below 3: {'Hyb_RI2_R2': 2, 'Off_RI1_R1': 1, 'Off_RI2_R0': 1, 'On_RI1_R1': 2}"
+   "detail": "797/807 fits; below 3: {'Hyb_RI2_R2': 2, 'Hyb_RI2lin_R1': 1, 'Off_RI1_R1': 1, 'Off_RI2_R0': 1, 'Off_RI2_R1': 1, 'On_RI1_R1': 2, 'On_RI2_R0': 1, 'On_RI2_R2': 1}"
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_pooled_fits.csv",
@@ -153,37 +153,37 @@
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_group_fits.csv",
    "status": "PASS",
-   "detail": "880 new-model fits; rows with a missing value: 0"
+   "detail": "1320 new-model fits; rows with a missing value: 0"
   },
   {
    "check": "two-timescale fits have tau_r1 < tau_r2: task1_group_fits.csv",
    "status": "PASS",
-   "detail": "400 fits"
+   "detail": "600 fits"
   },
   {
    "check": "nested models never fit worse (NLL): task1_group_fits.csv",
    "status": "PASS",
-   "detail": "2840 nested pairs; violations > 1e-3: 0"
+   "detail": "4260 nested pairs; violations > 1e-3: 0"
   },
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv",
    "status": "FLAG",
-   "detail": "120 pairs; new better by > 0.01: 0, old better by > 0.01: 1"
+   "detail": "180 pairs; new better by > 0.01: 1, old better by > 0.01: 3"
   },
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_individual_fits.csv",
    "status": "PASS",
-   "detail": "14212 new-model fits; rows with a missing value: 0"
+   "detail": "21318 new-model fits; rows with a missing value: 0"
   },
   {
    "check": "two-timescale fits have tau_r1 < tau_r2: task1_individual_fits.csv",
    "status": "PASS",
-   "detail": "6460 fits"
+   "detail": "9690 fits"
   },
   {
    "check": "nested models never fit worse (NLL): task1_individual_fits.csv",
    "status": "PASS",
-   "detail": "45866 nested pairs; violations > 1e-3: 0"
+   "detail": "68799 nested pairs; violations > 1e-3: 0"
   },
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv",
@@ -193,17 +193,17 @@
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "528 new-model fits; rows with a missing value: 0"
+   "detail": "792 new-model fits; rows with a missing value: 0"
   },
   {
    "check": "two-timescale fits have tau_r1 < tau_r2: task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "240 fits"
+   "detail": "360 fits"
   },
   {
    "check": "nested models never fit worse (NLL): task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "1704 nested pairs; violations > 1e-3: 0"
+   "detail": "2556 nested pairs; violations > 1e-3: 0"
   },
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv",
@@ -219,6 +219,16 @@
    "check": "retention error of the no-change forecast recomputed from raw group means",
    "status": "PASS",
    "detail": "max difference 1.7e-16 s"
+  },
+  {
+   "check": "paper numbers come from existing results files",
+   "status": "PASS",
+   "detail": "343 numbers; missing sources: none"
+  },
+  {
+   "check": "paper numbers have values",
+   "status": "PASS",
+   "detail": "empty: none"
   }
  ]
 }

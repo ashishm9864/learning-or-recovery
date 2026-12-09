@@ -28,6 +28,596 @@
   "gupta_rickard_2022": 20.234,
   "das_2025_exp1": 14.8528
  },
+ "first_rule": {
+  "removed": [
+   {
+    "dataset": "gupta_rickard_2024",
+    "first_scored_without_rule": 4195,
+    "first_kept_by_rule": 2062,
+    "removed_share": 0.5084624553039332
+   },
+   {
+    "dataset": "gupta_rickard_2022",
+    "first_scored_without_rule": 4136,
+    "first_kept_by_rule": 1984,
+    "removed_share": 0.5203094777562862
+   },
+   {
+    "dataset": "das_2025_exp1",
+    "first_scored_without_rule": 469,
+    "first_kept_by_rule": 340,
+    "removed_share": 0.2750533049040512
+   }
+  ],
+  "versions": [
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first not scored",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 37.26248310134997,
+    "verdict": "offline favoured",
+    "restart_dbic": 1.6742037400726986
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": 36.74011406481213,
+    "verdict": "offline favoured",
+    "restart_dbic": -14.374072860330102
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first not scored",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 31.425079424352816,
+    "verdict": "offline favoured",
+    "restart_dbic": -6.287194209435484
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first scored",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 33.98215927684805,
+    "verdict": "offline favoured",
+    "restart_dbic": 1859.0428639279196
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first scored",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 40.351999356447266,
+    "verdict": "offline favoured",
+    "restart_dbic": 1736.633055160274
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first scored",
+    "best": "Exp_R1",
+    "primary_dbic": -7.265280105231341,
+    "verdict": "inconclusive",
+    "restart_dbic": 500.1577242589858
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 34.916714235694144,
+    "verdict": "offline favoured",
+    "restart_dbic": 1376.3299622099971
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 39.11399257463461,
+    "verdict": "offline favoured",
+    "restart_dbic": 1437.56359105502
+   },
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 15.508076734320412,
+    "verdict": "offline favoured",
+    "restart_dbic": 1117.4988541175735
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "logtime",
+    "version": "first not scored",
+    "best": "Exp_R0",
+    "primary_dbic": 27.233222121252766,
+    "verdict": "offline favoured",
+    "restart_dbic": -472.52134644006037
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "rate",
+    "version": "first not scored",
+    "best": "Exp_R0",
+    "primary_dbic": -0.6016209876579524,
+    "verdict": "inconclusive",
+    "restart_dbic": -365.8619904256666
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "time",
+    "version": "first not scored",
+    "best": "Pow_R0",
+    "primary_dbic": 78.658719963551,
+    "verdict": "offline favoured",
+    "restart_dbic": -481.5779633763832
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "logtime",
+    "version": "first scored",
+    "best": "Exp_R0",
+    "primary_dbic": 26.44140804382414,
+    "verdict": "offline favoured",
+    "restart_dbic": -202.98597702018492
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "rate",
+    "version": "first scored",
+    "best": "Exp_R0",
+    "primary_dbic": 7.105539795305049,
+    "verdict": "inconclusive",
+    "restart_dbic": -229.21676167753685
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "time",
+    "version": "first scored",
+    "best": "Exp_R0",
+    "primary_dbic": 37.65595517542806,
+    "verdict": "offline favoured",
+    "restart_dbic": -282.0533307412279
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "logtime",
+    "version": "first scored + rule",
+    "best": "Exp_R0",
+    "primary_dbic": 52.76081786644272,
+    "verdict": "offline favoured",
+    "restart_dbic": -758.8158229856954
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "rate",
+    "version": "first scored + rule",
+    "best": "Exp_R0",
+    "primary_dbic": 10.879173853804787,
+    "verdict": "offline favoured",
+    "restart_dbic": -730.4718944229653
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "scale": "time",
+    "version": "first scored + rule",
+    "best": "Exp_R0",
+    "primary_dbic": 96.62903455299602,
+    "verdict": "offline favoured",
+    "restart_dbic": -783.7893759153117
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "logtime",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": 107.02784392481044,
+    "verdict": "offline favoured",
+    "restart_dbic": -696.3864553528438
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "rate",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": 23.77694173992495,
+    "verdict": "offline favoured",
+    "restart_dbic": -392.7169442613813
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "time",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": 242.1953823165495,
+    "verdict": "offline favoured",
+    "restart_dbic": -861.6442361129994
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "logtime",
+    "version": "first scored",
+    "best": "Hyb_RI2_R1",
+    "primary_dbic": 439.12438158681107,
+    "verdict": "offline favoured",
+    "restart_dbic": 23135.68978076053
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "rate",
+    "version": "first scored",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 64.11181021765515,
+    "verdict": "offline favoured",
+    "restart_dbic": 18391.19775221878
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "time",
+    "version": "first scored",
+    "best": "Pow_R1",
+    "primary_dbic": 259.3113204634574,
+    "verdict": "offline favoured",
+    "restart_dbic": 18783.646867701143
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "logtime",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 124.6124896626061,
+    "verdict": "offline favoured",
+    "restart_dbic": 1606.7810130813414
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "rate",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 43.71984716168663,
+    "verdict": "offline favoured",
+    "restart_dbic": 1325.9809508781036
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "scale": "time",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": 329.8204862310613,
+    "verdict": "offline favoured",
+    "restart_dbic": 2010.1885791687764
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": -6.7808824314815865,
+    "verdict": "inconclusive",
+    "restart_dbic": -1087.3395948262514
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": -9.781388700845127,
+    "verdict": "inconclusive",
+    "restart_dbic": -1085.8091428050757
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first not scored",
+    "best": "Hyb_RI2_R0",
+    "primary_dbic": 136.1203775803715,
+    "verdict": "offline favoured",
+    "restart_dbic": -1347.6987302240323
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first scored",
+    "best": "Hyb_RI2_R1",
+    "primary_dbic": 24.83081309046247,
+    "verdict": "offline favoured",
+    "restart_dbic": 15953.380047816989
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first scored",
+    "best": "Hyb_RI2_R1",
+    "primary_dbic": 99.16020178269537,
+    "verdict": "offline favoured",
+    "restart_dbic": 14793.927272192115
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first scored",
+    "best": "Exp_R0",
+    "primary_dbic": -18.761731509905076,
+    "verdict": "offline not favoured",
+    "restart_dbic": -1305.6322466762795
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "logtime",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2lin_R1",
+    "primary_dbic": -0.5667162528479821,
+    "verdict": "inconclusive",
+    "restart_dbic": 333.15360942809457
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "rate",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2_R1",
+    "primary_dbic": 0.5200920721836155,
+    "verdict": "inconclusive",
+    "restart_dbic": 116.89659662352642
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "scale": "time",
+    "version": "first scored + rule",
+    "best": "Hyb_RI2_R1",
+    "primary_dbic": 164.37075379895123,
+    "verdict": "offline favoured",
+    "restart_dbic": 457.65399956360216
+   }
+  ],
+  "stability9": [
+   {
+    "level": "group (joint)",
+    "dataset": "gupta_rickard_2024",
+    "variants": 9,
+    "same_best_all": false,
+    "same_sign_primary_all": false,
+    "rule_time_same_sign_as_primary": true,
+    "primary_time": 31.425079424352816,
+    "rule_time": 15.508076734320412,
+    "verdicts": "inconclusive, offline favoured"
+   },
+   {
+    "level": "pooled",
+    "dataset": "das_2025_exp1",
+    "variants": 9,
+    "same_best_all": false,
+    "same_sign_primary_all": false,
+    "rule_time_same_sign_as_primary": true,
+    "primary_time": 78.658719963551,
+    "rule_time": 96.62903455299602,
+    "verdicts": "inconclusive, offline favoured"
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2022",
+    "variants": 9,
+    "same_best_all": false,
+    "same_sign_primary_all": true,
+    "rule_time_same_sign_as_primary": true,
+    "primary_time": 242.1953823165495,
+    "rule_time": 329.8204862310613,
+    "verdicts": "offline favoured"
+   },
+   {
+    "level": "pooled",
+    "dataset": "gupta_rickard_2024",
+    "variants": 9,
+    "same_best_all": false,
+    "same_sign_primary_all": false,
+    "rule_time_same_sign_as_primary": true,
+    "primary_time": 136.1203775803715,
+    "rule_time": 164.37075379895123,
+    "verdicts": "inconclusive, offline favoured, offline not favoured"
+   }
+  ],
+  "individuals": [
+   {
+    "dataset": "gupta_rickard_2022",
+    "version": "first not scored",
+    "people": 157,
+    "frac_offline_favoured": 0.044585987261146494,
+    "frac_not_favoured": 0.27388535031847133,
+    "frac_restart_helps": 0.012738853503184714
+   },
+   {
+    "dataset": "gupta_rickard_2022",
+    "version": "first scored",
+    "people": 157,
+    "frac_offline_favoured": 0.025477707006369428,
+    "frac_not_favoured": 0.5095541401273885,
+    "frac_restart_helps": 0.910828025477707
+   },
+   {
+    "dataset": "gupta_rickard_2022",
+    "version": "first scored + rule",
+    "people": 157,
+    "frac_offline_favoured": 0.044585987261146494,
+    "frac_not_favoured": 0.31210191082802546,
+    "frac_restart_helps": 0.5732484076433121
+   },
+   {
+    "dataset": "gupta_rickard_2024",
+    "version": "first not scored",
+    "people": 166,
+    "frac_offline_favoured": 0.012048192771084338,
+    "frac_not_favoured": 0.39156626506024095,
+    "frac_restart_helps": 0.006024096385542169
+   },
+   {
+    "dataset": "gupta_rickard_2024",
+    "version": "first scored",
+    "people": 166,
+    "frac_offline_favoured": 0.012048192771084338,
+    "frac_not_favoured": 0.6686746987951807,
+    "frac_restart_helps": 0.8253012048192772
+   },
+   {
+    "dataset": "gupta_rickard_2024",
+    "version": "first scored + rule",
+    "people": 166,
+    "frac_offline_favoured": 0.012048192771084338,
+    "frac_not_favoured": 0.4939759036144578,
+    "frac_restart_helps": 0.4457831325301205
+   }
+  ],
+  "retention": [
+   {
+    "fit": "joint group (2024)",
+    "version": "first not scored",
+    "persistence": 0.14307993877954706,
+    "best_training_model": "On_RI1_R0",
+    "its_error": 0.15356218630606763,
+    "min_error_within_10": 0.15356218630606763,
+    "max_error_within_10": 0.15357321033217047
+   },
+   {
+    "fit": "joint group (2024)",
+    "version": "first scored",
+    "persistence": -0.2738215698027669,
+    "best_training_model": "On_RI1lin_R1",
+    "its_error": -0.2619185027172326,
+    "min_error_within_10": -0.40153326708325043,
+    "max_error_within_10": -0.25927814261383203
+   },
+   {
+    "fit": "joint group (2024)",
+    "version": "first scored + rule",
+    "persistence": 0.10659788832674394,
+    "best_training_model": "On_RI1_R1",
+    "its_error": 0.1298532965690663,
+    "min_error_within_10": 0.12974503856067487,
+    "max_error_within_10": 0.1298532965690663
+   },
+   {
+    "fit": "pooled das_2025_exp1",
+    "version": "first not scored",
+    "persistence": 0.5758291581510185,
+    "best_training_model": "Exp_R0",
+    "its_error": 0.18843396480591207,
+    "min_error_within_10": 0.18843396480591207,
+    "max_error_within_10": 0.18843396480591207
+   },
+   {
+    "fit": "pooled das_2025_exp1",
+    "version": "first scored",
+    "persistence": 0.5978048925474346,
+    "best_training_model": "Exp_R0",
+    "its_error": 0.17269812606135748,
+    "min_error_within_10": 0.17269812606135748,
+    "max_error_within_10": 0.17269812606135748
+   },
+   {
+    "fit": "pooled das_2025_exp1",
+    "version": "first scored + rule",
+    "persistence": 0.6001060120141227,
+    "best_training_model": "Exp_R0",
+    "its_error": 0.20199003598383033,
+    "min_error_within_10": 0.20199003598383033,
+    "max_error_within_10": 0.20199003598383033
+   },
+   {
+    "fit": "pooled gupta_rickard_2022",
+    "version": "first not scored",
+    "persistence": 0.19329033764262965,
+    "best_training_model": "Hyb_RI2_R0",
+    "its_error": 0.16332499411691392,
+    "min_error_within_10": 0.16332499411691392,
+    "max_error_within_10": 0.16332499411691392
+   },
+   {
+    "fit": "pooled gupta_rickard_2022",
+    "version": "first scored",
+    "persistence": 0.08355560068781706,
+    "best_training_model": "Pow_R1",
+    "its_error": 0.0635831126165684,
+    "min_error_within_10": 0.0635831126165684,
+    "max_error_within_10": 0.0635831126165684
+   },
+   {
+    "fit": "pooled gupta_rickard_2022",
+    "version": "first scored + rule",
+    "persistence": 0.20662328376874994,
+    "best_training_model": "Hyb_RI2lin_R1",
+    "its_error": -0.05089064811532177,
+    "min_error_within_10": -0.05089064811532177,
+    "max_error_within_10": -0.04383186475361627
+   },
+   {
+    "fit": "pooled gupta_rickard_2024",
+    "version": "first not scored",
+    "persistence": 0.13103128082100143,
+    "best_training_model": "Exp_R0",
+    "its_error": 0.13795355073139645,
+    "min_error_within_10": 0.13795355073139645,
+    "max_error_within_10": 0.13795355073139645
+   },
+   {
+    "fit": "pooled gupta_rickard_2024",
+    "version": "first scored",
+    "persistence": -1.8029017012678399,
+    "best_training_model": "Exp_R1",
+    "its_error": -1.7975491760725926,
+    "min_error_within_10": -1.7975491760725926,
+    "max_error_within_10": -1.7975491760725926
+   },
+   {
+    "fit": "pooled gupta_rickard_2024",
+    "version": "first scored + rule",
+    "persistence": 0.138661855658167,
+    "best_training_model": "Exp_R0",
+    "its_error": 0.14772982385943956,
+    "min_error_within_10": 0.14772982385943956,
+    "max_error_within_10": 0.14772982385943956
+   }
+  ]
+ },
  "individual": [
   {
    "dataset": "gupta_rickard_2022",
@@ -294,5 +884,9 @@
    "min_agree": 1,
    "frac_tau_order_ok": 1.0
   }
- ]
+ ],
+ "joint_train_only_max_phi": 0.0,
+ "joint_train_only_max_tau_r1": 0.5,
+ "joint_train_only_max_G60_hybrid": 0.011890639355632556,
+ "joint_train_only_max_G60_offline_only": 0.1510380460324006
 }

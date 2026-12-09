@@ -6,8 +6,14 @@ Writes data/raw/manifest.json (file, size, SHA-256, OSF checksum match) and
 data/raw/fetch_log.txt (every HTTP status or error). Exits with status 2, leaving the log,
 if a dataset cannot be reached.
 
-Das et al. Experiment 2 is deliberately not fetched: its file names and columns contain
-Prolific IDs and free-text demographics that this project does not need.
+Das et al. Experiment 2 (added on the author's decision, 9 Dec 2026): its original file names
+and some columns contain Prolific IDs, and some columns hold free-text demographics. Its files
+are therefore saved under anonymous names derived from the OSF file id
+(``p<first 12 hex digits of SHA-256(osf file id)>.xlsx``). The original names are never written
+to disk, printed or logged, and the manifest records only the OSF file id and the checksums. The
+raw files themselves are kept byte-for-byte so that their SHA-256 can be checked against OSF.
+They stay in data/raw/ (ignored by git). The loader in src/data_preprocess.py keeps only
+whitelisted keypress columns, so IDs and free text never reach data/processed/ or results/.
 """
 from __future__ import annotations
 
@@ -33,14 +39,28 @@ SOURCES = {
     "das_2025_exp1": dict(node="5d6ew", view_only="bae01453135847bbb3526b731271f86a",
                           keep=r"/Experiment 1 in-lab study/.*\.mat$",
                           folders=r"Datasets from all experiments|Experiment 1 in-lab study"),
+    "das_2025_exp2": dict(node="5d6ew", view_only="bae01453135847bbb3526b731271f86a",
+                          keep=r"/Experiment 2 online study/.*\.xlsx$",
+                          folders=r"Datasets from all experiments|Experiment 2 online study", anonymise=True),
+    "das_2025_exp3": dict(node="5d6ew", view_only="bae01453135847bbb3526b731271f86a",
+                          keep=r"/Experiment 3 with advance information/.*\.mat$",
+                          folders=r"Datasets from all experiments|Experiment 3 with advance information"),
+    "das_2025_exp4": dict(node="5d6ew", view_only="bae01453135847bbb3526b731271f86a",
+                          keep=r"/Experiment 4 without advance information/.*\.mat$",
+                          folders=r"Datasets from all experiments|Experiment 4 without advance information"),
 }
+
+
+def anon_name(osf_id: str, suffix: str) -> str:
+    """Anonymous, stable file name for sources whose original names hold IDs."""
+    return "p" + hashlib.sha256(osf_id.encode()).hexdigest()[:12] + suffix
 
 
 class Client:
     def __init__(self) -> None:
         self.s, self.log = requests.Session(), []
 
-    def get(self, url: str, view_only: str | None, tries: int = 4) -> requests.Response:
+    def get(self, url: str, view_only: str | None, tries: int = 8) -> requests.Response:
         params = {"view_only": view_only} if view_only and "view_only" not in url else None
         err = ""
         for t in range(tries):
@@ -52,6 +72,10 @@ class Client:
                 err = f"HTTP {r.status_code}: {r.text[:200]}"
                 if r.status_code in (401, 403, 404, 410):
                     break
+                if r.status_code == 429:        # OSF rate limit: wait as told, or back off
+                    ra = r.headers.get("Retry-After", "")
+                    time.sleep(float(ra) if ra.replace(".", "", 1).isdigit() else min(15 * 2**t, 300))
+                    continue
             except requests.RequestException as e:
                 err = f"{type(e).__name__}: {e}"
                 self.log.append(f"ERROR {url.split('?')[0]} {err}")
@@ -79,7 +103,7 @@ def list_files(c: Client, node: str, vo: str | None, folders: str | None) -> lis
             else:
                 h = ((a.get("extra") or {}).get("hashes") or {}).get("sha256")
                 out.append(dict(node=node, path=a["materialized_path"], size=a["size"],
-                                osf_sha256=h, url=f["links"]["download"]))
+                                osf_sha256=h, url=f["links"]["download"], osf_id=f["id"]))
         return out
 
     files = walk(API.format(node))
@@ -100,22 +124,25 @@ def fetch(list_only: bool = False) -> int:
             listing = list_files(c, src["node"], src["view_only"], src.get("folders"))
             wanted = [f for f in listing if re.search(src["keep"], f["path"])]
             print(f"{name}: {len(listing)} files listed, {len(wanted)} data files")
+            anon = src.get("anonymise", False)
             if list_only:
                 for f in listing:
-                    print(f"   {f['node']} {f['path']} {f['size']}")
+                    shown = anon_name(f["osf_id"], Path(f["path"]).suffix) if anon and f in wanted else f["path"]
+                    print(f"   {f['node']} {shown} {f['size']}")
                 continue
 
             def one(f: dict) -> dict:
-                dest = RAW / name / Path(f["path"]).name
+                fname = anon_name(f["osf_id"], Path(f["path"]).suffix) if anon else Path(f["path"]).name
+                dest = RAW / name / fname
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 if not (dest.exists() and sha256(dest.read_bytes()) == f["osf_sha256"]):
                     dest.write_bytes(c.get(f["url"], src["view_only"]).content)
                 h = sha256(dest.read_bytes())
-                return dict(file=str(dest.relative_to(ROOT)), osf_node=f["node"],
-                            osf_path=f["path"], bytes=dest.stat().st_size, sha256=h,
+                return dict(file=str(dest.relative_to(ROOT)), osf_node=f["node"], osf_file_id=f["osf_id"],
+                            osf_path=None if anon else f["path"], bytes=dest.stat().st_size, sha256=h,
                             matches_osf=(h == f["osf_sha256"]) if f["osf_sha256"] else None)
 
-            with ThreadPoolExecutor(6) as ex:
+            with ThreadPoolExecutor(2) as ex:
                 recs = sorted(ex.map(one, wanted), key=lambda r: r["file"])
             if not recs or any(r["matches_osf"] is False for r in recs):
                 raise ConnectionError("missing files or checksum mismatch")
