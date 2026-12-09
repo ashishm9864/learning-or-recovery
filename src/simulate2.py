@@ -347,7 +347,7 @@ def pooled_data(s: dict) -> list[M.Data]:
 
 
 # ---------------------------------------------------------------------------------- analyses
-FIT = dict(n_starts=4 if SMOKE else 6, retry=False, n_screen=20 if SMOKE else 60)
+FIT = dict(n_starts=4, retry=False, n_screen=20 if SMOKE else 40)
 
 
 def gain_ms_hat(f: M.GFit, data) -> float:
@@ -495,10 +495,11 @@ def _work(u: dict) -> tuple[str, list[dict], float]:
     return ukey(u), run_unit(u), time.time() - t
 
 
-def run(part: str, pilot: int = 0) -> None:
+def run(part: str, pilot: int = 0, only: str | None = None) -> None:
+    """``only``: run just the units whose key contains this text (e.g. ',RI1,' splits the grid into two jobs)."""
     (CKPT / part).mkdir(parents=True, exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
-    U = units(part)
+    U = [u for u in units(part) if only is None or only in ukey(u)]
     todo = [u for u in U if not (CKPT / part / f"{ukey(u)}.pkl").exists()]
     if pilot:
         rng = np.random.default_rng(1)
@@ -548,12 +549,13 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--part", choices=PARTS)
     ap.add_argument("--pilot", type=int, default=0)
+    ap.add_argument("--only")
     ap.add_argument("--collect", action="store_true")
     a = ap.parse_args(argv)
     if a.calibrate:
         calibrate()
     if a.part:
-        run(a.part, a.pilot)
+        run(a.part, a.pilot, a.only)
     if a.collect:
         collect()
     if not (a.calibrate or a.part or a.collect):

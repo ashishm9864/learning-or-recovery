@@ -30,6 +30,7 @@ forward sensitivities. sigma is profiled out.
 """
 from __future__ import annotations
 
+from functools import cached_property
 from dataclasses import dataclass, field
 from typing import Iterable, Sequence
 
@@ -599,7 +600,7 @@ class GModel:
     def offline(self) -> bool:
         return self.learn in ("offline", "hybrid")
 
-    @property
+    @cached_property
     def free(self) -> tuple[str, ...]:
         f = []
         if self.learn in ("online", "hybrid"):
@@ -947,6 +948,8 @@ class GObjective:
         self.n_lin = n_lin
         self.k = len(self.names) + 1 + n_lin - self.redundant
         self.args = (model.learn == "power", RI_CODE[model.ri], model.kp)
+        self._idx = [model.free.index(q) for q in self.names]
+        self._logmask = np.array([q in GLOG for q in self.names])
 
     def theta(self, x) -> dict[str, float]:
         return {**self.fixed, **{q: float(np.exp(v)) if q in GLOG else float(v) for q, v in zip(self.names, x)}}
@@ -956,8 +959,7 @@ class GObjective:
         p, J = natural(self.model, {**GDEFAULT, **th})
         r, g, coef = _grss(self.brk, self.y, self.w, self.pos, self.off, p, *self.args, self.inc, self.nonneg, self.sign)
         gfree = J.T @ g
-        idx = [self.model.free.index(q) for q in self.names]
-        gx = np.array([gfree[i] * (th[q] if q in GLOG else 1.0) for i, q in zip(idx, self.names)])
+        gx = np.array([gfree[i] * (th[q] if q in GLOG else 1.0) for i, q in zip(self._idx, self.names)])
         return max(r, self.floor), gx, coef
 
     def __call__(self, x):

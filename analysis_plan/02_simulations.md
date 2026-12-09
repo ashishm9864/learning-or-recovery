@@ -107,7 +107,8 @@ D4, D4t and D5 are taken unchanged from `results/benchmark2_designs.json`. Compa
 
 **Group means (primary).**
 - The mean over people at each block × position, weighted by the number of people contributing.
-- Fits use 6 multistarts. Larger models also start from the optima of the models nested in them, so the likelihood ratio (LR) is always ≥ 0.
+- Fits use 4 multistarts (40 screened points). This was cut from 6 after the pilot (see the addendum).
+- Larger models also start from the optima of the models nested in them, so the likelihood ratio (LR) is always ≥ 0.
 
 **Pooled fits (secondary; N ≤ 40 only, because of compute).**
 - Shared dynamics with per-person linear terms.
@@ -181,3 +182,13 @@ The share for Off_none_R1 alone is also reported, along with how it changes with
 - **Confirmatory:** the questions and criteria above, fixed before the runs.
 - **Already exploratory:** the choice of two-timescale RI (after seeing the human data), the restart terms (from the 01b trigger), and the slow-fatigue time constant (set from the 2024 fit).
 - **Exploratory if added later:** any further cells or analyses added after seeing these results.
+
+## Addendum (9 Dec 2026, after a timing pilot and before the real runs)
+
+**The pilot.** 9 units per part were run with 6 multistarts. Only their run times were used; their results were deleted.
+
+**Changes made because of the pilot.**
+- **Multistarts.** Cut from 6 to 4 (and from 60 to 40 screened points) so that all parts finish overnight.
+- **Why the LR stays valid.** Each larger model still starts from the optimum of the model nested in it, so LR ≥ 0. The calibrated threshold is computed from null studies fitted in exactly the same way, so calibrated power and false-positive rates remain valid.
+- **Speed-up with no change in results.** In `src/models.py`, the free-parameter list is cached and an index is precomputed. The likelihood code is unchanged, and the full test suite passes.
+- **Run order and timings.** The grid part is split into two jobs (one-timescale and two-timescale truths) to keep each job under about 3 h. Estimated times: conf about 60 min, ss about 100 min, prof about 5 min, pooled about 25 min, grid 2 × about 95 min.
