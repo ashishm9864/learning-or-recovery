@@ -13,3 +13,5 @@ smoke/
 logs/
 results/logs/
 results/task1_ckpt/
+results/task2_ckpt/
+results/task2_raw/
