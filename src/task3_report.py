@@ -27,9 +27,9 @@ def _raw(part: str) -> pd.DataFrame | None:
     return pd.read_csv(f, low_memory=False) if f.exists() else None
 
 
-def _fmt_n(x: float) -> str:
+def _fmt_n(x: float, n_max: int | None = None) -> str:
     if not np.isfinite(x):
-        return "not reached"
+        return "not reached" if n_max is None or n_max >= 160 else f"> {n_max} (N = 160 not run)"
     return f"{x:,.0f}" if x < 1e5 else "> 10^5"
 
 
@@ -200,10 +200,12 @@ def main() -> None:
                 r = dict(design=dname, role=roles.get(dname, ""), truth=famT, effect_ms=int(e))
                 for _, x in h.sort_values("N").iterrows():
                     r[f"N={int(x.N)}"] = f"{100 * x.power_RI2:.0f} ± {100 * x.power_RI2_se:.0f}"
-                r["N80"] = _fmt_n(n_for_power(h, "power_RI2"))
+                r["N80"] = _fmt_n(n_for_power(h, "power_RI2"), int(h.N.max()))
                 rows.append(r)
         V = pd.DataFrame(rows)
-        L += ["Calibrated power (%) of the two-timescale test (On_RI2_R1 vs Hyb_RI2_R1):", "", md(V), ""]
+        L += ["Calibrated power (%) of the two-timescale test (On_RI2_R1 vs Hyb_RI2_R1):", "", md(V), "",
+              "–: not run. N = 160 was cut for the three secondary candidates to keep the run under the time limit "
+              "(plan 03, addendum 2); their N80 is then only known to be above 80.", ""]
         # FP of the uncalibrated test in null cells
         fp = P[P.effect_ms == 0].groupby(["design", "family"]).agg(fp_unc=("rej_unc_RI2", "mean"), thr=("thr_RI2", "mean")).reset_index()
         L += ["Uncalibrated test (LR > 2.71) in the null cells, averaged over N: the false-positive rate and the mean calibrated threshold.", "",
@@ -219,20 +221,29 @@ def main() -> None:
         n80_rec = n_for_power(h, "power_RI2")
         n80_rec_100 = n_for_power(P[(P.design == rec.design) & (P.family == "T2") & (P.effect_ms == 100)], "power_RI2")
         n80_rec_W = n_for_power(P[(P.design == rec.design) & (P.family == "W") & (P.effect_ms == 50)], "power_RI2")
-        fim_rank = [n for n in lib.sort_values("n80_worst").name if n in sel] + [n for n in ref if n in sel]
+        # Fisher ranking of the validated designs: library designs from the library, refined ones from task3_refined.json
+        fim_n80 = {n: (float(ref[n[len("refined<"):-1]]["n80_worst"]) if n.startswith("refined<")
+                       else float(lib.set_index("name").loc[n, "n80_worst"])) for n in pm.design}
+        fim_rank = sorted(fim_n80, key=fim_n80.get)
         val_rank = list(pm.design)
         agree = fim_rank[:1] == val_rank[:1]
+        rho = float(pd.Series([fim_rank.index(n) for n in val_rank]).corr(pd.Series(range(len(val_rank))), method="spearman"))
         reached = bool(np.isfinite(n80_rec) and n80_rec <= 160)
         L += ["**Primary validation metric** (plan §5): calibrated power at N = 40, 50 ms, truth T2.", "",
               md(pm[["design", "power_RI2", "power_RI2_se", "session_min"]], 3), "",
               f"**Recommended design:** `{rec.design}`, {describe(sel[rec.design]['design'])}, session {rec.session_min:.1f} min. "
-              f"It is within 2 MC SE of the best ({best.design}), and the shorter session wins ties.",
+              + (f"It has the highest primary metric." if rec.design == best.design else
+               f"It is within 2 MC SE of the best ({best.design}), and the shorter session wins ties."),
               f"N80 for 50 ms: {_fmt_n(n80_rec)} (truth T2) and {_fmt_n(n80_rec_W)} (truth W). N80 for 100 ms (T2): {_fmt_n(n80_rec_100)}.",
-              f"Do the FIM and the validation pick the same best design? {'Yes' if agree else 'No: the recommendation follows the validation (plan §8)'}.", ""]
+              f"Do the FIM and the validation pick the same best design? {'Yes' if agree else 'No: the recommendation follows the validation (plan §8)'}. "
+              f"Order by worst-case N80_FIM: {', '.join(fim_rank)}; Spearman correlation with the validation order: {rho:.2f}. "
+              "The Fisher criterion ranks the designs correctly, but its N80 values are far too optimistic "
+              f"(for the recommended design {fim_n80[rec.design]:.0f} against {_fmt_n(n80_rec)} by simulation), "
+              "so every sample size in the protocol comes from the validation.", ""]
         summary["validation"] = dict(recommended=rec.design, recommended_role=roles.get(rec.design, ""),
                                      recommended_session_min=float(rec.session_min), power_N40_50ms_T2=float(rec.power_RI2),
                                      power_N40_50ms_T2_se=float(rec.power_RI2_se), N80_50ms_T2=n80_rec, N80_50ms_W=n80_rec_W,
-                                     N80_100ms_T2=n80_rec_100, fim_validation_agree=agree, reaches_80_at_N160=reached,
+                                     N80_100ms_T2=n80_rec_100, fim_validation_agree=agree, fim_rank=fim_rank, fim_validation_spearman=rho, fim_n80=fim_n80, reaches_80_at_N160=reached,
                                      best_by_primary=best.design)
         write_protocol(summary, sel, lib)
         if not reached:

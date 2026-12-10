@@ -1,0 +1,231 @@
+{
+ "library": {
+  "n": 356,
+  "best": "latin4|menu|L5|P200",
+  "best_n80_worst": 101.34232624971621,
+  "best_single_n80_worst": 200.54693119830372,
+  "best_multi_n80_worst": 101.34232624971621,
+  "counterbalancing_helps": true,
+  "D4_n80_worst": 269.5390272343384,
+  "D1_n80_worst": 3501595491.7376065
+ },
+ "refinement": [
+  {
+   "parent": "latin4|menu|L5|P200",
+   "n80_worst_before": 101.34232624971621,
+   "n80_worst_after": 32.21657023534624,
+   "n80_mean_after": 14.624323799733773,
+   "sd_worst_after": 0.4901075397111237,
+   "rests_changed": 23
+  },
+  {
+   "parent": "latin4|menu|L5|P200|probes",
+   "n80_worst_before": 107.30138904325355,
+   "n80_worst_after": 37.16142648346925,
+   "n80_mean_after": 18.490766519384714,
+   "sd_worst_after": 0.5655545258770939,
+   "rests_changed": 20
+  },
+  {
+   "parent": "crossover|menu|L5|P300",
+   "n80_worst_before": 116.65221764083931,
+   "n80_worst_after": 35.51927044114282,
+   "n80_mean_after": 12.61519568262908,
+   "sd_worst_after": 0.5154389069131995,
+   "rests_changed": 22
+  }
+ ],
+ "validation": {
+  "recommended": "refined<latin4|menu|L5|P200>",
+  "recommended_role": "top3 (worst-case N80_FIM)",
+  "recommended_session_min": 29.866666666666667,
+  "power_N40_50ms_T2": 0.5,
+  "power_N40_50ms_T2_se": 0.02886751345948129,
+  "N80_50ms_T2": 126.63906487567354,
+  "N80_50ms_W": 109.1526962112059,
+  "N80_100ms_T2": 51.707385902757615,
+  "fim_validation_agree": true,
+  "fim_rank": [
+   "refined<latin4|menu|L5|P200>",
+   "refined<crossover|menu|L5|P300>",
+   "refined<latin4|menu|L5|P200|probes>",
+   "latin4|menu|L5|P300|probes",
+   "D4",
+   "D1L",
+   "D1"
+  ],
+  "fim_validation_spearman": 1.0,
+  "fim_n80": {
+   "refined<latin4|menu|L5|P200>": 32.21657023534624,
+   "refined<crossover|menu|L5|P300>": 35.51927044114282,
+   "refined<latin4|menu|L5|P200|probes>": 37.16142648346925,
+   "latin4|menu|L5|P300|probes": 138.52619768060742,
+   "D4": 269.5390272343384,
+   "D1L": 223606622.5083777,
+   "D1": 3501595491.7376065
+  },
+  "reaches_80_at_N160": true,
+  "best_by_primary": "refined<latin4|menu|L5|P200>"
+ },
+ "two_second_check": {
+  "per_arm": [
+   {
+    "learning (U)": -4.696214777886267,
+    "RI (I)": -481.93953451444514,
+    "restart (P, W)": 160.4728904258463,
+    "total": -326.1628588664852,
+    "offline gain G(2 s) (fraction of remaining gap)": 0.004110764429115781
+   },
+   {
+    "learning (U)": -2.8681218424770987,
+    "RI (I)": -586.8385838803835,
+    "restart (P, W)": 173.6381531742177,
+    "total": -416.06855254864297,
+    "offline gain G(2 s) (fraction of remaining gap)": 0.004110764429115781
+   },
+   {
+    "learning (U)": -4.816483158090608,
+    "RI (I)": -586.7195642807582,
+    "restart (P, W)": 173.6381531742177,
+    "total": -417.8978942646311,
+    "offline gain G(2 s) (fraction of remaining gap)": 0.004110764429115781
+   },
+   {
+    "learning (U)": -8.6617923680282,
+    "RI (I)": -482.30459054680233,
+    "restart (P, W)": 160.47289042584626,
+    "total": -330.4934924889844,
+    "offline gain G(2 s) (fraction of remaining gap)": 0.004110764429115781
+   }
+  ],
+  "note": "mean difference (ms) of the predicted sequence time over the 5 sequences after each 2 s rest; negative = faster with the 2 s rest than with no rest"
+ },
+ "audit": [
+  {
+   "study": "B\u00f6nstrup 2019",
+   "N": 27,
+   "arms": 1,
+   "blocks": 36,
+   "rest_values": "10",
+   "fisher_rank": "9/12",
+   "n80_fim_worst": 6120.449231397642,
+   "n80_fim_median": 1342.2282554047515,
+   "power_50ms": 0.09,
+   "power_50ms_se": 0.016522711641858305,
+   "fp_uncalibrated": 0.0675,
+   "recovery_On_RI2": 0.0,
+   "recovery_Hyb_RI2": 0.0,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.48,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 9%); G60 not separately identified (one rest length)"
+  },
+  {
+   "study": "Buch 2021",
+   "N": 33,
+   "arms": 1,
+   "blocks": 36,
+   "rest_values": "10",
+   "fisher_rank": "9/12",
+   "n80_fim_worst": 6120.449231397642,
+   "n80_fim_median": 1342.2282554047515,
+   "power_50ms": 0.016666666666666666,
+   "power_50ms_se": 0.007391185942027817,
+   "fp_uncalibrated": 0.11,
+   "recovery_On_RI2": 0.005,
+   "recovery_Hyb_RI2": 0.0,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.515,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 2%); G60 not separately identified (one rest length)"
+  },
+  {
+   "study": "ds006502 (Dash 2025)",
+   "N": 30,
+   "arms": 1,
+   "blocks": 36,
+   "rest_values": "10",
+   "fisher_rank": "9/12",
+   "n80_fim_worst": 6120.449231397642,
+   "n80_fim_median": 1342.2282554047515,
+   "power_50ms": 0.04,
+   "power_50ms_se": 0.01131370849898476,
+   "fp_uncalibrated": 0.0875,
+   "recovery_On_RI2": 0.0,
+   "recovery_Hyb_RI2": 0.0,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.465,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 4%); G60 not separately identified (one rest length)"
+  },
+  {
+   "study": "Gupta & Rickard 2022",
+   "N": 157,
+   "arms": 4,
+   "blocks": 116,
+   "rest_values": "10, 30, 300",
+   "fisher_rank": "23/24",
+   "n80_fim_worst": 75.9755360254209,
+   "n80_fim_median": 26.33945589739089,
+   "power_50ms": 0.22333333333333333,
+   "power_50ms_se": 0.024045481596033487,
+   "fp_uncalibrated": 0.6575,
+   "recovery_On_RI2": 0.845,
+   "recovery_Hyb_RI2": 0.545,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.155,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 22%)"
+  },
+  {
+   "study": "Gupta & Rickard 2024",
+   "N": 166,
+   "arms": 4,
+   "blocks": 112,
+   "rest_values": "10, 30, 300",
+   "fisher_rank": "23/24",
+   "n80_fim_worst": 124.82345697334772,
+   "n80_fim_median": 64.13257213331077,
+   "power_50ms": 0.19666666666666666,
+   "power_50ms_se": 0.02294841235531621,
+   "fp_uncalibrated": 0.55,
+   "recovery_On_RI2": 0.93,
+   "recovery_Hyb_RI2": 0.16,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.07,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 20%)"
+  },
+  {
+   "study": "Das 2025 Exp. 1",
+   "N": 70,
+   "arms": 2,
+   "blocks": 16,
+   "rest_values": "3, 10, 303",
+   "fisher_rank": "16/16",
+   "n80_fim_worst": 1633.428354608729,
+   "n80_fim_median": 447.674640945003,
+   "power_50ms": 0.14666666666666667,
+   "power_50ms_se": 0.02042511163213521,
+   "fp_uncalibrated": 0.245,
+   "recovery_On_RI2": 0.42,
+   "recovery_Hyb_RI2": 0.01,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.14,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 15%)"
+  },
+  {
+   "study": "Das 2025 Exp. 2",
+   "N": 346,
+   "arms": 2,
+   "blocks": 16,
+   "rest_values": "3, 10, 303",
+   "fisher_rank": "16/16",
+   "n80_fim_worst": 2871.93830325895,
+   "n80_fim_median": 583.6823129566665,
+   "power_50ms": 0.26,
+   "power_50ms_se": 0.025324559884296775,
+   "fp_uncalibrated": 0.2975,
+   "recovery_On_RI2": 0.985,
+   "recovery_Hyb_RI2": 0.18,
+   "recovery_n": 200,
+   "offline_picked_when_absent": 0.015,
+   "conclusion": "could not reliably detect a 50 ms gain over 60 s (calibrated power 26%)"
+  }
+ ]
+}

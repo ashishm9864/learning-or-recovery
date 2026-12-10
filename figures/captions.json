@@ -216,7 +216,7 @@
   }
  },
  "figS4_task3_validation": {
-  "text": "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). (c) The Fisher-information prediction of N80 used to choose designs (worst of 32 prior draws) against the N80 found by simulation (arrows: not reached). For the recommended design the prediction was 32 and the validated value 127: the Fisher approximation is optimistic, so the design ranking, not the predicted N, is what it can be trusted for, and every N in the protocol comes from simulation.",
+  "text": "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). (c) Designs in the order of their Fisher-information prediction of N80 (open; worst of 32 prior draws; values above 10⁴ are drawn at the edge) and the N80 found by simulation (filled; arrows: 80% not reached at the largest N run). The two orders agree, but the prediction is optimistic: 32 against 127 for the recommended design. The Fisher criterion is therefore used only to rank designs, and every N in the protocol comes from simulation.",
   "numbers": {
    "fim_n80": {
     "refined<latin4|menu|L5|P200>": 32.21657023534624,
@@ -229,12 +229,18 @@
    },
    "validated_n80_T2": {
     "refined<latin4|menu|L5|P200>": 126.63906487567354,
+    "refined<crossover|menu|L5|P300>": null,
+    "refined<latin4|menu|L5|P200|probes>": null,
+    "latin4|menu|L5|P300|probes": null,
     "D1": null,
     "D1L": null,
     "D4": null
    },
    "validated_n80_W": {
     "refined<latin4|menu|L5|P200>": 109.1526962112059,
+    "refined<crossover|menu|L5|P300>": null,
+    "refined<latin4|menu|L5|P200|probes>": null,
+    "latin4|menu|L5|P300|probes": null,
     "D1": null,
     "D1L": null,
     "D4": null

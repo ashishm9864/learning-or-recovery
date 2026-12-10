@@ -68,29 +68,34 @@ def main() -> None:
             fim[n] = float(ref[key]["n80_worst"])
         elif n in lib.index:
             fim[n] = float(lib.loc[n, "n80_worst"])
-    xs = []
-    for n in names:
-        if (n, "T2") not in n80:          # not validated (yet): nothing to compare
-            continue
-        v = n80[(n, "T2")]
-        f = fim.get(n, np.nan)
-        if not np.isfinite(f):
-            continue
-        x = min(f, 1e4)
-        y = v if np.isfinite(v) else 400
-        ax.plot(x, y, mk[n], color=col[n], ms=6 if n == rec else 4.5, mec="white", mew=0.4, alpha=1 if np.isfinite(v) else 0.5)
-        if not np.isfinite(v):
-            ax.annotate("", (x, 560), (x, 420), arrowprops=dict(arrowstyle="->", color=col[n], lw=0.8))
-        xs.append(x)
-    lim = (8, 2e4)
-    ax.plot(lim, lim, color=MUTED, lw=0.6)
-    ax.text(0.04, 0.96, "line: prediction = validation", transform=ax.transAxes, fontsize=5.6, color=MUTED, va="top")
+    CAP = 1e4
+    order = sorted([n for n in names if n in fim and (n, "T2") in n80], key=lambda n: fim[n])
+    for i, n in enumerate(order):
+        f, v = min(fim[n], CAP), n80[(n, "T2")]
+        nmax = int(V[(V.design == n) & (V.family == "T2")].N.max())
+        vx = v if np.isfinite(v) else nmax
+        if np.isfinite(v):
+            ax.plot([f, vx], [i, i], color=col[n], lw=0.6, alpha=0.6)
+        ax.plot(f, i, mk[n], mfc="white", mec=col[n], ms=4.5, mew=0.9)
+        if fim[n] > CAP:
+            ax.annotate("", (CAP * 1.9, i), (CAP * 1.15, i), arrowprops=dict(arrowstyle="->", color=col[n], lw=0.8))
+        if np.isfinite(v):
+            ax.plot(v, i, mk[n], color=col[n], ms=5 if n == rec else 4.5, mec="white", mew=0.3)
+            ax.text(v, i - 0.32, f"{v:.0f}", fontsize=5.4, ha="center", va="bottom", color=INK)
+        else:
+            ax.annotate("", (nmax * 1.9, i), (nmax, i), arrowprops=dict(arrowstyle="->", color=col[n], lw=1.0))
+            ax.text(nmax * 1.05, i - 0.32, f"> {nmax}", fontsize=5.4, ha="left", va="bottom", color=INK)
     ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(*lim)
-    ax.set_ylim(8, 700)
-    ax.set_xlabel("Fisher prediction of N80 (worst prior draw;\ncapped at $10^4$)")
-    ax.set_ylabel("Validated N80 (truth T2)")
+    ax.set_xlim(10, 2.2e4)
+    ax.set_xticks([10, 100, 1000, 10000], ["10", "100", "1000", "≥ 10⁴".replace("⁴", "$^4$")])
+    ax.set_ylim(len(order) - 0.5, -0.8)
+    ax.set_yticks(range(len(order)), [str(k + 1) for k in range(len(order))])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylabel("rank by Fisher prediction")
+    ax.set_xlabel("N for 80% power (50 ms, truth T2)")
+    ax.legend(handles=[Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=4, label="Fisher prediction (worst draw)"),
+                       Line2D([], [], ls="none", marker="o", color=INK, ms=4, label="simulation (validation)")],
+              loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.6, handletextpad=0.3, columnspacing=0.8)
     panel(ax, "c", "Prediction vs simulation")
     fig.legend(handles=[Line2D([], [], color=col[n], marker=mk[n], ms=4, lw=1.0, label=short(n) + (" (recommended)" if n == rec else ""))
                         for n in names], loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=3, fontsize=5.8, columnspacing=1.0)
@@ -100,10 +105,10 @@ def main() -> None:
             "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated "
             "thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. "
             "Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). "
-            "(c) The Fisher-information prediction of N80 used to choose designs (worst of 32 prior draws) against the N80 "
-            f"found by simulation (arrows: not reached). For the recommended design the prediction was {f_rec:.0f} and the "
-            f"validated value {v_rec:.0f}: the Fisher approximation is optimistic, so the design ranking, not the predicted N, "
-            "is what it can be trusted for, and every N in the protocol comes from simulation.",
+            "(c) Designs in the order of their Fisher-information prediction of N80 (open; worst of 32 prior draws; values above "
+            "10⁴ are drawn at the edge) and the N80 found by simulation (filled; arrows: 80% not reached at the largest N run). "
+            f"The two orders agree, but the prediction is optimistic: {f_rec:.0f} against {v_rec:.0f} for the recommended design. "
+            "The Fisher criterion is therefore used only to rank designs, and every N in the protocol comes from simulation.",
             dict(fim_n80={n: v for n, v in fim.items()}, validated_n80_T2={n: (None if not np.isfinite(v) else v) for (n, f), v in n80.items() if f == "T2"},
                  validated_n80_W={n: (None if not np.isfinite(v) else v) for (n, f), v in n80.items() if f == "W"}))
 
