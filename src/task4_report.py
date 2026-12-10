@@ -89,7 +89,9 @@ def combine_random(post: list[np.ndarray], prior: np.ndarray, n_m: int = 200, n_
     pnew = (w[..., None] * dens).sum((0, 1))
     pnew /= np.trapezoid(pnew, GRID)
     return dict(m95=m95, m_median=float(np.interp(0.5, cm, m)), gnew95=grid_quantile(pnew, 0.95),
-                tau_median=float(np.interp(0.5, np.cumsum(w.sum(0)) / w.sum(), t)), pm=pm, m=m, pnew=pnew)
+                tau_median=float(np.interp(0.5, np.cumsum(w.sum(0)) / w.sum(), t)),
+                tau_q05=float(np.interp(0.05, np.cumsum(w.sum(0)) / w.sum(), t)),
+                tau_q95=float(np.interp(0.95, np.cumsum(w.sum(0)) / w.sum(), t)), pm=pm, m=m, pnew=pnew)
 
 
 # ---------------------------------------------------------------------------------- summary statistics for PPCs
@@ -284,6 +286,10 @@ def main() -> None:
             if rt is not None:
                 r.update(retry_rhat=rt["diag"]["max_rhat"], retry_ess=rt["diag"]["min_ess_bulk"], retry_div=rt["diag"]["divergences"],
                          retry_passed=rt["diag"]["passed"])
+            last = rt if rt is not None else first          # three lowest-ESS parameters of the last NUTS run, if it failed
+            pp = last["diag"].get("per_param", {})
+            if pp and not last["diag"]["passed"]:
+                r["worst_mixing"] = ", ".join(k for k, _ in sorted(pp.items(), key=lambda kv: kv[1].get("ess_bulk", 1e9))[:3])
             drows.append(r)
     if not fits:
         (RESULTS / "task4_report.md").write_text("\n".join(L) + "\n")
@@ -475,7 +481,8 @@ def main() -> None:
             re = combine_random(posts, pr)
             combo[(ri, Dr)] = dict(common=ce, random=re)
             for scope, frac, extra in (("combined: common effect", ce95, {}),
-                                       ("combined: random effects, mean m", re["m95"], dict(tau_median=re["tau_median"])),
+                                       ("combined: random effects, mean m", re["m95"],
+                                        dict(tau_median=re["tau_median"], tau_q05=re["tau_q05"], tau_q95=re["tau_q95"])),
                                        ("combined: random effects, new study", re["gnew95"], {})):
                 r = dict(scope=scope, ri=ri, gain=f"G{Dr}", median_ms=np.nan, upper95_ms=frac * ref_scale, upper95_fraction=frac,
                          prior_dominated=False, fit=f"{len(used)} data sets; ms at the G&R 2024 scale ({ref_scale:.0f} ms per unit G)", **extra)
@@ -520,6 +527,44 @@ def main() -> None:
                   + "A single common effect does not describe these data sets, so the common-effect bound must be read with the "
                     "per-data-set bounds and the random-effects bounds.", ""]
             summary["heterogeneity"] = dict(above_fraction=above_f, above_ms=above_ms, ub_fraction=ub_frac)
+        # exploratory heterogeneity statistics (plan 04 addendum 12): tau from the random-effects model; Q and I2 from a
+        # normal approximation of each data set's posterior on the fraction scale (descriptive only)
+        hrows = []
+        for ds in H.DATASETS:
+            if (ds, hy) not in der:
+                continue
+            g, gm = np.asarray(der[(ds, hy)]["G60"]), np.asarray(der[(ds, hy)]["G60_ms"])
+            hrows.append(dict(dataset=DSL[ds], G60_median=q(g, 0.5), G60_mean=float(g.mean()), G60_sd=float(g.std(ddof=1)),
+                              G60_q05=q(g, 0.05), G60_q95=q(g, 0.95), ms_median=q(gm, 0.5), ms_q05=q(gm, 0.05), ms_q95=q(gm, 0.95),
+                              fit=how[(ds, hy)]))
+        Hd = pd.DataFrame(hrows)
+        if len(Hd) >= 2:
+            wv = 1 / Hd.G60_sd ** 2
+            ybar = float((wv * Hd.G60_mean).sum() / wv.sum())
+            Q = float((wv * (Hd.G60_mean - ybar) ** 2).sum())
+            dfq = len(Hd) - 1
+            I2 = max(0.0, (Q - dfq) / Q) if Q > 0 else 0.0
+            tau_dl = float(np.sqrt(max(0.0, (Q - dfq) / (wv.sum() - (wv ** 2).sum() / wv.sum()))))
+            from scipy.stats import chi2
+            Hd.to_csv(RESULTS / "task4_heterogeneity.csv", index=False)
+            tr = Bd[(Bd.ri == "RI2") & (Bd.gain == "G60") & (Bd.scope == "combined: random effects, mean m")].iloc[0]
+            fold = float(Hd.ms_median.max() / Hd.ms_median.min())
+            het = dict(tau_median=float(tr.tau_median), tau_q05=float(tr.tau_q05), tau_q95=float(tr.tau_q95), Q=Q, Q_df=dfq,
+                       Q_p=float(chi2.sf(Q, dfq)), I2=I2, tau_DL=tau_dl, weighted_mean=ybar, ms_fold=fold,
+                       ms_min=float(Hd.ms_median.min()), ms_max=float(Hd.ms_median.max()),
+                       ms_min_dataset=Hd.dataset[Hd.ms_median.idxmin()], ms_max_dataset=Hd.dataset[Hd.ms_median.idxmax()])
+            summary.setdefault("heterogeneity", {}).update(het)
+            L += ["### 6b. Heterogeneity between data sets (exploratory; plan 04 addendum 12)", "",
+                  "G60 of the hybrid model with two-timescale RI, per data set (fraction of the remaining gap, and ms at the data "
+                  "set's own scale; 90% intervals):", "", md(Hd, 3), "",
+                  f"- Random-effects SD between data sets (the model of §6): τ = {het['tau_median']:.2f} "
+                  f"[{het['tau_q05']:.2f}, {het['tau_q95']:.2f}] on the fraction scale.",
+                  f"- Normal approximation of each posterior, inverse-variance weights: Q = {Q:.1f} on {dfq} df (p = {het['Q_p']:.2g}), "
+                  f"I² = {100 * I2:.0f}%, DerSimonian–Laird τ = {tau_dl:.2f}. Descriptive only: posteriors near 0 are skewed and "
+                  "three fits use the Laplace fallback.",
+                  f"- In ms the medians range from {het['ms_min']:.0f} ({het['ms_min_dataset']}) to {het['ms_max']:.0f} "
+                  f"({het['ms_max_dataset']}): the largest is {fold:.0f} times the smallest. Part of this is scale: the same fraction is more ms when "
+                  "sequences are slower.", ""]
     # exploratory: for fits that fell back to Laplace, the same bounds from the NUTS draws that failed the diagnostics
     srows = []
     for (ds, m), h in how.items():

@@ -230,15 +230,20 @@ def task4(N: Numbers) -> None:
     if "bootstrap" in s:
         for r in s["bootstrap"]["rows"]:
             k = f"t4.boot.{r['dataset']}.{r['pair']}.{'spread' if r['spread'] else 'nospread'}"
-            for c in ("lr_obs", "p_boot", "p_holm", "p_chi2mix", "lr_null_q95", "false_pos_271", "B"):
+            for c in ("lr_obs", "p_boot", "p_holm", "p_chi2mix", "lr_null_q95", "false_pos_271", "B", "n_exceed", "p_mc_lo",
+                      "p_mc_hi", "p_holm_mc_hi"):
                 if r.get(c) is not None:
                     N.add(f"{k}.{c}", r[c], "results/task4_bootstrap.csv", "calibrated parametric bootstrap (plan 04 §3)")
         N.add("t4.boot.n_significant", s["bootstrap"]["n_significant"], src, "data sets with Holm p < 0.05, primary pair")
+        if "robust_to_mc_error" in s["bootstrap"]:
+            N.add("t4.boot.n_robust", len(s["bootstrap"]["robust_to_mc_error"]), src,
+                  "planned B: data sets with Holm p < 0.05 even at the Monte Carlo upper limit")
         ext = s["bootstrap"].get("extension")
         if ext:                                   # B = 1,000 where p was near 0.05 (plan 04 addendum 8; exploratory)
             for r in ext["rows"]:
                 k = f"t4.boot_ext.{r['dataset']}.{r['pair']}"
-                for c in ("B", "lr_obs", "p_boot", "p_holm", "p_mc_hi", "p_holm_mc_hi", "lr_null_q95", "false_pos_271", "G60_obs"):
+                for c in ("B", "lr_obs", "n_exceed", "p_boot", "p_holm", "p_mc_lo", "p_mc_hi", "p_holm_mc_hi", "lr_null_q95",
+                          "false_pos_271", "G60_obs"):
                     if r.get(c) is not None:
                         N.add(f"{k}.{c}", r[c], "results/task4_bootstrap_ext.csv", "bootstrap extension (exploratory, plan 04 addendum 8)")
             N.add("t4.boot_ext.n_significant", len(ext["significant"]), src, "data sets with Holm p < 0.05 after the extension")
@@ -280,6 +285,21 @@ def task4(N: Numbers) -> None:
         N.add("t4.heterogeneity.ub_fraction", h["ub_fraction"], src, "combined common-effect bound, fraction scale")
         N.add("t4.heterogeneity.above_fraction", "; ".join(h["above_fraction"]), src, "data sets whose median alone exceeds it")
         N.add("t4.heterogeneity.above_ms", "; ".join(h["above_ms"]), src, "same, in ms at each data set's own scale")
+        for c, what in (("tau_median", "random-effects SD of G60 between data sets (fraction scale), posterior median"),
+                        ("tau_q05", "tau, 5% quantile"), ("tau_q95", "tau, 95% quantile"),
+                        ("Q", "Cochran's Q (normal approximation of each posterior)"), ("Q_df", "degrees of freedom of Q"),
+                        ("Q_p", "p-value of Q"), ("I2", "I-squared (fraction)"), ("tau_DL", "DerSimonian-Laird tau"),
+                        ("ms_fold", "largest / smallest per-data-set G60 median in ms"), ("ms_min", "smallest G60 median, ms"),
+                        ("ms_max", "largest G60 median, ms"), ("ms_min_dataset", "data set with the smallest"),
+                        ("ms_max_dataset", "data set with the largest")):
+            if c in h:
+                N.add(f"t4.heterogeneity.{c}", h[c], src, what + " (exploratory, plan 04 addendum 12)")
+    hf = RESULTS / "task4_heterogeneity.csv"
+    if hf.exists():
+        for r in pd.read_csv(hf).itertuples():
+            k = "t4.g60." + "".join(ch for ch in r.dataset if ch.isalnum())
+            for c in ("G60_median", "G60_q05", "G60_q95", "ms_median", "ms_q05", "ms_q95"):
+                N.add(f"{k}.{c}", getattr(r, c), "results/task4_heterogeneity.csv", "G60 of Hyb_RI2_R1 (median, 90% interval)")
     for r in s.get("laplace_vs_nuts", []):
         k = f"t4.laplace_vs_nuts.{r['dataset']}.{r['gain']}".replace(" ", "_").replace("&", "")
         for c in ("laplace_median_ms", "laplace_upper95_ms", "nuts_median_ms", "nuts_upper95_ms"):

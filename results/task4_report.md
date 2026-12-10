@@ -59,28 +59,28 @@ With the extended draws, Holm-adjusted p < 0.05 in 2 of 5 data sets (Das Exp. 2,
 
 NUTS with 2 chains × 1000 warm-up + 1000 draws (plan addendum item 3). Pass: max R-hat < 1.01, min bulk ESS > 400 and divergences < 1%. Failed fits were rerun with 2000/2000 at target acceptance 0.95. Fits that failed twice are reported from a Laplace approximation and are labelled as such.
 
-| dataset | model | used | n | chains | minutes | max_rhat | min_ess_bulk | min_ess_tail | divergences | mean_steps | passed | chain_ll_gap | retry_rhat | retry_ess | retry_div | retry_passed |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| G&R 2024 | On_RI2_R1 | NUTS retry | 166 | 2 | 34.410 | 1.022 | 55.089 | 33.427 | 5 | 80.192 | False | 0.348 | 1.008 | 493.784 | 0.000 | True |
-| G&R 2024 | Hyb_RI2_R1 | Laplace (NUTS failed twice) | 166 | 2 | 29.941 | 1.024 | 117.075 | 82.074 | 0 | 58.104 | False | 0.145 | 1.063 | 67.946 | 0.000 | False |
-| G&R 2024 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 166 | 1 | 8.950 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| G&R 2024 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 166 | 1 | 8.956 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| G&R 2022 | On_RI2_R1 | Laplace (NUTS failed twice) | 157 | 2 | 80.671 | 1.029 | 61.083 | 32.555 | 1 | 89.410 | False | 0.459 | 1.120 | 16.948 | 0.000 | False |
-| G&R 2022 | Hyb_RI2_R1 | Laplace (NUTS failed twice) | 157 | 2 | 84.085 | 1.830 | 2.907 | 15.718 | 0 | 124.108 | False | 17.226 | 1.011 | 198.701 | 0.000 | False |
-| G&R 2022 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 157 | 1 | 15.272 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| G&R 2022 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 157 | 1 | 15.289 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| Das Exp. 1 | On_RI2_R1 | NUTS | 70 | 2 | 4.389 | 1.007 | 1056.926 | 688.832 | 0 | 15.332 | True | 0.003 | – | – | – | – |
-| Das Exp. 1 | Hyb_RI2_R1 | NUTS retry | 70 | 2 | 7.505 | 1.829 | 2.908 | 15.684 | 0 | 23.768 | False | 1.655 | 1.003 | 1606.362 | 0.000 | True |
-| Das Exp. 1 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 70 | 1 | 3.172 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| Das Exp. 1 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 70 | 1 | 2.736 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| Das Exp. 2 | On_RI2_R1 | NUTS | 346 | 2 | 32.445 | 1.007 | 409.421 | 305.841 | 1 | 31.068 | True | 0.317 | – | – | – | – |
-| Das Exp. 2 | Hyb_RI2_R1 | NUTS | 346 | 2 | 21.302 | 1.004 | 870.275 | 909.934 | 0 | 19.768 | True | 0.131 | – | – | – | – |
-| Das Exp. 2 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 346 | 1 | 12.732 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| Das Exp. 2 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 346 | 1 | 12.171 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| ds006502 | On_RI2_R1 | NUTS retry | 30 | 2 | 6.120 | 1.839 | 2.905 | 15.884 | 0 | 22.760 | False | 50.291 | 1.003 | 1753.163 | 0.000 | True |
-| ds006502 | Hyb_RI2_R1 | NUTS | 30 | 2 | 6.595 | 1.009 | 769.780 | 737.820 | 0 | 22.120 | True | 0.245 | – | – | – | – |
-| ds006502 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 30 | 1 | 3.678 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
-| ds006502 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 30 | 1 | 3.489 | – | – | – | 0 | – | True | 0.000 | – | – | – | – |
+| dataset | model | used | n | chains | minutes | max_rhat | min_ess_bulk | min_ess_tail | divergences | mean_steps | passed | chain_ll_gap | retry_rhat | retry_ess | retry_div | retry_passed | worst_mixing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G&R 2024 | On_RI2_R1 | NUTS retry | 166 | 2 | 34.410 | 1.022 | 55.089 | 33.427 | 5 | 80.192 | False | 0.348 | 1.008 | 493.784 | 0.000 | True | – |
+| G&R 2024 | Hyb_RI2_R1 | Laplace (NUTS failed twice) | 166 | 2 | 29.941 | 1.024 | 117.075 | 82.074 | 0 | 58.104 | False | 0.145 | 1.063 | 67.946 | 0.000 | False | log_tau_r, phi, log_rho |
+| G&R 2024 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 166 | 1 | 8.950 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| G&R 2024 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 166 | 1 | 8.956 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| G&R 2022 | On_RI2_R1 | Laplace (NUTS failed twice) | 157 | 2 | 80.671 | 1.029 | 61.083 | 32.555 | 1 | 89.410 | False | 0.459 | 1.120 | 16.948 | 0.000 | False | phi, log_tau_r, log_rho |
+| G&R 2022 | Hyb_RI2_R1 | Laplace (NUTS failed twice) | 157 | 2 | 84.085 | 1.830 | 2.907 | 15.718 | 0 | 124.108 | False | 17.226 | 1.011 | 198.701 | 0.000 | False | log_tau_r, log_rho, phi |
+| G&R 2022 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 157 | 1 | 15.272 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| G&R 2022 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 157 | 1 | 15.289 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| Das Exp. 1 | On_RI2_R1 | NUTS | 70 | 2 | 4.389 | 1.007 | 1056.926 | 688.832 | 0 | 15.332 | True | 0.003 | – | – | – | – | – |
+| Das Exp. 1 | Hyb_RI2_R1 | NUTS retry | 70 | 2 | 7.505 | 1.829 | 2.908 | 15.684 | 0 | 23.768 | False | 1.655 | 1.003 | 1606.362 | 0.000 | True | – |
+| Das Exp. 1 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 70 | 1 | 3.172 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| Das Exp. 1 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 70 | 1 | 2.736 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| Das Exp. 2 | On_RI2_R1 | NUTS | 346 | 2 | 32.445 | 1.007 | 409.421 | 305.841 | 1 | 31.068 | True | 0.317 | – | – | – | – | – |
+| Das Exp. 2 | Hyb_RI2_R1 | NUTS | 346 | 2 | 21.302 | 1.004 | 870.275 | 909.934 | 0 | 19.768 | True | 0.131 | – | – | – | – | – |
+| Das Exp. 2 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 346 | 1 | 12.732 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| Das Exp. 2 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 346 | 1 | 12.171 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| ds006502 | On_RI2_R1 | NUTS retry | 30 | 2 | 6.120 | 1.839 | 2.905 | 15.884 | 0 | 22.760 | False | 50.291 | 1.003 | 1753.163 | 0.000 | True | – |
+| ds006502 | Hyb_RI2_R1 | NUTS | 30 | 2 | 6.595 | 1.009 | 769.780 | 737.820 | 0 | 22.120 | True | 0.245 | – | – | – | – | – |
+| ds006502 | On_RI1_R1 | SVI (plan fallback, secondary pair) | 30 | 1 | 3.678 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
+| ds006502 | Hyb_RI1_R1 | SVI (plan fallback, secondary pair) | 30 | 1 | 3.489 | – | – | – | 0 | – | True | 0.000 | – | – | – | – | – |
 
 Posterior medians (natural units; gains in ms use the Task 2 definition: the rest after the first block of 10 sequences, G(D) × μ_A × U₁ × 1000).
 
@@ -195,44 +195,60 @@ Breaks − No-Breaks difference in mean sequence time (s) over scored positions 
 
 One-sided 95% upper bounds (posterior 95th percentile). A bound is 'prior-dominated' if the posterior SD of G(D) is more than 0.8 × its prior SD. Combined bounds are on the fraction scale, converted to ms with the G&R 2024 posterior median of μ_A × U₁ and, in the extra columns, with each data set's own scale. 'Ruled out' means the size is above the 95% upper bound, under the model.
 
-| scope | ri | gain | median_ms | upper95_ms | upper95_fraction | prior_dominated | fit | 25ms | 50ms | 100ms | ub_ms_at_G&R 2024_scale | ub_ms_at_G&R 2022_scale | ub_ms_at_Das Exp. 1_scale | ub_ms_at_Das Exp. 2_scale | ub_ms_at_ds006502_scale | tau_median |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| G&R 2024 | RI2 | G10 | 22.005 | 38.516 | 0.185 | False | Laplace (NUTS failed twice) | not ruled out | ruled out | ruled out | – | – | – | – | – | – |
-| G&R 2022 | RI2 | G10 | 25.122 | 43.087 | 0.171 | False | Laplace (NUTS failed twice) | not ruled out | ruled out | ruled out | – | – | – | – | – | – |
-| Das Exp. 1 | RI2 | G10 | 81.348 | 140.160 | 0.135 | False | NUTS retry | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| Das Exp. 2 | RI2 | G10 | 143.288 | 172.221 | 0.680 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| ds006502 | RI2 | G10 | 7.374 | 50.588 | 0.157 | False | NUTS | not ruled out | not ruled out | ruled out | – | – | – | – | – | – |
-| combined: common effect | RI2 | G10 | – | 52.652 | 0.268 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 52.652 | 64.668 | 257.082 | 62.431 | 46.598 | – |
-| combined: random effects, mean m | RI2 | G10 | – | 58.373 | 0.297 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 58.373 | 71.696 | 285.019 | 69.215 | 51.662 | 0.195 |
-| combined: random effects, new study | RI2 | G10 | – | 104.589 | 0.532 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | not ruled out | 104.589 | 128.459 | 510.674 | 124.014 | 92.564 | – |
-| G&R 2024 | RI2 | G60 | 53.922 | 94.137 | 0.449 | False | Laplace (NUTS failed twice) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – |
-| G&R 2022 | RI2 | G60 | 83.963 | 121.842 | 0.474 | False | Laplace (NUTS failed twice) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| Das Exp. 1 | RI2 | G60 | 243.853 | 344.283 | 0.335 | False | NUTS retry | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| Das Exp. 2 | RI2 | G60 | 144.384 | 176.600 | 0.698 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| ds006502 | RI2 | G60 | 22.873 | 130.324 | 0.457 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| combined: common effect | RI2 | G60 | – | 90.596 | 0.461 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 90.596 | 111.273 | 442.352 | 107.422 | 80.180 | – |
-| combined: random effects, mean m | RI2 | G60 | – | 93.825 | 0.478 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 93.825 | 115.239 | 458.119 | 111.251 | 83.038 | 0.150 |
-| combined: random effects, new study | RI2 | G60 | – | 124.672 | 0.635 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | not ruled out | 124.672 | 153.126 | 608.735 | 147.827 | 110.338 | – |
-| G&R 2024 | RI1 | G10 | 11.036 | 16.318 | 0.023 | False | SVI (plan fallback, secondary pair) | ruled out | ruled out | ruled out | – | – | – | – | – | – |
-| G&R 2022 | RI1 | G10 | 49.936 | 60.463 | 0.064 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – |
-| Das Exp. 1 | RI1 | G10 | 156.625 | 215.254 | 0.185 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| Das Exp. 2 | RI1 | G10 | 105.541 | 128.220 | 0.190 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| ds006502 | RI1 | G10 | 1.376 | 9.439 | 0.100 | False | SVI (plan fallback, secondary pair) | ruled out | ruled out | ruled out | – | – | – | – | – | – |
-| combined: common effect | RI1 | G10 | – | 13.124 | 0.067 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 13.124 | 16.119 | 64.079 | 15.561 | 11.615 | – |
-| combined: random effects, mean m | RI1 | G10 | – | 24.199 | 0.123 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 24.199 | 29.722 | 118.155 | 28.693 | 21.417 | 0.087 |
-| combined: random effects, new study | RI1 | G10 | – | 49.241 | 0.251 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | ruled out | ruled out | 49.241 | 60.479 | 240.428 | 58.386 | 43.580 | – |
-| G&R 2024 | RI1 | G60 | 58.912 | 82.141 | 0.113 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – |
-| G&R 2022 | RI1 | G60 | 50.514 | 60.751 | 0.065 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – |
-| Das Exp. 1 | RI1 | G60 | 168.096 | 232.024 | 0.198 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| Das Exp. 2 | RI1 | G60 | 195.664 | 227.464 | 0.344 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – |
-| ds006502 | RI1 | G60 | 5.171 | 31.932 | 0.318 | False | SVI (plan fallback, secondary pair) | not ruled out | ruled out | ruled out | – | – | – | – | – | – |
-| combined: common effect | RI1 | G60 | – | 15.912 | 0.081 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 15.912 | 19.544 | 77.693 | 18.867 | 14.083 | – |
-| combined: random effects, mean m | RI1 | G60 | – | 38.907 | 0.198 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | ruled out | ruled out | 38.907 | 47.786 | 189.969 | 46.133 | 34.433 | 0.117 |
-| combined: random effects, new study | RI1 | G60 | – | 68.432 | 0.348 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 68.432 | 84.050 | 334.131 | 81.142 | 60.564 | – |
+| scope | ri | gain | median_ms | upper95_ms | upper95_fraction | prior_dominated | fit | 25ms | 50ms | 100ms | ub_ms_at_G&R 2024_scale | ub_ms_at_G&R 2022_scale | ub_ms_at_Das Exp. 1_scale | ub_ms_at_Das Exp. 2_scale | ub_ms_at_ds006502_scale | tau_median | tau_q05 | tau_q95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G&R 2024 | RI2 | G10 | 22.005 | 38.516 | 0.185 | False | Laplace (NUTS failed twice) | not ruled out | ruled out | ruled out | – | – | – | – | – | – | – | – |
+| G&R 2022 | RI2 | G10 | 25.122 | 43.087 | 0.171 | False | Laplace (NUTS failed twice) | not ruled out | ruled out | ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 1 | RI2 | G10 | 81.348 | 140.160 | 0.135 | False | NUTS retry | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 2 | RI2 | G10 | 143.288 | 172.221 | 0.680 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| ds006502 | RI2 | G10 | 7.374 | 50.588 | 0.157 | False | NUTS | not ruled out | not ruled out | ruled out | – | – | – | – | – | – | – | – |
+| combined: common effect | RI2 | G10 | – | 52.652 | 0.268 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 52.652 | 64.668 | 257.082 | 62.431 | 46.598 | – | – | – |
+| combined: random effects, mean m | RI2 | G10 | – | 58.373 | 0.297 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 58.373 | 71.696 | 285.019 | 69.215 | 51.662 | 0.195 | 0.134 | 0.282 |
+| combined: random effects, new study | RI2 | G10 | – | 104.589 | 0.532 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | not ruled out | 104.589 | 128.459 | 510.674 | 124.014 | 92.564 | – | – | – |
+| G&R 2024 | RI2 | G60 | 53.922 | 94.137 | 0.449 | False | Laplace (NUTS failed twice) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – | – | – |
+| G&R 2022 | RI2 | G60 | 83.963 | 121.842 | 0.474 | False | Laplace (NUTS failed twice) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 1 | RI2 | G60 | 243.853 | 344.283 | 0.335 | False | NUTS retry | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 2 | RI2 | G60 | 144.384 | 176.600 | 0.698 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| ds006502 | RI2 | G60 | 22.873 | 130.324 | 0.457 | False | NUTS | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| combined: common effect | RI2 | G60 | – | 90.596 | 0.461 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 90.596 | 111.273 | 442.352 | 107.422 | 80.180 | – | – | – |
+| combined: random effects, mean m | RI2 | G60 | – | 93.825 | 0.478 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 93.825 | 115.239 | 458.119 | 111.251 | 83.038 | 0.150 | 0.087 | 0.250 |
+| combined: random effects, new study | RI2 | G60 | – | 124.672 | 0.635 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | not ruled out | 124.672 | 153.126 | 608.735 | 147.827 | 110.338 | – | – | – |
+| G&R 2024 | RI1 | G10 | 11.036 | 16.318 | 0.023 | False | SVI (plan fallback, secondary pair) | ruled out | ruled out | ruled out | – | – | – | – | – | – | – | – |
+| G&R 2022 | RI1 | G10 | 49.936 | 60.463 | 0.064 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 1 | RI1 | G10 | 156.625 | 215.254 | 0.185 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 2 | RI1 | G10 | 105.541 | 128.220 | 0.190 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| ds006502 | RI1 | G10 | 1.376 | 9.439 | 0.100 | False | SVI (plan fallback, secondary pair) | ruled out | ruled out | ruled out | – | – | – | – | – | – | – | – |
+| combined: common effect | RI1 | G10 | – | 13.124 | 0.067 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 13.124 | 16.119 | 64.079 | 15.561 | 11.615 | – | – | – |
+| combined: random effects, mean m | RI1 | G10 | – | 24.199 | 0.123 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 24.199 | 29.722 | 118.155 | 28.693 | 21.417 | 0.087 | 0.048 | 0.160 |
+| combined: random effects, new study | RI1 | G10 | – | 49.241 | 0.251 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | ruled out | ruled out | 49.241 | 60.479 | 240.428 | 58.386 | 43.580 | – | – | – |
+| G&R 2024 | RI1 | G60 | 58.912 | 82.141 | 0.113 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – | – | – |
+| G&R 2022 | RI1 | G60 | 50.514 | 60.751 | 0.065 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 1 | RI1 | G60 | 168.096 | 232.024 | 0.198 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| Das Exp. 2 | RI1 | G60 | 195.664 | 227.464 | 0.344 | False | SVI (plan fallback, secondary pair) | not ruled out | not ruled out | not ruled out | – | – | – | – | – | – | – | – |
+| ds006502 | RI1 | G60 | 5.171 | 31.932 | 0.318 | False | SVI (plan fallback, secondary pair) | not ruled out | ruled out | ruled out | – | – | – | – | – | – | – | – |
+| combined: common effect | RI1 | G60 | – | 15.912 | 0.081 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | ruled out | ruled out | ruled out | 15.912 | 19.544 | 77.693 | 18.867 | 14.083 | – | – | – |
+| combined: random effects, mean m | RI1 | G60 | – | 38.907 | 0.198 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | ruled out | ruled out | 38.907 | 47.786 | 189.969 | 46.133 | 34.433 | 0.117 | 0.067 | 0.200 |
+| combined: random effects, new study | RI1 | G60 | – | 68.432 | 0.348 | False | 5 data sets; ms at the G&R 2024 scale (196 ms per unit G) | not ruled out | not ruled out | ruled out | 68.432 | 84.050 | 334.131 | 81.142 | 60.564 | – | – | – |
 
 **Primary statement (plan §8):** combined common-effect 95% upper bound on the 60 s gain (two-timescale RI): 91 ms. Gains above 100 ms over a 60 s rest are ruled out under the model.
 
 **Caveat: the data sets disagree.** On the fraction scale the combined upper bound is 0.46, and the posterior median alone is above it in Das Exp. 2 (0.62). In ms at each data set's own scale, the posterior median alone is above the combined bound in Das Exp. 1 (244 ms), Das Exp. 2 (144 ms); these data sets have slower sequences, so the same fraction is more ms. The random-effects SD between data sets is τ = 0.15 on the fraction scale, and the bound for a new study is 125 ms. A single common effect does not describe these data sets, so the common-effect bound must be read with the per-data-set bounds and the random-effects bounds.
+
+### 6b. Heterogeneity between data sets (exploratory; plan 04 addendum 12)
+
+G60 of the hybrid model with two-timescale RI, per data set (fraction of the remaining gap, and ms at the data set's own scale; 90% intervals):
+
+| dataset | G60_median | G60_mean | G60_sd | G60_q05 | G60_q95 | ms_median | ms_q05 | ms_q95 | fit |
+|---|---|---|---|---|---|---|---|---|---|
+| G&R 2024 | 0.278 | 0.286 | 0.093 | 0.152 | 0.449 | 53.922 | 27.566 | 94.137 | Laplace (NUTS failed twice) |
+| G&R 2022 | 0.347 | 0.350 | 0.074 | 0.237 | 0.474 | 83.963 | 53.554 | 121.842 | Laplace (NUTS failed twice) |
+| Das Exp. 1 | 0.254 | 0.249 | 0.058 | 0.144 | 0.335 | 243.853 | 128.446 | 344.283 | NUTS retry |
+| Das Exp. 2 | 0.621 | 0.623 | 0.046 | 0.553 | 0.698 | 144.384 | 117.481 | 176.600 | NUTS |
+| ds006502 | 0.136 | 0.171 | 0.143 | 0.010 | 0.457 | 22.873 | 1.193 | 130.324 | NUTS |
+
+- Random-effects SD between data sets (the model of §6): τ = 0.15 [0.09, 0.25] on the fraction scale.
+- Normal approximation of each posterior, inverse-variance weights: Q = 34.2 on 4 df (p = 6.9e-07), I² = 88%, DerSimonian–Laird τ = 0.19. Descriptive only: posteriors near 0 are skewed and three fits use the Laplace fallback.
+- In ms the medians range from 23 (ds006502) to 244 (Das Exp. 1): the largest is 11 times the smallest. Part of this is scale: the same fraction is more ms when sequences are slower.
 
 **Exploratory check of the Laplace fallback.** For the hybrid fits that fell back to Laplace, the same bounds computed from the NUTS draws that failed the diagnostics (worst-mixing parameters listed). Close agreement means the bound does not depend on the approximation; the NUTS numbers are not used for inference (plan §4).
 

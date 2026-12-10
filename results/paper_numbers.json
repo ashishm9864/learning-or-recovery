@@ -4494,6 +4494,21 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.das_2025_exp1.RI1.spread.n_exceed": {
+  "value": 2,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI1.spread.p_mc_lo": {
+  "value": 0.002431336823942542,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI1.spread.p_mc_hi": {
+  "value": 0.07038393247107011,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.das_2025_exp1.RI2.nospread.lr_obs": {
   "value": 94.95850105235559,
   "source": "results/task4_bootstrap.csv",
@@ -4521,6 +4536,21 @@
  },
  "t4.boot.das_2025_exp1.RI2.nospread.B": {
   "value": 50,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.nospread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.nospread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.nospread.p_mc_hi": {
+  "value": 0.07112173646419764,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
@@ -4559,6 +4589,26 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.das_2025_exp1.RI2.spread.n_exceed": {
+  "value": 13,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.spread.p_mc_lo": {
+  "value": 0.035060708656979044,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.spread.p_mc_hi": {
+  "value": 0.10858723650381519,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp1.RI2.spread.p_holm_mc_hi": {
+  "value": 0.21717447300763038,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.das_2025_exp2.RI1.spread.lr_obs": {
   "value": 1295.379541363192,
   "source": "results/task4_bootstrap.csv",
@@ -4589,6 +4639,21 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.das_2025_exp2.RI1.spread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI1.spread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI1.spread.p_mc_hi": {
+  "value": 0.03621669264517641,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.das_2025_exp2.RI2.nospread.lr_obs": {
   "value": 1227.9024047347207,
   "source": "results/task4_bootstrap.csv",
@@ -4616,6 +4681,21 @@
  },
  "t4.boot.das_2025_exp2.RI2.nospread.B": {
   "value": 50,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.nospread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.nospread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.nospread.p_mc_hi": {
+  "value": 0.07112173646419764,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
@@ -4654,6 +4734,26 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.das_2025_exp2.RI2.spread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.spread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.spread.p_mc_hi": {
+  "value": 0.01827534035513624,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.das_2025_exp2.RI2.spread.p_holm_mc_hi": {
+  "value": 0.0913767017756812,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.gupta_rickard_2022.RI1.spread.lr_obs": {
   "value": 341.32718993279195,
   "source": "results/task4_bootstrap.csv",
@@ -4684,6 +4784,21 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.gupta_rickard_2022.RI1.spread.n_exceed": {
+  "value": 4,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI1.spread.p_mc_lo": {
+  "value": 0.011004493986188198,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI1.spread.p_mc_hi": {
+  "value": 0.09925715671265992,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.gupta_rickard_2022.RI2.nospread.lr_obs": {
   "value": 263.0679034383247,
   "source": "results/task4_bootstrap.csv",
@@ -4711,6 +4826,21 @@
  },
  "t4.boot.gupta_rickard_2022.RI2.nospread.B": {
   "value": 50,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.nospread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.nospread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.nospread.p_mc_hi": {
+  "value": 0.07112173646419764,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
@@ -4749,6 +4879,26 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.gupta_rickard_2022.RI2.spread.n_exceed": {
+  "value": 2,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.spread.p_mc_lo": {
+  "value": 0.0012133490137360304,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.spread.p_mc_hi": {
+  "value": 0.035654668397239776,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2022.RI2.spread.p_holm_mc_hi": {
+  "value": 0.10696400519171934,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.gupta_rickard_2024.RI1.spread.lr_obs": {
   "value": 188.81104880081284,
   "source": "results/task4_bootstrap.csv",
@@ -4779,6 +4929,21 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.gupta_rickard_2024.RI1.spread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI1.spread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI1.spread.p_mc_hi": {
+  "value": 0.03621669264517641,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.gupta_rickard_2024.RI2.nospread.lr_obs": {
   "value": 156.53333132399484,
   "source": "results/task4_bootstrap.csv",
@@ -4806,6 +4971,21 @@
  },
  "t4.boot.gupta_rickard_2024.RI2.nospread.B": {
   "value": 50,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.nospread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.nospread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.nospread.p_mc_hi": {
+  "value": 0.07112173646419764,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
@@ -4844,6 +5024,26 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.gupta_rickard_2024.RI2.spread.n_exceed": {
+  "value": 1,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.spread.p_mc_lo": {
+  "value": 0.00012658102786701825,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.spread.p_mc_hi": {
+  "value": 0.02754189845720562,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.gupta_rickard_2024.RI2.spread.p_holm_mc_hi": {
+  "value": 0.11016759382882248,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.openneuro_ds006502.RI1.spread.lr_obs": {
   "value": 163.41723147076254,
   "source": "results/task4_bootstrap.csv",
@@ -4874,6 +5074,21 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.openneuro_ds006502.RI1.spread.n_exceed": {
+  "value": 52,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI1.spread.p_mc_lo": {
+  "value": 0.4177897654063066,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI1.spread.p_mc_hi": {
+  "value": 0.6209945198220413,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.openneuro_ds006502.RI2.nospread.lr_obs": {
   "value": 166.55616534566798,
   "source": "results/task4_bootstrap.csv",
@@ -4901,6 +5116,21 @@
  },
  "t4.boot.openneuro_ds006502.RI2.nospread.B": {
   "value": 50,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.nospread.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.nospread.p_mc_lo": {
+  "value": 0.0,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.nospread.p_mc_hi": {
+  "value": 0.07112173646419764,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
@@ -4939,10 +5169,35 @@
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
  },
+ "t4.boot.openneuro_ds006502.RI2.spread.n_exceed": {
+  "value": 71,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.spread.p_mc_lo": {
+  "value": 0.28878377771358443,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.spread.p_mc_hi": {
+  "value": 0.4255861669265797,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.openneuro_ds006502.RI2.spread.p_holm_mc_hi": {
+  "value": 0.4255861669265797,
+  "source": "results/task4_bootstrap.csv",
+  "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
  "t4.boot.n_significant": {
   "value": 3,
   "source": "results/task4_summary.json",
   "note": "data sets with Holm p < 0.05, primary pair"
+ },
+ "t4.boot.n_robust": {
+  "value": 0,
+  "source": "results/task4_summary.json",
+  "note": "planned B: data sets with Holm p < 0.05 even at the Monte Carlo upper limit"
  },
  "t4.boot_ext.das_2025_exp1.RI2.B": {
   "value": 200,
@@ -4954,6 +5209,11 @@
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
+ "t4.boot_ext.das_2025_exp1.RI2.n_exceed": {
+  "value": 13,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
  "t4.boot_ext.das_2025_exp1.RI2.p_boot": {
   "value": 0.06965174129353234,
   "source": "results/task4_bootstrap_ext.csv",
@@ -4961,6 +5221,11 @@
  },
  "t4.boot_ext.das_2025_exp1.RI2.p_holm": {
   "value": 0.13930348258706468,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
+ "t4.boot_ext.das_2025_exp1.RI2.p_mc_lo": {
+  "value": 0.035060708656979044,
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
@@ -4999,6 +5264,11 @@
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
+ "t4.boot_ext.das_2025_exp2.RI2.n_exceed": {
+  "value": 0,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
  "t4.boot_ext.das_2025_exp2.RI2.p_boot": {
   "value": 0.000999000999000999,
   "source": "results/task4_bootstrap_ext.csv",
@@ -5006,6 +5276,11 @@
  },
  "t4.boot_ext.das_2025_exp2.RI2.p_holm": {
   "value": 0.004995004995004995,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
+ "t4.boot_ext.das_2025_exp2.RI2.p_mc_lo": {
+  "value": 0.0,
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
@@ -5044,6 +5319,11 @@
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
+ "t4.boot_ext.gupta_rickard_2022.RI2.n_exceed": {
+  "value": 32,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
  "t4.boot_ext.gupta_rickard_2022.RI2.p_boot": {
   "value": 0.03296703296703297,
   "source": "results/task4_bootstrap_ext.csv",
@@ -5051,6 +5331,11 @@
  },
  "t4.boot_ext.gupta_rickard_2022.RI2.p_holm": {
   "value": 0.09890109890109891,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
+ "t4.boot_ext.gupta_rickard_2022.RI2.p_mc_lo": {
+  "value": 0.02198884960564242,
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
@@ -5089,6 +5374,11 @@
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
+ "t4.boot_ext.gupta_rickard_2024.RI2.n_exceed": {
+  "value": 1,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
  "t4.boot_ext.gupta_rickard_2024.RI2.p_boot": {
   "value": 0.001998001998001998,
   "source": "results/task4_bootstrap_ext.csv",
@@ -5096,6 +5386,11 @@
  },
  "t4.boot_ext.gupta_rickard_2024.RI2.p_holm": {
   "value": 0.007992007992007992,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
+ "t4.boot_ext.gupta_rickard_2024.RI2.p_mc_lo": {
+  "value": 2.531748749129404e-05,
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
@@ -5134,6 +5429,11 @@
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
+ "t4.boot_ext.openneuro_ds006502.RI2.n_exceed": {
+  "value": 71,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
  "t4.boot_ext.openneuro_ds006502.RI2.p_boot": {
   "value": 0.3582089552238806,
   "source": "results/task4_bootstrap_ext.csv",
@@ -5141,6 +5441,11 @@
  },
  "t4.boot_ext.openneuro_ds006502.RI2.p_holm": {
   "value": 0.3582089552238806,
+  "source": "results/task4_bootstrap_ext.csv",
+  "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
+ },
+ "t4.boot_ext.openneuro_ds006502.RI2.p_mc_lo": {
+  "value": 0.28878377771358443,
   "source": "results/task4_bootstrap_ext.csv",
   "note": "bootstrap extension (exploratory, plan 04 addendum 8)"
  },
@@ -6078,6 +6383,221 @@
   "value": "Das Exp. 1 (244 ms); Das Exp. 2 (144 ms)",
   "source": "results/task4_summary.json",
   "note": "same, in ms at each data set's own scale"
+ },
+ "t4.heterogeneity.tau_median": {
+  "value": 0.15017201266395816,
+  "source": "results/task4_summary.json",
+  "note": "random-effects SD of G60 between data sets (fraction scale), posterior median (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.tau_q05": {
+  "value": 0.08665940850516198,
+  "source": "results/task4_summary.json",
+  "note": "tau, 5% quantile (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.tau_q95": {
+  "value": 0.24984245099447847,
+  "source": "results/task4_summary.json",
+  "note": "tau, 95% quantile (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.Q": {
+  "value": 34.15040252146486,
+  "source": "results/task4_summary.json",
+  "note": "Cochran's Q (normal approximation of each posterior) (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.Q_df": {
+  "value": 4,
+  "source": "results/task4_summary.json",
+  "note": "degrees of freedom of Q (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.Q_p": {
+  "value": 6.940926679885197e-07,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.I2": {
+  "value": 0.8828710731158778,
+  "source": "results/task4_summary.json",
+  "note": "I-squared (fraction) (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.tau_DL": {
+  "value": 0.19498428338550855,
+  "source": "results/task4_summary.json",
+  "note": "DerSimonian-Laird tau (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.ms_fold": {
+  "value": 10.661395291294367,
+  "source": "results/task4_summary.json",
+  "note": "largest / smallest per-data-set G60 median in ms (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.ms_min": {
+  "value": 22.87250882327634,
+  "source": "results/task4_summary.json",
+  "note": "smallest G60 median, ms (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.ms_max": {
+  "value": 243.85285786856724,
+  "source": "results/task4_summary.json",
+  "note": "largest G60 median, ms (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.ms_min_dataset": {
+  "value": "ds006502",
+  "source": "results/task4_summary.json",
+  "note": "data set with the smallest (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.ms_max_dataset": {
+  "value": "Das Exp. 1",
+  "source": "results/task4_summary.json",
+  "note": "data set with the largest (exploratory, plan 04 addendum 12)"
+ },
+ "t4.g60.GR2024.G60_median": {
+  "value": 0.27767064197247016,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2024.G60_q05": {
+  "value": 0.1517376710112771,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2024.G60_q95": {
+  "value": 0.4489051563196745,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2024.ms_median": {
+  "value": 53.921664489602605,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2024.ms_q05": {
+  "value": 27.56606451201012,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2024.ms_q95": {
+  "value": 94.13661125131212,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.G60_median": {
+  "value": 0.34710793661424366,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.G60_q05": {
+  "value": 0.23728037567157692,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.G60_q95": {
+  "value": 0.4735938944449845,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.ms_median": {
+  "value": 83.96326209654862,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.ms_q05": {
+  "value": 53.554217305514754,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.GR2022.ms_q95": {
+  "value": 121.84239821641535,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.G60_median": {
+  "value": 0.2541811996434352,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.G60_q05": {
+  "value": 0.14389970117178655,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.G60_q95": {
+  "value": 0.33489322050380366,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.ms_median": {
+  "value": 243.85285786856724,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.ms_q05": {
+  "value": 128.4460353635765,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp1.ms_q95": {
+  "value": 344.28343304063736,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.G60_median": {
+  "value": 0.6212904674773998,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.G60_q05": {
+  "value": 0.5531547070410343,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.G60_q95": {
+  "value": 0.6975029978959646,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.ms_median": {
+  "value": 144.3844338387545,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.ms_q05": {
+  "value": 117.48087459792912,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.DasExp2.ms_q95": {
+  "value": 176.60035466939274,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.G60_median": {
+  "value": 0.13610599759557937,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.G60_q05": {
+  "value": 0.009544122165439041,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.G60_q95": {
+  "value": 0.4572207996596253,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.ms_median": {
+  "value": 22.87250882327634,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.ms_q05": {
+  "value": 1.192502193878509,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
+ },
+ "t4.g60.ds006502.ms_q95": {
+  "value": 130.3236303500428,
+  "source": "results/task4_heterogeneity.csv",
+  "note": "G60 of Hyb_RI2_R1 (median, 90% interval)"
  },
  "t4.laplace_vs_nuts.GR_2024.G10.laplace_median_ms": {
   "value": 22.00497616159867,

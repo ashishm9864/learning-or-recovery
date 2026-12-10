@@ -262,7 +262,8 @@ def audit_paper_figures() -> None:
 def audit_tables() -> None:
     """Paper tables (src/tables.py): each in Markdown and LaTeX, with a caption, newer than the results."""
     from .tables import OUT as TAB
-    names = ("table1_datasets", "table2_human_evidence", "table3_designs", "tableS1_task2_verdicts", "tableS2_published_designs")
+    names = ("table1_datasets", "table2_human_evidence", "table3_designs", "tableS1_task2_verdicts", "tableS2_published_designs",
+             "tableS3_fallback_fits")
     miss = [t for t in names if not ((TAB / f"{t}.md").exists() and (TAB / f"{t}.tex").exists())]
     cap = json.loads((TAB / "captions.json").read_text()) if (TAB / "captions.json").exists() else {}
     miss += [f"{t} (caption)" for t in names if not cap.get(t, {}).get("text")]

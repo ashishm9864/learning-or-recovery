@@ -1191,7 +1191,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2022",
@@ -1210,7 +1212,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 1",
@@ -1229,7 +1233,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 2",
@@ -1248,7 +1254,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "ds006502",
@@ -1267,7 +1275,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: common effect",
@@ -1286,7 +1296,9 @@
    "ub_ms_at_Das Exp. 1_scale": 257.081534638847,
    "ub_ms_at_Das Exp. 2_scale": 62.430571795316816,
    "ub_ms_at_ds006502_scale": 46.59811633113151,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: random effects, mean m",
@@ -1305,7 +1317,9 @@
    "ub_ms_at_Das Exp. 1_scale": 285.01876500074593,
    "ub_ms_at_Das Exp. 2_scale": 69.21494574236452,
    "ub_ms_at_ds006502_scale": 51.66196625797362,
-   "tau_median": 0.1952619508112306
+   "tau_median": 0.1952619508112306,
+   "tau_q05": 0.13389329422712284,
+   "tau_q95": 0.28166073493177995
   },
   {
    "scope": "combined: random effects, new study",
@@ -1324,7 +1338,9 @@
    "ub_ms_at_Das Exp. 1_scale": 510.67405828288554,
    "ub_ms_at_Das Exp. 2_scale": 124.0138600558125,
    "ub_ms_at_ds006502_scale": 92.56382107951327,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2024",
@@ -1343,7 +1359,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2022",
@@ -1362,7 +1380,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 1",
@@ -1381,7 +1401,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 2",
@@ -1400,7 +1422,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "ds006502",
@@ -1419,7 +1443,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: common effect",
@@ -1438,7 +1464,9 @@
    "ub_ms_at_Das Exp. 1_scale": 442.3522209184782,
    "ub_ms_at_Das Exp. 2_scale": 107.42234803314365,
    "ub_ms_at_ds006502_scale": 80.17993310430036,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: random effects, mean m",
@@ -1457,7 +1485,9 @@
    "ub_ms_at_Das Exp. 1_scale": 458.11877354082026,
    "ub_ms_at_Das Exp. 2_scale": 111.251152372734,
    "ub_ms_at_ds006502_scale": 83.03774883295202,
-   "tau_median": 0.15017201266395816
+   "tau_median": 0.15017201266395816,
+   "tau_q05": 0.08665940850516198,
+   "tau_q95": 0.24984245099447847
   },
   {
    "scope": "combined: random effects, new study",
@@ -1476,7 +1506,9 @@
    "ub_ms_at_Das Exp. 1_scale": 608.7346263396685,
    "ub_ms_at_Das Exp. 2_scale": 147.8272286159419,
    "ub_ms_at_ds006502_scale": 110.33809554938541,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2024",
@@ -1495,7 +1527,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2022",
@@ -1514,7 +1548,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 1",
@@ -1533,7 +1569,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 2",
@@ -1552,7 +1590,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "ds006502",
@@ -1571,7 +1611,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: common effect",
@@ -1590,7 +1632,9 @@
    "ub_ms_at_Das Exp. 1_scale": 64.07896501542936,
    "ub_ms_at_Das Exp. 2_scale": 15.561158181140142,
    "ub_ms_at_ds006502_scale": 11.614832898684126,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: random effects, mean m",
@@ -1609,7 +1653,9 @@
    "ub_ms_at_Das Exp. 1_scale": 118.15544393352964,
    "ub_ms_at_Das Exp. 2_scale": 28.693277935587304,
    "ub_ms_at_ds006502_scale": 21.41663394574714,
-   "tau_median": 0.08723678314830366
+   "tau_median": 0.08723678314830366,
+   "tau_q05": 0.048292536763455504,
+   "tau_q95": 0.15954784807057618
   },
   {
    "scope": "combined: random effects, new study",
@@ -1628,7 +1674,9 @@
    "ub_ms_at_Das Exp. 1_scale": 240.42800223615887,
    "ub_ms_at_Das Exp. 2_scale": 58.38637020856251,
    "ub_ms_at_ds006502_scale": 43.579528312684744,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2024",
@@ -1647,7 +1695,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "G&R 2022",
@@ -1666,7 +1716,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 1",
@@ -1685,7 +1737,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "Das Exp. 2",
@@ -1704,7 +1758,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "ds006502",
@@ -1723,7 +1779,9 @@
    "ub_ms_at_Das Exp. 1_scale": null,
    "ub_ms_at_Das Exp. 2_scale": null,
    "ub_ms_at_ds006502_scale": null,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: common effect",
@@ -1742,7 +1800,9 @@
    "ub_ms_at_Das Exp. 1_scale": 77.69338954720452,
    "ub_ms_at_Das Exp. 2_scale": 18.867332268582658,
    "ub_ms_at_ds006502_scale": 14.082557929983226,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   },
   {
    "scope": "combined: random effects, mean m",
@@ -1761,7 +1821,9 @@
    "ub_ms_at_Das Exp. 1_scale": 189.96879937602358,
    "ub_ms_at_Das Exp. 2_scale": 46.13268232187867,
    "ub_ms_at_ds006502_scale": 34.43338793291805,
-   "tau_median": 0.11746332123470198
+   "tau_median": 0.11746332123470198,
+   "tau_q05": 0.0668726537524742,
+   "tau_q95": 0.19956479376921446
   },
   {
    "scope": "combined: random effects, new study",
@@ -1780,7 +1842,9 @@
    "ub_ms_at_Das Exp. 1_scale": 334.13117951148007,
    "ub_ms_at_Das Exp. 2_scale": 81.14157487370639,
    "ub_ms_at_ds006502_scale": 60.56399030994971,
-   "tau_median": null
+   "tau_median": null,
+   "tau_q05": null,
+   "tau_q95": null
   }
  ],
  "scale_ms": {
@@ -1799,7 +1863,21 @@
    "Das Exp. 1 (244 ms)",
    "Das Exp. 2 (144 ms)"
   ],
-  "ub_fraction": 0.4611575347460482
+  "ub_fraction": 0.4611575347460482,
+  "tau_median": 0.15017201266395816,
+  "tau_q05": 0.08665940850516198,
+  "tau_q95": 0.24984245099447847,
+  "Q": 34.15040252146486,
+  "Q_df": 4,
+  "Q_p": 6.940926679885197e-07,
+  "I2": 0.8828710731158778,
+  "tau_DL": 0.19498428338550855,
+  "weighted_mean": 0.42430800565264654,
+  "ms_fold": 10.661395291294367,
+  "ms_min": 22.87250882327634,
+  "ms_max": 243.85285786856724,
+  "ms_min_dataset": "ds006502",
+  "ms_max_dataset": "Das Exp. 1"
  },
  "laplace_vs_nuts": [
   {
