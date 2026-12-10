@@ -4359,6 +4359,16 @@
   "source": "results/task3_summary.json",
   "note": "plan 03 §8 rule"
  },
+ "t3.validation.fim_spearman": {
+  "value": 1.0,
+  "source": "results/task3_summary.json",
+  "note": "rank correlation, Fisher vs simulated design order"
+ },
+ "t3.validation.fim_n80_recommended": {
+  "value": 32.21657023534624,
+  "source": "results/task3_summary.json",
+  "note": "N80 predicted by the Fisher information for the recommended design (too optimistic; not used)"
+ },
  "t3.audit.Bönstrup2019.power_50ms": {
   "value": 0.09,
   "source": "results/task3_audit.csv",
@@ -6448,6 +6458,56 @@
   "value": "Das Exp. 1",
   "source": "results/task4_summary.json",
   "note": "data set with the largest (exploratory, plan 04 addendum 12)"
+ },
+ "t4.heterogeneity.without_GR2024.I2": {
+  "value": 0.9054116877702493,
+  "source": "results/task4_summary.json",
+  "note": "I-squared without G&R 2024 (exploratory)"
+ },
+ "t4.heterogeneity.without_GR2024.Q_p": {
+  "value": 6.005542712608184e-07,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q without G&R 2024 (exploratory)"
+ },
+ "t4.heterogeneity.without_GR2022.I2": {
+  "value": 0.9089487084552261,
+  "source": "results/task4_summary.json",
+  "note": "I-squared without G&R 2022 (exploratory)"
+ },
+ "t4.heterogeneity.without_GR2022.Q_p": {
+  "value": 3.302307405242466e-07,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q without G&R 2022 (exploratory)"
+ },
+ "t4.heterogeneity.without_DasExp1.I2": {
+  "value": 0.861889590512476,
+  "source": "results/task4_summary.json",
+  "note": "I-squared without Das Exp. 1 (exploratory)"
+ },
+ "t4.heterogeneity.without_DasExp1.Q_p": {
+  "value": 7.453074155687678e-05,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q without Das Exp. 1 (exploratory)"
+ },
+ "t4.heterogeneity.without_DasExp2.I2": {
+  "value": 0.0,
+  "source": "results/task4_summary.json",
+  "note": "I-squared without Das Exp. 2 (exploratory)"
+ },
+ "t4.heterogeneity.without_DasExp2.Q_p": {
+  "value": 0.6210666794689002,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q without Das Exp. 2 (exploratory)"
+ },
+ "t4.heterogeneity.without_ds006502.I2": {
+  "value": 0.9027392069821107,
+  "source": "results/task4_summary.json",
+  "note": "I-squared without ds006502 (exploratory)"
+ },
+ "t4.heterogeneity.without_ds006502.Q_p": {
+  "value": 9.164252591915008e-07,
+  "source": "results/task4_summary.json",
+  "note": "p-value of Q without ds006502 (exploratory)"
  },
  "t4.g60.GR2024.G60_median": {
   "value": 0.27767064197247016,

@@ -115,6 +115,9 @@ NOT_APPLICABLE = {
     **{("task4_posteriors.csv", c): "online-only models have no offline gain" for c in _T4_NA_G},
     ("task4_upper_bounds.csv", "median_ms"): "combined rows report the bound only",
     ("task4_upper_bounds.csv", "tau_median"): "between-data-set SD exists only for the random-effects rows",
+    ("task4_upper_bounds.csv", "tau_q05"): "between-data-set SD exists only for the random-effects rows",
+    ("task4_upper_bounds.csv", "tau_q95"): "between-data-set SD exists only for the random-effects rows",
+    ("task4_diagnostics.csv", "worst_mixing"): "listed only for fits whose last NUTS run failed the diagnostics",
     **{("task4_upper_bounds.csv", f"ub_ms_at_{d}_scale"): "per-scale conversion is given for the combined rows only"
        for d in ("G&R 2024", "G&R 2022", "Das Exp. 1", "Das Exp. 2", "ds006502")},
 }

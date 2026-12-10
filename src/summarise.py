@@ -8,6 +8,35 @@ import pandas as pd
 from .config import RESULTS
 from .data_preprocess import OUT, RAW
 
+
+def _pn(key: str):
+    """A value from results/paper_numbers.json, or None (the summary must not fail if a task has not run)."""
+    f = RESULTS / "paper_numbers.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    d = d.get("numbers", d)
+    return d.get(key, {}).get("value")
+
+
+def _realistic() -> str:
+    """Task 2 and 3 correction of the Benchmark 2 recovery claim (idealised: one truth, identical people, i.i.d. noise)."""
+    r, n80, fim = _pn("t2.Q2.r_G60_D4_N40"), _pn("t3.validation.N80_50ms_T2"), _pn("t3.validation.fim_n80_recommended")
+    if r is None:
+        return "."
+    out = (f". With realistic simulated people and slow fatigue in the truth (Task 2) it is not: r = {r:.2f} under D4 with "
+           "40 people. The 60 s gain is the better-defined quantity, but it needs many people")
+    if n80 is not None:
+        out += (f": about {n80:.0f} for 80% power to detect a 50 ms gain under the recommended design (Task 3, by simulation"
+                + (f"; the Fisher information predicted {fim:.0f}, far too optimistic" if fim is not None else "") + ")")
+    return out + "."
+
+
+def _realistic_q1() -> str:
+    q = _pn("t2.Q1.any_offline_D1_N40")
+    return (f" (with realistic simulated people, 40 per study, BIC picks some offline model in {100 * q:.0f}% of studies "
+            "without offline learning; Task 2)" if q is not None else "")
+
 ROOT = RESULTS.parent
 DS = {"gupta_rickard_2024": "Gupta & Rickard 2024", "gupta_rickard_2022": "Gupta & Rickard 2022", "das_2025_exp1": "Das et al. 2025, Exp. 1"}
 DS_ALL = {**DS, "das_2025_exp2": "Das et al. 2025, Exp. 2", "das_2025_exp3": "Das et al. 2025, Exp. 3", "das_2025_exp4": "Das et al. 2025, Exp. 4", "openneuro_ds006502": "OpenNeuro ds006502 (day 1)"}
@@ -91,9 +120,11 @@ def render() -> str:
     P(verdict + "\n")
     P(f"- **One break length cannot answer the question.** With 10 s rests only, κ and τc enter the model as a single number. The Fisher matrix has rank {fim['rank']['D1']} of {fim.n_params['D1']}, "
       f"so κ has no finite standard error however many people are tested. A purely offline model reproduces data from a world with no offline learning to within {1e3 * r['rms_gap_s']:.0f} ms, "
-      f"and BIC picks that wrong model in {100 * cm.loc[('D1', 'M_OnlineRI'), 'M_OfflineOnly']:.0f}% of simulated group data sets.")
+      f"and BIC picks that wrong model in {100 * cm.loc[('D1', 'M_OnlineRI'), 'M_OfflineOnly']:.0f}% of simulated group data sets"
+      + _realistic_q1() + ".")
     P(f"- **Varying the breaks helps a lot, but not completely.** An optimised schedule raises power to detect κ = 0.15 from {100 * pw['D1']:.0f}% (fixed 10 s rests, {fim.total_rest_s['D1']:.0f} s in total) to {100 * pw['D4']:.0f}% (D4) "
-      f"or {100 * pw['D5']:.0f}% (D5) at group-mean noise, using {fim.total_rest_s['D4']:.0f} s of rest. With fixed rests, adding up to the same total does not make κ identifiable. Even the optimised schedules do not pin down κ itself (true vs estimated r under D4 = {rw[('D4', 'kappa')]:.2f}). The gain over a 60 s rest is recovered well (r = {rw[('D4', 'K60')]:.2f}).")
+      f"or {100 * pw['D5']:.0f}% (D5) at group-mean noise, using {fim.total_rest_s['D4']:.0f} s of rest. With fixed rests, adding up to the same total does not make κ identifiable. Even the optimised schedules do not pin down κ itself (true vs estimated r under D4 = {rw[('D4', 'kappa')]:.2f}). In this idealised benchmark the gain over a 60 s rest looked well recovered (r = {rw[('D4', 'K60')]:.2f})"
+      + _realistic())
     P(f"- **In the 2024 group means, training alone says nothing about κ.** The joint 95% interval from training blocks is [{JT['ci_lo']:.2f}, {JT['ci_hi']:.2f}], the whole range. "
       f"Adding the test after the 300 s rest makes κ = 0 fit much worse (likelihood ratio {J['lr'][0]:.0f}), but that evidence depends on the assumed form of reactive inhibition.")
     five = joint[FIVE].sort_values()

@@ -284,65 +284,84 @@
   }
  },
  "fig6_bounds": {
-  "text": "How big can offline gains be? Posterior median (dot) and 90% interval (line) of the offline gain in ms over a 10 s rest (a) and a 60 s rest (b), from the hierarchical fit of the hybrid model to each data set (two-timescale RI: primary; one-timescale RI: secondary). Gains are for the rest after the first block of 10 sequences, so they scale with how much skill is left to learn, and each data set is shown at its own scale. The right end of each line (tick) is the one-sided 95% upper bound. No posterior is prior-dominated (posterior SD > 0.8 × prior SD). Two-timescale fits for G&R 2022 and G&R 2024 use the Laplace fallback (NUTS failed the diagnostics twice). Bottom rows: combined 95% upper bounds over the data sets (common effect; random-effects mean; a new study), on the scale of the G&R 2024 data. Dashed vertical lines: 25, 50 and 100 ms. Combined common-effect bound on the 60 s gain: 91 ms, so if the gain were the same in every data set, gains above 100 ms (at the G&R 2024 scale) would be ruled out under the model. The data sets disagree, however: Das Exp. 1 (244 ms) and Das Exp. 2 (144 ms) have posterior medians above this bound at their own scale, so a single common effect does not describe them.",
+  "text": "How large are offline gains, and do the data sets agree? Posterior median (dot) and 90% credible interval (line) of the offline gain after the first block, from the hierarchical fit of the model with offline learning to each data set. (a) G60, the gain over a 60 s rest, as a fraction of the skill gap still to be learned (two-timescale RI). (b) G60 in ms, and (c) G10, the gain over a 10 s rest, in ms, at each data set's own speed scale (two-timescale RI: primary; one-timescale RI: secondary). Row labels give each experiment's block type, rests, countdown and setting (G&R did not state the setting). Between-data-set SD of G60 on the fraction scale: τ = 0.15 [0.09, 0.25]; I² = 88% (normal approximation, descriptive); without Das Exp. 2, I² = 0%. In ms the medians range from 23 to 244 ms, partly because a slower data set turns the same fraction into more ms. Two-timescale fits for G&R 2022 and G&R 2024 use the planned Laplace fallback (Table S3). Heterogeneity statistics are exploratory. Dashed lines: 25, 50 and 100 ms.",
   "numbers": {
-   "bounds": {
-    "gupta_rickard_2024_G10": {
-     "median_ms": 22.00497616159867,
-     "upper95_ms": 38.51641672962156,
-     "prior_dominated": false
+   "estimates": {
+    "gupta_rickard_2024_G60_fraction": {
+     "median": 0.27767064197247016,
+     "q05": 0.1517376710112771,
+     "q95": 0.4489051563196745
     },
-    "gupta_rickard_2022_G10": {
-     "median_ms": 25.1221471519683,
-     "upper95_ms": 43.08726108054686,
-     "prior_dominated": false
+    "gupta_rickard_2022_G60_fraction": {
+     "median": 0.34710793661424366,
+     "q05": 0.23728037567157692,
+     "q95": 0.4735938944449845
     },
-    "das_2025_exp1_G10": {
-     "median_ms": 81.347937234186,
-     "upper95_ms": 140.15973952245415,
-     "prior_dominated": false
+    "das_2025_exp1_G60_fraction": {
+     "median": 0.2541811996434352,
+     "q05": 0.14389970117178655,
+     "q95": 0.33489322050380366
     },
-    "das_2025_exp2_G10": {
-     "median_ms": 143.2884261998921,
-     "upper95_ms": 172.22101348255387,
-     "prior_dominated": false
+    "das_2025_exp2_G60_fraction": {
+     "median": 0.6212904674773998,
+     "q05": 0.5531547070410343,
+     "q95": 0.6975029978959646
     },
-    "openneuro_ds006502_G10": {
-     "median_ms": 7.374468404643798,
-     "upper95_ms": 50.5880756051664,
-     "prior_dominated": false
+    "openneuro_ds006502_G60_fraction": {
+     "median": 0.13610599759557937,
+     "q05": 0.009544122165439041,
+     "q95": 0.4572207996596253
     },
-    "combined: common effect_G10": 52.65166807152819,
-    "combined: random effects, mean m_G10": 58.37336170432421,
-    "combined: random effects, new study_G10": 104.58876810123013,
-    "gupta_rickard_2024_G60": {
-     "median_ms": 53.921664489602605,
-     "upper95_ms": 94.13661125131212,
-     "prior_dominated": false
+    "gupta_rickard_2024_G60_ms": {
+     "median": 53.921664489602605,
+     "q05": 27.56606451201012,
+     "q95": 94.13661125131212
     },
-    "gupta_rickard_2022_G60": {
-     "median_ms": 83.96326209654862,
-     "upper95_ms": 121.84239821641535,
-     "prior_dominated": false
+    "gupta_rickard_2022_G60_ms": {
+     "median": 83.96326209654862,
+     "q05": 53.554217305514754,
+     "q95": 121.84239821641535
     },
-    "das_2025_exp1_G60": {
-     "median_ms": 243.85285786856724,
-     "upper95_ms": 344.28343304063736,
-     "prior_dominated": false
+    "das_2025_exp1_G60_ms": {
+     "median": 243.85285786856724,
+     "q05": 128.4460353635765,
+     "q95": 344.28343304063736
     },
-    "das_2025_exp2_G60": {
-     "median_ms": 144.3844338387545,
-     "upper95_ms": 176.60035466939274,
-     "prior_dominated": false
+    "das_2025_exp2_G60_ms": {
+     "median": 144.3844338387545,
+     "q05": 117.48087459792912,
+     "q95": 176.60035466939274
     },
-    "openneuro_ds006502_G60": {
-     "median_ms": 22.87250882327634,
-     "upper95_ms": 130.3236303500428,
-     "prior_dominated": false
+    "openneuro_ds006502_G60_ms": {
+     "median": 22.87250882327634,
+     "q05": 1.192502193878509,
+     "q95": 130.3236303500428
     },
-    "combined: common effect_G60": 90.5960917777392,
-    "combined: random effects, mean m_G60": 93.82516576187433,
-    "combined: random effects, new study_G60": 124.67209492392234
+    "gupta_rickard_2024_G10_ms": {
+     "median": 22.00497616159867,
+     "q05": 12.72966164863614,
+     "q95": 38.51641672962156
+    },
+    "gupta_rickard_2022_G10_ms": {
+     "median": 25.1221471519683,
+     "q05": 16.56724233626203,
+     "q95": 43.08726108054686
+    },
+    "das_2025_exp1_G10_ms": {
+     "median": 81.347937234186,
+     "q05": 30.535214855529592,
+     "q95": 140.15973952245415
+    },
+    "das_2025_exp2_G10_ms": {
+     "median": 143.2884261998921,
+     "q05": 116.70797951272635,
+     "q95": 172.22101348255387
+    },
+    "openneuro_ds006502_G10_ms": {
+     "median": 7.374468404643798,
+     "q05": 0.39717550973316457,
+     "q95": 50.5880756051664
+    }
    },
    "laplace": [
     "G&R 2022",
@@ -356,7 +375,28 @@
      "Das Exp. 1 (244 ms)",
      "Das Exp. 2 (144 ms)"
     ],
-    "ub_fraction": 0.4611575347460482
+    "ub_fraction": 0.4611575347460482,
+    "tau_median": 0.15017201266395816,
+    "tau_q05": 0.08665940850516198,
+    "tau_q95": 0.24984245099447847,
+    "Q": 34.15040252146486,
+    "Q_df": 4,
+    "Q_p": 6.940926679885197e-07,
+    "I2": 0.8828710731158778,
+    "tau_DL": 0.19498428338550855,
+    "weighted_mean": 0.42430800565264654,
+    "ms_fold": 10.661395291294367,
+    "ms_min": 22.87250882327634,
+    "ms_max": 243.85285786856724,
+    "ms_min_dataset": "ds006502",
+    "ms_max_dataset": "Das Exp. 1"
+   },
+   "without_das_exp2": {
+    "dropped": "Das Exp. 2",
+    "Q": 1.7719097627559066,
+    "df": 3,
+    "Q_p": 0.6210666794689002,
+    "I2": 0.0
    }
   }
  },

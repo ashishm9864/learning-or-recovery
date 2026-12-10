@@ -212,6 +212,11 @@ def task3(N: Numbers) -> None:
                        ("N80_50ms_W", "N for 80% power, 50 ms, truth W"), ("N80_100ms_T2", "N for 80% power, 100 ms, truth T2"),
                        ("reaches_80_at_N160", "plan 03 §8 rule"), ("fim_validation_agree", "plan 03 §8 rule")):
             N.add(f"t3.validation.{k}", v[k], src, txt)
+        if "fim_validation_spearman" in v:
+            N.add("t3.validation.fim_spearman", v["fim_validation_spearman"], src, "rank correlation, Fisher vs simulated design order")
+        if v.get("fim_n80") and v.get("recommended") in v["fim_n80"]:
+            N.add("t3.validation.fim_n80_recommended", v["fim_n80"][v["recommended"]], src,
+                  "N80 predicted by the Fisher information for the recommended design (too optimistic; not used)")
     for r in s.get("audit", []):
         key = "".join(ch for ch in r["study"] if ch.isalnum())
         N.add(f"t3.audit.{key}.power_50ms", r["power_50ms"], "results/task3_audit.csv", f"{r['study']}: calibrated power, 50 ms, own N = {r['N']}")
@@ -294,6 +299,10 @@ def task4(N: Numbers) -> None:
                         ("ms_max_dataset", "data set with the largest")):
             if c in h:
                 N.add(f"t4.heterogeneity.{c}", h[c], src, what + " (exploratory, plan 04 addendum 12)")
+        for r in h.get("leave_one_out", []):
+            k = "t4.heterogeneity.without_" + "".join(ch for ch in r["dropped"] if ch.isalnum())
+            N.add(f"{k}.I2", r["I2"], src, f"I-squared without {r['dropped']} (exploratory)")
+            N.add(f"{k}.Q_p", r["Q_p"], src, f"p-value of Q without {r['dropped']} (exploratory)")
     hf = RESULTS / "task4_heterogeneity.csv"
     if hf.exists():
         for r in pd.read_csv(hf).itertuples():

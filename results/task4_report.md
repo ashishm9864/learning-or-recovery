@@ -249,6 +249,7 @@ G60 of the hybrid model with two-timescale RI, per data set (fraction of the rem
 - Random-effects SD between data sets (the model of §6): τ = 0.15 [0.09, 0.25] on the fraction scale.
 - Normal approximation of each posterior, inverse-variance weights: Q = 34.2 on 4 df (p = 6.9e-07), I² = 88%, DerSimonian–Laird τ = 0.19. Descriptive only: posteriors near 0 are skewed and three fits use the Laplace fallback.
 - In ms the medians range from 23 (ds006502) to 244 (Das Exp. 1): the largest is 11 times the smallest. Part of this is scale: the same fraction is more ms when sequences are slower.
+- Leaving one data set out at a time (I², Q p-value): without G&R 2024: 91% (p = 6e-07); without G&R 2022: 91% (p = 3.3e-07); without Das Exp. 1: 86% (p = 7.5e-05); without Das Exp. 2: 0% (p = 0.62); without ds006502: 90% (p = 9.2e-07).
 
 **Exploratory check of the Laplace fallback.** For the hybrid fits that fell back to Laplace, the same bounds computed from the NUTS draws that failed the diagnostics (worst-mixing parameters listed). Close agreement means the bound does not depend on the approximation; the NUTS numbers are not used for inference (plan §4).
 

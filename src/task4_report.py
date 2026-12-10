@@ -264,7 +264,7 @@ def main() -> None:
         fig.tight_layout()
         FIGURES.mkdir(exist_ok=True)
         fig.savefig(FIGURES / "task4_bootstrap.png", bbox_inches="tight")
-        fig.savefig(FIGURES / "task4_bootstrap.pdf", bbox_inches="tight")
+        fig.savefig(FIGURES / "task4_bootstrap.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
         plt.close(fig)
 
     # ------------------------------------------------------------ Q2: fits, diagnostics
@@ -553,6 +553,15 @@ def main() -> None:
                        Q_p=float(chi2.sf(Q, dfq)), I2=I2, tau_DL=tau_dl, weighted_mean=ybar, ms_fold=fold,
                        ms_min=float(Hd.ms_median.min()), ms_max=float(Hd.ms_median.max()),
                        ms_min_dataset=Hd.dataset[Hd.ms_median.idxmin()], ms_max_dataset=Hd.dataset[Hd.ms_median.idxmax()])
+            loo_rows = []                              # leave-one-data-set-out Q and I2 (exploratory, descriptive)
+            for drop in Hd.dataset:
+                k = Hd[Hd.dataset != drop]
+                wk = 1 / k.G60_sd ** 2
+                yk = float((wk * k.G60_mean).sum() / wk.sum())
+                Qk = float((wk * (k.G60_mean - yk) ** 2).sum())
+                loo_rows.append(dict(dropped=drop, Q=Qk, df=len(k) - 1, Q_p=float(chi2.sf(Qk, len(k) - 1)),
+                                     I2=max(0.0, (Qk - (len(k) - 1)) / Qk) if Qk > 0 else 0.0))
+            het["leave_one_out"] = loo_rows
             summary.setdefault("heterogeneity", {}).update(het)
             L += ["### 6b. Heterogeneity between data sets (exploratory; plan 04 addendum 12)", "",
                   "G60 of the hybrid model with two-timescale RI, per data set (fraction of the remaining gap, and ms at the data "
@@ -564,7 +573,9 @@ def main() -> None:
                   "three fits use the Laplace fallback.",
                   f"- In ms the medians range from {het['ms_min']:.0f} ({het['ms_min_dataset']}) to {het['ms_max']:.0f} "
                   f"({het['ms_max_dataset']}): the largest is {fold:.0f} times the smallest. Part of this is scale: the same fraction is more ms when "
-                  "sequences are slower.", ""]
+                  "sequences are slower.",
+                  "- Leaving one data set out at a time (I², Q p-value): "
+                  + "; ".join(f"without {r['dropped']}: {100 * r['I2']:.0f}% (p = {r['Q_p']:.2g})" for r in loo_rows) + ".", ""]
     # exploratory: for fits that fell back to Laplace, the same bounds from the NUTS draws that failed the diagnostics
     srows = []
     for (ds, m), h in how.items():
@@ -619,7 +630,7 @@ def main() -> None:
     ax.set_title("Hierarchical estimates of the 60 s offline gain (dotted lines: 25, 50, 100 ms)")
     fig.tight_layout()
     fig.savefig(FIGURES / "task4_forest.png", bbox_inches="tight")
-    fig.savefig(FIGURES / "task4_forest.pdf", bbox_inches="tight")
+    fig.savefig(FIGURES / "task4_forest.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
     # ------------------------------------------------------------ verdicts at the top

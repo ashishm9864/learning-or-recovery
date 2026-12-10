@@ -1,0 +1,22 @@
+# Learning or recovery? A one-page summary
+
+**The puzzle.** When people practise typing a short finger sequence, they are often faster right after a short break than just before it. Some researchers think the brain keeps learning during the break ("offline learning"). Others think typing builds up a tiredness-like slowing that fades during the break, so people only *look* as if they learned. A third possibility is a restart effect: during the break people plan their first movements, which makes the first few faster.
+
+**What we asked.** Can the experiments people usually run tell these explanations apart? If not, what experiment could? And what do existing public data sets show?
+
+**What we did.**
+- We wrote computer models of all three explanations and simulated thousands of experiments in which we knew the true answer.
+- We checked which experiment designs let a model find that answer again.
+- We re-analysed five public data sets with 769 participants in total.
+
+**What we found.**
+1. **Experiments with only one break length cannot answer the question.** If every break is 10 seconds long, "learning in 10 seconds" and "recovering in 10 seconds" always appear added together, so no amount of data can split them. In realistic simulations, a standard model comparison wrongly finds offline learning in about 1 study in 5 (22%) when there is none.
+2. **Even good designs need many people.** The quantity worth measuring is the gain over a 60-second break. In realistic simulations it is hard to estimate: with a typical design and 40 people, the estimate barely tracks the truth (correlation 0.28). We designed a 30-minute experiment that mixes break lengths from 2 to 120 seconds, in four different orders. It needs about 127 people to detect a 50-millisecond gain reliably (about 52 for a 100-millisecond gain). None of the 7 published designs we checked had more than about a 1-in-4 chance (26%) of detecting such a gain.
+3. **What the real data say.** A model with no offline learning at all fails to explain two of the five data sets well. But we cannot tell what is missing: it could be learning during the break, a slower kind of tiredness, or the restart effect. The estimated gain over a 60-second break varies about tenfold between experiments (from about 23 to 244 milliseconds). In the two experiments with a 3-second countdown before each block, our first analysis found the gain appears instantly, as large after the 3-second countdown as after a 10-second break, which looks more like a restart effect than like learning.
+4. **No model explains a long break.** After a 5-minute rest, the model without learning predicts people to be faster than they really are, and the model with learning predicts them to be slower. Neither gets it right.
+
+**What it means.** The common claim that short breaks show learning "offline" is not supported by the usual experiments, and it is not ruled out either. A decisive answer needs a different experiment: several break lengths in a counterbalanced order, and well over 100 people. We give that design and the code to analyse it.
+
+**What we did not do.** We ran no new experiment, and we did not test brain recordings, which some researchers see as evidence for offline learning.
+
+*All numbers come from `results/paper_numbers.json`. The code and results are in this repository.*
