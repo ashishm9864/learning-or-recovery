@@ -139,3 +139,15 @@ Empirical support: in Das Exps 1–2 (Task 1, §9), the fitted offline gain is a
 - Audit: 7 designs × (700 + 400) studies.
 
 If the validation would take more than 3 h, we first drop N = 160 for the reference designs. Any cut is recorded in an addendum to this plan.
+
+## Addendum (10 Dec 2026): how the code differs from §3, recorded before the validation was run
+
+1. **Session filling.** §3 says the number of blocks is chosen to fill the 30 min session. The code fixes training practice at P = 200 or 300 sequences instead. The number of blocks is P / L, reduced until the design is feasible. So some candidates use less than 30 min; the library table reports each session length. Reason: designs that fill 30 min with very long rests would differ from the rest in total practice, which confounds the comparison. Probe variants take their probe blocks out of the same budget (for example, P = 155 instead of 200 with L = 5).
+2. **Crossover variants.** Family 6 is implemented as:
+   - the alternating family (6 short/long pairs), reversed in arm 2;
+   - "long rests at the start" reversed into "long rests at the end";
+   - the balanced menu, reversed.
+
+   "Long rests in the middle" is unchanged by reversal, so it has no crossover. The Latin square (family 7) rotates the menu order by a quarter of the session per arm.
+3. **Refinement criterion.** Coordinate exchange (§3) scores each candidate change on the 8 hardest of the 32 prior draws of the starting design, for speed. The refined design is then re-evaluated on all 32 draws, and that value is the one reported. Result for design 1 (computed before this addendum was written): worst-case N80_FIM fell from 101 to 32. Designs 2 and 3 are refined in the same way.
+4. **Validation compute.** A pilot study took 0.2–1.0 s (single arm vs 4 arms) on the busy machine, so the full validation is about 10–11 core-hours. If that would take more than 3 h of wall time, the cut in §9 applies: N = 160 is dropped for the reference designs first. Any cut is reported in `results/task3_report.md`.
