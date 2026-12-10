@@ -30,6 +30,7 @@ except ImportError:                     # the rest of the pipeline runs without 
 
 import argparse
 import json
+import pickle
 import subprocess
 import sys
 import time
@@ -57,7 +58,9 @@ LOG_PRIORS = {  # name: (mean, sd, low, high) on the log scale
     "log_rho": (np.log(10.0), 2.0, np.log(1.5), np.log(1000.0)),
     "log_lam": (np.log(2.0), 1.5, np.log(0.2), np.log(30.0)),
 }
-CAP = dict(chains=4, warmup=1000, samples=1000) if not SMOKE else dict(chains=2, warmup=100, samples=100)
+#: Plan 04 §4 asks for 4 chains x 1000/1000. Its compute rule (projected > 3 h for all fits -> 2 chains) fired on
+#: 10 Dec (pilot: 1-6 s per iteration on the shared machine, 20 fits), so 2 chains are used; see the plan addendum.
+CAP = dict(chains=2, warmup=1000, samples=1000) if not SMOKE else dict(chains=2, warmup=100, samples=100)
 
 
 def spec(model: str) -> tuple[bool, bool]:
@@ -318,7 +321,7 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
     t0 = time.time()
     kern = NUTS(nmodel, target_accept_prob=CAP_TARGET.get(tag, 0.9), dense_mass=True, max_tree_depth=8,
                 init_strategy=init_to_median(num_samples=15))
-    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains, chain_method="sequential", progress_bar=False)
+    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains, chain_method="sequential", progress_bar=PROGRESS)
     mc.run(jax.random.PRNGKey(SEED % 2**31 + seed), data, model, extra_fields=("diverging", "num_steps"))
     post = {k: np.asarray(v) for k, v in mc.get_samples(group_by_chain=True).items()}
     ex = mc.get_extra_fields(group_by_chain=True)
@@ -332,6 +335,7 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
 
 
 CAP_TARGET = {"retry": 0.95}
+PROGRESS = os.environ.get("HIER_PROGRESS", "1") == "1"         # tqdm bars in the per-fit logs (results/logs/task4_hier_*.log)
 
 
 def pointwise_ll(data: dict, model: str, post: dict, chunk: int = 50) -> np.ndarray:
@@ -366,9 +370,10 @@ def diagnostics(o: dict) -> dict:
     import xarray as xr
     rows = {}
     for k, v in o["post"].items():
-        if k == "L_corr":
-            iu = np.triu_indices(D, 1)
-            v = v[..., iu[0], iu[1]]
+        if k == "L_corr":                        # correlations from the Cholesky factor (its upper triangle is all 0)
+            C = np.einsum("...ik,...jk->...ij", v, v)
+            il = np.tril_indices(D, -1)
+            v = C[..., il[0], il[1]]
         v = v.reshape(v.shape[:2] + (-1,))
         for j in range(v.shape[2]):
             a = xr.DataArray(v[..., j], dims=("chain", "draw"))
@@ -377,12 +382,30 @@ def diagnostics(o: dict) -> dict:
                             ess_tail=float(azs.ess(a, method="tail")))
     div = int(o["diverging"].sum())
     n_draws = int(o["diverging"].size)
-    rh = max(r["rhat"] for r in rows.values())
-    eb = min(r["ess_bulk"] for r in rows.values())
-    et = min(r["ess_tail"] for r in rows.values())
+    vals = lambda key: np.array([r[key] for r in rows.values()], float)
+    rh = float(np.max(np.where(np.isfinite(vals("rhat")), vals("rhat"), np.inf)))     # NaN counts as a failure
+    eb = float(np.min(np.where(np.isfinite(vals("ess_bulk")), vals("ess_bulk"), 0.0)))
+    et = float(np.min(np.where(np.isfinite(vals("ess_tail")), vals("ess_tail"), 0.0)))
     return dict(max_rhat=rh, min_ess_bulk=eb, min_ess_tail=et, divergences=div, draws=n_draws,
                 passed=bool(rh < 1.01 and eb > 400 and div < 0.01 * n_draws), per_param=rows,
-                mean_steps=float(o["num_steps"].mean()), secs=o["secs"])
+                mean_steps=float(o["num_steps"].mean()), secs=o["secs"], version=DIAG_VERSION)
+
+
+DIAG_VERSION = 2          # 2: R-hat of L_corr on the correlations (version 1 used the zero upper triangle, giving NaN)
+
+
+def refresh_diagnostics() -> int:
+    """Recompute stored diagnostics written by an older version of ``diagnostics``. Returns the number updated."""
+    k = 0
+    for f in sorted(OUT.glob("*.pkl")):
+        if "__drop" in f.name or "__laplace" in f.name:
+            continue
+        o = pickle.loads(f.read_bytes())
+        if o.get("diag", {}).get("version") != DIAG_VERSION:
+            o["diag"] = diagnostics(o)
+            f.write_bytes(pickle.dumps(o))
+            k += 1
+    return k
 
 
 # ---------------------------------------------------------------------------------- derived quantities
@@ -446,22 +469,123 @@ def ppc(o: dict, data: dict, n_draws: int = 200, seed: int = 0) -> dict:
         w /= w.sum(1, keepdims=True)
         q = np.array([rng.choice(NQ, p=wi) for wi in w])
         sig2 = np.exp(2 * (float(th["m_sig"]) + float(th["s_sig"]) * z[q]))
-        Y = np.full(data["y"].shape, np.nan)
         rho = float(th["rho_ar"])
+        B = np.empty((data["n"], D))
         for j in range(data["n"]):
             Aj = sig2[j] * Sinv + G[j]
             h = Sxy[j] - G[j] @ mu
             cov = sig2[j] * np.linalg.inv(Aj)
-            mean = mu + np.linalg.solve(Aj, h)
-            b = rng.multivariate_normal(mean, (cov + cov.T) / 2)
-            e = np.empty(data["T"])
-            blk = data["block"][j]
-            for k in range(data["T"]):
-                x = rng.standard_normal()
-                e[k] = x if k == 0 or blk[k] != blk[k - 1] else rho * e[k - 1] + np.sqrt(1 - rho**2) * x
-            Y[j] = np.where(data["m"][j], X[j] @ b + np.sqrt(sig2[j]) * e, np.nan)
-        reps.append(Y)
+            B[j] = rng.multivariate_normal(mu + np.linalg.solve(Aj, h), (cov + cov.T) / 2)
+        xi = rng.standard_normal(data["y"].shape)
+        e = np.empty_like(xi)
+        e[:, 0] = xi[:, 0]
+        blk = data["block"]
+        for k in range(1, data["T"]):
+            same = blk[:, k] == blk[:, k - 1]
+            e[:, k] = np.where(same, rho * e[:, k - 1] + np.sqrt(1 - rho**2) * xi[:, k], xi[:, k])
+        mean_y = np.einsum("ntd,nd->nt", X, B)
+        reps.append(np.where(data["m"], mean_y + np.sqrt(sig2)[:, None] * e, np.nan))
     return dict(Y=np.array(reps), draws=idx)
+
+
+# ---------------------------------------------------------------------------------- Laplace fallback (plan §4)
+def laplace(ds: str, model: str, steps: int = 6000, draws: int = 2000, seed: int = 0) -> dict:
+    """Mode plus inverse Hessian in the unconstrained space (numpyro AutoLaplaceApproximation), sampled and mapped back.
+    Used only for fits that fail NUTS diagnostics twice; reported as 'Laplace'."""
+    jax = _jax()
+    import numpyro
+    from numpyro.infer import SVI, Trace_ELBO
+    from numpyro.infer.autoguide import AutoLaplaceApproximation
+    data = prepare(ds, 12 if SMOKE else None)
+    t0 = time.time()
+    guide = AutoLaplaceApproximation(nmodel)
+    svi = SVI(nmodel, guide, numpyro.optim.Adam(0.01), Trace_ELBO())
+    res = svi.run(jax.random.PRNGKey(SEED + seed), steps, data, model, progress_bar=False)
+    smp = guide.sample_posterior(jax.random.PRNGKey(SEED + seed + 1), res.params, sample_shape=(draws,))
+    post = {k: np.asarray(v)[None] for k, v in smp.items() if k in _site_names(model)}
+    o = dict(post=post, diverging=np.zeros((1, draws), bool), num_steps=np.zeros((1, draws)), secs=time.time() - t0, ds=ds,
+             model=model, n=data["n"], labels=data["labels"], cond=data["cond"], chains=1, warmup=0, samples=draws, drop=None,
+             method="Laplace", final_loss=float(res.losses[-1]))
+    o["ll"] = pointwise_ll(data, model, post)
+    return o
+
+
+# ---------------------------------------------------------------------------------- exact LOO refits (plan §5)
+LOO_CAP = dict(chains=2, warmup=500, samples=500) if not SMOKE else dict(chains=1, warmup=50, samples=50)
+
+
+def high_k(ds: str, model: str, o: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """PSIS Pareto-k per participant and the (up to 5) indices with k > 0.7, worst first."""
+    import arviz_base as az
+    import arviz_stats as azs
+    o = o or best_fit(ds, model)[0]
+    dt = az.from_dict({"posterior": {"G": o["ll"][..., 0]}, "log_likelihood": {"y": o["ll"]}}, dims={"y": ["person"]})
+    k = np.asarray(azs.loo(dt, pointwise=True).pareto_k)
+    bad = np.argsort(-k)
+    bad = bad[k[bad] > 0.7][:5]
+    return k, bad
+
+
+def best_fit(ds: str, model: str) -> tuple[dict | None, str]:
+    """The fit used for inference: NUTS, else the NUTS retry, else the Laplace fallback (plan §4)."""
+    o = load_fit(ds, model)
+    if o is None:
+        return None, "missing"
+    if o["diag"]["passed"]:
+        return o, "NUTS"
+    r = load_fit(ds, model, "retry")
+    if r is not None and r["diag"]["passed"]:
+        return r, "NUTS retry"
+    la = load_fit(ds, model, "laplace")
+    if la is not None:
+        return la, "Laplace (NUTS failed twice)"
+    return (r or o), "NUTS, failed diagnostics"
+
+
+def run_fallbacks_and_loo(jobs: int) -> None:
+    """After run_all: Laplace for fits that failed twice, then exact LOO refits for high Pareto-k participants."""
+    for ds in DATASETS:
+        for m in MODELS:
+            o, how = best_fit(ds, m)
+            if how == "NUTS, failed diagnostics" and load_fit(ds, m, "retry") is not None and load_fit(ds, m, "laplace") is None:
+                print(f"[hier] Laplace fallback for {ds} {m}", flush=True)
+                save_fit(laplace(ds, m), "laplace")
+    todo = []
+    for ds in DATASETS:
+        for m in MODELS:
+            o, how = best_fit(ds, m)
+            if o is None or how.startswith("Laplace"):
+                continue
+            k, bad = high_k(ds, m, o)
+            todo += [(ds, m, int(i)) for i in bad if load_fit(ds, m, f"drop{int(i)}") is None]
+    print(f"[hier] {len(todo)} exact LOO refits", flush=True)
+    procs, q = [], list(todo)
+    while q or procs:
+        while q and len(procs) < jobs:
+            ds, m, i = q.pop(0)
+            log = open(LOGS / f"task4_hier_{ds}_{m}_drop{i}.log", "w")
+            cmd = [sys.executable, "-m", "src.hier", "--fit", ds, m, "--drop", str(i), "--chains", str(LOO_CAP["chains"]),
+                   "--warmup", str(LOO_CAP["warmup"]), "--samples", str(LOO_CAP["samples"])]
+            procs.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), log))
+        time.sleep(5)
+        for pr in list(procs):
+            if pr[0].poll() is not None:
+                procs.remove(pr)
+                pr[1].close()
+
+
+def exact_elpd_i(ds: str, model: str, i: int) -> float | None:
+    """log p(y_i | y_-i) from the refit without participant i."""
+    o = load_fit(ds, model, f"drop{i}")
+    if o is None:
+        return None
+    jax = _jax()
+    data = prepare(ds, 12 if SMOKE else None)
+    one = {k: (v[i:i + 1] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == data["n"] and k != "first" else v)
+           for k, v in data.items()}
+    one["n"] = 1
+    ll = pointwise_ll(one, model, o["post"])[..., 0].ravel()
+    return float(np.logaddexp.reduce(ll) - np.log(ll.size))
 
 
 # ---------------------------------------------------------------------------------- prior predictive check
@@ -533,7 +657,7 @@ def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: s
 def run_all(jobs: int, retry: bool = True) -> None:
     """One process per (data set, model) fit; refits once with longer chains if diagnostics fail (plan §4)."""
     LOGS.mkdir(parents=True, exist_ok=True)
-    todo = [(ds, m) for ds in DATASETS for m in MODELS if load_fit(ds, m) is None]
+    todo = [(ds, m) for pair in (MODELS[:2], MODELS[2:]) for ds in DATASETS for m in pair if load_fit(ds, m) is None]   # primary pair first
     print(f"[hier] {len(todo)} fits to run, {jobs} at a time", flush=True)
     _launch(todo, jobs, CAP, "")
     if retry and not SMOKE:
@@ -541,7 +665,7 @@ def run_all(jobs: int, retry: bool = True) -> None:
                if (o := load_fit(ds, m)) is not None and not o["diag"]["passed"] and load_fit(ds, m, "retry") is None]
         if bad:
             print(f"[hier] {len(bad)} fits failed the diagnostics; rerunning with 2000/2000 and target 0.95", flush=True)
-            _launch(bad, jobs, dict(chains=4, warmup=2000, samples=2000), "retry")
+            _launch(bad, jobs, dict(chains=CAP["chains"], warmup=2000, samples=2000), "retry")
 
 
 def _launch(todo, jobs: int, cap: dict, tag: str) -> None:
@@ -573,6 +697,8 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--samples", type=int, default=CAP["samples"])
     ap.add_argument("--tag", default="")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--refresh-diag", action="store_true")
+    ap.add_argument("--loo", action="store_true", help="Laplace fallbacks and exact LOO refits (after --all)")
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args(argv)
     if a.prior_check:
@@ -581,6 +707,10 @@ def main(argv: list[str]) -> None:
         _fit_cli(a.fit[0], a.fit[1], a.chains, a.warmup, a.samples, a.tag, a.drop)
     if a.all:
         run_all(a.jobs)
+    if a.refresh_diag:
+        print(f"[hier] refreshed diagnostics of {refresh_diagnostics()} fits", flush=True)
+    if a.loo:
+        run_fallbacks_and_loo(a.jobs)
 
 
 if __name__ == "__main__":

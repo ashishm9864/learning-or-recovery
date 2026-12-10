@@ -79,6 +79,8 @@ def save_json(name: str, obj) -> None:
             return bool(o)
         if isinstance(o, np.integer):
             return int(o)
-        return float(o) if isinstance(o, np.floating) else o
+        if isinstance(o, (float, np.floating)):
+            return float(o) if np.isfinite(o) else None        # strict JSON: NaN and inf are written as null
+        return o
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / name).write_text(json.dumps(clean(obj), indent=1, allow_nan=False))
