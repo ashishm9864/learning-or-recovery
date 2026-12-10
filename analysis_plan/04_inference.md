@@ -167,3 +167,11 @@ A model "fails" this check if the observed difference is outside its 95% posteri
    - bootstrap data: seeded at the null world's and the real-data hybrid's estimates.
 
    The same procedure is used on both sides, so the calibration stays valid. With B = 100 the smallest possible p is about 0.01.
+3. **Sampler (§4), compute rule.** A pilot on the shared machine ran at 1–6 s per NUTS iteration in early warm-up. That projects to more than 3 h for the 20 fits at 4 chains, so the pre-specified fallback was used: **2 chains** × 1000 warm-up + 1000 draws. Retries also use 2 chains, with 2000/2000. The pass rule is unchanged (R-hat < 1.01, bulk ESS > 400, divergences < 1%). Fits run in this order: the primary pair (RI2) on all data sets, then the RI1 pair.
+4. **Operational details fixed before any posterior was inspected.**
+   - **Das control (§7):** the post-training test is the scored positions 2–10 of each block that follows a 303 s rest:
+     - Breaks: blocks 6 and 11;
+     - No-Breaks: blocks 3 and 5.
+
+     Positions are capped at 10 because the No-Breaks block 3 runs for 17–28 sequences while Breaks block 6 has about 10. The first 10 sequences are comparable in both groups. Each person's mean over these positions is taken first; then the group difference (Breaks − No-Breaks). It is reported for each 303 s test and for their average (primary).
+   - **Combined bound for G10 (§6a):** G60 has the same flat prior everywhere, so its common-effect posterior is the product of the per-data-set posteriors. G10 does not have a flat prior (it is derived from G60 and s). Its combined posterior is therefore Π_k post_k(g) / prior(g)^(K−1), with the prior density estimated from 20,000 prior draws. The same likelihood kernels post_k(g) / prior(g) are used in the random-effects combination (§6b).
