@@ -419,11 +419,37 @@ def headline(cell: tuple) -> bool:
     return k in (0.0, 0.15) and tc == 30.0 and tr == 50.0 and restart
 
 
+def ri2_priority(cell: tuple) -> int | None:
+    """Plan 02, addendum 2: run order of the two-timescale grid cells (None = cut). One-timescale cells: 0 (all kept)."""
+    k, tc, tr, ri, restart = cell
+    if ri != "RI2":
+        return 0
+    if headline(cell):
+        return 1
+    if k == 0.0:
+        return 2
+    if tr == 50.0 and restart:
+        return 3
+    if k == 0.15 and tc == 30.0:
+        return 4
+    return None
+
+
+def stop_time(name: str) -> float | None:
+    """Clock-based stop rule (plan addenda): a file results/logs/<name>_stop_at.txt holding 'YYYY-mm-dd HH:MM' (local time).
+    Only the original run writes it, so a rerun from a clean clone runs every unit."""
+    f = LOGS / f"{name}_stop_at.txt"
+    if not f.exists():
+        return None
+    return time.mktime(time.strptime(f.read_text().strip(), "%Y-%m-%d %H:%M"))
+
+
 def units(part: str) -> list[dict]:
     D = list(designs())
     if part == "grid":
+        cells = sorted((c for c in _cells() if ri2_priority(c) is not None), key=ri2_priority)   # stable: keeps grid order within a group
         return [dict(part=part, cell=c, design=d, Ns=N_GRID, reps=C["reps_head"] if headline(c) else C["reps"])
-                for c in _cells() for d in D]
+                for c in cells for d in D]
     if part in ("ss", "pooled"):
         Ds = D if part == "ss" else [d for d in D if d in ("D1", "D2", "D4", "D5")]
         Ns, reps = (N_SS, C["reps_ss"]) if part == "ss" else (N_POOLED, C["reps_pooled"])
@@ -511,9 +537,12 @@ def run(part: str, pilot: int = 0, only: str | None = None) -> None:
         work.append(sum(u["Ns"]) * u["reps"])
     total_work = sum(work)
     finished_work = 0.0
+    stop = stop_time(f"task2_{part}")
     with ProcessPoolExecutor(N_JOBS) as ex:
         futs = {ex.submit(_work, u): w for u, w in zip(todo, work)}
         for fut in as_completed(futs):
+            if fut.cancelled():
+                continue
             k, rows, dt = fut.result()
             (CKPT / part / f"{k}.pkl").write_bytes(pickle.dumps(rows))
             done += 1
@@ -524,6 +553,11 @@ def run(part: str, pilot: int = 0, only: str | None = None) -> None:
                 print(f"[{time.strftime('%H:%M:%S')}] {part} {done}/{len(todo)} {k} {dt:.0f}s; elapsed {el / 60:.1f} min; "
                       f"ETA ~{eta / 60:.1f} min", flush=True)
             secs.append(dt)
+            if stop is not None and time.time() > stop and not getattr(ex, "_stopped", False):
+                ex._stopped = True
+                n_cut = sum(f.cancel() for f in futs)
+                print(f"[{time.strftime('%H:%M:%S')}] {part}: stop time reached (plan addendum); {n_cut} units not started "
+                      "are cut; waiting for the running ones", flush=True)
     if pilot and secs:
         full_work = sum(sum(u["Ns"]) * u["reps"] for u in U)
         rate = (time.time() - t0) / max(total_work, 1)

@@ -631,6 +631,7 @@ def _work(u: dict) -> tuple[str, list[dict], float]:
 
 def run_units(part: str, U: list[dict]) -> None:
     (CKPT / part).mkdir(parents=True, exist_ok=True)
+    n_all = len(U)
     todo = [u for u in U if not (CKPT / part / f"{_unit_key(u)}.pkl").exists()]
     todo.sort(key=lambda u: u["N"])              # small cohorts first (seeds are per unit, so order does not matter)
     print(f"[{part}] {len(U)} units, {len(todo)} to run on {JOBS} workers", flush=True)
@@ -638,7 +639,10 @@ def run_units(part: str, U: list[dict]) -> None:
     total, done_w, t0 = sum(work), 0.0, time.time()
     with ProcessPoolExecutor(JOBS) as ex:
         futs = {ex.submit(_work, u): w for u, w in zip(todo, work)}
+        stop = S2.stop_time(f"task3_{part}")
         for k, fut in enumerate(as_completed(futs)):
+            if fut.cancelled():
+                continue
             key, rows, dt = fut.result()
             (CKPT / part / f"{key}.pkl").write_bytes(pickle.dumps(rows))
             done_w += futs[fut]
@@ -646,9 +650,20 @@ def run_units(part: str, U: list[dict]) -> None:
             if (k + 1) % max(1, len(todo) // 30) == 0 or k + 1 == len(todo):
                 print(f"[{time.strftime('%H:%M:%S')}] {part} {k + 1}/{len(todo)} {key} {dt:.0f}s; elapsed {el / 60:.1f} min; "
                       f"ETA ~{el * (total - done_w) / max(done_w, 1) / 60:.1f} min", flush=True)
+            if stop is not None and time.time() > stop and not getattr(ex, "_stopped", False):
+                ex._stopped = True
+                n_cut = sum(f.cancel() for f in futs)
+                print(f"[{time.strftime('%H:%M:%S')}] {part}: stop time reached (plan 03 addendum 2); {n_cut} units cut", flush=True)
+    U = [u for u in U if (CKPT / part / f"{_unit_key(u)}.pkl").exists()]
+    if len(U) < n_all:
+        print(f"{part}: {n_all - len(U)} units missing (cut); the raw file holds {len(U)} units", flush=True)
     rows = [r for u in U for r in pickle.loads((CKPT / part / f"{_unit_key(u)}.pkl").read_bytes())]
     RAW.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(RAW / f"{part}.csv.gz", index=False)
+
+
+# Plan 03, addendum 2: N = 160 is cut for these secondary candidates (the primary metric uses N = 40 only)
+SECONDARY_CUT = ("refined<crossover|menu|L5|P300>", "refined<latin4|menu|L5|P200|probes>", "latin4|menu|L5|P300|probes")
 
 
 def validation_units() -> list[dict]:
@@ -657,6 +672,8 @@ def validation_units() -> list[dict]:
     for name, s in sel.items():
         for fam in FAMILIES_T:
             for N in N_VAL:
+                if name in SECONDARY_CUT and N == 160 and not SMOKE:
+                    continue
                 for e in EFFECTS:
                     U.append(dict(part="validate", dname=name, design=s["design"], family=fam, effect=e, N=N, what="test",
                                   reps=C["reps_null"] if e == 0 else C["reps_alt"]))
