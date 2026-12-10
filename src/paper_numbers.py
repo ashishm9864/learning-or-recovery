@@ -222,6 +222,8 @@ def task3(N: Numbers) -> None:
             N.add(f"t3.validation.{k}", v[k], src, txt)
         if "fim_validation_spearman" in v:
             N.add("t3.validation.fim_spearman", v["fim_validation_spearman"], src, "rank correlation, Fisher vs simulated design order")
+            if v.get("fim_rank"):
+                N.add("t3.validation.fim_n_designs", len(v["fim_rank"]), src, "validated designs in the rank correlation")
         if v.get("fim_n80") and v.get("recommended") in v["fim_n80"]:
             N.add("t3.validation.fim_n80_recommended", v["fim_n80"][v["recommended"]], src,
                   "N80 predicted by the Fisher information for the recommended design (too optimistic; not used)")
@@ -323,6 +325,11 @@ def task4(N: Numbers) -> None:
                       "p_mc_hi", "p_holm_mc_hi"):
                 if r.get(c) is not None:
                     N.add(f"{k}.{c}", r[c], "results/task4_bootstrap.csv", "calibrated parametric bootstrap (plan 04 §3)")
+        ns = [r for r in s["bootstrap"]["rows"] if r["pair"] == "RI2" and not r["spread"]]
+        if ns:                                    # secondary variant without person spread (plan 04 §3); Task 7 review
+            N.add("t4.boot.nospread.n_datasets", len(ns), src, "data sets with the no-spread null variant, primary pair")
+            N.add("t4.boot.nospread.n_obs_above_all", sum(int(r.get("n_exceed") == 0) for r in ns), src,
+                  "no-spread variant: data sets whose observed LR exceeded every null LR")
         N.add("t4.boot.n_significant", s["bootstrap"]["n_significant"], src, "data sets with Holm p < 0.05, primary pair")
         if "robust_to_mc_error" in s["bootstrap"]:
             N.add("t4.boot.n_robust", len(s["bootstrap"]["robust_to_mc_error"]), src,

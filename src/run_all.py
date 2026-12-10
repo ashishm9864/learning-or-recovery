@@ -23,6 +23,11 @@ STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_wo
          "src.summarise"]
 
 
+def step_env(cmd: list[str], env: dict) -> dict:
+    """Environment for one step. The test suite always checks the real results, even in a smoke run."""
+    return {**env, "BREAK_SMOKE": "0"} if cmd[1] == "pytest" else env
+
+
 def main(argv: list[str]) -> int:
     smoke = "--smoke" in argv
     env = {**os.environ, "BREAK_SMOKE": "1" if smoke else "0"}
@@ -35,9 +40,8 @@ def main(argv: list[str]) -> int:
     t0 = time.time()
     for cmd in [["-m", *s] for s in steps] + [["-m", "pytest", "-q"]]:
         t, name = time.time(), cmd[1].split(".")[-1] + ("_" + cmd[2].strip("-").replace("-", "_") if len(cmd) > 2 else "")
-        step_env = {**env, "BREAK_SMOKE": "0"} if name == "pytest" else env
         with open(logs / f"{name}.log", "w") as log:
-            code = subprocess.run([sys.executable, *cmd], cwd=ROOT, env=step_env, stdout=log, stderr=subprocess.STDOUT).returncode
+            code = subprocess.run([sys.executable, *cmd], cwd=ROOT, env=step_env(cmd, env), stdout=log, stderr=subprocess.STDOUT).returncode
         print(f"{name:16s} {'ok' if code == 0 else 'FAILED'} {time.time() - t:6.0f} s", flush=True)
         if code:
             print((logs / f"{name}.log").read_text()[-3000:])

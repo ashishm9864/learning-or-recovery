@@ -4369,6 +4369,11 @@
   "source": "results/task3_summary.json",
   "note": "rank correlation, Fisher vs simulated design order"
  },
+ "t3.validation.fim_n_designs": {
+  "value": 7,
+  "source": "results/task3_summary.json",
+  "note": "validated designs in the rank correlation"
+ },
  "t3.validation.fim_n80_recommended": {
   "value": 32.21657023534624,
   "source": "results/task3_summary.json",
@@ -6173,6 +6178,16 @@
   "value": 0.4255861669265797,
   "source": "results/task4_bootstrap.csv",
   "note": "calibrated parametric bootstrap (plan 04 §3)"
+ },
+ "t4.boot.nospread.n_datasets": {
+  "value": 5,
+  "source": "results/task4_summary.json",
+  "note": "data sets with the no-spread null variant, primary pair"
+ },
+ "t4.boot.nospread.n_obs_above_all": {
+  "value": 5,
+  "source": "results/task4_summary.json",
+  "note": "no-spread variant: data sets whose observed LR exceeded every null LR"
  },
  "t4.boot.n_significant": {
   "value": 3,

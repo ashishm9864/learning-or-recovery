@@ -20,6 +20,14 @@ python3.12 -m venv .venv
 
 `--skip-download` reuses the files in `data/raw/`. `--smoke` runs every step with small counts in about 2–5 minutes and writes to `smoke/`, never to the real results. Output of every step goes to `results/logs/`. All simulation and bootstrap counts are set in `COUNTS` in `src/config.py`. See `docs/CODEBASE.md` for what the code does.
 
+**What a clean clone can check without the full run** (tested on 10 Dec 2026 in Task 7):
+- `--smoke --skip-download` passes every step and the test suite.
+- Preprocessing gives byte-identical processed data from the raw files.
+- In full mode, the calibration and Benchmark 1 rerun byte-identical.
+- Regenerating `results/paper_numbers.json`, the tables, the number check and `RESULTS_SUMMARY.md` from the committed results gives identical files.
+
+The raw simulation draws and fit checkpoints (`results/task*_raw/` and `results/task*_ckpt/`, about 570 MB) are too large for git. Without them, Figures 2 and 3 cannot be redrawn, and `src.audit` reports the missing parts as failures. Run the full pipeline first, or take these folders from the Zenodo archive of this repository.
+
 ## Building the paper
 
 `paper/main.pdf` is built by the last steps of `run_all`, or alone with:

@@ -401,7 +401,7 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "1759 numbers; missing sources: none"
+   "detail": "1762 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
@@ -426,7 +426,7 @@
   {
    "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
    "status": "PASS",
-   "detail": "abstract 244, main text 5424, methods 1533 (rough count, floats and math excluded)"
+   "detail": "abstract 245, main text 6220, methods 1594 (rough count, floats and math excluded)"
   },
   {
    "check": "references: every entry has a 'Cited for ... checked' comment",
