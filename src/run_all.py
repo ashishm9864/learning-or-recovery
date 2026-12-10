@@ -19,7 +19,7 @@ STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_wo
          "src.fit_and_eval", "src.refit", "src.task1_report", "src.simulate2", "src.task2_report",
          "src.design3", "src.task3_report",                                     # Task 3 (several hours in the full run)
          "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
-         "src.paper_numbers", "src.plots", "src.figs", "src.audit", "src.summarise"]
+         "src.paper_numbers", "src.plots", "src.figs", "src.tables", "src.audit", "src.summarise"]
 
 
 def main(argv: list[str]) -> int:

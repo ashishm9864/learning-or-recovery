@@ -130,6 +130,29 @@ def plan01c(N: Numbers) -> None:
         N.add(f"t1c.pi_omega_corr.{LABEL_SHORT[r['fit']]}", r["corr_pi_omega"], src, "per-person correlation of pi and omega")
 
 
+def data_counts(N: Numbers) -> None:
+    """Sessions and analysed participants per data set and group (counts only), from the preprocessing QC summary.
+
+    Writes results/data_summary.csv so that the counts in the paper and in Table 1 trace to a results file.
+    """
+    from .config import ROOT
+    f = ROOT / "data" / "processed" / "qc_summary.json"
+    if not f.exists():
+        return
+    q = json.loads(f.read_text())["groups"]
+    rows = [dict(dataset=ds, group=c, sessions=v["sessions"], analysed=v["n_analysed"], excluded=v["n_excluded"],
+                 sequences=v["sequences"], pct_use=v["pct_use"]) for ds, g in q.items() for c, v in g.items()]
+    d = pd.DataFrame(rows)
+    d.to_csv(RESULTS / "data_summary.csv", index=False)
+    src = "results/data_summary.csv"
+    for r in d.itertuples():
+        N.add(f"data.{r.dataset}.{r.group}.sessions", int(r.sessions), src, "sessions in the files")
+        N.add(f"data.{r.dataset}.{r.group}.analysed", int(r.analysed), src, "participants analysed after the exclusion rule")
+    for ds, x in d.groupby("dataset", sort=False):
+        N.add(f"data.{ds}.sessions", int(x.sessions.sum()), src, "sessions in the files, all groups")
+        N.add(f"data.{ds}.analysed", int(x.analysed.sum()), src, "participants analysed, all groups")
+
+
 def task2(N: Numbers) -> None:
     """Task 2 simulations (analysis_plan/02_simulations.md). Skipped until results/task2_summary.json exists."""
     f = RESULTS / "task2_summary.json"
@@ -272,6 +295,7 @@ def main() -> None:
     N = Numbers()
     task1(N)
     plan01c(N)
+    data_counts(N)
     task2(N)
     task3(N)
     task4(N)

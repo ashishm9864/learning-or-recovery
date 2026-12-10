@@ -1,0 +1,96 @@
+{
+ "table1_datasets": {
+  "text": "Public data sets re-analysed. 846 of 881 sessions were analysed after the pre-specified exclusion rule (fewer than 40 usable training sequences for Gupta & Rickard and ds006502, fewer than 5 for Das et al.).",
+  "notes": "Counts from results/data_summary.csv. Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods).",
+  "numbers": {
+   "sessions": 881,
+   "analysed": 846
+  }
+ },
+ "table2_human_evidence": {
+  "text": "Offline learning in five data sets: online model with two-timescale RI and restart terms against the same model plus offline learning. Calibrated likelihood-ratio test (Holm p < 0.05 in 3 of 5 data sets at the planned B), leave-one-participant-out comparison (positive favours offline learning) and the hierarchical estimate of the gain over a 60 s rest after the first block, with its one-sided 95% upper bound.",
+  "notes": "LR: observed likelihood ratio; Null 95%: 95th percentile of the LR in data simulated without offline learning. Extension: more bootstrap samples where p was near 0.05 (exploratory). † LOO unreliable (more than 5 participants with Pareto-k > 0.7, or not all refitted). CrI: credible interval. Gains in ms at each data set's own scale; combined bounds at the G&R 2024 scale assume one common effect, which the data sets do not support (see Results). Laplace: NUTS failed its diagnostics twice; the planned Laplace approximation is used.",
+  "numbers": {
+   "G&R 2024": {
+    "lr": 156.53333132399484,
+    "p_holm": 0.03980099502487562,
+    "loo": 19.41160796622131,
+    "loo_se": 77.67156808441821,
+    "g60_ms": 53.921664489602605,
+    "ub_ms": 94.13661125131212
+   },
+   "G&R 2022": {
+    "lr": 263.0679034383247,
+    "p_holm": 0.04477611940298507,
+    "loo": -50.093385253955745,
+    "loo_se": 120.10234631101697,
+    "g60_ms": 83.96326209654862,
+    "ub_ms": 121.84239821641535
+   },
+   "Das Exp. 1": {
+    "lr": 94.95850105235559,
+    "p_holm": 0.13930348258706468,
+    "loo": 9.300680739761777,
+    "loo_se": 9.230155118156325,
+    "g60_ms": 243.85285786856724,
+    "ub_ms": 344.28343304063736
+   },
+   "Das Exp. 2": {
+    "lr": 1227.9024047347207,
+    "p_holm": 0.02487562189054726,
+    "loo": 75.04450481094221,
+    "loo_se": 31.818278807860196,
+    "g60_ms": 144.3844338387545,
+    "ub_ms": 176.60035466939274
+   },
+   "ds006502": {
+    "lr": 166.55616534566798,
+    "p_holm": 0.3582089552238806,
+    "loo": 0.39557571510762735,
+    "loo_se": 5.493212161313951,
+    "g60_ms": 22.87250882327634,
+    "ub_ms": 130.3236303500428
+   },
+   "Combined, common effect": 90.5960917777392,
+   "Combined, random effects (mean)": 93.82516576187433
+  }
+ },
+ "table3_designs": {
+  "text": "Calibrated power of the recommended design and of reference designs (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI, restart terms, offline gain over 60 s of the stated size). The recommended design needs about 127 participants for 80% power at 50 ms.",
+  "notes": "N80: participants for 80% power, interpolated in log N between simulated sample sizes; '>' = not reached at the largest N simulated. The Fisher shortcut ranks the designs in the same order as the simulation (Spearman ρ = 1.00) but is far too optimistic about N, so sample sizes come from simulation only. Task 2's independent simulation of D4 under the same truth gives 10% ± 1 at N = 40 and 27% ± 2 at N = 160; differences of this size come from Monte Carlo error, including that of the calibrated threshold.",
+  "numbers": {
+   "Recommended (Task 3)": {
+    "power40": 0.5,
+    "fim_n80": 32.21657023534624
+   },
+   "D4: optimised (Task 2)": {
+    "power40": 0.18,
+    "fim_n80": 269.5390272343384
+   },
+   "D1L: 10 s rests, long session": {
+    "power40": 0.056666666666666664,
+    "fim_n80": 223606622.5083777
+   },
+   "D1: 10 s rests": {
+    "power40": 0.04666666666666667,
+    "fim_n80": 3501595491.7376065
+   },
+   "D4_task2": {
+    "p40": 0.1,
+    "p160": 0.268
+   }
+  }
+ },
+ "tableS1_task2_verdicts": {
+  "text": "Earlier findings re-tested with realistic simulated cohorts (Task 2, analysis plan 02).",
+  "notes": "Criteria were written in the analysis plan before any simulation ran.",
+  "numbers": {}
+ },
+ "tableS2_published_designs": {
+  "text": "What published designs could detect, simulated at each study's own sample size (calibrated test, offline gain of 50 ms over 60 s). Highest power: 26%.",
+  "notes": "Designs rebuilt from the Methods of each study. 'LR > 2.71': false-positive rate of the uncalibrated test when there is no offline learning (nominal 5%).",
+  "numbers": {
+   "max_power": 0.26
+  }
+ }
+}

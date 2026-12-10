@@ -3669,6 +3669,246 @@
   "source": "results/task1_summary.json",
   "note": "per-person correlation of pi and omega"
  },
+ "data.gupta_rickard_2024.S10.sessions": {
+  "value": 41,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2024.S10.analysed": {
+  "value": 39,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2024.S30.sessions": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2024.S30.analysed": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2024.M10.sessions": {
+  "value": 43,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2024.M10.analysed": {
+  "value": 43,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2024.M30.sessions": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2024.M30.analysed": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2022.S10.sessions": {
+  "value": 44,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2022.S10.analysed": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2022.S30.sessions": {
+  "value": 39,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2022.S30.analysed": {
+  "value": 38,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2022.M10.sessions": {
+  "value": 41,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2022.M10.analysed": {
+  "value": 40,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2022.M30.sessions": {
+  "value": 37,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.gupta_rickard_2022.M30.analysed": {
+  "value": 37,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp1.Breaks.sessions": {
+  "value": 44,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp1.Breaks.analysed": {
+  "value": 35,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp1.NoBreaks.sessions": {
+  "value": 41,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp1.NoBreaks.analysed": {
+  "value": 35,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp2.NoBreaks.sessions": {
+  "value": 179,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp2.NoBreaks.analysed": {
+  "value": 173,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp2.Breaks.sessions": {
+  "value": 179,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp2.Breaks.analysed": {
+  "value": 173,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp3.Repeating.sessions": {
+  "value": 24,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp3.Repeating.analysed": {
+  "value": 24,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp3.Nonrepeating.sessions": {
+  "value": 19,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp3.Nonrepeating.analysed": {
+  "value": 18,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp4.Nonrepeating.sessions": {
+  "value": 17,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp4.Nonrepeating.analysed": {
+  "value": 17,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.das_2025_exp4.Repeating.sessions": {
+  "value": 18,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.das_2025_exp4.Repeating.analysed": {
+  "value": 18,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.openneuro_ds006502.Training.sessions": {
+  "value": 31,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files"
+ },
+ "data.openneuro_ds006502.Training.analysed": {
+  "value": 30,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed after the exclusion rule"
+ },
+ "data.gupta_rickard_2024.sessions": {
+  "value": 168,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.gupta_rickard_2024.analysed": {
+  "value": 166,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.gupta_rickard_2022.sessions": {
+  "value": 161,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.gupta_rickard_2022.analysed": {
+  "value": 157,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.das_2025_exp1.sessions": {
+  "value": 85,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.das_2025_exp1.analysed": {
+  "value": 70,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.das_2025_exp2.sessions": {
+  "value": 358,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.das_2025_exp2.analysed": {
+  "value": 346,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.das_2025_exp3.sessions": {
+  "value": 43,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.das_2025_exp3.analysed": {
+  "value": 42,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.das_2025_exp4.sessions": {
+  "value": 35,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.das_2025_exp4.analysed": {
+  "value": 35,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
+ "data.openneuro_ds006502.sessions": {
+  "value": 31,
+  "source": "results/data_summary.csv",
+  "note": "sessions in the files, all groups"
+ },
+ "data.openneuro_ds006502.analysed": {
+  "value": 30,
+  "source": "results/data_summary.csv",
+  "note": "participants analysed, all groups"
+ },
  "t2.calibration.rho_ar": {
   "value": 0.41672055591711343,
   "source": "results/task2_calibration.json",
