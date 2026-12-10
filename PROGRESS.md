@@ -315,3 +315,94 @@ The chain then collects the raw rows and writes `results/task2_report.md`. When 
 
 **Exact next step**
 Task 7 in a fresh session (TASKS.md): hostile review (`docs/review.md`), clean-clone reproducibility run, a second reference check, final study guide (5 derivations, 30 judge questions) and plain summary. Then the author reads the PDF end to end, fills the placeholders, makes the repository public, gets a Zenodo DOI and submits to bioRxiv.
+
+---
+
+## 10 Dec 2026, 22:17 IST: Task 7 (hostile review, reproducibility, references, study guide)
+
+Commit `84c5c49` holds the work; this entry is committed separately.
+
+**Hostile review** (`docs/review.md`). The paper was read as two reviewers: a micro-consolidation researcher and a statistician. Every point has its action. Fixed in `paper/main.src.tex`:
+- **Restart vs rapid consolidation.** "Instant Das step = restart effect" was too strong: rapid consolidation (Bönstrup 2019) would also be complete within 3 s. It is hedged everywhere and cited.
+- **Restart terms.** The R1 models have k_p = 1, so the preplanning term π touches no scored sequence and warm-up can only slow. Methods now say so, and Results reword the restart sentence.
+- **G&R 2024 evidence.** Fitted to training only, the hybrid gives G60 ≤ `t1.retention.joint_train_only_max_G60_hybrid`. So the G&R 2024 rejection probably comes from the 300 s test that no model fits. Results and Discussion say this.
+- **"Whatever its sample size"** is narrowed to G60 and the time course. Whether any gain exists at the trained rest length is separable only weakly (fixed-rest designs never reached 80% power).
+- **Abstract.** Adds that 0 of the 3 B = 200 rejections are robust to Monte Carlo error. Last sentence: "experiments with a single short rest length cannot show offline consolidation". The abstract is now 245 words.
+- **Smaller fixes.**
+  - The Q1 explanation ("the mean of more people is less noisy").
+  - The number of designs in the Spearman check (`t3.validation.fim_n_designs` = 7).
+  - Optional continuation from B = 200 to 1,000 is stated, so those p values are not exact.
+  - A heterogeneity caveat: the hierarchical model shares the dynamics, so its intervals are too narrow and I² too large.
+  - The neural-evidence sentence (buch2021).
+- **New Limitations paragraph:**
+  - the remaining-gap form of offline learning;
+  - restart terms;
+  - the bootstrap's dependence on person spread: without spread, the observed LR beats every null LR in `t4.boot.nospread.n_obs_above_all` = 5 of 5 data sets;
+  - shared dynamics in the hierarchical model;
+  - oracle thresholds in the power simulations, so N80 = 127 is approximate and probably low; D4 power is non-monotone;
+  - the response scale;
+  - behaviour only.
+- The title is unchanged (the author's choice). See open problem 2.
+
+**References** (`paper/references.bib`). All 37 DOIs were resolved again through Crossref or DataCite (Holm 1979 via JSTOR). Title, first author and year match. Each citing sentence was checked against the abstract: 17 via PubMed and 3 via Crossref. Every comment now reads "Rechecked 10 Dec 2026 (Task 7)". Six citing sentences were corrected:
+- **gupta2024** found that the *hybrid* model fitted best. It is no longer cited for "RI is sufficient"; gupta2022 is cited for that.
+- **eysenck1965** includes consolidation in reminiscence.
+- **psurek/fricke** moved to "harder to place".
+- **vanroy2025** is cited only for the Parkinson's result.
+- **rickard2008/pan2015** now support "apparent sleep gains disappeared once confounds were controlled".
+- **bonstrup2020** is the shortened-practice result.
+
+**Reproducibility.**
+- **Clean clone of 568e962**, with `data/raw` copied in, run with `python -m src.run_all --smoke --skip-download`: every step passed except pytest, which had 4 failures.
+- **Cause:** `run_all` set `BREAK_SMOKE=0` only for a step named "pytest", but the step is "pytest_q". So the tests read smoke results.
+- **Fix:** `step_env()` in `src/run_all.py`, plus `tests/test_run_all.py`. With the fix, the clone gives 216 passed (217 with the new test).
+- **Same output in the clone (full mode, byte-identical):**
+  - preprocessing (processed data);
+  - the noise calibration and Benchmark 1;
+  - `paper_numbers.json`, the tables, `number_check.md` and `RESULTS_SUMMARY.md`, regenerated from the committed results.
+- **What a clean clone cannot do:**
+  - redraw Figures 2–3;
+  - pass the full audit.
+  Both need the gitignored `results/task*_raw/` and `results/task*_ckpt/` folders (about 570 MB). README now says this. The full pipeline was not rerun: it takes many hours.
+
+**Study guide and plain summary.**
+- `docs/STUDY_GUIDE.md`: new §11 summarises the review. New §12 has 5 hand derivations:
+  - the κ–τc ridge, with a worked table;
+  - a rank-deficient Fisher matrix, with the toy model y = ab·x;
+  - BIC's ln n penalty vs the LR test and AIC, and why misspecification makes BIC pick bigger models;
+  - LOO and the optimism 2kσ²/n;
+  - upper bounds, Bayesian and classical.
+- New §13 has 30 judge questions with short answers.
+- Older passages were corrected:
+  - the order of the Monte Carlo upper limits;
+  - the rapid-consolidation hedge;
+  - the title Q&A.
+- `docs/PLAIN_SUMMARY.md`: "no amount of data" narrowed; the restart reading hedged; the G&R 2024 long-rest point added; jargon ("counterbalanced") removed. It is now 639 words.
+
+**Checks.**
+- `check_numbers`: PASS, 196 placeholders, 0 bare numbers.
+- `paper/main.pdf` rebuilt: main text 6,220 words, Methods 1,594.
+- Audit: 72 PASS, 13 FLAG (all explained in `audit.FLAG_EXPLAINED`), 0 FAIL.
+- pytest: 217 passed.
+- `RESULTS_SUMMARY.md` regenerated. `results/paper_numbers.json` now holds 1,762 numbers.
+
+**Open problems**
+1. **Placeholders the author must fill:**
+   - name, affiliation and e-mail;
+   - GitHub URL and Zenodo DOI;
+   - acknowledgements.
+2. **Title.** The author decides whether it should say "a single rest length" (or "from behaviour alone"). The abstract and Discussion already do.
+3. **Open review items** (`docs/review.md`, "Open"). Each needs a plan in `analysis_plan/` and new runs:
+   - the primary pair with a lasting preplanning term (k_p ≥ 2);
+   - a practice-based offline model;
+   - a bootstrap with spread per data set, or a spread sweep;
+   - power with estimated null thresholds and an N80 interval;
+   - the calibrated test on training blocks only;
+   - random effects on the dynamics.
+   These are listed under Limitations.
+4. **Zenodo archive.** The archive should include `results/task*_raw/` and `results/task*_ckpt/`, so that a clean clone can redraw Figures 2–3 and pass the audit without the full run.
+5. **Laplace fallback.** Three primary hierarchical fits still use it (Table S3).
+
+**Exact next step**
+1. The author reads `paper/main.pdf` and `docs/review.md` end to end, decides on the title (open problem 2) and fills the placeholders.
+2. Then: make the repository public; archive it on Zenodo with the raw-simulation folders; rerun `python -m src.manuscript`; submit to bioRxiv.
