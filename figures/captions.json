@@ -16,7 +16,7 @@
   }
  },
  "fig5_human": {
-  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond). Holm-adjusted p over the five data sets with B = 1,000 for the three data sets near 0.05 (Monte Carlo extension, exploratory); p < 0.05 in 2 of 5 (G&R 2024, Das Exp. 2). (d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. (e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
+  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond). Holm-adjusted p over the five data sets with B = 1,000 for the three data sets near 0.05 (Monte Carlo extension, exploratory); p < 0.05 in 2 of 5 (G&R 2024, Das Exp. 2). (d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. (e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
   "numbers": {
    "lr": {
     "G&R 2024": {
@@ -245,6 +245,93 @@
     "D1L": null,
     "D4": null
    }
+  }
+ },
+ "fig6_bounds": {
+  "text": "How big can offline gains be? Posterior median (dot) and 90% interval (line) of the offline gain in ms over a 10 s rest (a) and a 60 s rest (b), from the hierarchical fit of the hybrid model to each data set (two-timescale RI: primary; one-timescale RI: secondary). Gains are for the rest after the first block of 10 sequences, so they scale with how much skill is left to learn, and each data set is shown at its own scale. The right end of each line (tick) is the one-sided 95% upper bound. No posterior is prior-dominated (posterior SD > 0.8 × prior SD). Two-timescale fits for G&R 2022 and G&R 2024 use the Laplace fallback (NUTS failed the diagnostics twice). Bottom rows: combined 95% upper bounds over the data sets (common effect; random-effects mean; a new study), on the scale of the G&R 2024 data. Dashed vertical lines: 25, 50 and 100 ms. Combined common-effect bound on the 60 s gain: 91 ms, so if the gain were the same in every data set, gains above 100 ms (at the G&R 2024 scale) would be ruled out under the model. The data sets disagree, however: Das Exp. 1 (244 ms) and Das Exp. 2 (144 ms) have posterior medians above this bound at their own scale, so a single common effect does not describe them.",
+  "numbers": {
+   "bounds": {
+    "gupta_rickard_2024_G10": {
+     "median_ms": 22.00497616159867,
+     "upper95_ms": 38.51641672962156,
+     "prior_dominated": false
+    },
+    "gupta_rickard_2022_G10": {
+     "median_ms": 25.1221471519683,
+     "upper95_ms": 43.08726108054686,
+     "prior_dominated": false
+    },
+    "das_2025_exp1_G10": {
+     "median_ms": 81.347937234186,
+     "upper95_ms": 140.15973952245415,
+     "prior_dominated": false
+    },
+    "das_2025_exp2_G10": {
+     "median_ms": 143.2884261998921,
+     "upper95_ms": 172.22101348255387,
+     "prior_dominated": false
+    },
+    "openneuro_ds006502_G10": {
+     "median_ms": 7.374468404643798,
+     "upper95_ms": 50.5880756051664,
+     "prior_dominated": false
+    },
+    "combined: common effect_G10": 52.65166807152819,
+    "combined: random effects, mean m_G10": 58.37336170432421,
+    "combined: random effects, new study_G10": 104.58876810123013,
+    "gupta_rickard_2024_G60": {
+     "median_ms": 53.921664489602605,
+     "upper95_ms": 94.13661125131212,
+     "prior_dominated": false
+    },
+    "gupta_rickard_2022_G60": {
+     "median_ms": 83.96326209654862,
+     "upper95_ms": 121.84239821641535,
+     "prior_dominated": false
+    },
+    "das_2025_exp1_G60": {
+     "median_ms": 243.85285786856724,
+     "upper95_ms": 344.28343304063736,
+     "prior_dominated": false
+    },
+    "das_2025_exp2_G60": {
+     "median_ms": 144.3844338387545,
+     "upper95_ms": 176.60035466939274,
+     "prior_dominated": false
+    },
+    "openneuro_ds006502_G60": {
+     "median_ms": 22.87250882327634,
+     "upper95_ms": 130.3236303500428,
+     "prior_dominated": false
+    },
+    "combined: common effect_G60": 90.5960917777392,
+    "combined: random effects, mean m_G60": 93.82516576187433,
+    "combined: random effects, new study_G60": 124.67209492392234
+   },
+   "laplace": [
+    "G&R 2022",
+    "G&R 2024"
+   ],
+   "heterogeneity": {
+    "above_fraction": [
+     "Das Exp. 2 (0.62)"
+    ],
+    "above_ms": [
+     "Das Exp. 1 (244 ms)",
+     "Das Exp. 2 (144 ms)"
+    ],
+    "ub_fraction": 0.4611575347460482
+   }
+  }
+ },
+ "figS5_task4_diagnostics": {
+  "text": "Diagnostics of the hierarchical fits (Task 4). (a) Largest R-hat over all parameters in the first NUTS run (open) and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1% (plan 04 §4). Right-hand column: the fit used for inference (red: Laplace fallback or failed); SVI fits have no R-hat or ESS. 7 fits passed NUTS (first run or retry), 3 use the Laplace fallback and 10 the planned SVI fallback for the secondary pair. (b) Smallest bulk ESS (dashed: 400). (c) Posterior predictive checks of the two pre-specified statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: inside); filled: outside the 95% interval (15 of 36 checks). (d) Participants whose Pareto-k in the leave-one-participant-out comparison exceeds 0.7; up to 5 per fit (dashed) were refitted without that participant, and the rest make the comparison less reliable (flagged in the report). Laplace fits have no exact refits.",
+  "numbers": {
+   "n_nuts_passed": 7,
+   "n_laplace": 3,
+   "n_svi": 10,
+   "n_ppc_outside": 15,
+   "n_ppc": 36
   }
  }
 }

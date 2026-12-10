@@ -38,7 +38,9 @@ def main() -> None:
     tr = blended_transform_factory(ax.transAxes, ax.transData)
     for i, (d, m) in enumerate(rows):
         r = Dg[(Dg.dataset == d) & (Dg.model == m)].iloc[0]
-        ax.plot(rh(r.max_rhat), i, "o", mfc="white", mec=MCOL[m], ms=3.6, mew=0.8)
+        svi = str(r.used).startswith("SVI")
+        if not svi:                              # SVI has no R-hat or ESS
+            ax.plot(rh(r.max_rhat), i, "o", mfc="white", mec=MCOL[m], ms=3.6, mew=0.8)
         rr = r.get("retry_rhat", np.nan)
         if pd.notna(rr):
             ax.plot([rh(r.max_rhat), rh(rr)], [i, i], color=MCOL[m], lw=0.6)
@@ -60,6 +62,8 @@ def main() -> None:
     bx = axes[1]
     for i, (d, m) in enumerate(rows):
         r = Dg[(Dg.dataset == d) & (Dg.model == m)].iloc[0]
+        if str(r.used).startswith("SVI") or not np.isfinite(r.min_ess_bulk):
+            continue
         bx.plot(r.min_ess_bulk, i, "o", mfc="white", mec=MCOL[m], ms=3.6, mew=0.8)
         re = r.get("retry_ess", np.nan)
         if pd.notna(re):
@@ -67,8 +71,8 @@ def main() -> None:
             bx.plot(re, i, "o", color=MCOL[m], ms=3.6)
     bx.axvline(400, color=VERM, lw=0.7, ls=(0, (2, 2)))
     bx.set_xscale("log")
-    bx.set_xlim(4, 8000)
-    bx.set_xticks([10, 100, 400, 3000], ["10", "100", "400", "3000"])
+    bx.set_xlim(2, 8000)
+    bx.set_xticks([10, 100, 1000], ["10", "100", "1000"])
     bx.xaxis.set_minor_formatter(NullFormatter())
     bx.tick_params(axis="y", length=0)
     bx.set_xlabel("min bulk ESS")
@@ -90,7 +94,7 @@ def main() -> None:
     cx.axvspan(-1, 1, color=LIGHT, alpha=0.3, lw=0)
     cx.axvline(0, color=MUTED, lw=0.6)
     cx.set_xlim(-4.3, 4.3)
-    cx.set_xticks([-4, -2, -1, 0, 1, 2, 4], ["≤ −4", "−2", "−1", "0", "1", "2", "≥ 4"])
+    cx.set_xticks([-4, -2, 0, 2, 4], ["≤ −4", "−2", "0", "2", "≥ 4"])
     cx.tick_params(axis="y", length=0)
     cx.set_xlabel("observed − replicated median\n(in half-widths of the 95% interval)")
     panel(cx, "c", "Posterior predictive checks")
@@ -116,7 +120,7 @@ def main() -> None:
                         Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=3.6, label="PPC: mean after ≥ 300 s rests"),
                         Line2D([], [], ls="none", marker="s", mfc="white", mec=INK, ms=3.6, label="PPC: within-block slowing"),
                         Line2D([], [], ls="none", marker="s", color=INK, ms=3.6, label="PPC filled: outside the 95% interval")],
-               loc="upper center", bbox_to_anchor=(0.5, 1.0 + 0.5 / (1.2 + 0.17 * n)), ncol=3, fontsize=5.8, columnspacing=1.2)
+               loc="upper center", bbox_to_anchor=(0.5, 1.0 + 0.12 / (1.2 + 0.17 * n)), ncol=3, fontsize=5.8, columnspacing=1.2)
     save(fig, "figS5_task4_diagnostics", supp=True)
     n_pass = int((Dg.used.isin(["NUTS", "NUTS retry"])).sum())
     n_lap = int(Dg.used.str.startswith("Laplace").sum())
@@ -125,9 +129,9 @@ def main() -> None:
     caption("figS5_task4_diagnostics",
             "Diagnostics of the hierarchical fits (Task 4). (a) Largest R-hat over all parameters in the first NUTS run (open) "
             "and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1% (plan 04 §4). "
-            "Right-hand column: the fit used for inference (red: Laplace fallback or failed). "
+            "Right-hand column: the fit used for inference (red: Laplace fallback or failed); SVI fits have no R-hat or ESS. "
             f"{n_pass} fits passed NUTS (first run or retry), {n_lap} use the Laplace fallback and {n_svi} the planned SVI "
-            "fallback for the secondary pair. (b) Smallest bulk ESS. (c) Posterior predictive checks of the two pre-specified "
+            "fallback for the secondary pair. (b) Smallest bulk ESS (dashed: 400). (c) Posterior predictive checks of the two pre-specified "
             "statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the "
             "observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: "
             f"inside); filled: outside the 95% interval ({n_out} of {len(Pp)} checks). (d) Participants whose Pareto-k in the "

@@ -68,9 +68,10 @@ def lr_panel(ax) -> dict:
                 color=INK)
     ax.set_yticks(range(len(DS_ORDER)), [DSL[d] for d in DS_ORDER])
     ax.set_ylim(len(DS_ORDER) - 0.5, -0.6)
+    ax.tick_params(axis="y", length=0, pad=7)
     ticks = [0, 1, 10, 100, 1000]
     ax.set_xticks([f(t) for t in ticks], [str(t) for t in ticks])
-    ax.set_xlim(0, f(2000))
+    ax.set_xlim(-0.12, f(2000))
     ax.set_xlabel("Likelihood ratio, Hyb·RI2 vs On·RI2 (log(1 + LR) axis)")
     ax.tick_params(axis="y", length=0, pad=5)
     ax.text(1.0, 1.02, "Holm p", transform=ax.transAxes, fontsize=6, ha="left", va="bottom", color=MUTED)
@@ -88,8 +89,9 @@ def loo_panel(ax) -> pd.DataFrame | None:
         c = C[C.ri == ri]
         for _, r in c.iterrows():
             i = DS_ORDER.index(lab[r.dataset])
-            ax.errorbar(r.delta_Hyb_minus_On, i + off, xerr=2 * r.se, fmt=mk, color=col, ms=3.6, mec="white", mew=0.4,
-                        elinewidth=0.9, capsize=1.5, mfc=col if not r.flagged_unreliable else "white")
+            ax.errorbar(r.delta_Hyb_minus_On, i + off, xerr=2 * r.se, fmt=mk, color=col, ms=3.6,
+                        mec=col if r.flagged_unreliable else "white", mew=0.9 if r.flagged_unreliable else 0.4,
+                        elinewidth=0.9, capsize=1.5, mfc=col if not r.flagged_unreliable else "white", zorder=3)
     ax.axvline(0, color=MUTED, lw=0.7)
     ax.set_yticks(range(len(DS_ORDER)), [DSL[d] for d in DS_ORDER])
     ax.set_ylim(len(DS_ORDER) - 0.5, -0.6)
@@ -97,8 +99,8 @@ def loo_panel(ax) -> pd.DataFrame | None:
     ax.set_xlabel("Δ elpd, Hyb − On (± 2 SE); > 0 favours offline learning")
     ax.legend(handles=[Line2D([], [], ls="none", marker="o", color=VERM, label="two-timescale RI"),
                        Line2D([], [], ls="none", marker="s", color="#E69F00", label="one-timescale RI (SVI)"),
-                       Line2D([], [], ls="none", marker="o", mfc="white", mec=MUTED, label="flagged: > 5 high Pareto-k")],
-              loc="lower right", fontsize=5.6, handletextpad=0.2)
+                       Line2D([], [], ls="none", marker="o", mfc="white", mec=MUTED, mew=0.9, label="open: less reliable (high Pareto-k)")],
+              loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=5.6, handletextpad=0.2, columnspacing=0.9)
     return C
 
 
@@ -125,21 +127,22 @@ def das_panel(ax) -> pd.DataFrame | None:
                 if r.fails:
                     ax.text(r.pred_hi, i + off, "  fails", fontsize=5.6, va="center", color=MCOL[m])
     ax.axvline(0, color=MUTED, lw=0.7)
-    ax.set_yticks(range(len(rows)), [f"{d}, {t}" for d, t in rows])
+    ax.set_yticks(range(len(rows)), [f"{d.replace('Das ', '')}, {t}" for d, t in rows])
     ax.set_ylim(len(rows) - 0.5, -0.6)
     ax.tick_params(axis="y", length=0, pad=5)
     ax.set_xlabel("Breaks − No-Breaks, positions 2–10 after the 303 s rest (s)")
     ax.legend(handles=[Line2D([], [], ls="none", marker="o", color=INK, label="observed (95% CI)"),
                        Line2D([], [], ls="none", marker="s", color=MCOL[PAIR[0]], label="On·RI2 predicted"),
                        Line2D([], [], ls="none", marker="D", color=MCOL[PAIR[1]], label="Hyb·RI2 predicted")],
-              loc="lower right", fontsize=5.6, handletextpad=0.2)
+              loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=5.6, handletextpad=0.2, columnspacing=0.9)
     return C
 
 
 def main() -> None:
     T = pd.read_csv(RESULTS / "figdata_group_curves.csv")
-    fig = plt.figure(figsize=(W2, 5.6))
+    fig = plt.figure(figsize=(W2, 6.0))
     gs = GridSpec(3, 4, figure=fig, height_ratios=[1, 1, 1.05], hspace=0.62, wspace=0.42)
+    gs3 = gs[2, :].subgridspec(1, 2, wspace=0.42)
     g24 = T[T.dataset == "gupta_rickard_2024"]
     axes = []
     for k, c in enumerate(sorted(g24.condition.unique())):
@@ -168,12 +171,14 @@ def main() -> None:
                         for m in PAIR] + [Line2D([], [], ls="none", marker="o", color=INK, ms=3, label="observed block mean ± SE")],
                loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3, fontsize=6.3)
     ax = fig.add_subplot(gs[1, 2:])
+    pos = ax.get_position()                      # leave room for the data-set labels next to panel b
+    ax.set_position([pos.x0 + 0.045, pos.y0, pos.width - 0.045, pos.height])
     lr = lr_panel(ax)
     panel(ax, "c", "Calibrated likelihood-ratio tests")
-    ax = fig.add_subplot(gs[2, :2])
+    ax = fig.add_subplot(gs3[0, 0])
     C = loo_panel(ax)
     panel(ax, "d", "Predicting a new person (LOO)")
-    ax = fig.add_subplot(gs[2, 2:])
+    ax = fig.add_subplot(gs3[0, 1])
     das = das_panel(ax)
     panel(ax, "e", "Das control: Breaks − No-Breaks after 5 min")
     save(fig, "fig5_human")
@@ -190,7 +195,9 @@ def main() -> None:
             + (" with B = 1,000 for the three data sets near 0.05 (Monte Carlo extension, exploratory)" if any(v["B"] > 200 for v in lr.values()) else "")
             + f"; p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}). "
             "(d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits "
-            "for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. "
+            "for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: "
+            "less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every "
+            "fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. "
             "(e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of "
             "the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model "
             "(posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
