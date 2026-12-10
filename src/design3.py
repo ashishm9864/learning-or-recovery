@@ -632,6 +632,7 @@ def _work(u: dict) -> tuple[str, list[dict], float]:
 def run_units(part: str, U: list[dict]) -> None:
     (CKPT / part).mkdir(parents=True, exist_ok=True)
     todo = [u for u in U if not (CKPT / part / f"{_unit_key(u)}.pkl").exists()]
+    todo.sort(key=lambda u: u["N"])              # small cohorts first (seeds are per unit, so order does not matter)
     print(f"[{part}] {len(U)} units, {len(todo)} to run on {JOBS} workers", flush=True)
     work = [u["reps"] * (u["N"] + 40) for u in todo]
     total, done_w, t0 = sum(work), 0.0, time.time()
