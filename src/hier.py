@@ -673,8 +673,13 @@ def run_fallbacks_and_loo(jobs: int, ready_only: bool = False) -> None:
             k, bad = high_k(ds, m, o)
             todo += [(ds, m, int(i)) for i in bad if load_fit(ds, m, f"drop{int(i)}") is None]
     print(f"[hier] {len(todo)} exact LOO refits", flush=True)
+    from .simulate2 import stop_time
+    stop = stop_time("task4_loo")                # clock-based stop rule (plan 04 addendum 11); None on a clean clone
     procs, q = [], list(todo)
     while q or procs:
+        if q and stop is not None and time.time() > stop:
+            print(f"[hier] stop time reached; {len(q)} refits not started (their participants keep PSIS values, flagged)", flush=True)
+            q = []
         while q and len(procs) < jobs:
             ds, m, i = q.pop(0)
             log = open(LOGS / f"task4_hier_{ds}_{m}_drop{i}.log", "w")
