@@ -468,3 +468,15 @@ A: No, and we report that. The share of fits at a bound is unchanged (97%). What
 
 **Q: Are BIC differences of 50 or 100 decisive?**
 A: Not on their own. BIC is not calibrated here (boundary at G60 = 0, correlated residuals) and its verdict changes with the scoring rule and response scale. The calibrated test is Task 4.
+
+**Q: So what did the calibrated test say?**
+A: In two data sets (Das Exp. 2 and G&R 2024) the real likelihood ratio is larger than almost all ratios from simulated data without offline learning (Holm p = 0.005 and 0.008 with 1,000 simulations; with the planned 200 simulations, 3 of 5 data sets were below 0.05). This shows that the no-offline model misses something. It does not prove that the missing thing is learning during the rest: a fatigue or restart process that our model describes wrongly would do the same.
+
+**Q: Then why not say offline learning is real?**
+A: Three reasons. (1) The test only rejects our particular no-offline model. (2) Neither model reproduces what happens over the 5-minute rest (the posterior predictive check fails for both, in opposite directions). (3) The estimated gain differs a lot between experiments (about 54 ms in G&R 2024, 144 ms in Das Exp. 2), which is not what one stable learning process would give. What we can say is that offline gains, if they are what is missing, are probably below about 100 ms in the G&R experiments.
+
+**Q: Why do you trust the simulated power but not the Fisher-information numbers?**
+A: The Fisher calculation assumes a large sample, a known noise level and no differences between people. The simulation includes all three, plus correlated noise, missing sequences and the calibrated threshold. On the recommended design the Fisher number was 32 people and the simulation 127. Both agree on which designs are better (same ranking), so we use Fisher to search and simulation to decide the sample size.
+
+**Q: How do you know the simulation of power is accurate?**
+A: Every power value carries its Monte Carlo standard error, and the false-alarm rate is checked to be 5% in every null cell. Two independent runs (Task 2 and Task 3) of the same design under the same truth agree within a few standard errors (D4 at N = 160: 27% and 29%); at N = 40 they differ more (10% and 18%), which shows how noisy a calibrated threshold is with a few hundred simulations. That is why the paper reports intervals, not single numbers, for sample sizes.
