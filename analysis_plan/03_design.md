@@ -151,3 +151,14 @@ If the validation would take more than 3 h, we first drop N = 160 for the refere
    "Long rests in the middle" is unchanged by reversal, so it has no crossover. The Latin square (family 7) rotates the menu order by a quarter of the session per arm.
 3. **Refinement criterion.** Coordinate exchange (§3) scores each candidate change on the 8 hardest of the 32 prior draws of the starting design, for speed. The refined design is then re-evaluated on all 32 draws, and that value is the one reported. Result for design 1 (computed before this addendum was written): worst-case N80_FIM fell from 101 to 32. Designs 2 and 3 are refined in the same way.
 4. **Validation compute.** A pilot study took 0.2–1.0 s (single arm vs 4 arms) on the busy machine, so the full validation is about 10–11 core-hours. If that would take more than 3 h of wall time, the cut in §9 applies: N = 160 is dropped for the reference designs first. Any cut is reported in `results/task3_report.md`.
+
+## Addendum 2 (10 Dec 2026, 14:40 IST): validation cut, recorded before the affected units ran
+
+At 14:15 IST, 140 of 224 validation units were complete. This includes every unit of the recommended design (`refined<latin4|menu|L5|P200>`) and of the three reference designs (D1, D1L, D4). The remaining 84 units belong to three secondary candidates: `refined<crossover|menu|L5|P300>`, `refined<latin4|menu|L5|P200|probes>` and `latin4|menu|L5|P300|probes`. They were projected to take about 8 h of wall time because the machine is shared with the Task 4 MCMC fits. That breaks the 3 h rule.
+
+The cut in §9 ("drop N = 160 for the reference designs first") no longer applies, because the reference designs are done. Instead:
+
+1. **N = 160 is dropped for the three secondary candidates.** The primary metric (§5: calibrated power at N = 40, 50 ms, truth T2) and the recommendation rule use N = 40 only, so neither changes. N80 for these three designs is reported only if it is reached by N = 80; otherwise it is "> 80".
+2. **N = 80 for the three secondary candidates runs last.** Units run in order of N. If the N = 80 units have not finished by 21:00 IST on 10 Dec, they are dropped too, and the power curves of these designs stop at N = 40.
+
+Both rules depend only on compute time, not on results. The report lists the cut.

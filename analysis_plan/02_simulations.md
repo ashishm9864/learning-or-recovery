@@ -192,3 +192,19 @@ The share for Off_none_R1 alone is also reported, along with how it changes with
 - **Why the LR stays valid.** Each larger model still starts from the optimum of the model nested in it, so LR ≥ 0. The calibrated threshold is computed from null studies fitted in exactly the same way, so calibrated power and false-positive rates remain valid.
 - **Speed-up with no change in results.** In `src/models.py`, the free-parameter list is cached and an index is precomputed. The likelihood code is unchanged, and the full test suite passes.
 - **Run order and timings.** The grid part is split into two jobs (one-timescale and two-timescale truths) to keep each job under about 3 h. Estimated times: conf about 60 min, ss about 100 min, prof about 5 min, pooled about 25 min, grid 2 × about 95 min.
+
+## Addendum 2 (10 Dec 2026, 14:40 IST): cut of the two-timescale grid, recorded before any of its units ran
+
+**Why.** The one-timescale half of the grid (768 units) was estimated at about 95 min but took about 15 h of wall time, because it shared the machine with the Task 3 validation and the Task 4 MCMC fits. The two-timescale half has the same 768 units. Run in full, it would not finish before the paper deadline, and it would break the 3 h rule for one job by a wide margin. No two-timescale grid unit has been run, so the cut cannot depend on its results.
+
+**What runs, in this order** (all 8 designs and N ∈ {10, 40, 160} for every cell kept):
+1. The two headline cells (κ ∈ {0, 0.15}, τc = 30 s, τr = 50 s, restart on): 16 units. Needed for Q3, Q4 (power) and the conclusion check.
+2. The other five null cells (κ = 0, all τr and restart values): 40 units. Needed for Q4 (false positives) and as the matched nulls for calibration.
+3. The other 14 offline-learning cells at τr = 50 s, restart on (κ ∈ {0.05, 0.10, 0.15, 0.25, 0.40} × τc ∈ {5, 30, 120}, minus the headline cell): 112 units. Needed for Q2 (recovery) and for power as a function of the size of offline learning.
+4. The other five nuisance cells at κ = 0.15, τc = 30 s (τr ∈ {20, 150} with restart on; all three τr with restart off): 40 units. Needed for the sensitivity table.
+
+**What is dropped.** The remaining 70 cells (560 units): κ ≠ 0.15 or τc ≠ 30 s combined with τr ≠ 50 s or restart off. For one-timescale truths these cells only feed the pooled recovery table (§5 of the report) and the full power grid file.
+
+**Stop rule.** The units run in the order above. If the job is still running at 23:00 IST on 10 Dec, it is stopped, and the report uses the units that finished. The report lists which two-timescale cells are missing. The decision depends only on the clock, not on any result.
+
+**Consequence for Q2.** For two-timescale truths, recovery is computed over the cells in groups 3–4 only (τr = 50 s, restart on, plus κ = 0.15 nuisance cells). This is a narrower range of nuisance values than for one-timescale truths, so the two recovery numbers are not directly comparable. The report says so.

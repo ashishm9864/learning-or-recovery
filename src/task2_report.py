@@ -204,6 +204,8 @@ def main() -> None:
         # power by G60 at the headline nuisance values, N = 40, two-timescale truth
         byk = PG[(PG.tau_r == 50) & PG.restart & (PG.N == (40 if 40 in PG.N.values else PG.N.max()))]
         byk_t = byk.pivot_table(index=["ri_true", "kappa", "tau_c"], columns="design", values="power_RI2").mul(100).round(0).reset_index()
+        byk_t["kappa"] = [f"{k:g}" for k in byk_t.kappa]          # md() would print 0.05 as "0" with 0 digits
+        byk_t["tau_c"] = [f"{t:g}" for t in byk_t.tau_c]
         # range over nuisance values (tau_r, restart) at kappa = 0.15, tau_c = 30, N = 40
         rng_t = PG[(PG.kappa == 0.15) & (PG.tau_c == 30) & (PG.N == (40 if 40 in PG.N.values else PG.N.max()))].groupby(["ri_true", "design"]).power_RI2.agg(["min", "max"]).mul(100).round(0).reset_index()
         # recovery of G60 and of the gain in ms (RI2 analysis)
