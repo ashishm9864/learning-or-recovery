@@ -209,3 +209,8 @@ A model "fails" this check if the observed difference is outside its 95% posteri
      - target acceptance 0.9.
    - **Fallback.** If a reduced retry still fails the diagnostics, the plan's Laplace fallback is used and labelled.
    - **Unchanged.** The G&R 2024 retries keep the planned 2000/2000 setting, because they finish within the limit.
+
+10. **Outcome of the NUTS retries and the Laplace fallback (10 Dec, 14:55 IST; recorded as it happened).**
+    - G&R 2022 On_RI2_R1 (two single-chain runs, joined): max R-hat 1.12, min bulk ESS 17. G&R 2024 Hyb_RI2_R1 (2 chains, 2000/2000): max R-hat 1.063, min bulk ESS 68. Both fail the rule in §4, so both use the Laplace fallback, as planned.
+    - In both fits the worst-mixing parameters are the slow-fatigue terms of two-timescale RI (φ, τr, ρ), not G60.
+    - Because a Laplace approximation can be poor when nuisance parameters are weakly identified, the report adds an exploratory table: each Laplace-based bound next to the same bound from the NUTS draws that failed the diagnostics. Inference uses the Laplace numbers, as the plan says.
