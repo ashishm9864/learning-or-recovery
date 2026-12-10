@@ -497,6 +497,27 @@ def main() -> None:
               f"{ub:.0f} ms. " + (f"Gains above {min(out)} ms over a 60 s rest are ruled out under the model." if out else
                                     "None of 25, 50 or 100 ms is ruled out."), ""]
         summary["primary_bound_ms"] = ub
+    # exploratory: for fits that fell back to Laplace, the same bounds from the NUTS draws that failed the diagnostics
+    srows = []
+    for (ds, m), h in how.items():
+        if not (h.startswith("Laplace") and m.startswith("Hyb")):
+            continue
+        nu = H.load_fit(ds, m, "retry") or H.load_fit(ds, m)
+        dn, dl = H.derived(nu), der[(ds, m)]
+        worst = sorted(nu["diag"]["per_param"].items(), key=lambda kv: kv[1].get("ess_bulk", 1e9))[:3]
+        for Dr in (10, 60):
+            srows.append(dict(dataset=DSL[ds], model=m, gain=f"G{Dr}", laplace_median_ms=q(dl[f"G{Dr}_ms"], 0.5),
+                              laplace_upper95_ms=q(dl[f"G{Dr}_ms"], 0.95), nuts_median_ms=q(dn[f"G{Dr}_ms"], 0.5),
+                              nuts_upper95_ms=q(dn[f"G{Dr}_ms"], 0.95), nuts_max_rhat=nu["diag"]["max_rhat"],
+                              nuts_min_ess=nu["diag"]["min_ess_bulk"], worst_mixing=", ".join(k for k, _ in worst)))
+    if srows:
+        Sn = pd.DataFrame(srows)
+        Sn.to_csv(RESULTS / "task4_bounds_laplace_vs_nuts.csv", index=False)
+        summary["laplace_vs_nuts"] = Sn.to_dict("records")
+        L += ["**Exploratory check of the Laplace fallback.** For the hybrid fits that fell back to Laplace, the same bounds computed "
+              "from the NUTS draws that failed the diagnostics (worst-mixing parameters listed). Close agreement means the bound does "
+              "not depend on the approximation; the NUTS numbers are not used for inference (plan §4).", "", md(Sn, 3), ""]
+
     # forest plot
     fig, ax = plt.subplots(figsize=(7.2, 3.3))
     rows = []
