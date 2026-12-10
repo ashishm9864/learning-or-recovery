@@ -187,3 +187,13 @@ A model "fails" this check if the observed difference is outside its 95% posteri
 7. **SVI fallback for the secondary pair (§4 compute rule).** The first runs took 35 min (G&R 2024) and a projected 5 h (G&R 2022) per fit on the shared machine. So the secondary pair (On_RI1_R1, Hyb_RI1_R1) is fitted with the planned SVI fallback, and the primary pair keeps NUTS.
    - **SVI settings:** a full-rank Gaussian guide in the unconstrained space; 10,000 steps of clipped Adam (step 0.005); 2 particles; best of 3 restarts; 2,000 posterior draws.
    - **Labelling:** SVI posteriors are labelled as such. Their LOO and bounds are approximate, and SVI tends to understate posterior width.
+8. **Monte Carlo precision extension (decided after seeing the B = 200 results, so labelled exploratory).**
+   - **Why.** With B = 200, the Holm-adjusted bootstrap p-values for the primary pair were:
+     - Das Exp. 2: 0.025 (0 of 200 null LRs ≥ observed);
+     - G&R 2024: 0.040 (1 of 200);
+     - G&R 2022: 0.045 (2 of 200).
+
+     These are within Monte Carlo error of 0.05. The Clopper–Pearson upper limits, after the same Holm multipliers, are 0.09–0.11.
+   - **The extension.** For these three data sets only, B is extended to 1,000. The new draws use the same simulator, seeds scheme and fitting procedure, and the first 200 draws are reused. Das Exp. 1 and ds006502 keep B = 200, because their p-values (0.07 and 0.36 before Holm) are far from the threshold. The Holm rule is unchanged.
+   - **Status.** The B = 200 result is the confirmatory one and is reported first. The B = 1,000 result is a check of Monte Carlo error.
+   - **Before the extension:** the optimizer-effort check (`--check`) found that the light bootstrap search agreed with the full Task 1 search in 24 of 24 null data sets (`results/task4_bootstrap_optcheck.csv`).

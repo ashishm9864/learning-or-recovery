@@ -171,7 +171,7 @@ def run(jobs: int) -> pd.DataFrame:
     return df
 
 
-def summarise(df: pd.DataFrame | None = None) -> pd.DataFrame:
+def summarise(df: pd.DataFrame | None = None, write: bool = True) -> pd.DataFrame:
     df = pd.read_csv(RESULTS / "task4_bootstrap_draws.csv") if df is None else df
     t1 = pd.read_csv(RESULTS / "task1_pooled_fits.csv", low_memory=False)
     t1 = t1[(t1.condition == "all") & (t1.scale == "time") & ~t1.first_scored.astype(bool) & (t1.coords == "G60")]
@@ -203,7 +203,43 @@ def summarise(df: pd.DataFrame | None = None) -> pd.DataFrame:
     out.loc[prim.index, "p_holm"] = holm
     out["p_holm_mc_hi"] = np.nan                    # the same Holm multiplier applied to the upper MC limit
     out.loc[prim.index, "p_holm_mc_hi"] = np.minimum(1.0, [(k - i) * h for i, h in enumerate(prim.p_mc_hi)])
-    out.to_csv(RESULTS / "task4_bootstrap.csv", index=False)
+    if write:
+        out.to_csv(RESULTS / "task4_bootstrap.csv", index=False)
+    return out
+
+
+EXT_DS = ("das_2025_exp2", "gupta_rickard_2024", "gupta_rickard_2022")   # addendum 8: p near 0.05 after Holm at B = 200
+EXT_B = 1000 if not SMOKE else 4
+
+
+def run_ext(jobs: int) -> pd.DataFrame:
+    """Monte Carlo precision extension (plan 04 addendum 8): primary pair, b = 200..EXT_B-1, same seeds scheme, so the
+    first 200 draws are the confirmatory ones. Writes task4_bootstrap_ext_draws.csv and task4_bootstrap_ext.csv."""
+    b_start = BS[("RI2", True)]
+    todo = [(ds, "RI2", True, b0) for ds in EXT_DS for b0 in range(b_start, EXT_B, CHUNK)]
+    t0, rows = time.time(), []
+    with ProcessPoolExecutor(jobs) as ex:
+        futs = [ex.submit(_job, a) for a in todo]
+        for k, fut in enumerate(as_completed(futs)):
+            key, r = fut.result()
+            rows += r
+            if (k + 1) % max(1, len(todo) // 30) == 0 or k + 1 == len(todo):
+                el = time.time() - t0
+                print(f"[{time.strftime('%H:%M:%S')}] boot-ext {k + 1}/{len(todo)} {key}; elapsed {el / 60:.1f} min; "
+                      f"ETA ~{el / (k + 1) * (len(todo) - k - 1) / 60:.1f} min", flush=True)
+    pd.DataFrame(rows).sort_values(["dataset", "b"]).to_csv(RESULTS / "task4_bootstrap_ext_draws.csv", index=False)
+    return summarise_ext()
+
+
+def summarise_ext() -> pd.DataFrame:
+    """Primary pair with the extended draws pooled with the first 200 (other data sets keep B = 200); same p, MC interval
+    and Holm rule as summarise()."""
+    base = pd.read_csv(RESULTS / "task4_bootstrap_draws.csv")
+    base = base[(base.pair == "RI2") & base.spread]
+    ext = pd.read_csv(RESULTS / "task4_bootstrap_ext_draws.csv")
+    out = summarise(pd.concat([base, ext]), write=False)
+    out = out[(out.pair == "RI2") & out.spread]
+    out.to_csv(RESULTS / "task4_bootstrap_ext.csv", index=False)
     return out
 
 
@@ -262,7 +298,11 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--jobs", type=int, default=int(os.environ.get("BOOT_JOBS", 4)))
     ap.add_argument("--summarise", action="store_true")
     ap.add_argument("--check", action="store_true", help="optimizer-effort check (after the bootstrap)")
+    ap.add_argument("--extend", action="store_true", help="Monte Carlo precision extension (plan 04 addendum 8)")
     a = ap.parse_args(argv)
+    if a.extend:
+        print(run_ext(a.jobs).to_string())
+        return
     if a.check:
         print(optimizer_check(a.jobs).to_string())
         return
