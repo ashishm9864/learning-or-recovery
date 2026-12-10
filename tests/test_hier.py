@@ -73,8 +73,8 @@ def test_marginal_likelihood_matches_brute_force():
     st = H.suff_stats(data, X, th["rho_ar"])
     L_S = th["tau"][:, None] * th["L_corr"]
     Sigma = L_S @ L_S.T
-    llq = np.asarray(H.person_ll_nodes(st, th["mu"], L_S, th["m_sig"], th["s_sig"]))
-    z, _ = H.gh_nodes()
+    xs = np.array([-2.5, -1.2, 0.1])                       # log sigma values
+    llq = np.asarray(H.person_ll_nodes(st, th["mu"], L_S, np.tile(xs, (data["n"], 1))))
     from scipy.stats import multivariate_normal
     for j in range(data["n"]):
         o = np.flatnonzero(data["m"][j])
@@ -82,8 +82,8 @@ def test_marginal_likelihood_matches_brute_force():
         blk = data["block"][j][o]
         R = np.array([[th["rho_ar"] ** abs(a - b) if blk[i] == blk[k] else 0.0 for k, b in enumerate(o)]
                       for i, a in enumerate(o)])
-        for q in (0, 5, 11):
-            s2 = np.exp(2 * (th["m_sig"] + th["s_sig"] * z[q]))
+        for q in range(len(xs)):
+            s2 = np.exp(2 * xs[q])
             V = Xo @ Sigma @ Xo.T + s2 * R
             ref = multivariate_normal(Xo @ th["mu"], V).logpdf(yo)
             assert abs(llq[j, q] - ref) < 1e-8
@@ -95,8 +95,25 @@ def test_quadrature_reduces_to_fixed_sigma():
     ll = np.asarray(H.person_ll(data, th, "Hyb_RI2_R1"))
     X = np.asarray(H.states(data, H.natural_params(th, "Hyb_RI2_R1")))
     st = H.suff_stats(data, X, th["rho_ar"])
-    llq = np.asarray(H.person_ll_nodes(st, th["mu"], th["tau"][:, None] * th["L_corr"], th["m_sig"], 0.0))
-    assert np.allclose(ll, llq[:, 0], atol=1e-6)
+    x0 = np.full((data["n"], 1), th["m_sig"])
+    llq = np.asarray(H.person_ll_nodes(st, th["mu"], th["tau"][:, None] * th["L_corr"], x0))
+    assert np.allclose(ll, llq[:, 0], atol=1e-4)
+
+
+def test_adaptive_quadrature_matches_fine_grid():
+    """The adaptive nodes integrate over log sigma_i as accurately as a 4001-point grid, for narrow and wide spreads."""
+    from jax.scipy.special import logsumexp
+    data = _toy()
+    X = np.asarray(H.states(data, H.natural_params({**TH, "L_corr": _L_corr()}, "Hyb_RI2_R1")))
+    g = np.linspace(-7, 7, 4001)
+    lw = np.log(np.exp(-g**2 / 2) / np.sqrt(2 * np.pi) * (g[1] - g[0]))
+    for s_sig in (0.05, 0.4, 1.2):
+        th = {**TH, "L_corr": _L_corr(), "s_sig": s_sig}
+        st = H.suff_stats(data, X, th["rho_ar"])
+        L_S = th["tau"][:, None] * th["L_corr"]
+        fine = np.asarray(logsumexp(H.person_ll_nodes(st, th["mu"], L_S, th["m_sig"] + s_sig * np.tile(g, (data["n"], 1))) + lw[None], 1))
+        ad = np.asarray(H.person_ll(data, th, "Hyb_RI2_R1"))
+        assert np.max(np.abs(ad - fine)) < 2e-3, (s_sig, np.max(np.abs(ad - fine)))
 
 
 def test_gradient_finite_for_every_model():

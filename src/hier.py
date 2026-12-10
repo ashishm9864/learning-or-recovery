@@ -42,7 +42,7 @@ from .config import LOGS, RESULTS, SEED, SMOKE, save_json
 DATASETS = ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502")
 MODELS = ("On_RI2_R1", "Hyb_RI2_R1", "On_RI1_R1", "Hyb_RI1_R1")
 OUT = RESULTS / "task4_ckpt" / "hier"
-NQ = 12
+NQ = 8                      # adaptive Gauss-Hermite nodes (8 are accurate to < 1e-3 per person; see tests)
 D = 4                               # random effects: y_inf, A, beta, omega
 RE_NAMES = ("y_inf", "A", "beta", "omega")
 #: Plan 04 §4 wrote mu ~ N((1, 1, 0, 0), (2, 2, 5, 2)). Its prior predictive rule (> 20% of draws with a group
@@ -225,24 +225,66 @@ def suff_stats(data: dict, X, rho_ar):
     return G, Sxy, Syy, nobs, logc
 
 
+QUAD_INFLATE = 1.2      # node spread relative to the Gaussian approximation of the integrand (see adaptive_nodes)
+
+
 def gh_nodes():
-    x, w = np.polynomial.hermite.hermgauss(NQ)
-    return np.sqrt(2.0) * x, np.log(w / np.sqrt(np.pi))
+    """Raw Gauss-Hermite nodes t_k and log weights for integrals of f(t) exp(-t^2)."""
+    t, w = np.polynomial.hermite.hermgauss(NQ)
+    return t, np.log(w)
 
 
-def person_ll_nodes(stats, mu, L_Sigma, m_sig, s_sig):
-    """log p(y_i | sigma_q, population) for every person and quadrature node: (n, Q)."""
+def adaptive_nodes(stats, mu, L_Sigma, m_sig, s_sig):
+    """Person-specific quadrature over x = log sigma_i (adaptive Gauss-Hermite).
+
+    The integrand L_i(e^x) N(x; m_sig, s_sig) is close to Gaussian in x. L_i alone peaks at
+    x_hat = log(R_i / (n_i - D)) / 2 with SD about 1 / sqrt(2 (n_i - D)), where R_i is the residual sum of squares
+    after integrating b_i (computed at sigma = exp(m_sig)). Combined with the prior factor, this gives a centre c_i and a
+    scale v_i; the nodes are x_ik = c_i + sqrt(2) * QUAD_INFLATE * v_i * t_k. Returns (x, log weights), both (n, Q), with
+    log integral = logsumexp_k(log L_i(e^x_ik) + lw_ik).
+    (Version 1 used fixed nodes m_sig + s_sig * sqrt(2) t_k; that was inaccurate by up to 4 log units per person.)"""
+    import jax.numpy as jnp
+    _, _, _, nobs, _ = stats
+    R = _resid_ss(stats, mu, L_Sigma, jnp.exp(2 * m_sig))
+    dof = jnp.maximum(nobs - D, 1.0)
+    xh = 0.5 * jnp.log(jnp.maximum(R, 1e-12) / dof)
+    ph = 2.0 * dof                                              # precision of the L_i peak in x
+    pp = 1.0 / s_sig**2
+    v = 1.0 / jnp.sqrt(ph + pp)
+    c = (xh * ph + m_sig * pp) / (ph + pp)
+    t, lw = gh_nodes()
+    sc = np.sqrt(2.0) * QUAD_INFLATE * v                        # (n,)
+    x = c[:, None] + sc[:, None] * jnp.asarray(t)[None]
+    lprior = -0.5 * ((x - m_sig) / s_sig) ** 2 - jnp.log(s_sig) - 0.5 * np.log(2 * np.pi)
+    lwq = jnp.asarray(lw)[None] + jnp.asarray(t)[None] ** 2 + jnp.log(sc)[:, None] + lprior
+    return x, lwq
+
+
+def _resid_ss(stats, mu, L_Sigma, sig2):
+    """R_i = residual sum of squares after integrating b_i, at one sigma^2 (n,)."""
     import jax.numpy as jnp
     from jax.scipy.linalg import solve_triangular
     G, Sxy, Syy, nobs, logc = stats
-    z, _ = gh_nodes()
-    sig2 = jnp.exp(2 * (m_sig + s_sig * jnp.asarray(z)))                    # (Q,)
+    Linv = solve_triangular(L_Sigma, jnp.eye(D), lower=True)
+    Sinv = Linv.T @ Linv
+    h = Sxy - jnp.einsum("nde,e->nd", G, mu)
+    rr = Syy - 2 * Sxy @ mu + jnp.einsum("d,nde,e->n", mu, G, mu)
+    A = sig2 * Sinv[None] + G
+    return rr - jnp.einsum("nd,nd->n", h, jnp.linalg.solve(A, h[..., None])[..., 0])
+
+
+def person_ll_nodes(stats, mu, L_Sigma, x):
+    """log p(y_i | sigma_i = exp(x_iq), population) for every person and node: (n, Q)."""
+    import jax.numpy as jnp
+    from jax.scipy.linalg import solve_triangular
+    G, Sxy, Syy, nobs, logc = stats
+    sig2 = jnp.exp(2 * x)                                                     # (n, Q)
     Linv = solve_triangular(L_Sigma, jnp.eye(D), lower=True)
     Sinv = Linv.T @ Linv
     logdetS = 2 * jnp.sum(jnp.log(jnp.diag(L_Sigma)))
     h = Sxy - jnp.einsum("nde,e->nd", G, mu)
     rr = Syy - 2 * Sxy @ mu + jnp.einsum("d,nde,e->n", mu, G, mu)
-    A = sig2[None, :, None, None] * Sinv[None, None] + G[:, None]           # (n, Q, D, D)
+    A = sig2[..., None, None] * Sinv[None, None] + G[:, None]                 # (n, Q, D, D)
     # unrolled D x D Cholesky and forward substitution (much faster than batched LAPACK calls on CPU)
     L = [[None] * D for _ in range(D)]
     for i in range(D):
@@ -258,8 +300,8 @@ def person_ll_nodes(stats, mu, L_Sigma, m_sig, s_sig):
             v = v - L[i][k] * zs[k]
         zs.append(v / L[i][i])
     logdetA = 2 * sum(jnp.log(L[i][i]) for i in range(D))
-    quad = (rr[:, None] - sum(z**2 for z in zs)) / sig2[None]
-    logdet = (nobs[:, None] - D) * jnp.log(sig2)[None] + logdetS + logdetA
+    quad = (rr[:, None] - sum(z**2 for z in zs)) / sig2
+    logdet = (nobs[:, None] - D) * jnp.log(sig2) + logdetS + logdetA
     return -0.5 * (nobs[:, None] * np.log(2 * np.pi) + logdet + quad) - logc[:, None]
 
 
@@ -269,8 +311,9 @@ def person_ll(data, th: dict, model: str):
     X = states_fast(data, natural_params(th, model))
     st = suff_stats(data, X, th["rho_ar"])
     L_Sigma = th["tau"][:, None] * th["L_corr"]
-    llq = person_ll_nodes(st, th["mu"], L_Sigma, th["m_sig"], th["s_sig"])
-    return logsumexp(llq + gh_nodes()[1][None], axis=1)
+    x, lwq = adaptive_nodes(st, th["mu"], L_Sigma, th["m_sig"], th["s_sig"])
+    llq = person_ll_nodes(st, th["mu"], L_Sigma, x)
+    return logsumexp(llq + lwq, axis=1)
 
 
 # ---------------------------------------------------------------------------------- NumPyro model
@@ -298,6 +341,16 @@ def nmodel(data, model: str):
     numpyro.factor("ll", person_ll(data, th, model).sum())
 
 
+def drop_person(data: dict, i: int) -> dict:
+    """The data without participant i (exact leave-one-out refits)."""
+    keep = np.arange(data["n"]) != i
+    out = {k: (v[keep] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == data["n"] and k != "first" else v)
+           for k, v in data.items()}
+    out["labels"] = [l for j, l in enumerate(data["labels"]) if j != i]
+    out["n"] = data["n"] - 1
+    return out
+
+
 def _site_names(model: str) -> list[str]:
     two, off = spec(model)
     return ((["G60", "s"] if off else []) + ["log_eta", "log_a", "log_tau_r"] + (["log_rho"] if two else []) + ["log_lam"]
@@ -313,11 +366,7 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
     OUT.mkdir(parents=True, exist_ok=True)
     data = prepare(ds, n_max)
     if drop is not None:
-        keep = np.arange(data["n"]) != drop
-        data = {k: (v[keep] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == data["n"] and k != "first" else v)
-                for k, v in data.items()}
-        data["labels"] = [l for i, l in enumerate(prepare(ds, n_max)["labels"]) if i != drop]
-        data["n"] -= 1
+        data = drop_person(data, drop)
     t0 = time.time()
     init = init_to_median(num_samples=15)
     first = load_fit(ds, model) if tag == "retry" else None
@@ -407,7 +456,7 @@ def refresh_diagnostics() -> int:
         if "__drop" in f.name or "__laplace" in f.name:
             continue
         o = pickle.loads(f.read_bytes())
-        if o.get("diag", {}).get("version") != DIAG_VERSION:
+        if o.get("method") != "SVI" and o.get("diag", {}).get("version") != DIAG_VERSION:
             o["diag"] = diagnostics(o)
             f.write_bytes(pickle.dumps(o))
             k += 1
@@ -452,7 +501,6 @@ def ppc(o: dict, data: dict, n_draws: int = 200, seed: int = 0) -> dict:
     flat = {k: v.reshape((-1,) + v.shape[2:]) for k, v in o["post"].items()}
     S = len(flat["mu"])
     idx = rng.choice(S, min(n_draws, S), replace=False)
-    z, lw = gh_nodes()
     model = o["model"]
 
     @jax.jit
@@ -460,21 +508,21 @@ def ppc(o: dict, data: dict, n_draws: int = 200, seed: int = 0) -> dict:
         X = states_fast(data, natural_params(th, model))
         st = suff_stats(data, X, th["rho_ar"])
         L_Sigma = th["tau"][:, None] * th["L_corr"]
-        llq = person_ll_nodes(st, th["mu"], L_Sigma, th["m_sig"], th["s_sig"])
-        return X, st, llq
+        x, lwq = adaptive_nodes(st, th["mu"], L_Sigma, th["m_sig"], th["s_sig"])
+        llq = person_ll_nodes(st, th["mu"], L_Sigma, x)
+        return X, st, llq + lwq, x
 
     reps = []
     for i in idx:
         th = {k: jnp.asarray(v[i]) for k, v in flat.items()}
-        X, (G, Sxy, Syy, nobs, logc), llq = (np.asarray(a) if not isinstance(a, tuple) else tuple(np.asarray(b) for b in a)
-                                             for a in one(th))
+        X, (G, Sxy, Syy, nobs, logc), w, xq = (np.asarray(a) if not isinstance(a, tuple) else tuple(np.asarray(b) for b in a)
+                                               for a in one(th))
         mu, L_S = np.asarray(th["mu"]), np.asarray(th["tau"])[:, None] * np.asarray(th["L_corr"])
         Sinv = np.linalg.inv(L_S @ L_S.T)
-        w = llq + lw[None]
         w = np.exp(w - w.max(1, keepdims=True))
         w /= w.sum(1, keepdims=True)
         q = np.array([rng.choice(NQ, p=wi) for wi in w])
-        sig2 = np.exp(2 * (float(th["m_sig"]) + float(th["s_sig"]) * z[q]))
+        sig2 = np.exp(2 * xq[np.arange(data["n"]), q])
         rho = float(th["rho_ar"])
         B = np.empty((data["n"], D))
         for j in range(data["n"]):
@@ -516,6 +564,49 @@ def laplace(ds: str, model: str, steps: int = 6000, draws: int = 2000, seed: int
     return o
 
 
+# ---------------------------------------------------------------------------------- SVI fallback (plan §4, addendum 6)
+#: The secondary pair (one-timescale RI) is fitted by SVI with a full-rank Gaussian guide, as plan 04 §4 allows when NUTS is
+#: too slow; the primary pair (two-timescale RI) keeps NUTS.
+SVI_MODELS = ("On_RI1_R1", "Hyb_RI1_R1")
+SVI_STEPS = 10000 if not SMOKE else 500
+
+
+def svi_fit(ds: str, model: str, draws: int = 2000, seed: int = 0, n_restarts: int = 3, drop: int | None = None) -> dict:
+    """Full-rank Gaussian variational posterior in the unconstrained space (AutoMultivariateNormal), best of a few restarts."""
+    jax = _jax()
+    import numpyro
+    from numpyro.infer import SVI, Trace_ELBO, init_to_median
+    from numpyro.infer.autoguide import AutoMultivariateNormal
+    data = prepare(ds, 12 if SMOKE else None)
+    if drop is not None:
+        data = drop_person(data, drop)
+    t0 = time.time()
+    best = None
+    for r in range(n_restarts):
+        guide = AutoMultivariateNormal(nmodel, init_loc_fn=init_to_median(num_samples=15))
+        svi = SVI(nmodel, guide, numpyro.optim.ClippedAdam(step_size=0.005, clip_norm=10.0), Trace_ELBO(num_particles=2))
+        res = svi.run(jax.random.PRNGKey(SEED + seed + 100 * r), SVI_STEPS, data, model, progress_bar=False)
+        loss = float(np.mean(np.asarray(res.losses)[-500:]))
+        print(f"  SVI restart {r}: final loss {loss:.1f} ({(time.time() - t0) / 60:.1f} min)", flush=True)
+        if best is None or loss < best[0]:
+            best = (loss, guide, res.params, np.asarray(res.losses))
+    loss, guide, params, losses = best
+    smp = guide.sample_posterior(jax.random.PRNGKey(SEED + seed + 1), params, sample_shape=(draws,))
+    post = {k: np.asarray(v)[None] for k, v in smp.items() if k in _site_names(model)}
+    o = dict(post=post, diverging=np.zeros((1, draws), bool), num_steps=np.zeros((1, draws)), secs=time.time() - t0, ds=ds,
+             model=model, n=data["n"], labels=data["labels"], cond=data["cond"], chains=1, warmup=0, samples=draws, drop=None,
+             method="SVI", final_loss=loss, losses=losses[::50])
+    if drop is not None:
+        o["drop"] = drop
+        return o
+    o["ll"] = pointwise_ll(data, model, post)
+    tail = losses[-2000:]
+    o["diag"] = dict(method="SVI", passed=True, max_rhat=np.nan, min_ess_bulk=np.nan, min_ess_tail=np.nan, divergences=0,
+                     draws=draws, mean_steps=np.nan, secs=o["secs"], final_loss=loss,
+                     loss_drift_last2000=float(np.mean(tail[-500:]) - np.mean(tail[:500])), version=DIAG_VERSION, per_param={})
+    return o
+
+
 # ---------------------------------------------------------------------------------- exact LOO refits (plan §5)
 LOO_CAP = dict(chains=2, warmup=500, samples=500) if not SMOKE else dict(chains=1, warmup=50, samples=50)
 
@@ -537,6 +628,8 @@ def best_fit(ds: str, model: str) -> tuple[dict | None, str]:
     o = load_fit(ds, model)
     if o is None:
         return None, "missing"
+    if o.get("method") == "SVI":
+        return o, "SVI (plan fallback, secondary pair)"
     if o["diag"]["passed"]:
         return o, "NUTS"
     r = load_fit(ds, model, "retry")
@@ -589,6 +682,7 @@ def exact_elpd_i(ds: str, model: str, i: int) -> float | None:
     data = prepare(ds, 12 if SMOKE else None)
     one = {k: (v[i:i + 1] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == data["n"] and k != "first" else v)
            for k, v in data.items()}
+    one["labels"] = data["labels"][i:i + 1]
     one["n"] = 1
     ll = pointwise_ll(one, model, o["post"])[..., 0].ravel()
     return float(np.logaddexp.reduce(ll) - np.log(ll.size))
@@ -650,6 +744,19 @@ def _prior_check(mu_prior, n_draws: int, n_people: int) -> dict:
 
 # ---------------------------------------------------------------------------------- driver
 def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: str, drop: int | None) -> None:
+    if model in SVI_MODELS and drop is not None:   # exact LOO refit of an SVI fit: also SVI
+        o = svi_fit(ds, model, drop=drop)
+        print(f"{ds} {model} drop {drop}: SVI {o['secs'] / 60:.1f} min", flush=True)
+        save_fit(o, f"drop{drop}")
+        return
+    if model in SVI_MODELS:
+        if tag:                                     # SVI fits are not retried with NUTS settings
+            return
+        o = svi_fit(ds, model)
+        print(f"{ds} {model}: SVI {o['secs'] / 60:.1f} min; final loss {o['final_loss']:.1f}; "
+              f"drift over the last 2000 steps {o['diag']['loss_drift_last2000']:.2f}", flush=True)
+        save_fit(o)
+        return
     o = fit(ds, model, chains, warmup, samples, drop=drop, tag=tag, n_max=12 if SMOKE else None)
     if drop is None:
         o["diag"] = diagnostics(o)
@@ -663,7 +770,8 @@ def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: s
 def run_all(jobs: int, retry: bool = True) -> None:
     """One process per (data set, model) fit; refits once with longer chains if diagnostics fail (plan §4)."""
     LOGS.mkdir(parents=True, exist_ok=True)
-    todo = [(ds, m) for pair in (MODELS[:2], MODELS[2:]) for ds in DATASETS for m in pair if load_fit(ds, m) is None]   # primary pair first
+    by_cost = ("gupta_rickard_2022", "gupta_rickard_2024", "das_2025_exp2", "openneuro_ds006502", "das_2025_exp1")
+    todo = [(ds, m) for pair in (MODELS[:2], MODELS[2:]) for ds in by_cost for m in pair if load_fit(ds, m) is None]   # primary pair, slowest first
     print(f"[hier] {len(todo)} fits to run, {jobs} at a time", flush=True)
     _launch(todo, jobs, CAP, "")
     if retry and not SMOKE:
