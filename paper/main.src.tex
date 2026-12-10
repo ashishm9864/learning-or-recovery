@@ -1,0 +1,349 @@
+% paper/main.src.tex -- manuscript SOURCE. Rendered by `python -m src.manuscript` into paper/main.tex and paper/main.pdf.
+% Rules (CLAUDE.md section 4; checked by `python -m src.check_numbers`):
+%   * every result is a placeholder (key|format inside double angle brackets) read from results/paper_numbers.json;
+%   * design constants (rest lengths, planned simulation counts, conventional thresholds) are wrapped in \dc{...};
+%   * figure captions are placeholders caption:name in double angle brackets, written by the figure code into
+%     figures/captions.json.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{lineno}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{setspace}
+\setstretch{1.15}
+\linenumbers
+\graphicspath{{../figures/main/}{../figures/supp/}}
+\newcommand{\dc}[1]{#1}
+\newcommand{\GRfour}{G\&R~2024}
+\newcommand{\GRtwo}{G\&R~2022}
+\newcommand{\DasI}{Das Exp.~1}
+\newcommand{\DasII}{Das Exp.~2}
+\newcommand{\DS}{ds006502}
+\newcommand{\HybII}{Hyb$\cdot$RI2}
+\newcommand{\OnII}{On$\cdot$RI2}
+\newcommand{\HybI}{Hyb$\cdot$RI1}
+\newcommand{\OnI}{On$\cdot$RI1}
+\newcommand{\ARone}{AR(1)}
+\newcommand{\DOne}{D1}
+\newcommand{\Gsixty}{G60}
+\newcommand{\Gten}{G10}
+\newcommand{\expl}{\textit{(exploratory)}}
+\newcommand{\li}[1]{(#1)}
+\newcommand{\Task}[1]{Task~#1}
+\newcommand{\Exps}[2]{Exps~#1 and #2}
+\newcommand{\SHA}{SHA-256}
+\renewcommand{\floatpagefraction}{0.8}
+
+\title{Learning or recovery? Short-rest experiments cannot separate offline consolidation from fatigue recovery: a design that can, and what five data sets show}
+\author{[Author name]\\[2pt]\small [Affiliation]\\\small Correspondence: [e-mail]}
+\date{Preprint, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent People practising a keyboard sequence are often faster just after a short rest than just before it. These ``micro-offline gains'' have been read as rapid offline consolidation, but recovery from reactive inhibition (a fatigue-like slowing that builds during practice) and restart effects at the start of each block predict the same pattern. We asked which experiments can tell these accounts apart. With a single rest length the Fisher information of a model containing all three processes is rank-deficient (rank <<b2.fim.D1.rank|int>> of <<b2.fim.D1.n_params|int>>): the size and the time course of offline learning enter as one number. In simulations with realistic people, no published design had more than <<t3.audit.max_power|pct>>\% power to detect a gain of \dc{50}~ms over a \dc{60}~s rest. A design with varied rests in four counterbalanced orders identifies this gain (\Gsixty), but needs about <<t3.validation.N80_50ms_T2|.0f>> participants for \dc{80}\% power at \dc{50}~ms; the Fisher information predicted <<t3.validation.fim_n80_recommended|.0f>>, which was far too optimistic. In five public data sets (<<data.total_analysed_primary|int>> participants), a pre-planned calibrated parametric bootstrap with <<t4.boot.gupta_rickard_2024.RI2.spread.B|int>> simulations per data set rejected a model without offline learning in <<t4.boot.n_significant|int>> data sets; in an exploratory extension to <<t4.boot_ext.gupta_rickard_2024.RI2.B|int>> simulations, <<t4.boot_ext.n_robust|int>> stayed significant after allowing for Monte Carlo error. The missing process is not identified: it could be offline learning, slow fatigue or restart effects, and its estimated size varies about tenfold between experiments (<<t4.heterogeneity.ms_min|.0f>> to <<t4.heterogeneity.ms_max|.0f>>~ms). Short-rest experiments cannot show offline consolidation; experiments with varied rests and larger samples can test it.
+\end{abstract}
+
+% =====================================================================================================================
+\section{Introduction}
+
+When people practise a short keyboard sequence in blocks separated by rests of a few seconds, their speed often jumps between the end of one block and the start of the next, while it changes little within blocks \citep{bonstrup2019}. These micro-offline gains have been interpreted as a rapid form of offline consolidation, a kind of learning that happens while the hand is still. The interpretation is supported by reports that replay of the practised sequence in hippocampal and neocortical activity during the rests is linked to the gains \citep{buch2021}, that hippocampal and precuneus activity during the rests predicts the gains and is followed within minutes by changes in brain microstructure \citep{jacobacci2020}, and that the gains appear in large crowdsourced samples \citep{bonstrup2020}. A recent review summarises this view \citep{brooks2026}. If it is correct, the rests of a practice session are themselves a period of learning, and the scheduling of rests becomes a lever for training and rehabilitation \citep{vanroy2025}.
+
+Two older ideas predict the same jump without any learning during the rest. The first is reactive inhibition (RI): a fatigue-like decrement that builds up with continuous practice and dissipates during rest. Classic work on massed and spaced practice described this decrement and the ``reminiscence'' it produces, an improvement over a rest that reflects recovery rather than learning \citep{ammons1947,kimble1949,eysenck1965}. Gupta and Rickard showed that RI alone can account for micro-offline gains in their data \citep{gupta2022}, compared online, offline and hybrid models with RI \citep{gupta2024}, and found that a spacing advantage seen during training disappeared at a common test \citep{gupta2026}. The second idea is a set of restart effects at the start of each block. People can plan the first movements during the rest, which makes the first sequence fast \citep{ariani2019}; and a pause can produce a warm-up decrement, which makes the first sequences slow \citep{adams1961}. \citet{das2025} found micro-offline gains with non-repeating sequences and argued that they reflect preplanning, not offline learning. Other recent work points the same way: including the preparation time turns the gains into losses \citep{ahmed2026}, filling the rests with another task does not remove them \citep{ahmed2025}, stimulation of premotor cortex during rests does not change them \citep{psurek2026}, and the micro-offline and micro-online scores partly reflect how they are measured \citep{fricke2026}. Evidence on the other side continues to appear, for example a preprint (not peer reviewed) reporting that non-invasive stimulation targeting the hippocampus during rests increases the gains \citep{pan2026}. A similar debate about sleep-dependent motor consolidation was largely settled by showing that apparent offline gains disappeared once confounds such as fatigue and time of day were controlled \citep{rickard2008,pan2015}.
+
+The three accounts therefore compete to explain one observation. They differ in how they depend on the length of the rest. Offline learning should grow with rest length up to some maximum. Recovery from RI also grows with rest length, with its own time constant. Restart effects should be roughly the same after any pause. Whether an experiment can separate them is a question of identifiability \citep{raue2009} and of experimental design for model discrimination \citep{atkinson1975,myung2009}. \citet{gupta2024} already reported that the offline parameter of their hybrid model was poorly recovered, and they called for experiments designed specifically to discriminate the accounts and for state-space modelling. We take that point as our starting point; this paper extends it and does not discover it.
+
+Our contributions are four. First, we show formally and by simulation why experiments with a single rest length cannot separate offline learning from recovery, and we audit seven published designs with realistic simulated people. Second, we search a library of feasible designs and give one, with varied rests in counterbalanced orders, that can, together with a sample size obtained by simulation rather than from asymptotic theory. Third, we fit the full model family to five public data sets with calibrated tests and a hierarchical model, and we report what they do and do not show. Fourth, we report the size of the remaining effect in each data set, how much it differs between experiments, and an improvement over long rests that none of the models explains.
+
+% =====================================================================================================================
+\section{Results}
+
+\subsection{A model family with three processes}
+
+All models describe the time taken for each correctly typed sequence as the sum of a floor, a skill term, an RI term and restart terms, plus noise (Fig.~\ref{fig:concept}; equations in Methods). The skill gap shrinks by a fraction $\eta$ after each sequence (online learning) and by a fraction $G(D)$ over a rest of $D$ seconds (offline learning). RI builds up with each sequence and decays exponentially during rests, with one time constant (RI1) or with a fast and a slow component (RI2). Restart terms make the first sequence of a block faster (preplanning) and the first few slower (warm-up). Because the offline time constant cannot be estimated from experiments with one rest length, we describe offline learning by \Gsixty, the fraction of the remaining skill gap closed by a rest of \dc{60}~s, and by a shape number that says how fast the gain builds up (Methods). \Gsixty{} can also be expressed in milliseconds: the time saved over a \dc{60}~s rest taken after the first block. We name models by their parts: On (online learning only), Off (offline only), Hyb (both), RI1 or RI2, and R0 or R1 (without or with restart terms). The primary comparison throughout is \OnII{} against \HybII, both with restart terms, which differ only in whether $\Gsixty = 0$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_concept.pdf}
+\caption{<<caption:fig1_concept>>}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Experiments with one rest length cannot separate the accounts}
+
+We first asked what an experiment with only \dc{10}~s rests can show, using an idealised benchmark in which every simulated person is identical and the noise is independent (design \DOne: \dc{12} blocks of \dc{10} sequences, Methods). The Fisher information matrix of the full model has rank <<b2.fim.D1.rank|int>> of <<b2.fim.D1.n_params|int>> under this design. The missing direction is the offline time course: with one rest length, the data contain only the gain over that rest, and many combinations of maximum gain and time constant give the same value (Fig.~\ref{fig:concept}c). Adding more rest of the same length does not help; a schedule with the same total rest as the best varied design (<<b2.fim.D1b.total_rest_s|.0f>>~s) but only \dc{10}~s rests still has rank <<b2.fim.D1b.rank|int>>. Every schedule we tested that varied the rest length had full rank.
+
+Why does varying the rests help? Offline learning and recovery from RI both make performance after a rest better the longer the rest, so one rest length cannot separate them. They differ in two other ways. First, their time courses differ: the fast part of RI recovers within seconds and the slow part over minutes, whereas the offline gain builds up with its own time constant towards a maximum. Rests of several lengths sample these time courses at several points. Second, they scale with different things. Offline learning closes a fraction of the remaining skill gap, so the same rest yields a smaller absolute gain late in practice, when little remains to be learned. Recovery from RI returns only the inhibition that has built up since the previous rest, which depends on the length of the preceding block and on the recent rests, not on how much has been learned. Placing long rests early in practice for some people and late for others therefore separates the two processes, and this is what the designs in the next sections exploit.
+
+Rank deficiency is a statement about infinitely precise data. In practice, the problem is that very different worlds produce almost the same curve. A model with offline learning but no online learning reproduced the noise-free group curve of a world with online learning, RI and no offline learning to within <<b1.rms_gap_OnlineRI_OfflineOnly_ms|.0f>>~ms (root mean square), and the largest gap between any world and its best rival was <<b1.rms_gap_max_ms|.0f>>~ms, <<b1.rms_gap_max_over_sigma|.2f>> times the noise of a group mean. The worlds used in the realistic simulations below behave in the same way (Fig.~\ref{fig:rival}a). In the idealised benchmark, the Bayesian information criterion (BIC) chose the offline-only model in <<b2.bic.D1.OnlineRI_to_OfflineOnly|pct>>\% of simulated group data sets when the truth was online learning with RI and no offline learning.
+
+The idealised benchmark overstated some problems and understated others, so we rebuilt the simulations with realistic people (Methods). Each simulated person had their own learning rate and RI time constant, with spreads estimated from \GRfour{} (standard deviation of the log learning rate <<t2.calibration.sd_log_eta|.2f>>, of the log RI time constant <<t2.calibration.sd_log_tau_r|.2f>>); residuals were autocorrelated within blocks (\ARone, $\rho = $ <<t2.calibration.rho_ar|.2f>>); and sequences were dropped or slowed at the rates seen in the data. In this setting, with \dc{40} people under design \DOne, BIC chose some model with offline learning in <<t2.Q1.any_offline_D1_N40|pct>>\% of studies without offline learning, and the offline-only model in <<t2.Q1.offline_only_D1_N40|pct>>\% (Fig.~\ref{fig:rival}b--d). The wrong choice became rarer with more people (<<t2.Q1.any_offline_D1_N10|pct>>\% with \dc{10} people, <<t2.Q1.any_offline_D1_N320|pct>>\% with \dc{320}), because realistic data contain information that the group-mean benchmark discarded. By the rule set in advance, the verdict on this question was therefore ``<<t2.Q1.verdict|str>>'' (Table~\ref{tab:tableS1_task2_verdicts}).
+
+Power was the more serious problem. With fixed rests, calibrated power to detect the offline gain assumed in the idealised benchmark (a \Gsixty{} of \dc{0.13}) was at most <<t2.fixed_rest_max_power_N40|pct>>\% with \dc{40} people. The power of a test calibrated by simulation is what matters here, because the textbook threshold is wrong in this problem: when the truth contained slow fatigue but the analysis assumed one-timescale RI, the uncalibrated test declared offline learning in up to <<t2.Q4.max_fp_RI1_D2D3_N40|pct>>\% of studies that had none. The analysis model must therefore include two-timescale RI, which we use for all primary tests below.
+
+Recovery of the parameters was also worse than the idealised benchmark suggested. There, under an optimised design with varied rests (D4), the estimated maximum offline gain correlated only $r = $ <<b2.recovery.D4.kappa|.2f>> with its true value, while the gain over a \dc{60}~s rest appeared well recovered ($r = $ <<b2.recovery.D4.K60|.2f>>). With realistic people, slow fatigue in the truth and \dc{40} people per study, the correlation between estimated and true \Gsixty{} under the same design fell to $r = $ <<t2.Q2.r_G60_D4_N40|.2f>>. \Gsixty{} is the better-defined quantity, because it does not depend on the unidentified time course, but in studies of this size it is not well recovered.
+
+Finally, the treatment of the first sequence of each block matters. In the \GRfour{} group means, the BIC difference between \OnII{} and \HybII{} (with restart terms) was <<t1b.group.gr2024.time.not_scored.dbic|+.1f>> in favour of offline learning when the first sequences were not scored, but <<t1b.group.gr2024.time.scored.dbic|+.1f>> when they were, and then the best of all models was an exponential learning curve with restart terms that ignores the length of rests (<<t1b.group.gr2024.time.scored.best|str>>; Fig.~\ref{fig:scoring}). In individual fits, at least one parameter of \HybII{} sat at a bound in <<t1.bounds.gr2024.new_Hyb_RI2_R1_any|pct>>\% of \GRfour{} participants, so model selection for one person is unreliable. For these reasons we did not score first sequences, modelled restart effects explicitly, and based inference on fits that share dynamics across people.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_rival_worlds.pdf}
+\caption{<<caption:fig2_rival_worlds>>}
+\label{fig:rival}
+\end{figure}
+
+\subsection{Published designs}
+
+We rebuilt the schedules of seven published experiments from their methods sections and the data files, and simulated each at its own sample size with realistic people and the full analysis (Fig.~\ref{fig:audit}; Table~\ref{tab:tableS2_published_designs}). Three designs use a single rest length of \dc{10}~s \citep{bonstrup2019,buch2021,dash2025}. In these, \Gsixty{} is not identified, and when we simulated them in a world fitted to \GRfour{} without offline learning, BIC chose a model with offline learning in up to <<t3.audit.max_offline_picked_one_rest|pct>>\% of simulated studies. The Gupta and Rickard designs, with rests of \dc{10} or \dc{30}~s and a final rest of \dc{300}~s, identify \Gsixty, as do the Das designs, which combine \dc{3}~s countdowns, \dc{10}~s rests and \dc{303}~s rests.
+
+No published design had adequate power. The calibrated power to detect a gain of \dc{50}~ms over a \dc{60}~s rest was highest for \DasII{} (<<t3.audit.Das2025Exp2.power_50ms|pct>>\%, with <<data.das_2025_exp2.analysed|int>> participants), and was <<t3.audit.GuptaRickard2024.power_50ms|pct>>\% for \GRfour, <<t3.audit.GuptaRickard2022.power_50ms|pct>>\% for \GRtwo, <<t3.audit.Das2025Exp1.power_50ms|pct>>\% for \DasI, and <<t3.audit.Bönstrup2019.power_50ms|pct>>\%, <<t3.audit.Buch2021.power_50ms|pct>>\% and <<t3.audit.ds006502Dash2025.power_50ms|pct>>\% for the three single-rest designs. The uncalibrated likelihood-ratio threshold would have declared offline learning in <<t3.audit.GuptaRickard2022.fp_uncalibrated|pct>>\% and <<t3.audit.GuptaRickard2024.fp_uncalibrated|pct>>\% of simulated \GRtwo{} and \GRfour{} studies without it. In short, the existing experiments could not have been expected to detect an offline gain of plausible size, and the standard way of testing for one is badly miscalibrated in them.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_audit.pdf}
+\caption{<<caption:fig4_audit>>}
+\label{fig:audit}
+\end{figure}
+
+\subsection{A design that can separate the accounts, and its sample size}
+
+We then searched for a better design under practical limits: a session of at most \dc{30} minutes, rests of at least \dc{2}~s, and blocks of a fixed number of sequences (Methods). We scored <<t3.library.n|int>> feasible candidates, from families with fixed rests, alternating short and long rests, clusters of long rests, a menu of mixed rests, and two- or four-arm versions in which the order of rests is reversed or rotated between arms, by two criteria computed over \dc{32} draws of the unknown parameters: how well the best model without offline learning can mimic data from a world with it, and the expected standard error of \Gsixty. The worst case over the draws was used, so the chosen design does not depend on a single assumed truth. The best family was a Latin square: four arms that contain the same rests in different orders, so that long rests fall early for some people and late for others. In the model, this variation in order is what separates offline learning from recovery from RI, because the two processes interact differently with the amount of practice before a rest. The schedule was then refined by coordinate exchange.
+
+The recommended design has \dc{4} arms of \dc{40} blocks of \dc{5} sequences, with rests drawn from \dc{2}, \dc{10}, \dc{30}, \dc{60} and \dc{120}~s, and takes about <<t3.validation.recommended_session_min|.0f>> minutes at \dc{1.5}~s per sequence (Fig.~\ref{fig:design}c; full schedule in the repository). We validated it with the realistic simulator and a calibrated test. With \dc{40} participants it detected a \dc{50}~ms gain over a \dc{60}~s rest with <<t3.validation.power_N40_50ms_T2|pct>>\% power (Monte Carlo SE <<t3.validation.power_N40_50ms_T2_se|pct1>>\%). For \dc{80}\% power it needs about <<t3.validation.N80_50ms_T2|.0f>> participants (<<t3.validation.N80_50ms_W|.0f>> if the true dynamics are those fitted to \GRfour), or about <<t3.validation.N80_100ms_T2|.0f>> for a \dc{100}~ms gain (Fig.~\ref{fig:design}a,b; Table~\ref{tab:table3_designs}). The designs with fixed \dc{10}~s rests did not reach \dc{80}\% power at any sample size we simulated.
+
+The Fisher information ranked the candidate designs in the same order as the simulations (Spearman correlation <<t3.validation.fim_spearman|.2f>>), but it predicted that <<t3.validation.fim_n80_recommended|.0f>> participants would suffice for the recommended design, about four times too few. The asymptotic approximation ignores the boundary at $\Gsixty = 0$, the variation between people and the autocorrelated noise. We therefore used it only to rank designs, and every sample size we report comes from simulation.
+
+\input{tables/table3_designs.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_design.pdf}
+\caption{<<caption:fig3_design>>}
+\label{fig:design}
+\end{figure}
+
+\subsection{Human data: a model without offline learning is rejected in some data sets, but the missing process is not identified}
+
+We analysed five public data sets with <<data.total_analysed_primary|int>> participants (Table~\ref{tab:table1_datasets}): \GRfour{} (<<data.gupta_rickard_2024.analysed|int>> participants; \citealp{gupta2024}), \GRtwo{} (<<data.gupta_rickard_2022.analysed|int>>; \citealp{gupta2022}), \DasI{} (<<data.das_2025_exp1.analysed|int>>) and \DasII{} (<<data.das_2025_exp2.analysed|int>>; \citealp{das2025}), and the behavioural data of an MEG study, OpenNeuro \DS{} (<<data.openneuro_ds006502.analysed|int>>; \citealp{dash2025,ds006502}). Both models of the primary pair fit the group curves closely, and their predictions are nearly indistinguishable by eye (Fig.~\ref{fig:human}a,b; Fig.~\ref{fig:groupcurves}).
+
+\paragraph{Calibrated tests.} In fits that share the dynamics across people, the likelihood ratio for adding offline learning was large in several data sets; in \DasII{} the uncalibrated BIC difference was <<t1.primary.pooled.das2.dbic|,.0f>>. Such numbers are not evidence on their own scale. Under the null hypothesis $\Gsixty = 0$ lies on the boundary of the parameter space \citep{self1987}, the residuals are autocorrelated, and people differ in their dynamics. We therefore calibrated the test by a parametric bootstrap that simulated each data set from the fitted model without offline learning, with the real people, schedules and missing data, person-to-person spread and \ARone{} noise (Methods; analysis plan written before the runs). In these null data sets the likelihood ratio exceeded the textbook threshold of \dc{2.71} in <<t4.boot.gupta_rickard_2024.RI2.spread.false_pos_271|pct>>\% (\GRfour) to <<t4.boot.das_2025_exp2.RI2.spread.false_pos_271|pct>>\% (\DasII) of cases (Fig.~\ref{fig:bootstrap}), so the uncalibrated test would be almost meaningless.
+
+The pre-planned test, with <<t4.boot.gupta_rickard_2024.RI2.spread.B|int>> null data sets per data set and Holm correction over the five, is our primary result (Table~\ref{tab:table2_human_evidence}; Fig.~\ref{fig:human}c). It rejected the model without offline learning in <<t4.boot.n_significant|int>> of five data sets: \DasII{} (Holm $p = $ <<t4.boot.das_2025_exp2.RI2.spread.p_holm|p>>), \GRfour{} (<<t4.boot.gupta_rickard_2024.RI2.spread.p_holm|p>>) and \GRtwo{} (<<t4.boot.gupta_rickard_2022.RI2.spread.p_holm|p>>), but not \DasI{} (<<t4.boot.das_2025_exp1.RI2.spread.p_holm|p>>) or \DS{} (<<t4.boot.openneuro_ds006502.RI2.spread.p_holm|p>>). With <<t4.boot.gupta_rickard_2024.RI2.spread.B|int>> simulations, however, a bootstrap $p$ value has substantial Monte Carlo error. At the upper end of the exact \dc{95}\% interval for each $p$ \citep{clopper1934}, the Holm-corrected values were <<t4.boot.das_2025_exp2.RI2.spread.p_holm_mc_hi|.3f>>, <<t4.boot.gupta_rickard_2024.RI2.spread.p_holm_mc_hi|.3f>> and <<t4.boot.gupta_rickard_2022.RI2.spread.p_holm_mc_hi|.3f>>: none of the three rejections is robust to Monte Carlo error at the planned number of simulations (<<t4.boot.n_robust|int>> of five).
+
+As an exploratory precision check, decided after the planned run, we extended the bootstrap to <<t4.boot_ext.gupta_rickard_2024.RI2.B|int>> simulations for the three data sets near the threshold. Two rejections then held even at the Monte Carlo upper limit: \DasII{} (Holm $p = $ <<t4.boot_ext.das_2025_exp2.RI2.p_holm|p>>, upper limit <<t4.boot_ext.das_2025_exp2.RI2.p_holm_mc_hi|.3f>>) and \GRfour{} (<<t4.boot_ext.gupta_rickard_2024.RI2.p_holm|p>>, upper limit <<t4.boot_ext.gupta_rickard_2024.RI2.p_holm_mc_hi|.3f>>). \GRtwo{} did not (<<t4.boot_ext.gupta_rickard_2022.RI2.p_holm|p>>). The light optimiser used inside the bootstrap gave the same likelihood ratio as a heavier search in <<t4.optcheck.n_same|int>> of <<t4.optcheck.n|int>> checked null data sets.
+
+\paragraph{Prediction for new participants.} Leave-one-participant-out cross-validation of the hierarchical models \citep{vehtari2017} did not decide between the models in any data set by the pre-specified rule (Table~\ref{tab:table2_human_evidence}; Fig.~\ref{fig:human}d). The difference in expected log predictive density favoured offline learning in \DasII{} (<<t4.loo.Das Exp. 2.RI2.delta|+.0f>> $\pm$ <<t4.loo.Das Exp. 2.RI2.se|.0f>>), was small in \DasI{} (<<t4.loo.Das Exp. 1.RI2.delta|+.0f>> $\pm$ <<t4.loo.Das Exp. 1.RI2.se|.0f>>) and was unreliable in the other three because of high Pareto-$k$ values. An earlier exploratory held-out test, with a simpler model set without restart terms, found the same pattern: adding offline learning improved prediction for new people with a \dc{95}\% interval excluding zero in <<b3.cv.kappa.n_excl0|int>> of <<b3.cv.kappa.n_tests|int>> comparisons and in <<b3.cv.kappa.n_holm|int>> after Holm correction, whereas removing online learning clearly hurt in \DasI{} (held-out log-likelihood <<b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.sum_dll|+.0f>> [<<b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.lo|+.0f>>, <<b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.hi|+.0f>>] in favour of keeping it, Holm $p = $ <<b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.p_holm|p>>) \expl.
+
+\paragraph{Model selection across the whole family.} When all models were compared by BIC in the pooled fits, no single model was best everywhere (model names as in the code): <<t1.primary.pooled.gr2024.best|str>> in \GRfour{} and <<t1.primary.pooled.gr2022.best|str>> in \GRtwo{} (both with offline learning and two-timescale RI), a power law that ignores rests in \DasI{} (<<t1.primary.pooled.das1.best|str>>) and \DS{} (<<t1.primary.pooled.ds006502.best|str>>), and an offline-only model without RI or online learning in \DasII{} (<<t1.primary.pooled.das2.best|str>>). These BIC values assume independent noise, which the data violate, so we do not interpret the rankings further than this: the winning model depends on the data set, and in two data sets a curve that ignores the rests entirely is preferred by the penalty for complexity.
+
+\paragraph{The Das control groups.} The Das experiments contain a No-Breaks group that practised without the short rests, and both groups were tested after rests of \dc{303}~s. These tests are a check that does not depend on how the training data are scored. In \DasI{} the Breaks group was faster than the No-Breaks group at the tests (difference over positions \dc{2} to \dc{10} of the test blocks, averaged over the two tests: <<t4.das.Das_Exp._1.Hyb_RI2_R1.average.observed|ms>>~ms), and both models predicted a difference of this size. In \DasII{} the difference was small (<<t4.das.Das_Exp._2.Hyb_RI2_R1.average.observed|ms>>~ms on average), and at the first test (<<t4.das.Das_Exp._2.Hyb_RI2_R1.test_1.observed|+ms>>~ms) it lay outside the \dc{95}\% posterior predictive interval of both models (Fig.~\ref{fig:human}e). The models therefore pass the control check in the laboratory experiment and both fail it in the online one.
+
+\paragraph{What the rejection means.} A rejected model shows that something is missing from it, not what is missing. A model without offline learning is rejected in two data sets, but the missing process is not identified: it could be offline learning, slow fatigue or restart effects, and its size varies about tenfold between experiments. Three observations argue against reading the rejection as evidence of offline consolidation. First, neither model reproduces the improvement over the long rests (next section), so both are missing something that acts over rests. Second, in \DasII{} the observed difference between the Breaks and No-Breaks groups at the first test after the long rest lay outside the \dc{95}\% posterior predictive interval of both models (Fig.~\ref{fig:human}e), which again points to a process that neither model contains. Third, in both Das experiments the fitted ``offline'' gain behaved like a restart effect (below).
+
+\input{tables/table1_datasets.tex}
+
+\begin{landscape}
+\input{tables/table2_human_evidence.tex}
+\end{landscape}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_human.pdf}
+\caption{<<caption:fig5_human>>}
+\label{fig:human}
+\end{figure}
+
+\paragraph{How large is the remaining effect, and do the data sets agree?} Table~\ref{tab:table2_human_evidence} and Fig.~\ref{fig:bounds} give \Gsixty{} for each data set from the hierarchical fit of \HybII, as a fraction of the remaining skill gap and in milliseconds (posterior medians and \dc{90}\% credible intervals). On the fraction scale the estimates were <<t4.g60.GR2024.G60_median|.2f>> [<<t4.g60.GR2024.G60_q05|.2f>>, <<t4.g60.GR2024.G60_q95|.2f>>] for \GRfour, <<t4.g60.GR2022.G60_median|.2f>> [<<t4.g60.GR2022.G60_q05|.2f>>, <<t4.g60.GR2022.G60_q95|.2f>>] for \GRtwo, <<t4.g60.DasExp1.G60_median|.2f>> [<<t4.g60.DasExp1.G60_q05|.2f>>, <<t4.g60.DasExp1.G60_q95|.2f>>] for \DasI, <<t4.g60.DasExp2.G60_median|.2f>> [<<t4.g60.DasExp2.G60_q05|.2f>>, <<t4.g60.DasExp2.G60_q95|.2f>>] for \DasII{} and <<t4.g60.ds006502.G60_median|.2f>> [<<t4.g60.ds006502.G60_q05|.2f>>, <<t4.g60.ds006502.G60_q95|.2f>>] for \DS. In milliseconds they were <<t4.g60.GR2024.ms_median|.0f>> [<<t4.g60.GR2024.ms_q05|.0f>>, <<t4.g60.GR2024.ms_q95|.0f>>], <<t4.g60.GR2022.ms_median|.0f>> [<<t4.g60.GR2022.ms_q05|.0f>>, <<t4.g60.GR2022.ms_q95|.0f>>], <<t4.g60.DasExp1.ms_median|.0f>> [<<t4.g60.DasExp1.ms_q05|.0f>>, <<t4.g60.DasExp1.ms_q95|.0f>>], <<t4.g60.DasExp2.ms_median|.0f>> [<<t4.g60.DasExp2.ms_q05|.0f>>, <<t4.g60.DasExp2.ms_q95|.0f>>] and <<t4.g60.ds006502.ms_median|.0f>> [<<t4.g60.ds006502.ms_q05|.0f>>, <<t4.g60.ds006502.ms_q95|.0f>>]~ms. The \HybII{} fits of \GRtwo{} and \GRfour{} (and the \OnII{} fit of \GRtwo) used the planned Laplace approximation after the sampler failed its convergence criteria twice; Table~\ref{tab:tableS3_fallback_fits} compares them with the unconverged sampler runs.
+
+These estimates disagree more than their uncertainty allows. In an exploratory random-effects analysis on the fraction scale, the standard deviation of \Gsixty{} between data sets was $\tau = $ <<t4.heterogeneity.tau_median|.2f>> [<<t4.heterogeneity.tau_q05|.2f>>, <<t4.heterogeneity.tau_q95|.2f>>], and with a normal approximation to each posterior, Cochran's $Q = $ <<t4.heterogeneity.Q|.1f>> on <<t4.heterogeneity.Q_df|int>> degrees of freedom ($p$ <<t4.heterogeneity.Q_p|p>>) and $I^2 = $ <<t4.heterogeneity.I2|pct>>\% \citep{higgins2002}. On this scale the disagreement comes almost entirely from \DasII: without it, $I^2 = $ <<t4.heterogeneity.without_DasExp2.I2|pct>>\% ($p = $ <<t4.heterogeneity.without_DasExp2.Q_p|.2f>>), whereas leaving out any other data set left $I^2$ between <<t4.heterogeneity.without_DasExp1.I2|pct>>\% and <<t4.heterogeneity.without_GR2022.I2|pct>>\%. In milliseconds the medians ranged from <<t4.heterogeneity.ms_min|.0f>>~ms (\DS) to <<t4.heterogeneity.ms_max|.0f>>~ms (\DasI), so the largest is <<t4.heterogeneity.ms_fold|.1f>> times the smallest. Part of this spread is a matter of scale: the same fraction is worth more milliseconds in a data set whose participants are slower and further from their floor (<<t4.scale_ms.das_2025_exp1|.0f>>~ms per unit of \Gsixty{} in \DasI, against <<t4.scale_ms.openneuro_ds006502|.0f>> to <<t4.scale_ms.gupta_rickard_2022|.0f>>~ms in the others). The interval for \DS{} is also wide. We therefore do not combine the data sets into a single bound on the size of offline gains.
+
+With five data sets, the reasons for the spread cannot be tested; we can only list candidates. \emph{Block type}: \GRtwo{} used blocks of fixed duration and \GRfour{} blocks of a fixed number of sequences, yet their estimates agree closely on the fraction scale, so block type is not a likely cause. \emph{Setting}: \DasII{} was run online and \DasI{} in the laboratory with the same task, and the online experiment has the larger fraction; the Gupta and Rickard papers do not state the setting. \emph{Countdown and preplanning}: both Das experiments had a \dc{3}~s countdown before every block, during which people can plan the first movements. In our earlier pooled fits of both Das experiments, the fitted offline gain was an instantaneous step: the gain after the countdown alone equalled the gain after a \dc{10}~s rest (\Gten{} and \Gsixty{} of <<t1c.offline_size.das1.G10_pct|.1f>>\% and <<t1c.offline_size.das1.G60_pct|.1f>>\% in \DasI, <<t1c.offline_size.das2.G10_pct|.1f>>\% and <<t1c.offline_size.das2.G60_pct|.1f>>\% in \DasII). A gain that is complete within \dc{3}~s and does not grow with longer rests is what a restart or preplanning effect looks like, not slow consolidation. The hierarchical fits agree for \DasII{} (\Gten{} <<t4.ub.Das_Exp._2.RI2.G10.median_ms|.0f>>~ms against \Gsixty{} <<t4.ub.Das_Exp._2.RI2.G60.median_ms|.0f>>~ms) but not clearly for \DasI{} (<<t4.ub.Das_Exp._1.RI2.G10.median_ms|.0f>> against <<t4.ub.Das_Exp._1.RI2.G60.median_ms|.0f>>~ms, with a wide interval for \Gten). Our restart terms act only on the first sequences of a block, which are not scored; a preplanning benefit that lasts longer than that would be absorbed by the offline term.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig6_bounds.pdf}
+\caption{<<caption:fig6_bounds>>}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{An improvement over long rests that no model explains}
+
+The Gupta and Rickard experiments end with a rest of \dc{300}~s before a test, and the Das experiments contain two rests of \dc{303}~s. These long rests are the most informative part of the existing designs, and no model in our family describes them. In the \GRfour{} hierarchical fits, the observed mean time per sequence after the long rest was <<t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.observed|.3f>>~s. The model without offline learning predicted <<t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.replicated_median|.3f>>~s (\dc{95}\% posterior predictive interval <<t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.rep_q025|.3f>> to <<t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.rep_q975|.3f>>), faster than observed, while the model with offline learning predicted <<t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.replicated_median|.3f>>~s (<<t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.rep_q025|.3f>> to <<t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.rep_q975|.3f>>), slower than observed; the one-timescale models also failed (Fig.~\ref{fig:diag}c). The models fail in opposite directions, so the long rest does not favour either of them.
+
+When the models were fitted to the training blocks only and asked to forecast the test, every model underestimated the improvement. In \GRfour{} the mean forecast error of the first test block was about <<t1.retention.joint.mean_bias_first.Hyb_RI2_R1|.2f>>~s for both \HybII{} and \OnII{} (<<t1.retention.joint.mean_bias_first.On_RI2_R1|.2f>>~s), no better than assuming that performance does not change over the rest (<<t1.retention.joint.mean_bias_first.Persistence|.2f>>~s). Fitted to training alone, the hybrid model put almost no weight on offline learning (\Gsixty{} at most <<t1.retention.joint_train_only_max_G60_hybrid|.3f>>), so its forecast hardly differed from that of the online model. Whatever produces the extra improvement over a five-minute rest (slow recovery that our two-timescale RI does not capture, slower offline learning, a change in strategy, or the different conditions of a test) is not represented in any of the models, and it is large compared with the micro-offline effects of interest.
+
+% =====================================================================================================================
+\section{Discussion}
+
+\subsection{What can and cannot be concluded}
+
+Our first conclusion concerns design. An experiment that uses a single rest length cannot separate offline learning from recovery of a fatigue-like decrement, whatever its sample size: with one rest length, the data contain one number about offline learning, and models with and without it reproduce each other's curves to within a fraction of the noise. This extends the observation of \citet{gupta2024} that their offline parameter was poorly recovered. It also means that the large body of work built on \dc{10}~s practice and \dc{10}~s rest blocks, including the original demonstrations of micro-offline gains, cannot by design have shown that the gains are learning rather than recovery or restart effects. It does not show that they are not learning.
+
+Our second conclusion is quantitative. Varied rests in counterbalanced orders make the gain over a \dc{60}~s rest identifiable, but the effect is small relative to the noise, and even the best design we found needs about <<t3.validation.N80_50ms_T2|.0f>> participants to detect a \dc{50}~ms gain with \dc{80}\% power. The asymptotic Fisher information suggested a quarter of that. Studies that size their samples from asymptotic approximations, or that test with uncalibrated likelihood ratios or information criteria, will be underpowered and over-confident at the same time.
+
+Our third conclusion concerns the existing human data, and it is deliberately limited. A model with online learning, two-timescale RI and restart terms, but no offline learning, was rejected by a calibrated test in <<t4.boot.n_significant|int>> of five data sets at the pre-planned number of simulations; in an exploratory extension with more simulations, <<t4.boot_ext.n_robust|int>> rejections were robust to Monte Carlo error. The missing process is not identified. It could be offline learning, but it could equally be fatigue with a slower or differently shaped recovery than our RI terms allow, or restart effects that last beyond the first sequence. Its estimated size varies about tenfold between experiments. The Das experiments, which contain the largest estimates in milliseconds, also show the signature of a restart effect: a gain that is complete after a \dc{3}~s countdown. And no model explains the improvement over long rests. We do not claim that offline consolidation occurs in these data, and we do not claim that it does not.
+
+We also do not report a combined upper bound on the size of offline gains. The data sets disagree more than their uncertainty allows; on the fraction scale, almost all of the disagreement comes from one experiment, but in milliseconds the spread is also driven by differences in speed. A pooled number would hide this. The per-data-set estimates are the honest summary.
+
+\subsection{Relation to earlier conclusions}
+
+Our results are compatible with parts of each earlier account, and they show where each goes beyond its data. The original demonstrations of micro-offline gains \citep{bonstrup2019,buch2021} used a single rest length, so by our analysis they could not have distinguished learning from recovery or restart effects, whatever the neural correlates of the rests. \citet{gupta2022,gupta2024} concluded that reactive inhibition is sufficient to explain the gains. In our analysis a model with two-timescale RI and restart terms but no offline learning was rejected in \GRfour, robustly so in the exploratory extension; in that strict sense the RI models we fitted are not sufficient, but the missing piece need not be offline learning, because no model describes the long rest. \citet{das2025} attributed the gains to preplanning, and the instantaneous offline step we found in both Das experiments is what that account predicts. Our contribution is not to choose between these views but to show which experiments could, and how large they would need to be.
+
+\paragraph{What would change these conclusions.} A gain that grows with rest length beyond what two-timescale recovery allows, measured in a design that varies rest length and order within people, would be evidence for offline learning; a gain that is the same after \dc{2}~s and \dc{120}~s rests would point to restart effects; and a gain that depends on the length of the preceding block rather than on the amount learned would point to recovery. Each of these patterns is testable with the recommended design.
+
+\subsection{Recommendations for future experiments}
+
+The results suggest six practical rules. \li{1} Vary the rest length within each participant, including rests long enough for slow recovery (we used up to \dc{120}~s), and counterbalance the order of rests across participants. \li{2} Use blocks of a fixed number of sequences, so that every participant has the same, known layout. \li{3} Do not score the first sequence of each block, or model restart effects explicitly, and report what was done, because the choice can reverse the conclusion. \li{4} Include two-timescale RI in the analysis model; with one-timescale RI, slow fatigue is easily mistaken for offline learning. \li{5} Calibrate the test by simulating the fitted model without offline learning, with realistic variation between people and autocorrelated noise, and report the Monte Carlo error of the resulting $p$ value. \li{6} Plan the sample size by simulation; for a \dc{50}~ms gain over a \dc{60}~s rest, about <<t3.validation.N80_50ms_T2|.0f>> participants under our recommended design. Reports should also state the setting (laboratory or online), any countdown before blocks and its length, and the gain in both fractional and absolute units. A design that also manipulates the countdown, or removes it, would test the preplanning explanation of the Das results directly.
+
+\subsection{Relevance for rehabilitation}
+
+Rest schedules are a cheap and adjustable part of motor training after stroke or in Parkinson's disease, and larger offline gains have been reported in people with Parkinson's disease \citep{vanroy2025}. If the gains measured across short rests reflect recovery from a fatigue-like decrement or restart effects rather than learning, then lengthening or adding rests may improve performance measured during a session without improving what is retained. Our results do not decide this, but they show that the question can only be answered with designs that vary rest length within person and with retention tests that are modelled, not just reported. Clinical studies of rest scheduling should use such designs before rest is treated as a therapeutic ingredient.
+
+\subsection{Limitations}
+
+All conclusions are conditional on the model family. The models describe online learning, offline learning, one- or two-timescale RI and short-lived restart effects; processes outside this family, such as changes in strategy, attention or motivation, sleep, or restart effects that last for several sequences, are not represented, and the unexplained improvement over long rests shows that something is missing. The two-timescale form of RI was added after it fitted the \GRfour{} group means best, so it is exploratory in origin, although the later tests that use it were planned before they were run. The design search and the sample sizes assume that the truth belongs to one of two simulated families; power for other truths can differ. The recommended design uses pauses of \dc{2}~s, which the model treats as rests; a pilot should check that participants experience them as such. In the Gupta and Rickard data sets, <<t4.fits.n_laplace|int>> hierarchical fits with two-timescale RI did not meet our convergence criteria after a retry and use a Laplace approximation (Table~\ref{tab:tableS3_fallback_fits}). The heterogeneity analysis rests on five data sets and on a normal approximation to each posterior, and it was not planned. The extension of the bootstrap to more simulations was decided after seeing the planned result, and it is reported as a precision check, not as the primary test. The held-out-participant test was also exploratory. The participant counts in the files differ from those in the published papers (Methods), and a newer Gupta and Rickard data set \citep{gupta2026} is not public. Finally, we collected no new data; the recommended design is untested in people.
+
+\subsection{Conclusion}
+
+Experiments with short rests of one length cannot tell offline consolidation from recovery or restart effects. Existing experiments with several rest lengths reject a model without offline learning in some data sets, but they cannot say what the missing process is, and its size differs greatly between experiments. A design with varied, counterbalanced rests and about <<t3.validation.N80_50ms_T2|.0f>> participants could decide whether the brain learns during a short rest.
+
+% =====================================================================================================================
+\section{Methods}
+
+\subsection{Analysis stages, plans and labels}
+
+The analyses were done in stages, which the figure captions and supplementary tables call Benchmarks and Tasks. The idealised benchmarks used identical simulated people and independent noise. \Task{1} extended the model family (restart terms, two-timescale RI, the \Gsixty{} parameterisation) and refitted all data sets; \Task{2} built the realistic simulator and studied power and model recovery; \Task{3} searched for and validated designs; \Task{4} ran the calibrated tests and the hierarchical model. Before each confirmatory stage we wrote and committed an analysis plan (repository folder \texttt{analysis\_plan}) that stated the question, the model set, the test and threshold, and what result would change the conclusion. Changes made after a plan was written are recorded as dated addenda. Analyses chosen after seeing results are labelled exploratory in the text: the two-timescale RI form, the held-out-participant test, the bootstrap extension, the heterogeneity analysis, and the comparison of the Laplace approximation with the unconverged sampler.
+
+\subsection{Data}
+
+We re-analysed the public data of \citet{gupta2022}, \citet{gupta2024} and \citet{das2025} (Open Science Framework), and OpenNeuro \DS{} \citep{dash2025,ds006502}. All raw files were checked against published \SHA{} checksums. Identifying columns (recruitment identifiers and free-text answers) were dropped in memory at load time and never written to disk. Each Gupta and Rickard session was treated as one participant; the files contain <<data.gupta_rickard_2024.sessions|int>> sessions for \GRfour{} and <<data.gupta_rickard_2022.sessions|int>> for \GRtwo, which differ from the counts given in the papers. A participant was excluded if they had too few usable training sequences (Table~\ref{tab:table1_datasets}). The Das experiments with fixed rests (\Exps{3}{4}) were used only in \Task{1}.
+
+\paragraph{Scoring.} The response is the time per correctly typed sequence, in seconds. The first sequence of each block, sequences containing an error and the sequence after an error were not scored, and a sequence was treated as an outlier if it lay more than \dc{4} scaled median absolute deviations from the block median on the log scale (computed per participant and phase). Unscored sequences still counted as practice in the models.
+
+\subsection{Models}
+
+For participant $i$ and scored sequence $k$, at position $j$ within its block,
+\begin{equation}
+y_{k} = y_\infty + A\,U_k + \beta\,I_k + \pi\,P_k + \omega\,W_k + \varepsilon_k ,
+\end{equation}
+where $U$ is the remaining skill gap ($U=1$ at the start), $I$ the reactive inhibition, $P_k=1$ for the first $k_p$ sequences of a block and $0$ otherwise (preplanning), and $W_k = \exp(-(j-1)/\lambda)$ the warm-up decrement. After each sequence typed,
+\begin{equation}
+U \leftarrow (1-\eta)\,U, \qquad I_m \leftarrow I_m + a\,(1 - I_m), \quad m = 1, 2,
+\end{equation}
+and during a rest of $D$ seconds,
+\begin{equation}
+U \leftarrow U\,\bigl(1 - G(D)\bigr), \quad G(D) = \kappa\,\bigl(1 - e^{-D/\tau_c}\bigr), \qquad I_m \leftarrow I_m\, e^{-D/\tau_{r,m}} .
+\end{equation}
+With one timescale, $I = I_1$. With two, $I = (1-\phi) I_1 + \phi I_2$ and $\tau_{r,2} = \rho\, \tau_{r,1}$ with $\rho \ge \dc{1.5}$, so that the components cannot swap. Offline learning is parameterised by $\Gsixty = G(\dc{60})$ and a shape $s \in [0, 1]$: $s = 0$ makes the gain instantaneous, and $s = 1$ the slowest allowed build-up, with $\log \tau_c$ moving evenly in between; $\kappa$ and $\tau_c$ follow from ($\Gsixty$, $s$). When a data set contains only one rest length, $s$ has no effect and is not counted as a parameter. The gain in milliseconds is $\Gsixty \times A\, U_1 \times \dc{1000}$, where $U_1$ is the gap after the first block. The noise $\varepsilon$ is Gaussian. Online-only models fix $\Gsixty = 0$, offline-only models fix $\eta = 0$, and models without restart terms fix $\pi = \omega = 0$. Baselines were exponential and power-law learning curves that ignore rests.
+
+\subsection{Fitting}
+
+The linear coefficients $(y_\infty, A, \beta, \pi, \omega)$ were profiled out by weighted least squares with sign constraints ($A, \beta, \omega \ge 0$; variable projection), and the remaining dynamic parameters were found by L-BFGS-B from multiple starts, with nested models used to seed larger ones. We fitted group means, individuals, and ``pooled'' fits in which all participants of a data set share the dynamics but have their own linear coefficients and a precision weight estimated without a model from successive differences within blocks. Models were compared by BIC \citep{schwarz1978}, counting only parameters that affect the scored data; a difference of \dc{10} is conventionally strong \citep{kass1995}. Because $\Gsixty = 0$ is on a boundary and residuals are autocorrelated, BIC and likelihood-ratio thresholds were treated as uncalibrated.
+
+\subsection{Simulation of realistic studies}
+
+The simulator draws people with their own learning rate and RI time constant (log-normal factors whose spread was estimated from \GRfour{} as the observed spread of individual estimates minus the spread expected from estimation noise), residuals that follow an \ARone{} process restarting at every block, random missing sequences (rate <<t2.calibration.p_drop|pct1>>\%) and slow outliers (<<t2.calibration.p_out|pct1>>\%), followed by the same scoring and quality control as the real data. Truth families were set on a grid of offline gain, time constant, RI form and restart terms; the headline cell used a \Gsixty{} of \dc{0.13}. Every test was calibrated: the \dc{95}th percentile of the statistic in matched simulated studies without offline learning gave the threshold. Monte Carlo standard errors are reported for every power. Following standard practice for computational models of behaviour \citep{wilson2019}, the likelihoods and simulators have automated tests, including recovery of known parameters from simulated data in easy cases.
+
+\subsection{Design optimisation}
+
+A design is a set of arms, each a list of block lengths and rests, with participants split equally over arms. Feasible designs had a session of at most \dc{30} minutes at \dc{1.5}~s per sequence, rests of at least \dc{2}~s and block lengths of \dc{5} to \dc{20} sequences. Two criteria were computed at \dc{32} quasi-random draws of the unknown parameters. The T-criterion \citep{atkinson1975} is the smallest weighted residual sum of squares when the best model without offline learning is fitted to the noise-free predictions of the model with it, after whitening for \ARone{} noise. The Fisher criterion is the standard deviation of \Gsixty{} implied by the Fisher information, set to infinity when \Gsixty{} has weight in its null space. Designs were ranked by the worst case over draws. The best designs were refined by coordinate exchange over the rest menu \dc{2}, \dc{5}, \dc{10}, \dc{20}, \dc{30}, \dc{60}, \dc{120} and \dc{300}~s, and validated by simulation of whole studies with calibrated tests. Published designs were rebuilt from their methods sections, using the median number of sequences per block in the data.
+
+\subsection{Calibrated parametric bootstrap}
+
+For each data set we fitted \OnII{} and \HybII{} to all participants with shared dynamics and computed the likelihood ratio. The null world was the fitted \OnII: each simulated participant was a resampled real participant, with their own schedule, missing-data pattern, linear coefficients and noise level; their learning rate and RI time constant were multiplied by log-normal person factors, and their residuals followed a within-block \ARone{} process. Each null data set was analysed exactly like the real one. The $p$ value was $(1 + \#\{\mathrm{LR}^* \ge \mathrm{LR}\})/(B+1)$ with $B = $ <<t4.boot.gupta_rickard_2024.RI2.spread.B|int>> planned null data sets, and the threshold was \dc{0.05} after Holm correction over the five data sets \citep{holm1979}. Monte Carlo error was expressed by the Clopper--Pearson \dc{95}\% interval of each $p$ \citep{clopper1934}, with the Holm multiplier applied to its upper end. The extension to <<t4.boot_ext.gupta_rickard_2024.RI2.B|int>> null data sets, for the three data sets whose planned Holm $p$ was below \dc{0.05} but within Monte Carlo error of it, reused the first draws, was decided after the planned run and is exploratory.
+
+\subsection{Hierarchical model}
+
+Each participant's linear coefficients $(y_\infty, A, \beta, \omega)$ were drawn from a multivariate normal population distribution and integrated out analytically; each participant's log noise level was integrated by adaptive Gauss--Hermite quadrature; residuals within blocks followed an \ARone{} process. The dynamic parameters were shared within a data set and had weakly informative truncated priors on the log scale, \Gsixty{} and $s$ had uniform priors, the population means had normal priors, whose widths were halved once by a pre-specified prior predictive rule, and the population scales half-normal priors. Posteriors were sampled with the No-U-Turn Sampler \citep{hoffman2011} in NumPyro \citep{phan2019}, with \dc{2} chains of \dc{1000} warm-up and \dc{1000} retained draws. A fit passed if all $\hat R < \dc{1.01}$, bulk effective sample sizes exceeded \dc{400} and fewer than \dc{1}\% of transitions diverged; failed fits were rerun once with every chain started at the best draw of the first run (with longer chains where the compute limit allowed), and fits that failed twice used a Laplace approximation at the posterior mode. Of <<t4.fits.n|int>> fits, <<t4.fits.n_nuts|int>> used the sampler (<<t4.fits.n_nuts_passed_first|int>> passed at the first run and <<t4.fits.n_nuts_retry|int>> after the retry), <<t4.fits.n_laplace|int>> used the Laplace approximation, and <<t4.fits.n_svi|int>> fits of the secondary one-timescale pair used variational inference as planned (Fig.~\ref{fig:diag}). Leave-one-participant-out predictive accuracy used Pareto-smoothed importance sampling \citep{vehtari2017}, with exact refits for participants with Pareto-$k > \dc{0.7}$. Posterior predictive checks used two pre-specified statistics: the mean time after the long rests and the slowing within long blocks. The Das control check compared the observed difference between Breaks and No-Breaks groups at the tests with its posterior predictive distribution.
+
+\subsection{Heterogeneity between data sets}
+
+This analysis was exploratory. The between-data-set standard deviation $\tau$ of \Gsixty{} (fraction scale) was estimated by assuming that the data-set values of \Gsixty{} follow a normal distribution truncated at zero, with mean $m$ and standard deviation $\tau$, and integrating each data set's posterior density over a grid. For description, we also computed Cochran's $Q$, $I^2$ \citep{higgins2002} and the DerSimonian--Laird estimate of $\tau$ (<<t4.heterogeneity.tau_DL|.2f>>; \citealp{dersimonian1986}) from a normal approximation to each posterior, and repeated them leaving out each data set in turn.
+
+\subsection{Software and reproducibility}
+
+All analyses are in Python (NumPy, SciPy, pandas, JAX, NumPyro, Matplotlib), with fixed random seeds and recorded package versions. One command reproduces every result, figure, table and number in this paper from the raw data, and a reduced ``smoke'' run checks the whole pipeline in minutes. Every number in the text is inserted from a machine-readable results file by code, and a script checks that no other number appears. An audit script re-checks the results files, the fits and the figures.
+
+% =====================================================================================================================
+\section*{Data and code availability}
+The data are public: those of \citet{gupta2022}, \citet{gupta2024} and \citet{das2025} on the Open Science Framework, and OpenNeuro \DS{} \citep{ds006502}. A download script verifies their checksums; no raw data are redistributed. Code, analysis plans, results files and the generated figures and tables are available at [GitHub repository URL] and archived at Zenodo (DOI: [to be assigned]).
+
+\section*{Ethics}
+This is a secondary analysis of public, de-identified data. No new data were collected, and no participants were contacted.
+
+\section*{Use of AI tools}
+Code and analyses were developed with Claude (Anthropic) under the author's direction. The author checked the results and approved the text. AI is not listed as an author.
+
+\section*{Acknowledgements}
+We thank the authors of the original studies for making their data public. [Further acknowledgements.]
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================================================================
+\clearpage
+\section*{Supplementary information}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS1_group_curves.pdf}
+\caption{<<caption:figS1_group_curves>>}
+\label{fig:groupcurves}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS2_scoring_scale.pdf}
+\caption{<<caption:figS2_scoring_scale>>}
+\label{fig:scoring}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS3_task2_sensitivity.pdf}
+\caption{<<caption:figS3_task2_sensitivity>>}
+\label{fig:task2sens}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS4_task3_validation.pdf}
+\caption{<<caption:figS4_task3_validation>>}
+\label{fig:task3val}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS5_task4_diagnostics.pdf}
+\caption{<<caption:figS5_task4_diagnostics>>}
+\label{fig:diag}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figS6_bootstrap.pdf}
+\caption{<<caption:figS6_bootstrap>>}
+\label{fig:bootstrap}
+\end{figure}
+
+\clearpage
+\input{tables/tableS1_task2_verdicts.tex}
+\input{tables/tableS2_published_designs.tex}
+\begin{landscape}
+\input{tables/tableS3_fallback_fits.tex}
+\end{landscape}
+
+\end{document}

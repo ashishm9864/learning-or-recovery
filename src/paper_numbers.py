@@ -153,6 +153,14 @@ def data_counts(N: Numbers) -> None:
         N.add(f"data.{ds}.analysed", int(x.analysed.sum()), src, "participants analysed, all groups")
 
 
+def data_total(N: Numbers) -> None:
+    keys = ["data.gupta_rickard_2024.analysed", "data.gupta_rickard_2022.analysed", "data.das_2025_exp1.analysed",
+            "data.das_2025_exp2.analysed", "data.openneuro_ds006502.analysed"]
+    if all(k in N.d for k in keys):
+        N.add("data.total_analysed_primary", sum(int(N.d[k]["value"]) for k in keys), "results/paper_numbers.json",
+              "participants analysed in the five primary data sets")
+
+
 def task2(N: Numbers) -> None:
     """Task 2 simulations (analysis_plan/02_simulations.md). Skipped until results/task2_summary.json exists."""
     f = RESULTS / "task2_summary.json"
@@ -223,6 +231,82 @@ def task3(N: Numbers) -> None:
         N.add(f"t3.audit.{key}.fp_uncalibrated", r["fp_uncalibrated"], "results/task3_audit.csv", f"{r['study']}: LR > 2.71 rate without offline learning")
         if "recovery_Hyb_RI2" in r:
             N.add(f"t3.audit.{key}.recovery_Hyb", r["recovery_Hyb_RI2"], "results/task3_audit.csv", f"{r['study']}: BIC picks Hyb_RI2_R1 when it is true (50 ms)")
+        if "offline_picked_when_absent" in r:
+            N.add(f"t3.audit.{key}.offline_picked_when_absent", r["offline_picked_when_absent"], "results/task3_audit.csv",
+                  f"{r['study']}: BIC picks a model with offline learning when there is none (2024 world)")
+        N.add(f"t3.audit.{key}.power_50ms_se", r.get("power_50ms_se"), "results/task3_audit.csv", f"{r['study']}: Monte Carlo SE of power")
+    aud = s.get("audit", [])
+    if aud:
+        best = max(aud, key=lambda r: r["power_50ms"])
+        N.add("t3.audit.n_studies", len(aud), "results/task3_audit.csv", "published designs audited")
+        N.add("t3.audit.max_power", best["power_50ms"], "results/task3_audit.csv", "highest calibrated power of a published design (50 ms)")
+        N.add("t3.audit.max_power_study", best["study"], "results/task3_audit.csv", "the study with that power")
+        one = [r for r in aud if "," not in str(r["rest_values"])]
+        N.add("t3.audit.n_one_rest", len(one), "results/task3_audit.csv", "published designs with a single rest length")
+        N.add("t3.audit.max_offline_picked_one_rest", max(r["offline_picked_when_absent"] for r in one), "results/task3_audit.csv",
+              "single-rest designs: highest rate of BIC picking offline learning when there is none")
+
+
+def benchmarks(N: Numbers) -> None:
+    """Benchmarks 1 and 2 (the pre-Task-1 pipeline: idealised, one assumed truth, identical people, i.i.d. noise)."""
+    f = RESULTS / "benchmark1_rival_worlds.json"
+    if f.exists():
+        R = json.loads(f.read_text())
+        src = "results/benchmark1_rival_worlds.json"
+        N.add("b1.sigma_group", R["sigma_group"], src, "group-mean noise SD (s)")
+        N.add("b1.sigma_individual", R["sigma_individual"], src, "one-person noise SD (s)")
+        gaps = [(w, m, q["rms_gap_s"]) for w, v in R["worlds"].items() for m, q in v.get("rivals", {}).items()
+                if not (w == "OnlineRI" and m == "M_Full") and not (w == "OfflineWithRI" and m == "M_Full")]
+        N.add("b1.rms_gap_max_ms", 1e3 * max(g for *_, g in gaps), src, "largest RMS gap between a world and its best rival (ms)")
+        N.add("b1.rms_gap_max_over_sigma", max(g for *_, g in gaps) / R["sigma_group"], src, "same, in units of group noise SD")
+        N.add("b1.rms_gap_OnlineRI_OfflineOnly_ms", 1e3 * R["worlds"]["OnlineRI"]["rivals"]["M_OfflineOnly"]["rms_gap_s"], src,
+              "offline-only model fitted to a world without offline learning: RMS gap (ms)")
+    f = RESULTS / "benchmark2_fim.csv"
+    if f.exists():
+        fim = pd.read_csv(f).set_index("design")
+        for d, r in fim.iterrows():
+            N.add(f"b2.fim.{d}.rank", int(r["rank"]), "results/benchmark2_fim.csv", "rank of the Fisher information matrix")
+            N.add(f"b2.fim.{d}.n_params", int(r["n_params"]), "results/benchmark2_fim.csv", "number of parameters")
+            N.add(f"b2.fim.{d}.total_rest_s", r["total_rest_s"], "results/benchmark2_fim.csv", "total rest in the schedule (s)")
+    f = RESULTS / "benchmark2_detection.csv"
+    if f.exists():
+        for r in pd.read_csv(f).itertuples():
+            N.add(f"b2.power.{r.design}.{r.noise}", r.power_kappa_0p15, "results/benchmark2_detection.csv",
+                  "power to reject kappa = 0 at kappa = 0.15 (idealised)")
+    f = RESULTS / "benchmark2_confusion.csv"
+    if f.exists():
+        c = pd.read_csv(f)
+        c = c[(c.criterion == "BIC") & (c.noise == "group")].set_index(["design", "generator"])
+        if ("D1", "M_OnlineRI") in c.index:
+            N.add("b2.bic.D1.OnlineRI_to_OfflineOnly", c.loc[("D1", "M_OnlineRI"), "M_OfflineOnly"], "results/benchmark2_confusion.csv",
+                  "BIC picks Offline only when the truth is Online + RI (D1, group noise, idealised)")
+    f = RESULTS / "benchmark2_recovery.csv"
+    if f.exists():
+        r = pd.read_csv(f)
+        r = r[(r.population == "M_Full_wide") & (r.noise == "group")].set_index(["design", "parameter"]).pearson_r
+        for (d, par), v in r.items():
+            if d in ("D1", "D4") and par in ("kappa", "K10", "K60"):
+                N.add(f"b2.recovery.{d}.{par}", v, "results/benchmark2_recovery.csv", "true vs estimated r (idealised)")
+
+
+def benchmark3_cv(N: Numbers) -> None:
+    """Benchmark 3 held-out-participant test (exploratory; pre-Task-1 model set, no restart terms)."""
+    f = RESULTS / "benchmark3_participant_cv_summary.csv"
+    if not f.exists():
+        return
+    src = "results/benchmark3_participant_cv_summary.csv"
+    cv = pd.read_csv(f)
+    ds = {"gupta_rickard_2024": "GR2024", "gupta_rickard_2022": "GR2022", "das_2025_exp1": "DasExp1"}
+    for r in cv.itertuples():
+        k = f"b3.cv.{ds.get(r.dataset, r.dataset)}.{r.data}.{r.model_a}_vs_{r.model_b}"
+        N.add(k + ".sum_dll", r.sum_dll, src, "held-out log-likelihood gain of model a over b (exploratory)")
+        N.add(k + ".lo", r.dll_lo, src, "95% interval, lower (participant bootstrap)")
+        N.add(k + ".hi", r.dll_hi, src, "95% interval, upper")
+        N.add(k + ".p_holm", r.p_holm, src, "Holm-corrected p over all held-out tests")
+    kap = cv[~cv.model_b.isin(["M_OfflineWithRI", "M_FullLinRI"])]          # tests of adding offline learning
+    N.add("b3.cv.kappa.n_tests", len(kap), src, "held-out tests of adding offline learning")
+    N.add("b3.cv.kappa.n_excl0", int(((kap.dll_lo > 0) | (kap.dll_hi < 0)).sum()), src, "of those, 95% interval excludes 0")
+    N.add("b3.cv.kappa.n_holm", int((kap.p_holm < 0.05).sum()), src, "of those, Holm p < 0.05")
 
 
 def task4(N: Numbers) -> None:
@@ -318,6 +402,9 @@ def task4(N: Numbers) -> None:
         k = f"t4.ppc.{r['dataset']}.{r['model']}.{stat}".replace(" ", "_").replace("&", "")
         N.add(f"{k}.ppp", r["ppp"], "results/task4_ppc.csv", r["statistic"])
         N.add(f"{k}.outside_95", r["outside_95"], "results/task4_ppc.csv", r["statistic"])
+        for c in ("observed", "replicated_median", "rep_q025", "rep_q975"):
+            if c in r:
+                N.add(f"{k}.{c}", r[c], "results/task4_ppc.csv", r["statistic"] + f" ({c})")
 
 
 def main() -> None:
@@ -325,8 +412,11 @@ def main() -> None:
     task1(N)
     plan01c(N)
     data_counts(N)
+    data_total(N)
     task2(N)
     task3(N)
+    benchmarks(N)
+    benchmark3_cv(N)
     task4(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")

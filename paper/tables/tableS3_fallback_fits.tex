@@ -3,6 +3,7 @@
 \small
 \caption{The 3 hierarchical fits that used the pre-planned Laplace fallback. NUTS failed the convergence rule (max R-hat $<$ 1.01 and min bulk ESS $>$ 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).}
 \label{tab:tableS3_fallback_fits}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrp{2.6cm}rrl}
 \toprule
 Data set & Model & N & First run: max R-hat, min ESS & Retry: max R-hat, min ESS & Worst-mixing parameters & G60 ms, Laplace: median [95\% bound] & G60 ms, unconverged NUTS & LOO comparison \\
@@ -12,5 +13,6 @@ G\&R 2022 & On\_RI2\_R1 & 157 & 1.029, 61 & 1.120, 17 & phi, log\_tau\_r, log\_r
 G\&R 2022 & Hyb\_RI2\_R1 & 157 & 1.830, 3 & 1.011, 199 & log\_tau\_r, log\_rho, phi & 84 [122] & 69 [80] & unreliable $^{\dagger}$ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \par\smallskip\parbox{0.95\linewidth}{\footnotesize ESS: effective sample size (bulk). In all fallback fits the worst-mixing parameters are the slow-fatigue terms of two-timescale RI, not G60. $^{\dagger}$ In these data sets the LOO comparison is unreliable for other reasons as well (many participants with Pareto-k $>$ 0.7). The Laplace and unconverged NUTS estimates differ by up to 15 ms in the median and 42 ms in the 95\% bound, so the G60 estimates of these data sets carry extra approximation error.}
 \end{table}

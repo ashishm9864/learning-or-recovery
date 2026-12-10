@@ -506,3 +506,36 @@ A: We can only list candidates, because 5 data sets are too few to test them. It
 
 **Q: How do you know the simulation of power is accurate?**
 A: Every power value carries its Monte Carlo standard error, and the false-alarm rate is checked to be 5% in every null cell. Two independent runs (Task 2 and Task 3) of the same design under the same truth agree within a few standard errors (D4 at N = 160: 27% and 29%); at N = 40 they differ more (10% and 18%), which shows how noisy a calibrated threshold is with a few hundred simulations. So read a sample size like 127 as approximate; under the other truth we simulated (the 2024 world) the same design needs 109.
+
+
+## 10. The paper (Task 6)
+
+**Where it is.** `paper/main.pdf`, built from `paper/main.src.tex` by `python -m src.manuscript`. About 5,400 words of main text plus Methods, 6 figures, 3 tables and supplementary figures S1–S6 and tables S1–S3.
+
+**Title.** "Learning or recovery? Short-rest experiments cannot separate offline consolidation from fatigue recovery: a design that can, and what five data sets show." The first half is the design result (strong, mathematical and simulated). The second half promises only "what five data sets show", which is deliberately modest.
+
+**How the paper is organised.**
+- *Introduction:* micro-offline gains; the two older explanations (reactive inhibition, restart effects); the gap that Gupta & Rickard (2024) already named; our four contributions.
+- *Results 2.1–2.2:* the model family; why one rest length cannot separate the accounts (Fisher rank 7 of 8; rival worlds within 11 ms; the realistic simulations: BIC picks offline wrongly in 22% of studies at N = 40, power at most 16%, G60 recovery r = 0.28).
+- *Results 2.3:* the published designs (none above 26% power; single-rest designs cannot identify G60).
+- *Results 2.4:* the recommended design (127 people for 50 ms; Fisher said 32, far too optimistic).
+- *Results 2.5:* the human data. Primary: B = 200 bootstrap, 3 of 5 reject at Holm p < 0.05, but none robust to Monte Carlo error. Exploratory: B = 1,000, 2 robust (Das Exp. 2, G&R 2024). Then what the rejection means, the G60 estimate per data set, the heterogeneity (τ, I², without Das Exp. 2 I² = 0%), and the candidate reasons (block type, setting, countdown).
+- *Results 2.6:* the long-rest improvement that no model explains.
+- *Discussion:* what can and cannot be concluded; relation to earlier conclusions; what would change them; six recommendations; rehabilitation; limitations.
+- *Methods:* every equation, the fitting, the simulator, the design search, the bootstrap, the hierarchical model, heterogeneity.
+
+**How every number gets into the paper.** You never type a result. In the source a number is written as a placeholder, for example `<<t4.g60.GR2024.ms_median|.0f>>`, which means "take this key from `results/paper_numbers.json` and print it with no decimals". `python -m src.check_numbers` then checks that every key exists and that no other number is left in the text, except "design constants" such as "10 s rests", which are written as `\dc{10}` and listed in `paper/number_check.md`. If you change an analysis, rerun it, then `python -m src.paper_numbers` and `python -m src.manuscript`: the paper updates itself.
+
+**Things you must fill in before posting:** your name and affiliation (title page), your e-mail, the GitHub URL and the Zenodo DOI (Data and code availability), and any acknowledgements.
+
+**Q: Your title says short-rest experiments "cannot" separate the accounts. Is that too strong?**
+A: It is a statement about designs with a single rest length, and it is exact: with one rest length the Fisher information has rank 7 of 8, so the offline time course cannot be estimated however many people are tested, and models with and without offline learning fit each other's data to within 11 ms. It does not say that offline learning does not exist.
+
+**Q: Your abstract says a model without offline learning was rejected in 3 data sets, but later you say 2. Which is it?**
+A: Both, at different precision. The planned test used 200 simulations per data set: 3 of 5 had Holm p < 0.05. But with 200 simulations a p value is uncertain, and at the upper end of its Monte Carlo interval none of the three stays below 0.05. With 1,000 simulations (an exploratory check decided after the planned run), 2 of 5 stay below 0.05 even allowing for that error. We report the planned result first, because changing the number of simulations after seeing the result is a choice that could bias it.
+
+**Q: How do you know every number in the paper matches the analysis?**
+A: The text contains no typed results. A script fills every number from `results/paper_numbers.json`, which is itself written by code from the results files, and a second script fails if any other number appears. The audit re-checks this on every run.
+
+**Q: Why are some figures numbered differently from their file names?**
+A: LaTeX numbers figures in the order the text first shows them. The published-design audit (file `fig4_audit`) comes before the recommended design (`fig3_design`) in the text, so in the PDF the audit is Figure 3 and the design Figure 4.

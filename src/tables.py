@@ -69,9 +69,10 @@ def write(name: str, d: pd.DataFrame, caption: str, numbers: dict, notes: str = 
     (OUT / f"{name}.md").write_text("\n".join(md) + "\n")
     align = align or "l" + "r" * (len(cols) - 1)
     tex = [r"\begin{table}[htbp]", r"\centering", r"\small", rf"\caption{{{_tex_escape(caption)}}}", rf"\label{{tab:{name}}}",
+           r"\begin{adjustbox}{max width=\linewidth}",          # shrink wide tables to the text width (needs adjustbox)
            rf"\begin{{tabular}}{{{align}}}", r"\toprule", " & ".join(_tex_escape(c) for c in cols) + r" \\", r"\midrule"]
     tex += [" & ".join(_tex_escape(v) for v in r) + r" \\" for r in d.itertuples(index=False)]
-    tex += [r"\bottomrule", r"\end{tabular}"]
+    tex += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}"]
     if notes:
         tex += [rf"\par\smallskip\parbox{{0.95\linewidth}}{{\footnotesize {_tex_escape(notes)}}}"]
     tex += [r"\end{table}"]

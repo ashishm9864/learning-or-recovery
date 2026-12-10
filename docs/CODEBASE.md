@@ -289,4 +289,16 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 **Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs.
 
-**Order in `run_all`.** `paper_numbers` → `plots` → `figs` → `tables` → `audit` → `summarise`. The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
+**Order in `run_all`.** `paper_numbers` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise`. The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
+
+## 15. The manuscript (Task 6: `src/manuscript.py`, `src/check_numbers.py`, `paper/`)
+
+**Source.** `paper/main.src.tex` is the only file edited by hand. A result is never typed: it is a placeholder `<<key|format>>` naming a key of `results/paper_numbers.json`. Formats: `.2f`-style Python formats (`+.1f` shows the sign), `pct`/`pct1` (×100), `ms`/`ms1` (×1000; `+ms` signed), `p` (3 decimals or "< 0.001"), `int`, `str`. Design constants (rest lengths, planned simulation counts, conventional thresholds) are written `\dc{...}`. Figure captions are `<<caption:figname>>` and come from `figures/captions.json` (written by the figure code); Greek letters and symbols are moved into math mode by `caption_tex`. Labels whose digits are names use macros: `\GRfour`, `\DasII`, `\Task{2}`, `\Exps{3}{4}`, `\li{1}`.
+
+**Rendering.** `python -m src.manuscript` fills the placeholders into `paper/main.tex` (never edit it), writes `paper/wordcount.json` and `paper/numbers_used.json`, and builds `paper/main.pdf` with tectonic (`.tools/bin/tectonic`, gitignored, or tectonic on PATH; README explains how to install it). A missing key stops the full run; in smoke mode the PDF is skipped. `--no-pdf` renders only. Tables are `\input` from `paper/tables/` (wrapped in `adjustbox` so wide tables fit) and figures come from `figures/main` and `figures/supp`.
+
+**Number check.** `python -m src.check_numbers` fails if a placeholder names an unknown key or if any bare number remains outside placeholders, `\dc{}`, display equations, single digits in inline math, names, citations and cross-references. It writes `paper/number_check.md`, which lists every hand-typed design constant.
+
+**References.** `paper/references.bib`: every entry has a `% Cited for: ... Checked: ...` comment saying what it is cited for and how that was checked; DOIs were resolved through the Crossref/DataCite APIs (Holm 1979 has no DOI and was checked against its JSTOR record).
+
+**Audit.** `audit_manuscript` checks: placeholders resolve, no bare numbers, the PDF is newer than its source, references and numbers, the length (abstract ≤ 250 words, main text 5,000–7,000 by a rough count), every bib entry annotated and cited, every citation present. Tests: `tests/test_manuscript.py`.

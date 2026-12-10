@@ -49,8 +49,8 @@ def lr_panel(ax) -> dict:
     D = D[(D.pair == "RI2") & D.spread]
     ext = RESULTS / "task4_bootstrap_ext.csv"
     E = pd.read_csv(ext).set_index("dataset") if ext.exists() else None
-    if E is not None:
-        D = pd.concat([D, pd.read_csv(RESULTS / "task4_bootstrap_ext_draws.csv")])
+    # The null distributions drawn are those of the pre-planned run (B = 200), which gives the primary p;
+    # the exploratory extension to B = 1,000 is shown as a second p column only.
     f = lambda x: np.log10(1 + np.maximum(x, 0))
     out = {}
     for i, ds in enumerate(DS_ORDER):
@@ -61,11 +61,16 @@ def lr_panel(ax) -> dict:
         ax.plot(f(q50), i, "|", color=BLUE, ms=7, mew=1.2, zorder=3)
         obs = float(B.loc[ds, "lr_obs"])
         ax.plot(f(obs), i, "D", color=VERM, ms=4.5, mec="white", mew=0.5, zorder=4)
-        r = E.loc[ds] if E is not None and ds in E.index else B.loc[ds]
-        ph = float(r.p_holm)
-        out[ds] = dict(lr_obs=obs, null_q95=float(q95), null_max=float(mx), B=int(r.B), p_holm=ph)
-        ax.text(f(2000) * 1.0, i, f"p = {ph:.3f}" if ph >= 0.001 else "p < 0.001", va="center", ha="left", fontsize=6,
-                color=INK)
+        r = B.loc[ds]
+        ph, phu = float(r.p_holm), float(r.p_holm_mc_hi)
+        e = E.loc[ds] if E is not None and ds in E.index and int(E.loc[ds, "B"]) > int(r.B) else None
+        out[ds] = dict(lr_obs=obs, null_q95=float(q95), null_max=float(mx), B=int(r.B), p_holm=ph, p_holm_mc_hi=phu,
+                       p_holm_ext=None if e is None else float(e.p_holm),
+                       p_holm_ext_mc_hi=None if e is None else float(e.p_holm_mc_hi))
+        tr = ax.get_yaxis_transform()
+        ax.text(1.03, i, f"{ph:.3f} ({phu:.2f})", transform=tr, va="center", ha="left", fontsize=6, color=INK)
+        ax.text(1.40, i, "–" if e is None else f"{float(e.p_holm):.3f} ({float(e.p_holm_mc_hi):.2f})", transform=tr,
+                va="center", ha="left", fontsize=6, color=MUTED)
     ax.set_yticks(range(len(DS_ORDER)), [DSL[d] for d in DS_ORDER])
     ax.set_ylim(len(DS_ORDER) - 0.5, -0.6)
     ax.tick_params(axis="y", length=0, pad=7)
@@ -74,7 +79,8 @@ def lr_panel(ax) -> dict:
     ax.set_xlim(-0.12, f(2000))
     ax.set_xlabel("Likelihood ratio, Hyb·RI2 vs On·RI2 (log(1 + LR) axis)")
     ax.tick_params(axis="y", length=0, pad=5)
-    ax.text(1.0, 1.02, "Holm p", transform=ax.transAxes, fontsize=6, ha="left", va="bottom", color=MUTED)
+    ax.text(1.03, 1.02, "Holm p, B = 200\n(MC upper)", transform=ax.transAxes, fontsize=5.5, ha="left", va="bottom", color=INK)
+    ax.text(1.40, 1.02, "B = 1,000\n(exploratory)", transform=ax.transAxes, fontsize=5.5, ha="left", va="bottom", color=MUTED)
     return out
 
 
@@ -184,6 +190,7 @@ def main() -> None:
     save(fig, "fig5_human")
 
     sig = [DSL[d] for d, v in lr.items() if v["p_holm"] < 0.05]
+    rob = [DSL[d] for d, v in lr.items() if v["p_holm_ext_mc_hi"] is not None and v["p_holm_ext_mc_hi"] < 0.05]
     caption("fig5_human",
             "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the "
             "pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline "
@@ -191,9 +198,11 @@ def main() -> None:
             "group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests "
             "of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and "
             "τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed "
-            "LR (diamond). Holm-adjusted p over the five data sets"
-            + (" with B = 1,000 for the three data sets near 0.05 (Monte Carlo extension, exploratory)" if any(v["B"] > 200 for v in lr.values()) else "")
-            + f"; p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}). "
+            "LR (diamond), from the pre-planned run of B = 200 null data sets per data set. Holm-adjusted p over the five "
+            f"data sets: p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}); in brackets, the Holm p at the upper end of the "
+            "Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. "
+            "Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which "
+            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}). "
             "(d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits "
             "for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: "
             "less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every "

@@ -6,7 +6,7 @@ Read [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) first.
 
 ## Reproduce
 
-Python 3.12. The full run takes about 20 minutes on 8 or more cores.
+Python 3.12. The full run takes many hours on 8 or more cores, mostly the Task 2–4 simulations and the hierarchical fits (step timings are in `results/logs/`); `--smoke` checks the whole pipeline in under 10 minutes.
 
 ```bash
 python3.12 -m venv .venv
@@ -19,6 +19,16 @@ python3.12 -m venv .venv
 ```
 
 `--skip-download` reuses the files in `data/raw/`. `--smoke` runs every step with small counts in about 2–5 minutes and writes to `smoke/`, never to the real results. Output of every step goes to `results/logs/`. All simulation and bootstrap counts are set in `COUNTS` in `src/config.py`. See `docs/CODEBASE.md` for what the code does.
+
+## Building the paper
+
+`paper/main.pdf` is built by the last steps of `run_all`, or alone with:
+
+```bash
+.venv/bin/python -m src.manuscript
+```
+
+It needs [tectonic](https://tectonic-typesetting.github.io), a single-binary LaTeX engine (for example `brew install tectonic` or `conda install -c conda-forge tectonic`, or put the binary at `.tools/bin/tectonic`). The first build downloads the LaTeX packages it needs. The text is written in `paper/main.src.tex`; every number in it is read from `results/paper_numbers.json`, and `python -m src.check_numbers` fails if any other number appears. Never edit `paper/main.tex`, which is generated.
 
 ## Layout
 

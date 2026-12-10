@@ -3909,6 +3909,11 @@
   "source": "results/data_summary.csv",
   "note": "participants analysed, all groups"
  },
+ "data.total_analysed_primary": {
+  "value": 769,
+  "source": "results/paper_numbers.json",
+  "note": "participants analysed in the five primary data sets"
+ },
  "t2.calibration.rho_ar": {
   "value": 0.41672055591711343,
   "source": "results/task2_calibration.json",
@@ -4384,6 +4389,16 @@
   "source": "results/task3_audit.csv",
   "note": "Bönstrup 2019: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
  },
+ "t3.audit.Bönstrup2019.offline_picked_when_absent": {
+  "value": 0.48,
+  "source": "results/task3_audit.csv",
+  "note": "Bönstrup 2019: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.Bönstrup2019.power_50ms_se": {
+  "value": 0.016522711641858305,
+  "source": "results/task3_audit.csv",
+  "note": "Bönstrup 2019: Monte Carlo SE of power"
+ },
  "t3.audit.Buch2021.power_50ms": {
   "value": 0.016666666666666666,
   "source": "results/task3_audit.csv",
@@ -4398,6 +4413,16 @@
   "value": 0.0,
   "source": "results/task3_audit.csv",
   "note": "Buch 2021: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
+ },
+ "t3.audit.Buch2021.offline_picked_when_absent": {
+  "value": 0.515,
+  "source": "results/task3_audit.csv",
+  "note": "Buch 2021: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.Buch2021.power_50ms_se": {
+  "value": 0.007391185942027817,
+  "source": "results/task3_audit.csv",
+  "note": "Buch 2021: Monte Carlo SE of power"
  },
  "t3.audit.ds006502Dash2025.power_50ms": {
   "value": 0.04,
@@ -4414,6 +4439,16 @@
   "source": "results/task3_audit.csv",
   "note": "ds006502 (Dash 2025): BIC picks Hyb_RI2_R1 when it is true (50 ms)"
  },
+ "t3.audit.ds006502Dash2025.offline_picked_when_absent": {
+  "value": 0.465,
+  "source": "results/task3_audit.csv",
+  "note": "ds006502 (Dash 2025): BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.ds006502Dash2025.power_50ms_se": {
+  "value": 0.01131370849898476,
+  "source": "results/task3_audit.csv",
+  "note": "ds006502 (Dash 2025): Monte Carlo SE of power"
+ },
  "t3.audit.GuptaRickard2022.power_50ms": {
   "value": 0.22333333333333333,
   "source": "results/task3_audit.csv",
@@ -4428,6 +4463,16 @@
   "value": 0.545,
   "source": "results/task3_audit.csv",
   "note": "Gupta & Rickard 2022: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
+ },
+ "t3.audit.GuptaRickard2022.offline_picked_when_absent": {
+  "value": 0.155,
+  "source": "results/task3_audit.csv",
+  "note": "Gupta & Rickard 2022: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.GuptaRickard2022.power_50ms_se": {
+  "value": 0.024045481596033487,
+  "source": "results/task3_audit.csv",
+  "note": "Gupta & Rickard 2022: Monte Carlo SE of power"
  },
  "t3.audit.GuptaRickard2024.power_50ms": {
   "value": 0.19666666666666666,
@@ -4444,6 +4489,16 @@
   "source": "results/task3_audit.csv",
   "note": "Gupta & Rickard 2024: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
  },
+ "t3.audit.GuptaRickard2024.offline_picked_when_absent": {
+  "value": 0.07,
+  "source": "results/task3_audit.csv",
+  "note": "Gupta & Rickard 2024: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.GuptaRickard2024.power_50ms_se": {
+  "value": 0.02294841235531621,
+  "source": "results/task3_audit.csv",
+  "note": "Gupta & Rickard 2024: Monte Carlo SE of power"
+ },
  "t3.audit.Das2025Exp1.power_50ms": {
   "value": 0.14666666666666667,
   "source": "results/task3_audit.csv",
@@ -4459,6 +4514,16 @@
   "source": "results/task3_audit.csv",
   "note": "Das 2025 Exp. 1: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
  },
+ "t3.audit.Das2025Exp1.offline_picked_when_absent": {
+  "value": 0.14,
+  "source": "results/task3_audit.csv",
+  "note": "Das 2025 Exp. 1: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.Das2025Exp1.power_50ms_se": {
+  "value": 0.02042511163213521,
+  "source": "results/task3_audit.csv",
+  "note": "Das 2025 Exp. 1: Monte Carlo SE of power"
+ },
  "t3.audit.Das2025Exp2.power_50ms": {
   "value": 0.26,
   "source": "results/task3_audit.csv",
@@ -4473,6 +4538,916 @@
   "value": 0.18,
   "source": "results/task3_audit.csv",
   "note": "Das 2025 Exp. 2: BIC picks Hyb_RI2_R1 when it is true (50 ms)"
+ },
+ "t3.audit.Das2025Exp2.offline_picked_when_absent": {
+  "value": 0.015,
+  "source": "results/task3_audit.csv",
+  "note": "Das 2025 Exp. 2: BIC picks a model with offline learning when there is none (2024 world)"
+ },
+ "t3.audit.Das2025Exp2.power_50ms_se": {
+  "value": 0.025324559884296775,
+  "source": "results/task3_audit.csv",
+  "note": "Das 2025 Exp. 2: Monte Carlo SE of power"
+ },
+ "t3.audit.n_studies": {
+  "value": 7,
+  "source": "results/task3_audit.csv",
+  "note": "published designs audited"
+ },
+ "t3.audit.max_power": {
+  "value": 0.26,
+  "source": "results/task3_audit.csv",
+  "note": "highest calibrated power of a published design (50 ms)"
+ },
+ "t3.audit.max_power_study": {
+  "value": "Das 2025 Exp. 2",
+  "source": "results/task3_audit.csv",
+  "note": "the study with that power"
+ },
+ "t3.audit.n_one_rest": {
+  "value": 3,
+  "source": "results/task3_audit.csv",
+  "note": "published designs with a single rest length"
+ },
+ "t3.audit.max_offline_picked_one_rest": {
+  "value": 0.515,
+  "source": "results/task3_audit.csv",
+  "note": "single-rest designs: highest rate of BIC picking offline learning when there is none"
+ },
+ "b1.sigma_group": {
+  "value": 0.06666711552817017,
+  "source": "results/benchmark1_rival_worlds.json",
+  "note": "group-mean noise SD (s)"
+ },
+ "b1.sigma_individual": {
+  "value": 0.2161311752074465,
+  "source": "results/benchmark1_rival_worlds.json",
+  "note": "one-person noise SD (s)"
+ },
+ "b1.rms_gap_max_ms": {
+  "value": 19.824964195669555,
+  "source": "results/benchmark1_rival_worlds.json",
+  "note": "largest RMS gap between a world and its best rival (ms)"
+ },
+ "b1.rms_gap_max_over_sigma": {
+  "value": 0.2973724607492958,
+  "source": "results/benchmark1_rival_worlds.json",
+  "note": "same, in units of group noise SD"
+ },
+ "b1.rms_gap_OnlineRI_OfflineOnly_ms": {
+  "value": 10.96537374275069,
+  "source": "results/benchmark1_rival_worlds.json",
+  "note": "offline-only model fitted to a world without offline learning: RMS gap (ms)"
+ },
+ "b2.fim.D1.rank": {
+  "value": 7,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D1.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D1.total_rest_s": {
+  "value": 110.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D1b.rank": {
+  "value": 7,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D1b.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D1b.total_rest_s": {
+  "value": 300.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D2.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D2.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D2.total_rest_s": {
+  "value": 500.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D3.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D3.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D3.total_rest_s": {
+  "value": 630.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D4.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D4.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D4.total_rest_s": {
+  "value": 300.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D4d.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D4d.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D4d.total_rest_s": {
+  "value": 300.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D4k.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D4k.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D4k.total_rest_s": {
+  "value": 300.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D4r.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D4r.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D4r.total_rest_s": {
+  "value": 300.00000000000006,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D4t.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D4t.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D4t.total_rest_s": {
+  "value": 500.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.fim.D5.rank": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "rank of the Fisher information matrix"
+ },
+ "b2.fim.D5.n_params": {
+  "value": 8,
+  "source": "results/benchmark2_fim.csv",
+  "note": "number of parameters"
+ },
+ "b2.fim.D5.total_rest_s": {
+  "value": 300.0,
+  "source": "results/benchmark2_fim.csv",
+  "note": "total rest in the schedule (s)"
+ },
+ "b2.power.D1.group": {
+  "value": 0.16,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D1.individual": {
+  "value": 0.12,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D2.group": {
+  "value": 0.19,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D2.individual": {
+  "value": 0.05,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D3.group": {
+  "value": 0.375,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D3.individual": {
+  "value": 0.1,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D4.group": {
+  "value": 0.68,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D4.individual": {
+  "value": 0.21,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D5.group": {
+  "value": 0.745,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.power.D5.individual": {
+  "value": 0.23,
+  "source": "results/benchmark2_detection.csv",
+  "note": "power to reject kappa = 0 at kappa = 0.15 (idealised)"
+ },
+ "b2.bic.D1.OnlineRI_to_OfflineOnly": {
+  "value": 0.78,
+  "source": "results/benchmark2_confusion.csv",
+  "note": "BIC picks Offline only when the truth is Online + RI (D1, group noise, idealised)"
+ },
+ "b2.recovery.D1.kappa": {
+  "value": 0.20872228384680153,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b2.recovery.D1.K10": {
+  "value": 0.5832095701680436,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b2.recovery.D1.K60": {
+  "value": 0.36215637739958867,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b2.recovery.D4.kappa": {
+  "value": 0.3816902365803813,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b2.recovery.D4.K10": {
+  "value": 0.6544425467700573,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b2.recovery.D4.K60": {
+  "value": 0.8676063125276778,
+  "source": "results/benchmark2_recovery.csv",
+  "note": "true vs estimated r (idealised)"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": -18.986900283807422,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OnlineRI.lo": {
+  "value": -109.34567847635829,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OnlineRI.hi": {
+  "value": 53.074293661963736,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.all.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": -19.12554066315448,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.all.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -105.54024999204057,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.all.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 53.897715569793775,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.all.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.all.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": 7.517694999977188,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.all.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -70.28217257808993,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.all.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 79.9730133786109,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.all.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.all.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": 167.83651485280208,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.all.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": 55.80695736896672,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.all.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 298.43726635071465,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.all.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 0.08359483237245645,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 143.05882862221637,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": -27.7350521437735,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 332.1479066543863,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.all.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": -49.76409608364149,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OnlineRI.lo": {
+  "value": -130.10515008417886,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OnlineRI.hi": {
+  "value": 21.342812992219372,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.training_only.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": -11.298633486598511,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.training_only.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -95.8720140806189,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.training_only.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 63.9704142857335,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.training_only.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": -18.408796399604533,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -77.14497424929961,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 32.42729416615335,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.training_only.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": 102.63928006966344,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.training_only.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": 13.021542405095252,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.training_only.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 209.47504483016914,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.training_only.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 162.16780528781126,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": -32.22741111777824,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 369.99112793716796,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2024.training_only.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": 20.419965292370694,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OnlineRI.lo": {
+  "value": -103.72031816487038,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OnlineRI.hi": {
+  "value": 146.9171051710011,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.all.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": 18.187567395996187,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.all.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -111.8695425623294,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.all.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 144.51174383208127,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.all.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.all.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": 2.480058492730908,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.all.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -111.88355649343096,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.all.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 109.44339139930074,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.all.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.all.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": 193.03999099744874,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.all.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": 13.681345908290197,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.all.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 371.3272949713955,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.all.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 145.47219615720928,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": -32.37182422404981,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 326.07884313529365,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.all.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": 156.63979745582924,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OnlineRI.lo": {
+  "value": 1.408916925137017,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OnlineRI.hi": {
+  "value": 317.36704975643886,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 0.5809616842320877,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.training_only.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": 156.25352282679194,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.training_only.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -1.546754094168766,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.training_only.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 318.31649604125215,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.training_only.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 0.5473648616415444,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": 129.57484818762742,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -1.5956173305239483,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 272.5773971826739,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.training_only.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": -40.74658146420123,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.training_only.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": -217.43140276774278,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.training_only.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 116.8216282174411,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.training_only.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 268.54103472307503,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": -21.386203253058973,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 640.0074281739352,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.GR2022.training_only.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": 9.36161834868716,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OnlineRI.lo": {
+  "value": -24.30635826601624,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OnlineRI.hi": {
+  "value": 44.30959950493199,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.all.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": 12.42485309425599,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.all.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -24.724888765806615,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.all.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 50.60280405544593,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.all.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.all.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": 11.895701319645324,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.all.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -23.771880275261257,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.all.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 48.4096876114106,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.all.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.all.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": -17.516357850450916,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.all.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": -57.3465384080689,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.all.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 21.040804998643388,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.all.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 212.30251241440973,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": 114.65802958836515,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 325.04158299655836,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.all.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 0.0049789144387675024,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OnlineRI.sum_dll": {
+  "value": -0.5832605732457141,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OnlineRI.lo": {
+  "value": -9.942089686995356,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OnlineRI.hi": {
+  "value": 9.435967010486406,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OnlineRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.training_only.M_FullLinRI_vs_M_OnlineLinRI.sum_dll": {
+  "value": 6.3844972955558505,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.training_only.M_FullLinRI_vs_M_OnlineLinRI.lo": {
+  "value": -5.299103839180153,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.training_only.M_FullLinRI_vs_M_OnlineLinRI.hi": {
+  "value": 17.602107527964876,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.training_only.M_FullLinRI_vs_M_OnlineLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.sum_dll": {
+  "value": 9.716288855562343,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.lo": {
+  "value": -1.933215465009644,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.hi": {
+  "value": 22.653176823835793,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.training_only.M_FullTwoRI_vs_M_OnlineTwoRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.training_only.M_OnlineTwoRI_vs_M_FullLinRI.sum_dll": {
+  "value": -7.771651300756652,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.training_only.M_OnlineTwoRI_vs_M_FullLinRI.lo": {
+  "value": -22.348299477486787,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.training_only.M_OnlineTwoRI_vs_M_FullLinRI.hi": {
+  "value": 5.9262378893491805,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.training_only.M_OnlineTwoRI_vs_M_FullLinRI.p_holm": {
+  "value": 1.0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OfflineWithRI.sum_dll": {
+  "value": 120.51860410396907,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out log-likelihood gain of model a over b (exploratory)"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OfflineWithRI.lo": {
+  "value": 58.275796780845894,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, lower (participant bootstrap)"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OfflineWithRI.hi": {
+  "value": 192.64441030259863,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "95% interval, upper"
+ },
+ "b3.cv.DasExp1.training_only.M_Full_vs_M_OfflineWithRI.p_holm": {
+  "value": 0.028300599126427812,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "Holm-corrected p over all held-out tests"
+ },
+ "b3.cv.kappa.n_tests": {
+  "value": 18,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "held-out tests of adding offline learning"
+ },
+ "b3.cv.kappa.n_excl0": {
+  "value": 1,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "of those, 95% interval excludes 0"
+ },
+ "b3.cv.kappa.n_holm": {
+  "value": 0,
+  "source": "results/benchmark3_participant_cv_summary.csv",
+  "note": "of those, Holm p < 0.05"
  },
  "t4.boot.das_2025_exp1.RI1.spread.lr_obs": {
   "value": 94.95850105235559,
@@ -6749,6 +7724,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.observed": {
+  "value": 1.1235697701412426,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.0653637518264163,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.0343237991051444,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.0958052836854686,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2024.On_RI2_R1.slowing.ppp": {
   "value": 0.02,
   "source": "results/task4_ppc.csv",
@@ -6758,6 +7753,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.slowing.observed": {
+  "value": 0.08512800474744806,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.slowing.replicated_median": {
+  "value": 0.05694180081203214,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.slowing.rep_q025": {
+  "value": 0.031146820874555736,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2024.On_RI2_R1.slowing.rep_q975": {
+  "value": 0.08441552247005413,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.ppp": {
   "value": 1.0,
@@ -6769,6 +7784,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.observed": {
+  "value": 1.1235697701412426,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.171090541107414,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.1463362885585435,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.1999169114802462,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2024.Hyb_RI2_R1.slowing.ppp": {
   "value": 0.065,
   "source": "results/task4_ppc.csv",
@@ -6778,6 +7813,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.slowing.observed": {
+  "value": 0.08512800474744806,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.slowing.replicated_median": {
+  "value": 0.06508357837369799,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.slowing.rep_q025": {
+  "value": 0.03969021317963339,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI2_R1.slowing.rep_q975": {
+  "value": 0.09391590167637552,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2024.On_RI1_R1.long_rest_mean.ppp": {
   "value": 0.0,
@@ -6789,6 +7844,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2024.On_RI1_R1.long_rest_mean.observed": {
+  "value": 1.1235697701412426,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.0682216306048486,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.0394392618429877,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.1010175126457795,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2024.On_RI1_R1.slowing.ppp": {
   "value": 0.04,
   "source": "results/task4_ppc.csv",
@@ -6798,6 +7873,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.slowing.observed": {
+  "value": 0.08512800474744806,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.slowing.replicated_median": {
+  "value": 0.05827958953160372,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.slowing.rep_q025": {
+  "value": 0.0341852588958601,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2024.On_RI1_R1.slowing.rep_q975": {
+  "value": 0.08888787204371557,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2024.Hyb_RI1_R1.long_rest_mean.ppp": {
   "value": 0.0,
@@ -6809,6 +7904,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.long_rest_mean.observed": {
+  "value": 1.1235697701412426,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.0648299367924658,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.0377444556116195,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.0977922189843605,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2024.Hyb_RI1_R1.slowing.ppp": {
   "value": 0.025,
   "source": "results/task4_ppc.csv",
@@ -6818,6 +7933,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.slowing.observed": {
+  "value": 0.08512800474744806,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.slowing.replicated_median": {
+  "value": 0.05917069707059153,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.slowing.rep_q025": {
+  "value": 0.03214245538656208,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2024.Hyb_RI1_R1.slowing.rep_q975": {
+  "value": 0.08198007341867695,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2022.On_RI2_R1.long_rest_mean.ppp": {
   "value": 0.43,
@@ -6829,6 +7964,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2022.On_RI2_R1.long_rest_mean.observed": {
+  "value": 1.1800000000000002,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.1527937768512089,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 0.7921053440431087,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.5686199354602977,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2022.On_RI2_R1.slowing.ppp": {
   "value": 0.01,
   "source": "results/task4_ppc.csv",
@@ -6838,6 +7993,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.slowing.observed": {
+  "value": 0.06066214154822039,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.slowing.replicated_median": {
+  "value": 0.030548699325343626,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.slowing.rep_q025": {
+  "value": 0.005593471290921205,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2022.On_RI2_R1.slowing.rep_q975": {
+  "value": 0.0584184276987665,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2022.Hyb_RI2_R1.long_rest_mean.ppp": {
   "value": 0.875,
@@ -6849,6 +8024,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.long_rest_mean.observed": {
+  "value": 1.1800000000000002,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.3802578278133153,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.0091754309487782,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.8117732992722213,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2022.Hyb_RI2_R1.slowing.ppp": {
   "value": 0.035,
   "source": "results/task4_ppc.csv",
@@ -6858,6 +8053,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.slowing.observed": {
+  "value": 0.06066214154822039,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.slowing.replicated_median": {
+  "value": 0.032496960090533204,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.slowing.rep_q025": {
+  "value": 0.007229602907907518,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI2_R1.slowing.rep_q975": {
+  "value": 0.06208618417852395,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2022.On_RI1_R1.long_rest_mean.ppp": {
   "value": 0.915,
@@ -6869,6 +8084,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2022.On_RI1_R1.long_rest_mean.observed": {
+  "value": 1.1800000000000002,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.4636817345703688,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.0697750561997357,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.8873917851676525,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2022.On_RI1_R1.slowing.ppp": {
   "value": 0.04,
   "source": "results/task4_ppc.csv",
@@ -6878,6 +8113,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.slowing.observed": {
+  "value": 0.06066214154822039,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.slowing.replicated_median": {
+  "value": 0.03165915584060179,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.slowing.rep_q025": {
+  "value": 0.007772830373476476,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2022.On_RI1_R1.slowing.rep_q975": {
+  "value": 0.06204697310599172,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.GR_2022.Hyb_RI1_R1.long_rest_mean.ppp": {
   "value": 0.44,
@@ -6889,6 +8144,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.long_rest_mean.observed": {
+  "value": 1.1800000000000002,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.1484861630622007,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 0.7816540424560465,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.5433933131053512,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.GR_2022.Hyb_RI1_R1.slowing.ppp": {
   "value": 0.01,
   "source": "results/task4_ppc.csv",
@@ -6898,6 +8173,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.slowing.observed": {
+  "value": 0.06066214154822039,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.slowing.replicated_median": {
+  "value": 0.02897747540756742,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.slowing.rep_q025": {
+  "value": 0.005771383419664272,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.GR_2022.Hyb_RI1_R1.slowing.rep_q975": {
+  "value": 0.05818130456010584,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._1.On_RI2_R1.long_rest_mean.ppp": {
   "value": 0.17,
@@ -6909,6 +8204,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.long_rest_mean.observed": {
+  "value": 1.9296306906124512,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.9123577079377108,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.879467941098925,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.9433172686510427,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._1.On_RI2_R1.slowing.ppp": {
   "value": 0.155,
   "source": "results/task4_ppc.csv",
@@ -6918,6 +8233,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.slowing.observed": {
+  "value": -0.16079464116852416,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.slowing.replicated_median": {
+  "value": -0.21469929467043025,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.slowing.rep_q025": {
+  "value": -0.31676270061450723,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI2_R1.slowing.rep_q975": {
+  "value": -0.1197415543993713,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._1.Hyb_RI2_R1.long_rest_mean.ppp": {
   "value": 0.125,
@@ -6929,6 +8264,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.long_rest_mean.observed": {
+  "value": 1.9296306906124512,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.9057065822581853,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.8736896171522262,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.9386291269880094,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._1.Hyb_RI2_R1.slowing.ppp": {
   "value": 0.265,
   "source": "results/task4_ppc.csv",
@@ -6938,6 +8293,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.slowing.observed": {
+  "value": -0.16079464116852416,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.slowing.replicated_median": {
+  "value": -0.19112737255421325,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.slowing.rep_q025": {
+  "value": -0.28082336395812496,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI2_R1.slowing.rep_q975": {
+  "value": -0.10482006137144297,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._1.On_RI1_R1.long_rest_mean.ppp": {
   "value": 0.025,
@@ -6949,6 +8324,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.long_rest_mean.observed": {
+  "value": 1.9296306906124512,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.8919766542944845,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.856104190407634,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.929376686780235,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._1.On_RI1_R1.slowing.ppp": {
   "value": 0.245,
   "source": "results/task4_ppc.csv",
@@ -6958,6 +8353,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.slowing.observed": {
+  "value": -0.16079464116852416,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.slowing.replicated_median": {
+  "value": -0.20206884784922238,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.slowing.rep_q025": {
+  "value": -0.30288037751810465,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.On_RI1_R1.slowing.rep_q975": {
+  "value": -0.11789999972158258,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._1.Hyb_RI1_R1.long_rest_mean.ppp": {
   "value": 0.02,
@@ -6969,6 +8384,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.long_rest_mean.observed": {
+  "value": 1.9296306906124512,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.8936408167848202,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.8528097807869481,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.9288383867478978,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._1.Hyb_RI1_R1.slowing.ppp": {
   "value": 0.49,
   "source": "results/task4_ppc.csv",
@@ -6978,6 +8413,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.slowing.observed": {
+  "value": -0.16079464116852416,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.slowing.replicated_median": {
+  "value": -0.16135899480779983,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.slowing.rep_q025": {
+  "value": -0.25042654505217027,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._1.Hyb_RI1_R1.slowing.rep_q975": {
+  "value": -0.07205350061009694,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._2.On_RI2_R1.long_rest_mean.ppp": {
   "value": 0.065,
@@ -6989,6 +8444,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.long_rest_mean.observed": {
+  "value": 1.5712024686201673,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.5622607716647825,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.551252945460867,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.5751543747602674,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._2.On_RI2_R1.slowing.ppp": {
   "value": 0.0,
   "source": "results/task4_ppc.csv",
@@ -6998,6 +8473,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.slowing.observed": {
+  "value": -0.0036264483327674373,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.slowing.replicated_median": {
+  "value": -0.055037045586827094,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.slowing.rep_q025": {
+  "value": -0.08513687113346699,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI2_R1.slowing.rep_q975": {
+  "value": -0.02324178359484508,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._2.Hyb_RI2_R1.long_rest_mean.ppp": {
   "value": 0.0,
@@ -7009,6 +8504,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.long_rest_mean.observed": {
+  "value": 1.5712024686201673,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.long_rest_mean.replicated_median": {
+  "value": 1.5509984067574292,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.long_rest_mean.rep_q025": {
+  "value": 1.5385991225210491,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.long_rest_mean.rep_q975": {
+  "value": 1.5642859371382742,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._2.Hyb_RI2_R1.slowing.ppp": {
   "value": 0.005,
   "source": "results/task4_ppc.csv",
@@ -7018,6 +8533,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.slowing.observed": {
+  "value": -0.0036264483327674373,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.slowing.replicated_median": {
+  "value": -0.05033857945687256,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.slowing.rep_q025": {
+  "value": -0.08002026172537664,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI2_R1.slowing.rep_q975": {
+  "value": -0.019968380915994167,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._2.On_RI1_R1.long_rest_mean.ppp": {
   "value": 0.945,
@@ -7029,6 +8564,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.long_rest_mean.observed": {
+  "value": 1.5712024686201673,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.5799612857750733,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.568117283523789,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.5921831615884667,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._2.On_RI1_R1.slowing.ppp": {
   "value": 0.01,
   "source": "results/task4_ppc.csv",
@@ -7038,6 +8593,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.slowing.observed": {
+  "value": -0.0036264483327674373,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.slowing.replicated_median": {
+  "value": -0.042158315692960566,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.slowing.rep_q025": {
+  "value": -0.07042349009898168,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.On_RI1_R1.slowing.rep_q975": {
+  "value": -0.007448306208531777,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.Das_Exp._2.Hyb_RI1_R1.long_rest_mean.ppp": {
   "value": 0.3,
@@ -7049,6 +8624,26 @@
   "source": "results/task4_ppc.csv",
   "note": "mean after rests >= 300 s"
  },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.long_rest_mean.observed": {
+  "value": 1.5712024686201673,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (observed)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.long_rest_mean.replicated_median": {
+  "value": 1.5679265151304633,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.long_rest_mean.rep_q025": {
+  "value": 1.5556193508430427,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.long_rest_mean.rep_q975": {
+  "value": 1.5804471712467407,
+  "source": "results/task4_ppc.csv",
+  "note": "mean after rests >= 300 s (rep_q975)"
+ },
  "t4.ppc.Das_Exp._2.Hyb_RI1_R1.slowing.ppp": {
   "value": 0.005,
   "source": "results/task4_ppc.csv",
@@ -7058,6 +8653,26 @@
   "value": true,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.slowing.observed": {
+  "value": -0.0036264483327674373,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.slowing.replicated_median": {
+  "value": -0.045102180759208535,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.slowing.rep_q025": {
+  "value": -0.07557415193913339,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.Das_Exp._2.Hyb_RI1_R1.slowing.rep_q975": {
+  "value": -0.01695220933568964,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.ds006502.On_RI2_R1.slowing.ppp": {
   "value": 0.315,
@@ -7069,6 +8684,26 @@
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
  },
+ "t4.ppc.ds006502.On_RI2_R1.slowing.observed": {
+  "value": 0.05893793296174095,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.ds006502.On_RI2_R1.slowing.replicated_median": {
+  "value": 0.04169774405568386,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.ds006502.On_RI2_R1.slowing.rep_q025": {
+  "value": -0.02751951793232896,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.ds006502.On_RI2_R1.slowing.rep_q975": {
+  "value": 0.11654986219766175,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
+ },
  "t4.ppc.ds006502.Hyb_RI2_R1.slowing.ppp": {
   "value": 0.29,
   "source": "results/task4_ppc.csv",
@@ -7078,6 +8713,26 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.ds006502.Hyb_RI2_R1.slowing.observed": {
+  "value": 0.05893793296174095,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.ds006502.Hyb_RI2_R1.slowing.replicated_median": {
+  "value": 0.04029333045091892,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.ds006502.Hyb_RI2_R1.slowing.rep_q025": {
+  "value": -0.029202963491259674,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.ds006502.Hyb_RI2_R1.slowing.rep_q975": {
+  "value": 0.11130442191730666,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  },
  "t4.ppc.ds006502.On_RI1_R1.slowing.ppp": {
   "value": 0.325,
@@ -7089,6 +8744,26 @@
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
  },
+ "t4.ppc.ds006502.On_RI1_R1.slowing.observed": {
+  "value": 0.05893793296174095,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.ds006502.On_RI1_R1.slowing.replicated_median": {
+  "value": 0.043113611284817326,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.ds006502.On_RI1_R1.slowing.rep_q025": {
+  "value": -0.03290819002489385,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.ds006502.On_RI1_R1.slowing.rep_q975": {
+  "value": 0.11729143961215882,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
+ },
  "t4.ppc.ds006502.Hyb_RI1_R1.slowing.ppp": {
   "value": 0.305,
   "source": "results/task4_ppc.csv",
@@ -7098,5 +8773,25 @@
   "value": false,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)]"
+ },
+ "t4.ppc.ds006502.Hyb_RI1_R1.slowing.observed": {
+  "value": 0.05893793296174095,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (observed)"
+ },
+ "t4.ppc.ds006502.Hyb_RI1_R1.slowing.replicated_median": {
+  "value": 0.04295889052478764,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (replicated_median)"
+ },
+ "t4.ppc.ds006502.Hyb_RI1_R1.slowing.rep_q025": {
+  "value": -0.02950014929488153,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q025)"
+ },
+ "t4.ppc.ds006502.Hyb_RI1_R1.slowing.rep_q975": {
+  "value": 0.1107861458318915,
+  "source": "results/task4_ppc.csv",
+  "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
  }
 }

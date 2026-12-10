@@ -19,3 +19,10 @@ results/task3_ckpt/
 results/task3_raw/
 results/task4_ckpt/
 .tools/
+
+# LaTeX build logs (paper/main.pdf and paper/main.tex are committed)
+paper/build.log
+paper/main.log
+paper/main.blg
+paper/main.aux
+paper/main.bbl

@@ -1,6 +1,6 @@
 {
  "counts": {
-  "PASS": 65,
+  "PASS": 72,
   "FLAG": 13,
   "FAIL": 0
  },
@@ -401,12 +401,47 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "1420 numbers; missing sources: none"
+   "detail": "1759 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
    "status": "PASS",
    "detail": "empty: none"
+  },
+  {
+   "check": "manuscript: every placeholder names a number in paper_numbers.json",
+   "status": "PASS",
+   "detail": "problems: none"
+  },
+  {
+   "check": "manuscript: no bare numbers outside placeholders, design constants and equations",
+   "status": "PASS",
+   "detail": "0 bare; design constants typed by hand: 29 distinct (listed in paper/number_check.md)"
+  },
+  {
+   "check": "manuscript PDF built and newer than its source, references and numbers",
+   "status": "PASS",
+   "detail": "paper/main.pdf"
+  },
+  {
+   "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
+   "status": "PASS",
+   "detail": "abstract 244, main text 5424, methods 1533 (rough count, floats and math excluded)"
+  },
+  {
+   "check": "references: every entry has a 'Cited for ... checked' comment",
+   "status": "PASS",
+   "detail": "38 entries; without comment: none"
+  },
+  {
+   "check": "references: every citation is in references.bib",
+   "status": "PASS",
+   "detail": "38 cited; missing: none"
+  },
+  {
+   "check": "references: every bib entry is cited",
+   "status": "PASS",
+   "detail": "uncited: none"
   }
  ]
 }

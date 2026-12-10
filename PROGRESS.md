@@ -283,3 +283,35 @@ The chain then collects the raw rows and writes `results/task2_report.md`. When 
 **Exact next step**
 1. Get the author's decision on the headline (open problem 1).
 2. Task 6: install a TeX engine or pandoc, write `paper/main.tex` reading every number from `results/paper_numbers.json`, using `figures/main`, `figures/supp` and `paper/tables/*.tex`; add the number-check script.
+
+---
+
+## 10 Dec 2026, 22:10 IST: author's reporting decisions applied; Task 6 (manuscript) built
+
+**Author decisions (message of 10 Dec), all applied** (`analysis_plan/04_inference.md`, addendum 12):
+1. Primary result = the pre-planned B = 200 calibrated test: Holm p < 0.05 in 3 of 5 (Das Exp. 2 0.025, G&R 2024 0.040, G&R 2022 0.045), but **none** survives Monte Carlo error (Holm p at the Clopper–Pearson upper limit 0.091, 0.110, 0.107; `t4.boot.n_robust` = 0). B = 1,000 extension is an exploratory precision check: Das Exp. 2 0.005 (upper 0.018) and G&R 2024 0.008 (upper 0.022) robust; G&R 2022 0.099. Figure 5c now shows the B = 200 p as the main column and B = 1,000 as a grey exploratory column (`src/figs/f5_human.py`).
+2. No combined 91 ms bound as a headline. Per-data-set G60 with 90% CrI (`results/task4_heterogeneity.csv`) and exploratory heterogeneity: τ = 0.15 [0.09, 0.25], I² = 88% (Q = 34.2, 4 df); **without Das Exp. 2 I² = 0%** (p = 0.62); medians 23–244 ms (largest/smallest 10.7). Candidate reasons discussed, not tested: block type, lab vs online, Das 3 s countdown (Task 1: G10 = G60, an instantaneous step).
+3. Human-data wording used verbatim in Results and Discussion; offline consolidation is not claimed.
+4. "G60 well recovered" removed everywhere: G60 is the better-defined estimand, r = 0.28 with realistic people; ~127 people needed; Fisher (32) too optimistic.
+5. Table S3 lists the 3 Laplace-fallback fits (`paper/tables/tableS3_fallback_fits.*`).
+6. STUDY_GUIDE and PLAIN_SUMMARY updated (78% and r = 0.87 now appear only as idealised-benchmark numbers next to the realistic ones).
+7. Tectonic 0.17 installed at `.tools/bin/tectonic` (gitignored); README explains installation.
+8. Title used as suggested.
+
+**Task 6: manuscript**
+- `paper/main.src.tex` (hand-written source) → `python -m src.manuscript` → `paper/main.tex` (generated) and `paper/main.pdf` (33 pages: main text, Methods, 6 figures, Tables 1–3, Figs S1–S6, Tables S1–S3). Rough count (`paper/wordcount.json`): abstract 244 words, main text 5,424, Methods 1,533.
+- Every result is a placeholder read from `results/paper_numbers.json` (190 placeholders, 170 distinct keys); captions come from `figures/captions.json`. `python -m src.check_numbers` passes: 0 unknown keys, 0 bare numbers; hand-typed design constants are listed in `paper/number_check.md`.
+- `paper/references.bib`: 38 entries, all DOIs resolved via Crossref/DataCite on 10 Dec (Holm 1979 via JSTOR); each has a "Cited for … Checked …" comment. Jacobacci 2020 rechecked on PubMed and the citing sentence corrected. Every entry is cited.
+- New numbers in `src/paper_numbers.py` (1,759 total): Benchmarks 1–2, the Benchmark 3 held-out test (`b3.cv.*`), audit summaries (`t3.audit.max_power`, `n_one_rest`, …), `data.total_analysed_primary` (769).
+- Pipeline: `run_all` now runs `check_numbers` and `manuscript` before the audit. New audit section `audit_manuscript` (placeholders, bare numbers, PDF freshness, length, annotated and cited references). Tables are wrapped in `adjustbox` so wide tables fit. Smoke-mode fixes: a missing Table S3 is a FLAG in smoke; `check_numbers` tolerates missing smoke keys.
+- Audit (full): 72 PASS, 13 FLAG, 0 FAIL. Smoke audit: 0 FAIL. pytest: 216 passed (new `tests/test_manuscript.py`, 6 tests) after regenerating RESULTS_SUMMARY.md.
+
+**Open problems**
+1. Placeholders the author must fill: name, affiliation, e-mail (title page), GitHub URL and Zenodo DOI, acknowledgements.
+2. "About tenfold" is on the ms scale (10.7×) and partly reflects speed differences; on the fraction scale the spread is driven by Das Exp. 2 alone, and the ds006502 interval is wide. The paper says both; the author should be comfortable defending it.
+3. Figure numbers follow the order of first mention: the published-design audit (file `fig4_audit`) is Figure 3 and the design (`fig3_design`) is Figure 4 in the PDF.
+4. Word counts are from a rough regex counter; a second count (e.g. texcount) would be good.
+5. Three primary hierarchical fits use the Laplace fallback (Table S3).
+
+**Exact next step**
+Task 7 in a fresh session (TASKS.md): hostile review (`docs/review.md`), clean-clone reproducibility run, a second reference check, final study guide (5 derivations, 30 judge questions) and plain summary. Then the author reads the PDF end to end, fills the placeholders, makes the repository public, gets a Zenodo DOI and submits to bioRxiv.
