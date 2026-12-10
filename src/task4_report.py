@@ -210,6 +210,24 @@ def main() -> None:
                  if sig else "")
               + (" Offline learning is supported beyond Das Exp. 2 under these RI forms, so the headline needs the author's review (CLAUDE.md §4)."
                  if summary["bootstrap"]["any_beyond_das2"] else ""), ""]
+        ex = RESULTS / "task4_bootstrap_ext.csv"
+        if ex.exists():
+            E = pd.read_csv(ex)
+            sig_e = E[E.p_holm < 0.05].dataset.tolist()
+            rob_e = E[E.p_holm_mc_hi < 0.05].dataset.tolist()
+            summary["bootstrap"]["extension"] = dict(rows=E.to_dict("records"), significant=sig_e, robust_to_mc_error=rob_e,
+                                                     any_beyond_das2=bool(set(sig_e) - {"das_2025_exp2"}))
+            et = E.copy()
+            et["dataset"] = et.dataset.map(DSL)
+            L += ["**Monte Carlo precision extension (addendum 8; exploratory, decided after seeing the B = 200 p-values).** "
+                  "Primary pair; B = 1,000 for the three data sets whose Holm-adjusted p was near 0.05 (the first 200 draws are "
+                  "the confirmatory ones above); the others keep B = 200. Same Holm rule.", "",
+                  md(et[["dataset", "B", "lr_obs", "lr_null_median", "lr_null_q95", "lr_null_max", "n_exceed", "p_boot",
+                         "p_mc_lo", "p_mc_hi", "p_holm", "p_holm_mc_hi"]], 3), "",
+                  f"With the extended draws, Holm-adjusted p < 0.05 in {len(sig_e)} of 5 data sets"
+                  + (f" ({', '.join(DSL[s] for s in sig_e)})" if sig_e else "")
+                  + f"; the Monte Carlo upper limit is also below 0.05 in {len(rob_e)}"
+                  + (f" ({', '.join(DSL[s] for s in rob_e)})" if rob_e else "") + ".", ""]
         oc = RESULTS / "task4_bootstrap_optcheck.csv"
         if oc.exists():
             c = pd.read_csv(oc)
@@ -520,6 +538,10 @@ def main() -> None:
     if "bootstrap" in summary:
         v.append(f"- Calibrated tests (two-timescale RI, Holm): p < 0.05 in {summary['bootstrap']['n_significant']} of 5 data sets"
                  + (f" ({', '.join(DSL[s] for s in summary['bootstrap']['significant_primary'])})." if summary['bootstrap']['significant_primary'] else "."))
+    if "extension" in summary.get("bootstrap", {}):
+        e = summary["bootstrap"]["extension"]
+        v.append(f"- Monte Carlo extension (B = 1,000 where p was near 0.05; exploratory): p < 0.05 after Holm in {len(e['significant'])} of 5"
+                 + (f" ({', '.join(DSL[s] for s in e['significant'])})" if e["significant"] else "") + ".")
     v.append(f"- LOO (two-timescale RI): decisive = {dec.get('RI2', {}).get('decisive', 'n/a')}.")
     if "primary_bound_ms" in summary:
         v.append(f"- Combined 95% upper bound on the 60 s gain (two-timescale RI, common effect): {summary['primary_bound_ms']:.0f} ms.")
