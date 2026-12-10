@@ -26,8 +26,8 @@ def main() -> None:
     order = [DSL[d] for d in DS_ORDER]
     rows = [(d, m) for d in order for m in MODELS if ((Dg.dataset == d) & (Dg.model == m)).any()]
     n = len(rows)
-    fig, axes = plt.subplots(1, 3, figsize=(W2, 1.2 + 0.17 * n), sharey=True,
-                             gridspec_kw=dict(width_ratios=[1.1, 0.9, 1.2], wspace=0.32))
+    fig, axes = plt.subplots(1, 4, figsize=(W2, 1.2 + 0.17 * n), sharey=True,
+                             gridspec_kw=dict(width_ratios=[1.1, 0.8, 1.1, 0.6], wspace=0.42))
     ylim = (n - 0.5, -0.9)
 
     def rh(v):                                   # R-hat - 1 on a log axis; R-hat >= 2 (or infinite) is drawn at 1
@@ -72,7 +72,7 @@ def main() -> None:
     bx.xaxis.set_minor_formatter(NullFormatter())
     bx.tick_params(axis="y", length=0)
     bx.set_xlabel("min bulk ESS")
-    panel(bx, "b", "Effective sample size")
+    panel(bx, "b", "Sample size")
     # c: PPCs, standardised position of the observed statistic in the replicated distribution
     cx = axes[2]
     stats = list(dict.fromkeys(Pp.statistic))
@@ -94,6 +94,22 @@ def main() -> None:
     cx.tick_params(axis="y", length=0)
     cx.set_xlabel("observed − replicated median\n(in half-widths of the 95% interval)")
     panel(cx, "c", "Posterior predictive checks")
+    # d: participants with Pareto-k > 0.7 in PSIS-LOO (up to 5 per fit are replaced by exact refits)
+    dx = axes[3]
+    for i, (d, m) in enumerate(rows):
+        ri = "RI2" if "RI2" in m else "RI1"
+        side = "On" if m.startswith("On") else "Hyb"
+        r = Lo[(Lo.dataset == d) & (Lo.ri == ri)]
+        if not len(r) or f"k_gt_07_{side}" not in r:
+            continue
+        k = int(r.iloc[0][f"k_gt_07_{side}"])
+        dx.barh(i, k, height=0.55, color=MCOL[m], lw=0)
+        dx.text(k + 0.3, i, str(k), fontsize=5.4, va="center", color=INK)
+    dx.axvline(5, color=MUTED, lw=0.6, ls=(0, (2, 2)))
+    dx.set_xlim(0, max(8, float(np.nanmax(Lo.filter(like="k_gt_07").values)) + 2) if len(Lo) else 8)
+    dx.tick_params(axis="y", length=0)
+    dx.set_xlabel("participants with\nPareto-k > 0.7")
+    panel(dx, "d", "PSIS-LOO")
     fig.legend(handles=[Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=3.6, label="first NUTS run"),
                         Line2D([], [], ls="none", marker="o", color=INK, ms=3.6, label="NUTS retry"),
                         Line2D([], [], color=VERM, lw=0.7, ls=(0, (2, 2)), label="pass threshold"),
@@ -114,7 +130,9 @@ def main() -> None:
             "fallback for the secondary pair. (b) Smallest bulk ESS. (c) Posterior predictive checks of the two pre-specified "
             "statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the "
             "observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: "
-            f"inside); filled: outside the 95% interval ({n_out} of {len(Pp)} checks).",
+            f"inside); filled: outside the 95% interval ({n_out} of {len(Pp)} checks). (d) Participants whose Pareto-k in the "
+            "leave-one-participant-out comparison exceeds 0.7; up to 5 per fit (dashed) were refitted without that participant, "
+            "and the rest make the comparison less reliable (flagged in the report). Laplace fits have no exact refits.",
             dict(n_nuts_passed=n_pass, n_laplace=n_lap, n_svi=n_svi, n_ppc_outside=n_out, n_ppc=int(len(Pp))))
 
 
