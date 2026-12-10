@@ -195,3 +195,41 @@ The chain then collects the raw rows and writes `results/task2_report.md`. When 
 3. Read `results/task2_report.md`, especially the verdict table. Update `docs/STUDY_GUIDE.md` §5 with the results, and commit the `results/task2_*` files (not `task2_raw/`).
 4. If a verdict overturns a headline ("claim overturned", or Q1 failed), stop and ask the author (CLAUDE.md §4).
 5. Then Task 3: design against the rival set including slow fatigue (two-timescale RI with τr2 ≈ 180 s) and restart terms.
+
+---
+
+## 10 Dec 2026, ~11:45 IST: Tasks 3–4 in progress (session cut by usage limit)
+
+**Done and committed this stretch**
+- **Hierarchical model:** the fixed 12-node quadrature over log σ_i was off by up to 3.8 log-units per person. It is replaced by adaptive Gauss–Hermite with 8 nodes, checked against a 4,001-point grid (tests pass). All fits are being rerun, and the old ones are kept in `results/task4_ckpt/hier_v1_quadrature_bug/`. See plan 04 addendum 6–7.
+- **Plan 03 addendum:** practice budget, crossover variants, refinement criterion, validation compute.
+- **Bootstrap B = 200** (`results/task4_bootstrap.csv`). Primary pair (two-timescale RI, with spread), Holm-adjusted p:
+  - Das Exp. 2: 0.025
+  - G&R 2024: 0.040
+  - G&R 2022: 0.045
+  - Das Exp. 1: 0.14
+  - ds006502: 0.36
+
+  **This triggers plan §8 and CLAUDE.md §4: the author must be asked before the headline changes.** The Monte Carlo upper limits after Holm are 0.09–0.11, so these p-values are not yet robust.
+- **Optimizer check** (`results/task4_bootstrap_optcheck.csv`): the light and full searches agree in 24 of 24 null data sets.
+- **Monte Carlo precision extension:** plan 04 addendum 8 extends B to 1,000 for Das 2 and G&R 2022/2024.
+- **Docs:**
+  - STUDY_GUIDE §6–7 (Task 3/4 methods);
+  - CODEBASE §12–13;
+  - `run_all` now includes the Task 3/4 steps.
+
+**Running in the background (nohup; check the logs)**
+- **Hierarchical fits:** `python -m src.hier --all --jobs 5` → `results/logs/task4_hier.log` and `task4_hier_<ds>_<model>.log`. 20 fits: the primary pair with NUTS first, then SVI for the RI1 pair.
+- **Bootstrap extension:** `python -m src.bootstrap4 --extend --jobs 3` → `results/logs/task4_boot_ext.log`. It writes `results/task4_bootstrap_ext.csv`.
+- **Refinement:** `python -m src.design3 --refine` → `results/logs/task3_refine.log`. Design 1 is done (worst-case N80 101 → 32.2); designs 2 and 3 are running.
+- **Early validation:** refined design 1 + D1, D1L and D4 (128 units) → `results/logs/task3_validate_provisional.log`. The checkpoints are reused by `--validate`.
+- **Task 2 grid: PAUSED with SIGSTOP.** 84 RI1 units are left, then 768 RI2 units. Resume with `kill -CONT 99532 1954 $(pgrep -P 1954)` once the Task 3/4 heavy runs finish. With the machine free, the RI2 grid should take about 2–3 h. If it would run past 3 h, cut it to the headline and Q2/Q4 cells first and record the cut in a plan 02 addendum.
+
+**Exact next steps**
+1. After the refinement finishes, run `python -m src.design3 --select`, then `--validate` (nohup), then `python -m src.task3_report`. Check `docs/recommended_protocol.md`, then commit the `results/task3_*` files.
+2. After the hierarchical fits finish:
+   - if any diagnostics are stale, run `python -m src.hier --refresh-diag`;
+   - then `python -m src.hier --loo --jobs 5` (Laplace fallbacks plus at most 5 exact LOO refits per fit);
+   - then add a B = 1000 block to the report (reading `task4_bootstrap_ext.csv`) and run `python -m src.task4_report`.
+3. **Ask the author** about the bootstrap result (and about LOO, if it is "decisive" for Hyb) before changing the headline.
+4. Run `python -m src.paper_numbers`, `python -m src.audit` and pytest; update STUDY_GUIDE with the Task 3/4 results; commit.
