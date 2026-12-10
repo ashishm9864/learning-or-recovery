@@ -24,7 +24,7 @@ Written in Task 0 (9 Dec 2026) by reading `src/` and `tests/` at commit `2c4bc09
 | Paper numbers | `src/paper_numbers.py` | `results/paper_numbers.json` | ~1 s |
 | Tests | `pytest` | — | ~10 s |
 
-`--smoke` sets `BREAK_SMOKE=1`: every step runs with the small counts in `src/config.py` (`COUNTS`) and writes to `smoke/results`, `smoke/figures`, `smoke/RESULTS_SUMMARY.md`, never to the real outputs. The smoke run of the pre-Task-1 pipeline took about 2 minutes. The test suite always runs on the real results.
+`--smoke` sets `BREAK_SMOKE=1`: every step runs with the small counts in `src/config.py` (`COUNTS`) and writes to `smoke/results`, `smoke/figures`, `smoke/RESULTS_SUMMARY.md`, never to the real outputs (also `smoke/docs` and `smoke/paper`). The full smoke run takes about 7 minutes (410 s on 10 Dec; `hier --prior-check` is the slowest step at about 150 s). The test suite always runs on the real results.
 
 ## 2. Data, scoring and exclusion (`src/data_preprocess.py`, `src/human.py`)
 
@@ -170,7 +170,9 @@ Kernel vs brute-force difference equations; closed forms; state invariants; mono
 
 ## 10. Audit (`src/audit.py`)
 
-PASS / FLAG / FAIL checks: no NaN or Inf in results; raw files match the manifest and OSF hashes; at least 3 restarts agree (FLAG); AIC/BIC recomputed; nested models never fit worse; Full-hybrid parameters inside bounds (FLAG); profile intervals contain their estimates; retention forecasts unchanged when test values are replaced by noise; stored retention scores reproducible; figures exist at 300 dpi and are newer than the results.
+PASS / FLAG / FAIL checks over everything saved: no NaN or Inf in results (except the planned "not applicable" columns listed in `NOT_APPLICABLE`, each with its reason); raw files match the manifest and OSF hashes; at least 3 restarts agree (FLAG); AIC/BIC recomputed; nested models never fit worse; parameters inside bounds (FLAG); profile intervals contain their estimates; Task 2–4 completeness (every planned simulation and fit exists); paper figures (12, 300 dpi PNG and PDF, captions, newer than every results table); paper tables; paper numbers trace to existing files.
+
+Every FLAG needs a reason in `FLAG_EXPLAINED` (matched by check-name prefix); an unexplained FLAG becomes a FAIL. Output: `results/audit.json` and the readable `results/audit_report.md`. In smoke mode the statistical and completeness checks are FLAG, with a standard reason.
 
 ## 11. Task 2: simulation engine v2 (`src/simulate2.py`, `src/task2_report.py`)
 
@@ -280,3 +282,11 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 **Tests.**
 - `tests/test_hier.py`: states vs the numpy kernel; fast vs scan states; Woodbury vs a brute-force multivariate normal; quadrature vs a 4,001-point grid; finite gradients.
 - `tests/test_task4.py`: the bootstrap simulator (layouts, masks, AR(1) moments, easy-case refit); common and random-effects combinations; the reflected KDE.
+
+## 14. Figures and tables (Task 5: `src/figs/`, `src/tables.py`)
+
+**Figures.** One script per figure in `src/figs/` (`f1_…f6_` main, `s1_…s6_` supplementary); `python -m src.figs [names]` draws all or some. `style.py` holds the Okabe–Ito palette, fonts and `save()` (300-dpi PNG plus a PDF without timestamps). `curves.py` computes the fitted group curves once and caches them in `results/figdata_group_curves.csv`; it runs first. Each script stores its caption with the numbers it quotes in `figures/captions.json`. In smoke mode a figure whose inputs were skipped is reported as "skipped in smoke mode" instead of failing.
+
+**Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs.
+
+**Order in `run_all`.** `paper_numbers` → `plots` → `figs` → `tables` → `audit` → `summarise`. The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
