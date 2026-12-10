@@ -1,0 +1,84 @@
+{
+ "fig1_concept": {
+  "text": "Three processes predict faster performance after a rest. (a) Contributions to the time per sequence in an illustrative session of 6 blocks of 10 sequences with rests of 10, 60, 10, 60, 10 s. Top: the skill gap shrinks during practice (online learning; dashed: online learning alone) and again during each rest (offline learning, a fraction G(D) = κ(1 − e^(−D/τc)) of the remaining gap). Middle: reactive inhibition builds during practice and decays during rests. Bottom: restart terms make the first sequence of a block faster (preplanning), then slower (warm-up). (b) The gain from the last sequence before a rest to the first after it, produced by each process on its own, for 10 s and 60 s rests (the first rest of each length). Offline learning and RI recovery both grow with rest length; restart terms do not. (c) Offline gain G(D) for three (κ, τc) pairs chosen to give the same gain over a 10 s rest (G10 = 0.05). A design with only 10 s rests measures G10 alone, so κ and τc cannot be separated (the Fisher rank deficiency of Benchmark 2). Parameter values are illustrative: η = 0.04, κ = 0.3, τc = 30 s, a = 0.1, τr = 20 s, λ = 2; A = 1.5 s, β = 0.35 s, π = -0.25 s, ω = 0.15 s.",
+  "numbers": {
+   "g10": 0.05,
+   "kappa": 0.3,
+   "tau_c": 30.0
+  }
+ },
+ "fig4_audit": {
+  "text": "Audit of published designs. Each design was rebuilt from its Methods (median sequences per block in the data) and simulated at the study's actual N with the Task 2 person model, AR(1) noise and quality control. Row labels give the rest lengths, the rank of the Fisher information matrix at the prior centre (dynamic plus per-arm linear parameters), and whether G60 is identified (no weight in the null space). With a single rest length (10 s) G60 is not identified. The G&R designs lose one rank to another parameter but identify G60. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (two-timescale RI truth T2; threshold from matched null studies; whiskers ±2 Monte Carlo SE). No published design reaches 80%; the highest is Das 2025 Exp. 2 at 26%. Dashed line: the recommended design at N = 40 (50%). (b) Model selection by BIC among the 8 Task 2 models (200 studies per cell), in the 2024 world without offline learning (circles: the true model chosen; squares: a model with offline learning chosen) and with a 50 ms offline gain (diamonds: the true model chosen).",
+  "numbers": {
+   "max_power": 0.26,
+   "study_max": "Das 2025 Exp. 2",
+   "n_not_identified": 3
+  }
+ },
+ "fig5_human": {
+  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond). Holm-adjusted p over the five data sets with B = 1,000 for the three data sets near 0.05 (Monte Carlo extension, exploratory); p < 0.05 in 2 of 5 (G&R 2024, Das Exp. 2). (d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. (e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
+  "numbers": {
+   "lr": {
+    "G&R 2024": {
+     "lr_obs": 156.53333132399484,
+     "null_q95": 60.04567344757256,
+     "null_max": 200.5724499017815,
+     "B": 1000,
+     "p_holm": 0.007992007992007992
+    },
+    "G&R 2022": {
+     "lr_obs": 263.0679034383247,
+     "null_q95": 219.61792605423338,
+     "null_max": 462.27537521910926,
+     "B": 1000,
+     "p_holm": 0.09890109890109891
+    },
+    "Das Exp. 1": {
+     "lr_obs": 94.95850105235559,
+     "null_q95": 109.2647259646266,
+     "null_max": 197.43123138181068,
+     "B": 200,
+     "p_holm": 0.13930348258706468
+    },
+    "Das Exp. 2": {
+     "lr_obs": 1227.9024047347207,
+     "null_q95": 175.9077355439739,
+     "null_max": 275.0918942348544,
+     "B": 1000,
+     "p_holm": 0.004995004995004995
+    },
+    "ds006502": {
+     "lr_obs": 166.55616534566798,
+     "null_q95": 522.0458435785306,
+     "null_max": 901.3377343863685,
+     "B": 200,
+     "p_holm": 0.3582089552238806
+    }
+   },
+   "n_sig": 2
+  }
+ },
+ "fig2_rival_worlds": {
+  "text": "Rival worlds. (a) Noise-free group-mean curve of the no-offline world (online learning, one-timescale RI and restart terms, fitted to the 2024 data) under design D1 (12 blocks of 10 sequences, 10 s rests), and the best fits of two rivals that contain offline learning: offline learning only (no RI; RMS difference 14.7 ms) and offline learning with one-timescale RI but no online learning (10.7 ms). Lower: fit minus truth. First sequences are not scored. For scale, the noise SD of one sequence time averaged over 40 people is about 34 ms (one-person noise SD / √40). (b) ΔBIC between the true world and the best other model in 1,000 simulated studies per world (D1, N = 40, realistic people with AR(1) noise; box: interquartile range; line: 5th–95th percentile; tick: median; grey band: |ΔBIC| < 10). Numbers: share of studies in which the true world has the lowest BIC; worlds with two-timescale RI or with both learning types never do at this N, because simpler models fit almost as well with fewer parameters. (c, d) Share of studies (%) in which BIC chose each model (columns) for each true world (rows), for D1 and for D4, which was optimised against one-timescale RI. Outlined cells: correct choice. Mean correct D1 37%, D4 56%.",
+  "numbers": {
+   "rms_ms": {
+    "Off_none_R1": 14.692163149035196,
+    "Off_RI1_R1": 10.674443202949847
+   },
+   "noise_sd_mean40_ms": 34.173339351222296,
+   "mean_correct": {
+    "D1": 36.81428571428571,
+    "D4": 55.51428571428572
+   },
+   "share_within_10": {
+    "Exp_R1": 0.99,
+    "Off_none_R1": 0.999,
+    "On_RI1_R1": 0.935,
+    "Off_RI1_R1": 0.975,
+    "Hyb_RI1_R1": 0.823,
+    "On_RI2_R1": 0.828,
+    "Hyb_RI2_R1": 0.091
+   }
+  }
+ }
+}
