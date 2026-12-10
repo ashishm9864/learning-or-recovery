@@ -104,30 +104,39 @@ def table2_human_evidence() -> None:
     s = json.loads((RESULTS / "task4_summary.json").read_text())
     boot = {r["dataset"]: r for r in s["bootstrap"]["rows"] if r["pair"] == "RI2" and r["spread"]}
     ext = {r["dataset"]: r for r in s["bootstrap"].get("extension", {}).get("rows", [])}
-    loo = {r["dataset"]: r for r in s["loo"]["rows"] if r["ri"] == "RI2"}
-    post = pd.read_csv(RESULTS / "task4_posteriors.csv")
-    post = post[post.model == "Hyb_RI2_R1"].set_index("dataset")
-    ub = pd.DataFrame(s["upper_bounds"])
-    ub60 = ub[(ub.ri == "RI2") & (ub.gain == "G60")].set_index("scope")
+    loo = {r["dataset"]: r for r in s.get("loo", {}).get("rows", []) if r["ri"] == "RI2"}
+    post = pd.read_csv(RESULTS / "task4_posteriors.csv") if (RESULTS / "task4_posteriors.csv").exists() else pd.DataFrame()
+    post = {r.dataset: r for r in post.itertuples() if r.model == "Hyb_RI2_R1"} if len(post) else {}
+    ub = pd.DataFrame(s.get("upper_bounds", []))
+    ub60 = ({r.scope: r.upper95_ms for r in ub.itertuples() if r.ri == "RI2" and r.gain == "G60"} if len(ub) else {})
     n = pd.read_csv(RESULTS / "data_summary.csv").groupby("dataset").analysed.sum()
-    rows, nums = [], {}
+    rows, nums, B = [], {}, None
     for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502"):
         short = DS[ds][0]
-        b, e, lo, pr = boot[ds], ext.get(ds), loo[short], post.loc[short]
+        b, e, lo, pr = boot.get(ds), ext.get(ds), loo.get(short), post.get(short)
+        if b is None:                              # smoke runs may skip a data set
+            continue
+        B = b["B"]
         e_txt = f"{_p(e['p_holm'])} (B = {e['B']})" if e is not None and e["B"] > b["B"] else "–"
-        rel = "" if not lo["flagged_unreliable"] else " †"
-        rows.append({"Data set": short, "N": int(n[ds]), "LR": _num(b["lr_obs"], 1), "Null 95%": _num(b["lr_null_q95"], 1),
-                     f"Holm p (B = {b['B']})": _p(b["p_holm"]), "Holm p, extension": e_txt,
-                     "ΔLOO ± SE": f"{_num(lo['delta_Hyb_minus_On'], 1)} ± {_num(lo['se'], 1)}{rel}",
-                     "G60 gain, ms [90% CrI]": f"{_num(pr.G60_ms_median)} [{_num(pr.G60_ms_q05)}, {_num(pr.G60_ms_q95)}]",
-                     "95% bound, ms": _num(ub60.loc[short, "upper95_ms"]), "Fit": pr.used.split(" (")[0]})
-        nums[short] = dict(lr=b["lr_obs"], p_holm=b["p_holm"], loo=lo["delta_Hyb_minus_On"], loo_se=lo["se"],
-                           g60_ms=pr.G60_ms_median, ub_ms=ub60.loc[short, "upper95_ms"])
+        loo_txt = (f"{_num(lo['delta_Hyb_minus_On'], 1)} ± {_num(lo['se'], 1)}{' †' if lo['flagged_unreliable'] else ''}"
+                   if lo is not None else "–")
+        g_txt = f"{_num(pr.G60_ms_median)} [{_num(pr.G60_ms_q05)}, {_num(pr.G60_ms_q95)}]" if pr is not None else "–"
+        rows.append({"Data set": short, "N": int(n.get(ds, 0)), "LR": _num(b["lr_obs"], 1), "Null 95%": _num(b["lr_null_q95"], 1),
+                     "Holm p (planned B)": _p(b["p_holm"]), "Holm p, extension": e_txt, "ΔLOO ± SE": loo_txt,
+                     "G60 gain, ms [90% CrI]": g_txt, "95% bound, ms": _num(ub60.get(short)),
+                     "Fit": pr.used.split(" (")[0] if pr is not None else "–"})
+        nums[short] = dict(lr=b["lr_obs"], p_holm=b["p_holm"], loo=lo["delta_Hyb_minus_On"] if lo else None,
+                           loo_se=lo["se"] if lo else None, g60_ms=pr.G60_ms_median if pr is not None else None,
+                           ub_ms=ub60.get(short))
     for scope, lab in (("combined: common effect", "Combined, common effect"), ("combined: random effects, mean m", "Combined, random effects (mean)")):
-        rows.append({"Data set": lab, "N": int(n[list(boot)].sum()), "LR": "", "Null 95%": "", f"Holm p (B = {b['B']})": "",
+        if scope not in ub60:
+            continue
+        rows.append({"Data set": lab, "N": int(sum(n.get(d, 0) for d in boot)), "LR": "", "Null 95%": "", "Holm p (planned B)": "",
                      "Holm p, extension": "", "ΔLOO ± SE": "", "G60 gain, ms [90% CrI]": "",
-                     "95% bound, ms": _num(ub60.loc[scope, "upper95_ms"]), "Fit": ""})
-        nums[lab] = ub60.loc[scope, "upper95_ms"]
+                     "95% bound, ms": _num(ub60[scope]), "Fit": ""})
+        nums[lab] = ub60[scope]
+    if B is not None:
+        rows = [{(f"Holm p (B = {B})" if k == "Holm p (planned B)" else k): v for k, v in r.items()} for r in rows]
     t = pd.DataFrame(rows)
     nsig = s["bootstrap"]["n_significant"]
     write("table2_human_evidence", t,
@@ -154,6 +163,8 @@ def table3_designs() -> None:
     rows, nums = [], {}
     for dname in (rec, "D4", "D1L", "D1"):
         x = pw[(pw.design == dname) & (pw.family == "T2")]
+        if x.empty:                                 # smoke runs validate fewer designs
+            continue
         p40 = x[(x.N == 40) & (x.effect_ms == 50.0)]
         nmax = int(x.N.max())
 
@@ -187,7 +198,8 @@ def table3_designs() -> None:
     write("table3_designs", t,
           "Calibrated power of the recommended design and of reference designs (simulated cohorts with between-person "
           "spread and AR(1) noise; truth: two-timescale RI, restart terms, offline gain over 60 s of the stated size). "
-          f"The recommended design needs about {v['N80_50ms_T2']:.0f} participants for 80% power at 50 ms.",
+          + (f"The recommended design needs about {v['N80_50ms_T2']:.0f} participants for 80% power at 50 ms."
+           if v.get("N80_50ms_T2") is not None else "80% power was not reached by the recommended design at the sample sizes simulated."),
           nums,
           "N80: participants for 80% power, interpolated in log N between simulated sample sizes; '>' = not reached at the "
           "largest N simulated. The Fisher shortcut ranks the designs in the same order as the simulation (Spearman "

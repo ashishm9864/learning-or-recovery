@@ -974,11 +974,11 @@ The power law and Offline only have one parameter fewer per person, which matter
 
 ## 5. Audit
 
-34 passed, 12 flagged, 0 failed. A flag is a limitation to report, not a software error.
+65 passed, 13 flagged, 0 failed. A flag is a limitation to report, not a software error.
 
 | Status | Check | Detail |
 | --- | --- | --- |
-| PASS | no NaN or Inf in results/ | 961938 CSV cells and all JSON files checked; offending files: none |
+| PASS | no NaN or Inf in results/ (outside the listed not-applicable columns) | 1095563 CSV cells and all JSON files checked; 783 planned not-applicable cells in 36 listed columns (audit.NOT_APPLICABLE); offending files: none |
 | PASS | raw files match manifest SHA-256 | 560/560 files |
 | PASS | checksums agree with the repository (OSF SHA-256; OpenNeuro MD5 of the pinned S3 version) | 560/560 files |
 | FLAG | at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv | 259/260 fits; below 3: {'M_FullLinRI': 1} |
@@ -1010,19 +1010,51 @@ The power law and Offline only have one parameter fewer per person, which matter
 | PASS | Task 1 fits have finite free parameters and likelihoods: task1_group_fits.csv | 1320 new-model fits; rows with a missing value: 0 |
 | PASS | two-timescale fits have tau_r1 < tau_r2: task1_group_fits.csv | 600 fits |
 | PASS | nested models never fit worse (NLL): task1_group_fits.csv | 4260 nested pairs; violations > 1e-3: 0 |
-| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv | 180 pairs; new better by > 0.01: 1, old better by > 0.01: 3 |
+| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv | 180 pairs; new better by > 0.01: 1, old better by > 0.01: 3; by > 1: 0; largest |dNLL| 0.53 |
 | PASS | Task 1 fits have finite free parameters and likelihoods: task1_individual_fits.csv | 21318 new-model fits; rows with a missing value: 0 |
 | PASS | two-timescale fits have tau_r1 < tau_r2: task1_individual_fits.csv | 9690 fits |
 | PASS | nested models never fit worse (NLL): task1_individual_fits.csv | 68799 nested pairs; violations > 1e-3: 0 |
-| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv | 1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21 |
+| FLAG | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv | 1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21; by > 1: 13; largest |dNLL| 23.93 |
 | PASS | Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv | 1518 new-model fits; rows with a missing value: 0 |
 | PASS | two-timescale fits have tau_r1 < tau_r2: task1_pooled_fits.csv | 690 fits |
 | PASS | nested models never fit worse (NLL): task1_pooled_fits.csv | 4899 nested pairs; violations > 1e-3: 0 |
-| PASS | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv | 36 pairs; new better by > 0.01: 0, old better by > 0.01: 0 |
+| PASS | old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv | 36 pairs; new better by > 0.01: 0, old better by > 0.01: 0; by > 1: 0; largest |dNLL| 0.00 |
 | PASS | saved Task 1 group fit reproduces its NLL from its parameters | S10 Hyb_RI2_R1: file -255.366282, recomputed -255.366282 |
 | PASS | retention error of the no-change forecast recomputed from raw group means | max difference 1.7e-16 s |
-| FLAG | Task 2 report exists | results/task2_report.md missing (simulations not run yet) |
-| PASS | paper numbers come from existing results files | 734 numbers; missing sources: none |
+| PASS | Task 2 calibration worlds reproduce the Task 1 pooled BICs | 6 worlds; max |ΔBIC| 0.000 |
+| PASS | Task 2 part conf: every planned study simulated | 75000 of 75000 |
+| PASS | Task 2 part conf: LR >= 0 | 0 values |
+| PASS | Task 2 part ss: every planned study simulated | 192000 of 192000 |
+| PASS | Task 2 part ss: LR >= 0 | 384000 values |
+| PASS | Task 2 part prof: every planned study simulated | 4800 of 4800 |
+| PASS | Task 2 part prof: LR >= 0 | 62400 values |
+| PASS | Task 2 part pooled: every planned study simulated | 19200 of 19200 |
+| PASS | Task 2 part pooled: LR >= 0 | 38400 values |
+| PASS | Task 2 part grid: every planned study simulated | 614400 of 614400 |
+| PASS | Task 2 part grid: LR >= 0 | 1228800 values |
+| PASS | Task 2: calibrated test has about 5% false positives in null cells (by construction) | 5.0% |
+| PASS | Task 3: every library candidate meets the constraints (<= 30 min at 1.5 s/sequence, rests >= 2 s) | 356 designs; 0 infeasible |
+| PASS | Task 3 part validate: every planned study simulated | 65000 of 65000 |
+| PASS | Task 3 part validate: LR >= 0 | 65000 studies |
+| PASS | Task 3 part audit: every planned study simulated | 4900 of 4900 |
+| PASS | Task 3 part audit: LR >= 0 | 4900 studies |
+| PASS | Task 3 part audit_rec: every planned study simulated | 2800 of 2800 |
+| PASS | Task 3: calibrated test has about 5% false positives in null cells (by construction) | 5.0% |
+| PASS | Task 3: docs/recommended_protocol.md generated after the summary | True |
+| PASS | Task 4 bootstrap RI2/spread: B = 200 for all 5 data sets | 5 data sets; B [200] |
+| PASS | Task 4 bootstrap RI1/spread: B = 100 for all 5 data sets | 5 data sets; B [100] |
+| PASS | Task 4 bootstrap RI2/no spread: B = 50 for all 5 data sets | 5 data sets; B [50] |
+| PASS | Task 4: observed LR (2 starts + seeds) within 5% of the Task 1 pooled LR | das_2025_exp1: 95.0 vs 95.0; das_2025_exp2: 1227.9 vs 1227.9; gupta_rickard_2022: 263.1 vs 263.1; gupta_rickard_2024: 156.5 vs 156.5; openneuro_ds006502: 166.6 vs 166.6 |
+| PASS | Task 4: all 20 hierarchical fits exist | 20 of 20 |
+| FLAG | Task 4: every fit passes the NUTS diagnostics (first run or retry) | gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2024/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2024/Hyb_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/On_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/Hyb_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/On_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/Hyb_RI1_R1: SVI (plan fallback, secondary pair) |
+| FLAG | Task 4: LOO comparisons reliable (<= 5 participants with Pareto-k > 0.7 per fit, all refitted) | 7 of 10 comparisons flagged |
+| PASS | Task 4: prior predictive rule applied as planned (mu widths halved once if > 20% outside) | triggered True; sd used [1.0, 1.0, 2.5, 1.0] |
+| PASS | paper figures exist as 300 DPI PNG and vector PDF | 12/12 (6 main); missing or wrong: none |
+| PASS | every paper figure has a caption generated from results (figures/captions.json) | missing: none |
+| PASS | paper figures are newer than every results table | older than the newest results file (figdata_group_curves.csv): none |
+| PASS | paper tables generated by code (Markdown and LaTeX, with captions) | 5 tables; missing: none |
+| PASS | paper tables are newer than every results table | older: none |
+| PASS | paper numbers come from existing results files | 1304 numbers; missing sources: none |
 | PASS | paper numbers have values | empty: none |
 
 ## 6. Limitations

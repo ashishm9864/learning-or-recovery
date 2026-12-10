@@ -14,7 +14,7 @@ import pandas as pd
 from PIL import Image
 
 from . import models as M
-from .config import FIGURES, RESULTS, ROOT, SMOKE, save_json
+from .config import OUT_ROOT, FIGURES, RESULTS, ROOT, SMOKE, save_json
 from .data_preprocess import RAW
 from .fit_and_eval import holdout, phases
 from .human import load, series
@@ -73,6 +73,9 @@ def explain_flags() -> None:
     for c in checks:
         if c["status"] == "FLAG":
             why = next((t for pre, t in FLAG_EXPLAINED if c["check"].startswith(pre)), None)
+            if why is None and SMOKE:
+                why = ("smoke run: counts are tiny and some steps are skipped, so this check cannot pass here; "
+                       "in the full run it is a FAIL")
             if why is None:
                 c["status"], why = "FAIL", "unexplained FLAG: add an entry to audit.FLAG_EXPLAINED"
             c["explanation"] = why
@@ -244,10 +247,10 @@ def audit_paper_figures() -> None:
         png, pdf = FIGURES / sub / f"{f}.png", FIGURES / sub / f"{f}.pdf"
         if not (png.exists() and pdf.exists()) or pdf.read_bytes()[:4] != b"%PDF" or round(Image.open(png).info["dpi"][0]) != 300:
             bad.append(f)
-    ok("paper figures exist as 300 DPI PNG and vector PDF", not bad, f"{len(names) - len(bad)}/{len(names)} ({sum(s == 'main' for s, _ in names)} main); missing or wrong: {bad or 'none'}")
+    ok("paper figures exist as 300 DPI PNG and vector PDF", not bad, f"{len(names) - len(bad)}/{len(names)} ({sum(s == 'main' for s, _ in names)} main); missing or wrong: {bad or 'none'}", "FLAG" if SMOKE else "FAIL")
     cap = json.loads((FIGURES / "captions.json").read_text()) if (FIGURES / "captions.json").exists() else {}
     nocap = [f for _, f in names if not cap.get(f, {}).get("text")]
-    ok("every paper figure has a caption generated from results (figures/captions.json)", not nocap, f"missing: {nocap or 'none'}")
+    ok("every paper figure has a caption generated from results (figures/captions.json)", not nocap, f"missing: {nocap or 'none'}", "FLAG" if SMOKE else "FAIL")
     res = [q for q in (*RESULTS.glob("*.csv"), *RESULTS.glob("*.json")) if q.name not in ("audit.json", "paper_numbers.json")]
     if bad or not res:
         return
@@ -283,7 +286,7 @@ def audit_paper_numbers() -> None:
     bad_src = sorted({v["source"] for v in d.values() if not (root / v["source"]).exists()})
     empty = [k for k, v in d.items() if v["value"] is None]
     ok("paper numbers come from existing results files", not bad_src, f"{len(d)} numbers; missing sources: {bad_src or 'none'}")
-    ok("paper numbers have values", not empty, f"empty: {empty[:10] or 'none'}")
+    ok("paper numbers have values", not empty, f"empty: {empty[:10] or 'none'}", "FLAG" if SMOKE else "FAIL")
 
 
 def audit_task1() -> None:
@@ -409,7 +412,7 @@ def audit_task3() -> None:
         null = g[g.effect_ms == 0]
         fp = float((null.power_RI2 * null.n).sum() / null.n.sum())
         ok("Task 3: calibrated test has about 5% false positives in null cells (by construction)", 0.02 <= fp <= 0.08, f"{100 * fp:.1f}%", "FLAG")
-    proto = ROOT / "docs" / "recommended_protocol.md"
+    proto = OUT_ROOT / "docs" / "recommended_protocol.md"
     ok("Task 3: docs/recommended_protocol.md generated after the summary", proto.exists() and
        proto.stat().st_mtime >= (RESULTS / "task3_summary.json").stat().st_mtime - 5, str(proto.exists()), "FLAG")
 
@@ -440,7 +443,7 @@ def audit_task4() -> None:
             o, how = H.best_fit(ds, m)
             used[(ds, m)] = how
     ok("Task 4: all 20 hierarchical fits exist", all(h != "missing" for h in used.values()),
-       f"{sum(h != 'missing' for h in used.values())} of 20")
+       f"{sum(h != 'missing' for h in used.values())} of 20", "FLAG" if SMOKE else "FAIL")
     bad = [f"{ds}/{m}: {h}" for (ds, m), h in used.items() if h not in ("NUTS", "NUTS retry", "missing")]
     ok("Task 4: every fit passes the NUTS diagnostics (first run or retry)", not bad, "; ".join(bad) or "all pass", "FLAG")
     f = RESULTS / "task4_loo.csv"

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import design3 as D
-from .config import FIGURES, RESULTS, SEED, save_json
+from .config import OUT_ROOT, FIGURES, RESULTS, SEED, save_json
 from .task2_report import md, n_for_power, q95, se
 
 LR_MIX = 2.71
@@ -112,7 +112,9 @@ def write_protocol(summary: dict, sel: dict, lib: pd.DataFrame) -> None:
           "- People differ in learning rate and RI time constant (Task 2 spreads). Residuals are AR(1) with ρ ≈ 0.42.",
           "- The sequence duration is 1.5 s. Faster typists produce more sequences per block in the same time, so the session is shorter.",
           "- Everything is model-based. A model outside this family (for example, gains that depend on sleep or on the time of day) is not covered."]
-    (ROOT / "docs" / "recommended_protocol.md").write_text("\n".join(L) + "\n")
+    out = OUT_ROOT / "docs"                      # smoke runs write to smoke/docs, never to the real docs/
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "recommended_protocol.md").write_text("\n".join(L) + "\n")
 
 
 def main() -> None:
@@ -211,7 +213,8 @@ def main() -> None:
         L += ["Uncalibrated test (LR > 2.71) in the null cells, averaged over N: the false-positive rate and the mean calibrated threshold.", "",
               md(fp, 2), ""]
         # primary validation metric and recommendation (plan §5)
-        pm = P[(P.family == "T2") & (P.N == 40) & (P.effect_ms == 50)].copy()
+        n_prim = 40 if (P.N == 40).any() else int(P.N.max())      # plan §5 uses N = 40; smoke runs only N = 10
+        pm = P[(P.family == "T2") & (P.N == n_prim) & (P.effect_ms == 50)].copy()
         pm["session_min"] = [D.session_s(sel[n]["design"]) / 60 for n in pm.design]
         pm = pm.sort_values(["power_RI2", "session_min"], ascending=[False, True])
         best = pm.iloc[0]
@@ -269,7 +272,7 @@ def main() -> None:
         fig.tight_layout()
         FIGURES.mkdir(exist_ok=True)
         fig.savefig(FIGURES / "task3_validation_power.png", bbox_inches="tight")
-        fig.savefig(FIGURES / "task3_validation_power.pdf", bbox_inches="tight")
+        fig.savefig(FIGURES / "task3_validation_power.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
         plt.close(fig)
         # schedule figure of the recommended design
         d = sel[rec.design]["design"]
@@ -289,7 +292,7 @@ def main() -> None:
         ax.set_xlim(0, 32)
         fig.tight_layout()
         fig.savefig(FIGURES / "task3_recommended_schedule.png", bbox_inches="tight")
-        fig.savefig(FIGURES / "task3_recommended_schedule.pdf", bbox_inches="tight")
+        fig.savefig(FIGURES / "task3_recommended_schedule.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
         plt.close(fig)
         # 2 s check
         tc = D.two_second_check(sel[rec.design]["design"])
@@ -362,7 +365,7 @@ def main() -> None:
         ax.set_title("Audit of published designs (two-timescale RI analysis)")
         fig.tight_layout()
         fig.savefig(FIGURES / "task3_audit.png", bbox_inches="tight")
-        fig.savefig(FIGURES / "task3_audit.pdf", bbox_inches="tight")
+        fig.savefig(FIGURES / "task3_audit.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
         plt.close(fig)
 
     # ---------------------------------------------------------------- verdicts

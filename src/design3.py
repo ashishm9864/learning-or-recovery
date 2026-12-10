@@ -59,7 +59,7 @@ TARGET_MS = 50.0
 JOBS = int(os.environ.get("DESIGN3_JOBS", N_JOBS))      # workers (default: all cores but one)
 
 _C = dict(n_draws=(32, 4), n_worst=(8, 2), passes=(3, 1), reps_null=(400, 6), reps_alt=(300, 4), reps_rec=(200, 3),
-          lib_max=(10**9, 12))
+          lib_max=(10**9, 12), refine_designs=(3, 1), refine_positions=(10**9, 2))   # smoke: 1 design, 2 rest positions
 C = {k: v[1] if SMOKE else v[0] for k, v in _C.items()}
 N_VAL = (10,) if SMOKE else (20, 40, 80, 160)
 EFFECTS = (0.0, 50.0) if SMOKE else (0.0, 25.0, 50.0, 100.0)
@@ -438,7 +438,7 @@ def refine(d: dict, r: dict, log=print) -> dict:
     cur_sub = _sub_eval((d, idx, warm))
     for p in range(C["passes"]):
         improved = False
-        for j in range(len(base)):
+        for j in range(min(len(base), C["refine_positions"])):
             cands = []
             for v in REST_MENU:
                 if v == base[j]:
@@ -463,7 +463,7 @@ def run_refine() -> None:
     lib = pd.read_csv(RESULTS / "task3_library.csv")
     designs = json.loads((RESULTS / "task3_library_designs.json").read_text())
     out = {}
-    for name in lib.sort_values("n80_worst").name.head(3):
+    for name in lib.sort_values("n80_worst").name.head(C["refine_designs"]):
         f = CKPT / "refine" / (str(zlib.crc32(name.encode())) + ".pkl")
         f.parent.mkdir(parents=True, exist_ok=True)
         if f.exists():

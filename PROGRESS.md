@@ -233,3 +233,53 @@ The chain then collects the raw rows and writes `results/task2_report.md`. When 
    - then add a B = 1000 block to the report (reading `task4_bootstrap_ext.csv`) and run `python -m src.task4_report`.
 3. **Ask the author** about the bootstrap result (and about LOO, if it is "decisive" for Hyb) before changing the headline.
 4. Run `python -m src.paper_numbers`, `python -m src.audit` and pytest; update STUDY_GUIDE with the Task 3/4 results; commit.
+
+---
+
+## 10 Dec 2026, ~19:45 IST: Tasks 2, 3 and 4 finished; Task 5 (figures and tables) done
+
+**Task 2 (simulations): finished** (`results/task2_report.md`, `results/task2_verdicts.csv`)
+- Full one-timescale grid (768 units) and the planned two-timescale cells (208 units: 26 of 96 cells; the cut was fixed before any ran, plan 02 addendum 2). The clock stop rule was not needed.
+- Verdicts:
+  - Q1 weakened: BIC picks an offline model in 21.6 ± 1.3% of no-offline studies (D1, N = 40), not 78%.
+  - Q2 weakened: r(G60 estimate, truth) = 0.28 under D4 at N = 40 (two-timescale truth), not 0.87.
+  - Q3 not held as stated: calibrated power at N = 40: D5 34%, D4 29%, D2 19%, D3 18%, D1 10%.
+  - Q4 rival confirmed: a one-timescale analysis of slow-fatigue data gives up to 36% false positives (D3, LR > 2.71).
+  - Main claim stands: fixed-rest designs reach at most 16.2% calibrated power at N = 40.
+
+**Task 3 (design): finished** (`results/task3_report.md`, `docs/recommended_protocol.md`)
+- Recommended `refined<latin4|menu|L5|P200>`: 40 blocks of 5 sequences, rests {2, 10, 30, 60, 120} s, 4 Latin-square arms, about 30 min.
+- 50% ± 3 power at N = 40 for 50 ms; N80 = 127 (50 ms, truth T2), 109 (truth W), 52 (100 ms).
+- **Bug fixed:** the report compared Fisher and simulation rankings by names that never matched, so they looked different. They agree (Spearman 1.00), but Fisher N80 is far too optimistic (32 vs 127).
+- Audit of 7 published studies: none above 26% power at its own N.
+
+**Task 4 (inference): finished** (`results/task4_report.md`)
+- Calibrated tests (B = 200, Holm): p < 0.05 in 3 of 5 (Das Exp. 2 0.025, G&R 2024 0.040, G&R 2022 0.045). Exploratory B = 1,000: Das Exp. 2 0.005 and G&R 2024 0.008 robust to MC error; G&R 2022 0.099.
+- Fits: 10 NUTS fits; 4 passed first, 3 on retry, 3 Laplace fallback (G&R 2022 On and Hyb, G&R 2024 Hyb; plan 04 addendum 10). Secondary pair SVI. Exploratory Laplace-vs-NUTS table: G10 disagrees for G&R 2022 (25 vs 69 ms).
+- LOO: 44 exact refits (stop rule not needed; `--reverse` added so extra workers take the queue from the end). No decisive result; clear for the hybrid only in Das Exp. 2 (+75 ± 32). G&R and ds006502 comparisons flagged unreliable. ds006502 moved a lot with the refits (two-timescale +0.4 → −17.5 ± 12.5).
+- G60 gain (ms, own scale, median [90% CrI]): G&R 2024 54 [28, 94], G&R 2022 84 [54, 122], Das 1 244 [128, 344], Das 2 144 [117, 177], ds006502 23 [1, 130]. Combined common-effect 95% bound 91 ms; random effects, new study 125 ms. The data sets disagree (Das estimates alone exceed the common bound).
+- PPC: no model gets the 300 s rest right in G&R 2024 (online too fast, hybrid too slow). Das control does not separate the models.
+
+**Task 5 (figures and tables): done**
+- F1–F6 and S1–S6 regenerated with `python -m src.figs` and each checked by eye. Fixes today: F3 caption wording; F5 layout (panel c spacing, panels d–e, open symbols); F6 axis range and heterogeneity caption; S2 colour name; S3 now has both truths; S5 skips SVI rows; curve panels give N analysed (Das Exp. 2 Breaks said 172; it is 173).
+- New `src/tables.py`: Tables 1–3 and S1–S2 in `paper/tables/` (Markdown for pandoc and booktabs LaTeX), captions with their numbers in `paper/tables/captions.json`. Run by `run_all` after the figures.
+- `paper_numbers`: 1,304 numbers. Added data counts (via the new `results/data_summary.csv`), the Task 4 extension, medians, heterogeneity, Laplace check, PPC and fit counts; fixed a duplicate Task 2 key.
+- Audit: 65 PASS, 13 FLAG, 0 FAIL (`results/audit_report.md`). Every FLAG now carries its reason in `audit.FLAG_EXPLAINED` (an unexplained FLAG fails). NaN/Inf allowed only in listed not-applicable columns. New checks: Task 5 figures (12, 300 dpi + PDF, captions, newer than results) and tables.
+- pytest: 210 passed.
+- **Smoke run repaired: `python -m src.run_all --smoke --skip-download` now takes 410 s and passes its audit (0 FAIL).** It was broken:
+  - `design3` refinement looped over every rest position of 3 designs even in smoke mode (one design took 78 min). Smoke now refines 1 design at 2 positions (`C["refine_designs"]`, `C["refine_positions"]`; full run unchanged).
+  - `task3_report` assumed N = 40 had been simulated; smoke runs only N = 10 (falls back to the largest N).
+  - **Leak fixed:** smoke `task3_report` overwrote the real `docs/recommended_protocol.md` with its toy design. It now writes under `smoke/docs`. The real file was restored from git and regenerated identically by the full report.
+  - `tables` and the audit now handle the parts that smoke skips (completeness checks are FLAG in smoke, with a standard reason).
+- Task 3 working-figure PDFs are now written without timestamps, so reruns do not change them.
+
+**Open problems**
+1. **Stop-and-ask (CLAUDE.md §4): the headline.** The calibrated tests reject the no-offline model in 2 data sets (robustly) and LOO favours the hybrid in Das Exp. 2. That is more than "absence of evidence". Not changed without the author.
+2. LaTeX and pandoc are not installed; Task 6 needs one of them to build `paper/main.pdf`.
+3. Laplace fits for 3 primary fits; their G10 values are approximate.
+4. D4 power is not monotone in N in either engine (Task 2: 17, 14, 10, 22, 27, 53% for N = 10…320). Likely Monte Carlo error in the calibrated threshold; treat D4 sample sizes as rough.
+5. Task 3: three secondary candidates were not run at N = 160 (N80 known only as > 80).
+
+**Exact next step**
+1. Get the author's decision on the headline (open problem 1).
+2. Task 6: install a TeX engine or pandoc, write `paper/main.tex` reading every number from `results/paper_numbers.json`, using `figures/main`, `figures/supp` and `paper/tables/*.tex`; add the number-check script.
