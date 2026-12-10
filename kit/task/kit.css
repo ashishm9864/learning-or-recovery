@@ -1,0 +1,9 @@
+body { background: #ffffff; color: #1a1a1a; }
+.kit-text { max-width: 640px; font-size: 18px; line-height: 1.5; text-align: left; }
+.kit-go { font-size: 28px; font-weight: 600; color: #0a6b2f; margin-bottom: 18px; }
+.kit-seq { font-size: 56px; font-weight: 700; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+.kit-dots { height: 32px; margin-top: 24px; font-size: 24px; color: #555555; }
+.kit-rest { font-size: 48px; font-weight: 600; color: #444444; }
+.kit-hint { font-size: 18px; color: #555555; margin-top: 8px; }
+.kit-bar { width: 320px; height: 8px; margin: 28px auto 0; background: #e6e6e6; border-radius: 4px; overflow: hidden; }
+.kit-fill { width: 0%; height: 100%; background: #8a8a8a; }

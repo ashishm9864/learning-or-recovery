@@ -23,9 +23,11 @@ dynamics pooled across participants and never with individual fits).
 
 Adding a new dataset (e.g. a phone / keyboard guitar-timing pilot)
 ------------------------------------------------------------------
-Write a loader that yields, for every block, the key identities and key times, call
-``scan_block`` with the target pattern and append the rows with ``rest_before`` set to the
-real rest durations. Everything downstream only uses the columns listed above.
+Convert the log to the common event table (``EVENT_COLS``; ``read_kit_csv`` for the browser
+task in kit/task, ``read_onsets_csv`` for an onset log), then call ``events_to_sequences`` with
+the target pattern and ``apply_qc`` with a minimum count. ``rest_before`` is then the measured
+rest. ``src.kit_analysis`` does all of this and never writes to data/processed: new data stay out
+of the published analyses.
 """
 from __future__ import annotations
 
@@ -291,12 +293,9 @@ def flag_outliers(d: pd.DataFrame, cutoff: float = MAD_CUTOFF) -> pd.Series:
     return (dev.abs() > cutoff * mad) | dev.isna() | ~(d.y > 0)
 
 
-def preprocess() -> pd.DataFrame:
-    OUT.mkdir(parents=True, exist_ok=True)
-    log: dict = {}
-    d = pd.concat([load_gupta_rickard("gupta_rickard_2024", log),
-                   load_gupta_rickard("gupta_rickard_2022", log), load_das(log),
-                   load_das2(log), load_das34(log, 3), load_das34(log, 4), load_ds006502(log)], ignore_index=True)
+def apply_qc(d: pd.DataFrame, min_train: dict[str, int]) -> tuple[pd.DataFrame, list]:
+    """Add the ``outlier``, ``first_outlier`` and ``use`` columns (in place) and list the
+    participants with fewer usable training sequences than ``min_train[dataset]``."""
     raw = flag_outliers(d)
     d["outlier"] = raw & ~(d["first"] | d.post_error | d.bad_keys)
     # The same rule evaluated for first sequences (analysis_plan/01b): used only when first
@@ -305,7 +304,84 @@ def preprocess() -> pd.DataFrame:
     d["use"] = ~(d["first"] | d.post_error | d.bad_keys | d.outlier) & ~d.phase.str.contains("warmup")
     n = d[d.use & (d.phase == "train")].groupby(["dataset", "participant"]).size()
     n = n.reindex(pd.MultiIndex.from_frame(d[["dataset", "participant"]].drop_duplicates()), fill_value=0)
-    drop = [p for (ds, p), v in n.items() if v < MIN_TRAIN[ds]]
+    drop = [p for (ds, p), v in n.items() if v < min_train[ds]]
+    return d, drop
+
+
+# ---------------------------------------------------------------------------------- new data: keypress and onset logs
+# One common event table for every new source (the browser kit in kit/task/, a phone or
+# guitar-timing pilot, a MIDI keyboard): one row per event with the columns
+#   participant, condition, block (1-based), event ("block_start", "key" or "block_end"),
+#   key (key, note or string label; key events only), t (s, one clock per participant),
+#   rest_scheduled (s, the planned rest before the block; optional).
+EVENT_COLS = ["participant", "condition", "block", "event", "key", "t", "rest_scheduled"]
+
+
+def events_to_sequences(ev: pd.DataFrame, dataset: str, pattern: tuple = PATTERN) -> pd.DataFrame:
+    """Event table -> sequence rows (``COLS`` plus ``rest_scheduled``), scored by ``scan_block``.
+
+    Only keys between a block's start and end count; keys during rests are ignored. ``rest_before``
+    is the measured pause: this block's start minus the previous block's end (0 for the first block).
+    The block start is the "go" signal, so the first sequence includes the start latency, as in the
+    other data sets.
+    """
+    pat = tuple(str(x) for x in pattern)
+    rows = []
+    for (p, c), g in ev.groupby(["participant", "condition"], sort=False):
+        g = g.sort_values("t", kind="stable")
+        starts = g[g.event == "block_start"].groupby("block").t.min()
+        ends = g[g.event == "block_end"].groupby("block").t.max()
+        sched = (g.dropna(subset=["rest_scheduled"]).groupby("block").rest_scheduled.first()
+                 if "rest_scheduled" in g else pd.Series(dtype=float))
+        prev_end = None
+        for b in sorted(starts.index):
+            t0 = float(starts[b])
+            t1 = float(ends[b]) if b in ends.index else np.inf
+            k = g[(g.event == "key") & (g.block == b) & (g.t >= t0) & (g.t <= t1)]
+            rest = 0.0 if prev_end is None else max(0.0, t0 - prev_end)
+            rs = float(sched[b]) if b in sched.index else np.nan
+            rows += [dict(dataset=dataset, condition=c, participant=p, block=int(b), phase="train",
+                          rest_before=round(rest, 4), rest_scheduled=rs, **r)
+                     for r in scan_block(k.key.astype(str).to_numpy(), k.t.to_numpy(float), pattern=pat, start=t0)]
+            prev_end = t1 if np.isfinite(t1) else (float(k.t.max()) if len(k) else t0)
+    return pd.DataFrame(rows, columns=COLS + ["rest_scheduled"])
+
+
+def read_kit_csv(path) -> pd.DataFrame:
+    """One output file of the browser task (kit/task) -> event table.
+
+    The raw participant label (which may be a recruitment ID) is kept only in memory, in
+    ``participant``; ``src.kit_analysis`` replaces it with an anonymous code before writing anything.
+    """
+    k = pd.read_csv(path, dtype={"participant": str, "key": str, "session": str})
+    k = k[(k.phase == "task") & k.event.isin(["block_start", "key", "block_end"])]    # not the key check or rests
+    return pd.DataFrame(dict(participant=k.participant, condition="arm" + k.arm.astype(int).astype(str),
+                             block=k.block.astype(int), event=k.event, key=k.key.fillna(""), t=k.t_ms / 1000.0,
+                             rest_scheduled=k.rest_scheduled_s, session=k.session, started=k.started))
+
+
+def read_onsets_csv(path, condition: str = "pilot") -> pd.DataFrame:
+    """A phone, guitar or MIDI-keyboard onset log -> event table.
+
+    Columns: participant, block, event ("block_start", "onset" or "block_end"), t (s), id (the
+    note, string or key of each onset); optional: condition, rest_scheduled. Write ``block_start``
+    at the real start of playing (the go signal) and ``block_end`` when the player stops, so that
+    the measured rests are correct.
+    """
+    o = pd.read_csv(path, dtype={"participant": str, "id": str})
+    return pd.DataFrame(dict(participant=o.participant, condition=o.get("condition", condition),
+                             block=o.block.astype(int), event=o.event.replace({"onset": "key"}),
+                             key=o["id"].fillna(""), t=o.t.astype(float),
+                             rest_scheduled=o.get("rest_scheduled", np.nan)))
+
+
+def preprocess() -> pd.DataFrame:
+    OUT.mkdir(parents=True, exist_ok=True)
+    log: dict = {}
+    d = pd.concat([load_gupta_rickard("gupta_rickard_2024", log),
+                   load_gupta_rickard("gupta_rickard_2022", log), load_das(log),
+                   load_das2(log), load_das34(log, 3), load_das34(log, 4), load_ds006502(log)], ignore_index=True)
+    d, drop = apply_qc(d, MIN_TRAIN)
     summary = {}
     for (ds, c), g in d.groupby(["dataset", "condition"], sort=False):
         s = log[ds][c]

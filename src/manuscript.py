@@ -86,7 +86,12 @@ def _tex_escape(s: str) -> str:
             .replace("#", r"\#").replace("$", r"\$"))
 
 
-def fmt(v, spec: str | None) -> str:
+def fmt(v, spec: str | None, tex: bool = True) -> str:
+    """Format one number; ``tex=False`` gives plain text for Markdown documents."""
+    if not tex:
+        s = fmt(v, spec, True)
+        return (s.replace(r"$<$\,", "< ").replace(MINUS, "-").replace("{,}", ",").replace("\\_", "_")
+                .replace("\\%", "%").replace("\\&", "&"))
     spec = (spec or ".2f").strip()
     if spec == "str" or isinstance(v, str):
         return _tex_escape(str(v))
@@ -112,20 +117,21 @@ def fmt(v, spec: str | None) -> str:
     return s.replace("-", MINUS).replace(",", "{,}") if "," in s else s.replace("-", MINUS)
 
 
-def render(text: str, N: dict) -> tuple[str, list[str]]:
+def render(text: str, N: dict, tex: bool = True) -> tuple[str, list[str]]:
     used, missing = [], []
+    bad = r"\textbf{??}" if tex else "**??**"
 
     def sub(m: re.Match) -> str:
         key, spec = m.group(1).strip(), m.group(2)
         if key not in N:
             missing.append(key)
-            return r"\textbf{??}"
+            return bad
         used.append(key)
         try:
-            return fmt(N[key]["value"], spec)
+            return fmt(N[key]["value"], spec, tex)
         except ValueError as e:
             missing.append(f"{key} ({e})")
-            return r"\textbf{??}"
+            return bad
     return TOKEN.sub(sub, text), (used, missing)
 
 
