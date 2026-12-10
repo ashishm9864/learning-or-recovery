@@ -190,11 +190,19 @@ def summarise(df: pd.DataFrame | None = None) -> pd.DataFrame:
                          p_chi2mix=float(0.5 * __import__("scipy.stats", fromlist=["chi2"]).chi2.sf(ob["lr"], 1)) if ob["lr"] > 0 else 1.0,
                          false_pos_271=float((g.lr > 2.71).mean())))
     out = pd.DataFrame(rows)
+    # Monte Carlo uncertainty of p: Clopper-Pearson 95% interval for the exceedance probability (#{LR* >= LR_obs} / B)
+    from scipy.stats import beta
+    ne = np.round(out.p_boot * (out.B + 1) - 1).astype(int)
+    out["n_exceed"] = ne
+    out["p_mc_lo"] = [float(beta.ppf(0.025, x, b - x + 1)) if x > 0 else 0.0 for x, b in zip(ne, out.B)]
+    out["p_mc_hi"] = [float(beta.ppf(0.975, x + 1, b - x)) if x < b else 1.0 for x, b in zip(ne, out.B)]
     prim = out[(out.pair == "RI2") & out.spread].sort_values("p_boot")
     k = len(prim)
     holm = np.maximum.accumulate([min(1.0, (k - i) * p) for i, p in enumerate(prim.p_boot)])
     out["p_holm"] = np.nan
     out.loc[prim.index, "p_holm"] = holm
+    out["p_holm_mc_hi"] = np.nan                    # the same Holm multiplier applied to the upper MC limit
+    out.loc[prim.index, "p_holm_mc_hi"] = np.minimum(1.0, [(k - i) * h for i, h in enumerate(prim.p_mc_hi)])
     out.to_csv(RESULTS / "task4_bootstrap.csv", index=False)
     return out
 

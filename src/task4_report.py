@@ -191,17 +191,40 @@ def main() -> None:
               "Null world: the no-offline (On) pooled fit of the same data set, with resampled real people (their own schedules and "
               "missing data), person spread in η and τr (Task 2 spreads) and AR(1) noise with the data set's own ρ. "
               "p = (1 + #{LR* ≥ LR_obs}) / (B + 1). Holm correction over the 5 data sets for the primary pair (two-timescale RI, "
-              "with spread). p_chi2mix is the uncalibrated p from the 50:50 χ² mixture.", "",
+              "with spread). p_chi2mix is the uncalibrated p from the 50:50 χ² mixture. n_exceed = #{LR* ≥ LR_obs}; "
+              "[p_mc_lo, p_mc_hi] is the Clopper–Pearson 95% interval for the exceedance probability (Monte Carlo error of "
+              "p with this B), and p_holm_mc_hi applies the same Holm multiplier to p_mc_hi.", "",
               md(bt[["dataset", "pair", "spread", "B", "lr_obs", "lr_task1", "G60_obs", "null_rho_ar", "lr_null_median",
-                     "lr_null_q95", "lr_null_max", "false_pos_271", "p_chi2mix", "p_boot", "p_holm"]], 3), ""]
+                     "lr_null_q95", "lr_null_max", "false_pos_271", "p_chi2mix", "n_exceed", "p_boot", "p_mc_lo", "p_mc_hi",
+                     "p_holm", "p_holm_mc_hi"]], 3), ""]
         prim = B[(B.pair == "RI2") & B.spread]
         sig = prim[prim.p_holm < 0.05].dataset.tolist()
         summary["bootstrap"] = dict(rows=B.to_dict("records"), significant_primary=sig,
                                     n_significant=len(sig), any_beyond_das2=bool(set(sig) - {"das_2025_exp2"}))
+        robust = prim[prim.p_holm_mc_hi < 0.05].dataset.tolist()
+        summary["bootstrap"]["robust_to_mc_error"] = robust
         L += [f"**Verdict (plan §8):** calibrated p < 0.05 after Holm (primary pair) in {len(sig)} of 5 data sets"
               + (f": {', '.join(DSL[s] for s in sig)}." if sig else ".")
+              + (f" With B = {int(prim.B.max())}, the Monte Carlo upper limit of the Holm-adjusted p is below 0.05 in "
+                 f"{len(robust)} of them" + (f" ({', '.join(DSL[s] for s in robust)})" if robust else "") + "."
+                 if sig else "")
               + (" Offline learning is supported beyond Das Exp. 2 under these RI forms, so the headline needs the author's review (CLAUDE.md §4)."
                  if summary["bootstrap"]["any_beyond_das2"] else ""), ""]
+        oc = RESULTS / "task4_bootstrap_optcheck.csv"
+        if oc.exists():
+            c = pd.read_csv(oc)
+            same = int((abs(c.lr_heavy - c.lr_light) < 0.01).sum())
+            ob = c.drop_duplicates("dataset")[["dataset", "lr_obs_seeded", "lr_light_noseeds"]].copy()
+            summary["bootstrap"]["optcheck"] = dict(n=int(len(c)), n_same=same, max_abs_diff=float(abs(c.lr_heavy - c.lr_light).max()),
+                                                    observed=ob.to_dict("records"))
+            ob["dataset"] = ob.dataset.map(DSL)
+            L += ["**Optimizer-effort check.** The bootstrap refits use 2 starts plus seeds at the null truth (addendum 2). "
+                  f"{len(c)} null data sets (8 each from {', '.join(DSL[d] for d in c.dataset.unique())}) were refitted with the "
+                  f"full Task 1 search (12 starts, restarts when fewer than 3 agree). The LR agreed to 0.01 in {same} of {len(c)} "
+                  f"(largest difference {abs(c.lr_heavy - c.lr_light).max():.2g}). So the light search does not understate the null LRs. "
+                  "The real data were also refitted with the light search *without* the Task 1 seeds. A larger value there means "
+                  "the light search missed the On optimum, so the observed LR is taken from the seeded (Task 1) fit:", "",
+                  md(ob, 1), ""]
         # figure: null distributions
         fig, axes = plt.subplots(1, 5, figsize=(7.2, 1.9))
         for ax, ds in zip(axes, H.DATASETS):
