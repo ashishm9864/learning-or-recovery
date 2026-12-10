@@ -80,5 +80,49 @@
     "Hyb_RI2_R1": 0.091
    }
   }
+ },
+ "fig3_design": {
+  "text": "Design. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (likelihood-ratio test of Hyb·RI2 against On·RI2, threshold from matched simulated null studies) against the number of participants, for the fixed and optimised designs of Task 2 and the design recommended in Task 3. Truth: online learning, two-timescale RI (τr = 50 s and 180 s), restart terms, offline learning with τc = 30 s, realistic between-person spread and AR(1) noise. Bands: ± 2 Monte Carlo SE. Session lengths (legend; 1.23 s per sequence, the 2024 median) differ: the Task 2 designs have 120 sequences, the recommended design 200 sequences in about 29 min, so panel a does not compare designs at equal length. (b) N needed for 80% power, interpolated in log N, for gains of 25, 50 and 100 ms; arrows: not reached by the largest N run (320 for Task 2 designs, 160 for the recommended design). Recommended design: N80 = 127 for 50 ms and 52 for 100 ms; D1: not reached by 320 and not reached by 320. (c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests {2, 10, 30, 60, 120} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; line: median over 200 studies; band: interquartile range). A G60 value is ruled out where the curve exceeds 3.84. Legend: share of studies whose 95% interval for G60 has an upper end below 0.95.",
+  "numbers": {
+   "n80": {
+    "D1_25ms": null,
+    "D1_50ms": null,
+    "D1_100ms": null,
+    "D1b_25ms": null,
+    "D1b_50ms": null,
+    "D1b_100ms": null,
+    "D2_25ms": null,
+    "D2_50ms": null,
+    "D2_100ms": null,
+    "D3_25ms": null,
+    "D3_50ms": null,
+    "D3_100ms": null,
+    "D4_25ms": null,
+    "D4_50ms": null,
+    "D4_100ms": 226.80109565312605,
+    "D5_25ms": null,
+    "D5_50ms": null,
+    "D5_100ms": 214.69883001414027,
+    "REC_25ms": null,
+    "REC_50ms": 126.63906487567354,
+    "REC_100ms": 51.707385902757615
+   },
+   "recommended": "refined<latin4|menu|L5|P200>",
+   "bounded_above": {
+    "D1": 0.025,
+    "D2": 0.885,
+    "D4": 0.72,
+    "D5": 0.825
+   },
+   "session_min": {
+    "D1": 4.300333333333333,
+    "D1b": 7.467,
+    "D2": 10.800333333333333,
+    "D3": 12.967,
+    "D4": 7.467,
+    "D5": 7.467,
+    "REC": 28.978333333333335
+   }
+  }
  }
 }
