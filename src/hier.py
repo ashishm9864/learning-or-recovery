@@ -60,7 +60,7 @@ LOG_PRIORS = {  # name: (mean, sd, low, high) on the log scale
 }
 #: Plan 04 §4 asks for 4 chains x 1000/1000. Its compute rule (projected > 3 h for all fits -> 2 chains) fired on
 #: 10 Dec (pilot: 1-6 s per iteration on the shared machine, 20 fits), so 2 chains are used; see the plan addendum.
-CAP = dict(chains=2, warmup=1000, samples=1000) if not SMOKE else dict(chains=2, warmup=100, samples=100)
+CAP = dict(chains=2, warmup=1000, samples=1000) if not SMOKE else dict(chains=2, warmup=60, samples=60)
 
 
 def spec(model: str) -> tuple[bool, bool]:
@@ -772,6 +772,8 @@ def run_all(jobs: int, retry: bool = True) -> None:
     LOGS.mkdir(parents=True, exist_ok=True)
     by_cost = ("gupta_rickard_2022", "gupta_rickard_2024", "das_2025_exp2", "openneuro_ds006502", "das_2025_exp1")
     todo = [(ds, m) for pair in (MODELS[:2], MODELS[2:]) for ds in by_cost for m in pair if load_fit(ds, m) is None]   # primary pair, slowest first
+    if SMOKE:                                       # smoke: one data set, the primary pair (12 people, short chains)
+        todo = [t for t in todo if t[0] == "openneuro_ds006502" and t[1] in MODELS[:2]]
     print(f"[hier] {len(todo)} fits to run, {jobs} at a time", flush=True)
     _launch(todo, jobs, CAP, "")
     if retry and not SMOKE:

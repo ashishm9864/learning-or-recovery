@@ -16,7 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_worlds", "src.identifiability",
-         "src.fit_and_eval", "src.refit", "src.task1_report", "src.simulate2", "src.task2_report", "src.paper_numbers", "src.plots", "src.audit", "src.summarise"]
+         "src.fit_and_eval", "src.refit", "src.task1_report", "src.simulate2", "src.task2_report",
+         "src.design3", "src.task3_report",                                     # Task 3 (several hours in the full run)
+         "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
+         "src.paper_numbers", "src.plots", "src.audit", "src.summarise"]
 
 
 def main(argv: list[str]) -> int:
@@ -24,11 +27,12 @@ def main(argv: list[str]) -> int:
     env = {**os.environ, "BREAK_SMOKE": "1" if smoke else "0"}
     logs = (ROOT / "smoke" / "results" / "logs") if smoke else (ROOT / "results" / "logs")
     logs.mkdir(parents=True, exist_ok=True)
-    steps = [s for s in STEPS if not ("--skip-download" in argv and s == "src.data_fetch")]
-    steps = [s for s in steps if (ROOT / (s.replace(".", "/") + ".py")).exists()]
+    steps = [s if isinstance(s, tuple) else (s,) for s in STEPS]
+    steps = [s for s in steps if not ("--skip-download" in argv and s[0] == "src.data_fetch")]
+    steps = [s for s in steps if (ROOT / (s[0].replace(".", "/") + ".py")).exists()]
     t0 = time.time()
-    for cmd in [["-m", s] for s in steps] + [["-m", "pytest", "-q"]]:
-        t, name = time.time(), cmd[1].split(".")[-1]
+    for cmd in [["-m", *s] for s in steps] + [["-m", "pytest", "-q"]]:
+        t, name = time.time(), cmd[1].split(".")[-1] + ("_" + cmd[2].strip("-").replace("-", "_") if len(cmd) > 2 else "")
         step_env = {**env, "BREAK_SMOKE": "0"} if name == "pytest" else env
         with open(logs / f"{name}.log", "w") as log:
             code = subprocess.run([sys.executable, *cmd], cwd=ROOT, env=step_env, stdout=log, stderr=subprocess.STDOUT).returncode
