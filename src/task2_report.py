@@ -191,6 +191,23 @@ def main() -> None:
         PG = power_table(G, NUIS, ["kappa", "tau_c"], rng)
         PG["G60_true"] = PG.kappa * (1 - np.exp(-60 / PG.tau_c))
         PG.to_csv(RESULTS / "task2_power_grid.csv", index=False)
+        # plan 02, addendum 2: which two-timescale cells ran (priority order, clock stop)
+        from .simulate2 import _cells, ri2_priority
+        have = {(float(k), float(tc), float(tr), ri, bool(rs)) for k, tc, tr, ri, rs in
+                G[["kappa", "tau_c", "tau_r", "ri_true", "restart"]].drop_duplicates().itertuples(index=False)}
+        all2 = [c for c in _cells() if c[3] == "RI2"]
+        planned = [c for c in all2 if ri2_priority(c) is not None]
+        ran = [c for c in planned if c in have]
+        stopped = [c for c in planned if c not in have]
+        cut_note = (f"**Two-timescale grid (plan 02, addendum 2).** {len(ran)} of {len(all2)} cells ran. {len(all2) - len(planned)} cells "
+                    "were cut by plan before any ran (κ ≠ 0.15 or τc ≠ 30 s combined with τr ≠ 50 s or restart off). "
+                    + (f"{len(stopped)} planned cells did not finish before the clock stop: "
+                       + "; ".join(f"κ = {c[0]:g}, τc = {c[1]:g}, τr = {c[2]:g}, restart {'on' if c[4] else 'off'}" for c in stopped) + ". "
+                       if stopped else "Every planned cell finished. ")
+                    + "So two-timescale results below cover τr = 50 s with restart on for every κ and τc, plus the nuisance cells "
+                    "at κ = 0 and at κ = 0.15, τc = 30 s. One-timescale results cover the full grid.\n\n")
+        summary["ri2_grid"] = dict(cells_total=len(all2), cells_planned=len(planned), cells_ran=len(ran),
+                                   cells_stopped=[list(c) for c in stopped])
         hc = PG[(PG.tau_c == 30) & (PG.tau_r == 50) & PG.restart & (PG.kappa == 0.15)]
         hp = hc.pivot_table(index=["ri_true", "N"], columns="design", values="power_RI2").mul(100).round(1).reset_index()
         hp1 = hc.pivot_table(index=["ri_true", "N"], columns="design", values="power_RI1").mul(100).round(1).reset_index()
@@ -218,7 +235,7 @@ def main() -> None:
         REC = pd.DataFrame(rec)
         REC.to_csv(RESULTS / "task2_recovery.csv", index=False)
         sec("3. Q3: calibrated power on the full grid",
-            "**Headline cell** (κ = 0.15, τc = 30 s, so G60 = 0.13; τr = 50 s; restart on). Calibrated power (%) of the primary "
+            cut_note + "**Headline cell** (κ = 0.15, τc = 30 s, so G60 = 0.13; τr = 50 s; restart on). Calibrated power (%) of the primary "
             "test (RI2 pair), by true RI form and N:\n\n" + md(hp, 1) +
             "\n\nSame cell, secondary test (RI1 pair):\n\n" + md(hp1, 1) +
             "\n\n**Power (%) by size of offline learning** (RI2 test, τr = 50 s, restart on, N = 40):\n\n" + md(byk_t, 0) +
@@ -229,7 +246,7 @@ def main() -> None:
             "Null cells only (κ = 0: no offline learning). Rejection rates (%) of the **uncalibrated** rules, pooled over τr and restart. "
             "`RI1` = the analysis has one-timescale RI only; `RI2` = it includes a slow component:\n\n" + md(fpt))
         sec("5. Q2: recovery of G60 and of the gain in ms",
-            "RI2 analysis, cells with κ > 0, all nuisance values. `r` = Pearson correlation across simulated studies between the "
+            "RI2 analysis, cells with κ > 0 (all nuisance values for one-timescale truths; for two-timescale truths only the cells that ran, which cover a narrower range, so the two are not directly comparable). `r` = Pearson correlation across simulated studies between the "
             "estimate and the cohort's true mean; bias = median(estimate − truth):\n\n" + md(REC, 2))
         # design comparisons at equal rest / session length
         comp = []
@@ -248,7 +265,8 @@ def main() -> None:
             r = float(x.r_G60.iloc[0])
             v = "held" if abs(r - 0.87) <= 0.15 else "weakened" if r < 0.87 - 0.15 else "improved"
             verdicts.append(dict(question="Q2: recovery of the 60 s gain (Benchmark 2: r = 0.87 under D4)",
-                                 criterion="r(G60 estimate, truth), D4, N = 40, two-timescale truth, RI2 analysis; held = within ±0.15",
+                                 criterion="r(G60 estimate, truth), D4, N = 40, two-timescale truth, RI2 analysis, over the two-timescale "
+                                           "cells with κ > 0 that ran (plan 02, addendum 2); held = within ±0.15",
                                  result=f"r = {r:.2f}", verdict=v))
             summary["Q2"] = dict(r_G60_D4_N40=r, verdict=v)
         h = hc[(hc.N == n40) & (hc.ri_true == "RI2")].set_index("design")
