@@ -655,7 +655,7 @@ def best_fit(ds: str, model: str) -> tuple[dict | None, str]:
     return (r or o), "NUTS, failed diagnostics"
 
 
-def run_fallbacks_and_loo(jobs: int, ready_only: bool = False) -> None:
+def run_fallbacks_and_loo(jobs: int, ready_only: bool = False, reverse: bool = False) -> None:
     """After run_all: Laplace for fits that failed twice, then exact LOO refits for high Pareto-k participants.
     ``ready_only``: only refits for fits that already passed (used to start them while NUTS retries still run)."""
     for ds in DATASETS if not ready_only else ():
@@ -675,14 +675,17 @@ def run_fallbacks_and_loo(jobs: int, ready_only: bool = False) -> None:
     print(f"[hier] {len(todo)} exact LOO refits", flush=True)
     from .simulate2 import stop_time
     stop = stop_time("task4_loo")                # clock-based stop rule (plan 04 addendum 11); None on a clean clone
-    procs, q = [], list(todo)
+    procs, q = [], list(todo)[::-1] if reverse else list(todo)
     while q or procs:
         if q and stop is not None and time.time() > stop:
             print(f"[hier] stop time reached; {len(q)} refits not started (their participants keep PSIS values, flagged)", flush=True)
             q = []
         while q and len(procs) < jobs:
             ds, m, i = q.pop(0)
-            log = open(LOGS / f"task4_hier_{ds}_{m}_drop{i}.log", "w")
+            lf = LOGS / f"task4_hier_{ds}_{m}_drop{i}.log"
+            if reverse and lf.exists():          # a second worker takes the queue from the end and skips started refits
+                continue
+            log = open(lf, "w")
             cmd = [sys.executable, "-m", "src.hier", "--fit", ds, m, "--drop", str(i), "--chains", str(LOO_CAP["chains"]),
                    "--warmup", str(LOO_CAP["warmup"]), "--samples", str(LOO_CAP["samples"])]
             procs.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), log))
@@ -839,6 +842,7 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--loo", action="store_true", help="Laplace fallbacks and exact LOO refits (after --all)")
     ap.add_argument("--loo-ready", action="store_true", help="exact LOO refits for fits that already passed")
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--reverse", action="store_true", help="LOO refits from the end of the queue (a second worker)")
     a = ap.parse_args(argv)
     if a.prior_check:
         print(json.dumps(prior_check(n_draws=40 if SMOKE else 500), indent=1))
@@ -853,9 +857,9 @@ def main(argv: list[str]) -> None:
     if a.refresh_diag:
         print(f"[hier] refreshed diagnostics of {refresh_diagnostics()} fits", flush=True)
     if a.loo_ready:
-        run_fallbacks_and_loo(a.jobs, ready_only=True)
+        run_fallbacks_and_loo(a.jobs, ready_only=True, reverse=a.reverse)
     if a.loo:
-        run_fallbacks_and_loo(a.jobs)
+        run_fallbacks_and_loo(a.jobs, reverse=a.reverse)
 
 
 if __name__ == "__main__":
