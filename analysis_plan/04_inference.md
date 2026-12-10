@@ -197,3 +197,15 @@ A model "fails" this check if the observed difference is outside its 95% posteri
    - **The extension.** For these three data sets only, B is extended to 1,000. The new draws use the same simulator, seeds scheme and fitting procedure, and the first 200 draws are reused. Das Exp. 1 and ds006502 keep B = 200, because their p-values (0.07 and 0.36 before Holm) are far from the threshold. The Holm rule is unchanged.
    - **Status.** The B = 200 result is the confirmatory one and is reported first. The B = 1,000 result is a check of Monte Carlo error.
    - **Before the extension:** the optimizer-effort check (`--check`) found that the light bootstrap search agreed with the full Task 1 search in 24 of 24 null data sets (`results/task4_bootstrap_optcheck.csv`).
+9. **Reduced NUTS retry for G&R 2022 (§4 compute rule; 10 Dec, before any G&R 2022 posterior was used).**
+   - **Why.** Both G&R 2022 primary fits failed the diagnostics at the first run:
+     - On_RI2_R1: R-hat 1.029, bulk ESS 61;
+     - Hyb_RI2_R1: R-hat 1.83, because the chains sat in different modes.
+
+     The planned retry (2 sequential chains × 2000/2000, target 0.95) ran at 3–6 s per iteration on the shared machine. That projects to 12 h or more, well beyond the 3 h job limit.
+   - **The reduced retry.** Same start as addendum 5 (every chain starts at the first run's best draw), with these changes:
+     - 2 chains run in parallel;
+     - 1000 warm-up and 1000 samples per chain;
+     - target acceptance 0.9.
+   - **Fallback.** If a reduced retry still fails the diagnostics, the plan's Laplace fallback is used and labelled.
+   - **Unchanged.** The G&R 2024 retries keep the planned 2000/2000 setting, because they finish within the limit.

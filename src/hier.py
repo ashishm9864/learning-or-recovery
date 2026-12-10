@@ -375,8 +375,11 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
         tot = first["ll"].sum(-1).ravel()
         i = int(np.argmax(tot))
         init = init_to_value(values={k: v.reshape((-1,) + v.shape[2:])[i] for k, v in first["post"].items()})
-    kern = NUTS(nmodel, target_accept_prob=CAP_TARGET.get(tag, 0.9), dense_mass=True, max_tree_depth=8, init_strategy=init)
-    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains, chain_method="sequential", progress_bar=PROGRESS)
+    target = float(os.environ.get("HIER_TARGET", CAP_TARGET.get(tag, 0.9)))      # addendum 9: reduced G&R 2022 retries
+    par = os.environ.get("HIER_PARALLEL") == "1" and jax.local_device_count() >= chains
+    kern = NUTS(nmodel, target_accept_prob=target, dense_mass=True, max_tree_depth=8, init_strategy=init)
+    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains,
+              chain_method="parallel" if par else "sequential", progress_bar=PROGRESS)
     mc.run(jax.random.PRNGKey(SEED % 2**31 + seed), data, model, extra_fields=("diverging", "num_steps"))
     post = {k: np.asarray(v) for k, v in mc.get_samples(group_by_chain=True).items()}
     ex = mc.get_extra_fields(group_by_chain=True)
@@ -641,9 +644,10 @@ def best_fit(ds: str, model: str) -> tuple[dict | None, str]:
     return (r or o), "NUTS, failed diagnostics"
 
 
-def run_fallbacks_and_loo(jobs: int) -> None:
-    """After run_all: Laplace for fits that failed twice, then exact LOO refits for high Pareto-k participants."""
-    for ds in DATASETS:
+def run_fallbacks_and_loo(jobs: int, ready_only: bool = False) -> None:
+    """After run_all: Laplace for fits that failed twice, then exact LOO refits for high Pareto-k participants.
+    ``ready_only``: only refits for fits that already passed (used to start them while NUTS retries still run)."""
+    for ds in DATASETS if not ready_only else ():
         for m in MODELS:
             o, how = best_fit(ds, m)
             if how == "NUTS, failed diagnostics" and load_fit(ds, m, "retry") is not None and load_fit(ds, m, "laplace") is None:
@@ -653,7 +657,7 @@ def run_fallbacks_and_loo(jobs: int) -> None:
     for ds in DATASETS:
         for m in MODELS:
             o, how = best_fit(ds, m)
-            if o is None or how.startswith("Laplace"):
+            if o is None or how.startswith("Laplace") or (ready_only and "failed" in how):
                 continue
             k, bad = high_k(ds, m, o)
             todo += [(ds, m, int(i)) for i in bad if load_fit(ds, m, f"drop{int(i)}") is None]
@@ -815,6 +819,7 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--refresh-diag", action="store_true")
     ap.add_argument("--loo", action="store_true", help="Laplace fallbacks and exact LOO refits (after --all)")
+    ap.add_argument("--loo-ready", action="store_true", help="exact LOO refits for fits that already passed")
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args(argv)
     if a.prior_check:
@@ -825,6 +830,8 @@ def main(argv: list[str]) -> None:
         run_all(a.jobs)
     if a.refresh_diag:
         print(f"[hier] refreshed diagnostics of {refresh_diagnostics()} fits", flush=True)
+    if a.loo_ready:
+        run_fallbacks_and_loo(a.jobs, ready_only=True)
     if a.loo:
         run_fallbacks_and_loo(a.jobs)
 
