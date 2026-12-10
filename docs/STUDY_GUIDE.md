@@ -291,7 +291,7 @@ The Das pattern, a full "offline" gain after even a 3 s pause, is what a restart
 
 ---
 
-## 5. Task 2: simulations (running overnight, 9–10 Dec)
+## 5. Task 2: simulations (run 9–10 Dec)
 
 **Why.** The earlier simulations were too tidy:
 - one "average person" with clean noise;
@@ -316,7 +316,14 @@ Task 2 simulates whole studies that look like the real ones:
 - 25 ms needs G60 ≈ 0.035; 50 ms needs about 0.07; 100 ms needs about 0.14.
 - The 2024 fits give G60 = 0.12–0.17, about 85–120 ms.
 
-The results, and which earlier findings held or failed, will be added here when the runs finish (`results/task2_report.md`).
+**The results (finished 10 Dec; `results/task2_report.md`).** We checked each earlier finding against a rule written down before the runs.
+- **Q1, weakened.** With realistic people, BIC picks some offline model in 21.6% (± 1.3%) of simulated studies when there is no offline learning, not 78% as in Benchmark 1. Still far too often for comfort, but the old number came from the tidy "average person" simulation.
+- **Q2, weakened.** How well G60 is recovered under D4 with 40 people and slow fatigue in the truth: correlation r = 0.28, not 0.87. The old number came from one assumed truth and no differences between people.
+- **Q3, not held as stated.** The calibrated power at N = 40 (slow-fatigue truth): D5 34%, D4 29%, D2 19%, D3 18%, D1 10%. The long-rest designs still beat D1, but D2 and D3 are not different.
+- **Q4, slow fatigue is a real rival.** When people have slow fatigue but no offline learning, an analysis that only knows fast fatigue (one-timescale RI) says "offline learning" up to 36% of the time (D3, uncalibrated test), against the nominal 5%. Adding the slow component to the analysis brings this down, and calibrating the threshold by simulation fixes it.
+- **The main claim stands.** No fixed-rest design (D1 or D1b) gets above 16% calibrated power at N = 40. With only one rest length, the data cannot separate learning during the rest from recovery during the rest.
+- **Fair comparisons.** At the same total rest (300 s) or the same session length, D4 and D5 reach 71–74% power with 160 people under slow fatigue; D1b and D1L stay at about 7%. So it is *where* the rests are, not how much rest, that matters.
+- **What was cut.** The two-timescale truth was run for 26 of 96 parameter cells (the cut was decided before any ran; plan 02, addendum 2). All 26 finished. So two-timescale results cover τr = 50 s with restart on for every κ and τc, plus the nuisance cells at κ = 0 and at the headline cell.
 
 ---
 
