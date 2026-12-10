@@ -38,23 +38,48 @@ def js(name: str) -> dict:
     return json.loads((RESULTS / name).read_text())
 
 
-def nonfinite(o) -> int:
+# Columns where an empty or infinite cell is a planned "not applicable" value, with the reason. Anything else fails.
+_T4_NA_G = ("G10_median", "G10_ms_median", "G10_ms_q05", "G10_ms_q95", "G60_median", "G60_ms_median", "G60_ms_q05",
+            "G60_ms_q95", "tau_c_median", "G10_prior_dominated", "G60_prior_dominated")
+NOT_APPLICABLE = {
+    **{("task3_audit_fim.csv", c): "Inf = G60 not identified by the design (singular Fisher information)" for c in ("sd_mean", "sd_worst", "sd_centre")},
+    **{("task3_library.csv", c): "Inf = G60 not identified by the design (singular Fisher information)" for c in ("sd_mean", "sd_worst", "sd_centre")},
+    **{("task4_bootstrap.csv", c): "Holm correction is over the primary pair only" for c in ("p_holm", "p_holm_mc_hi")},
+    **{("task4_diagnostics.csv", c): "SVI fits (secondary pair) have no MCMC diagnostics" for c in ("max_rhat", "min_ess_bulk", "min_ess_tail", "mean_steps")},
+    **{("task4_diagnostics.csv", c): "no retry was run (passed first, or SVI)" for c in ("retry_rhat", "retry_ess", "retry_div", "retry_passed")},
+    **{("task4_posteriors.csv", c): "one-timescale models have no slow RI component" for c in ("tau_r2", "phi")},
+    **{("task4_posteriors.csv", c): "online-only models have no offline gain" for c in _T4_NA_G},
+    ("task4_upper_bounds.csv", "median_ms"): "combined rows report the bound only",
+    ("task4_upper_bounds.csv", "tau_median"): "between-data-set SD exists only for the random-effects rows",
+    **{("task4_upper_bounds.csv", f"ub_ms_at_{d}_scale"): "per-scale conversion is given for the combined rows only"
+       for d in ("G&R 2024", "G&R 2022", "Das Exp. 1", "Das Exp. 2", "ds006502")},
+}
+NA_KEYS = {c for _, c in NOT_APPLICABLE}      # the same names inside the JSON summaries
+
+
+def nonfinite(o, key=None) -> int:
     if isinstance(o, dict):
-        return sum(map(nonfinite, o.values()))
+        return sum(nonfinite(v, k) for k, v in o.items())
     if isinstance(o, list):
-        return sum(map(nonfinite, o))
-    return int(o is None or isinstance(o, float) and not math.isfinite(o))
+        return sum(nonfinite(v, key) for v in o)
+    return int(key not in NA_KEYS and (o is None or isinstance(o, float) and not math.isfinite(o)))
 
 
 def audit_finite() -> None:
-    bad, n = {}, 0
+    bad, n, na = {}, 0, 0
     for f in sorted(RESULTS.glob("*.csv")):
         if f.name in T1_FITS:      # empty cells = parameter not in the model; checked structurally in audit_task1
             continue
         d = pd.read_csv(f)
-        num = d.select_dtypes("number").to_numpy(float)
-        k = int(d.isna().sum().sum() + np.isinf(num).sum())
         n += d.size
+        k = 0
+        for c in d.columns:
+            col = d[c]
+            m = col.isna() | (np.isinf(col) if pd.api.types.is_numeric_dtype(col) else False)
+            if (f.name, c) in NOT_APPLICABLE:
+                na += int(m.sum())
+            else:
+                k += int(m.sum())
         if k:
             bad[f.name] = k
     for f in sorted(RESULTS.glob("*.json")):
@@ -62,7 +87,9 @@ def audit_finite() -> None:
         if k:
             bad[f.name] = k
     # With smoke-test counts (2-4 replicates) a correlation can be undefined; that is a FLAG there, a FAIL in a real run.
-    ok("no NaN or Inf in results/", not bad, f"{n} CSV cells and all JSON files checked; offending files: {bad or 'none'}", "FLAG" if SMOKE else "FAIL")
+    ok("no NaN or Inf in results/ (outside the listed not-applicable columns)", not bad,
+       f"{n} CSV cells and all JSON files checked; {na} planned not-applicable cells in {len(NOT_APPLICABLE)} listed columns "
+       f"(audit.NOT_APPLICABLE); offending files: {bad or 'none'}", "FLAG" if SMOKE else "FAIL")
 
 
 def audit_checksums() -> None:

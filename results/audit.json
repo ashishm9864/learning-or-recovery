@@ -1,14 +1,14 @@
 {
  "counts": {
-  "PASS": 34,
-  "FLAG": 12,
+  "PASS": 60,
+  "FLAG": 13,
   "FAIL": 0
  },
  "checks": [
   {
-   "check": "no NaN or Inf in results/",
+   "check": "no NaN or Inf in results/ (outside the listed not-applicable columns)",
    "status": "PASS",
-   "detail": "961938 CSV cells and all JSON files checked; offending files: none"
+   "detail": "1095152 CSV cells and all JSON files checked; 783 planned not-applicable cells in 36 listed columns (audit.NOT_APPLICABLE); offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -221,14 +221,149 @@
    "detail": "max difference 1.7e-16 s"
   },
   {
-   "check": "Task 2 report exists",
+   "check": "Task 2 calibration worlds reproduce the Task 1 pooled BICs",
+   "status": "PASS",
+   "detail": "6 worlds; max |\u0394BIC| 0.000"
+  },
+  {
+   "check": "Task 2 part conf: every planned study simulated",
+   "status": "PASS",
+   "detail": "75000 of 75000"
+  },
+  {
+   "check": "Task 2 part conf: LR >= 0",
+   "status": "PASS",
+   "detail": "0 values"
+  },
+  {
+   "check": "Task 2 part ss: every planned study simulated",
+   "status": "PASS",
+   "detail": "192000 of 192000"
+  },
+  {
+   "check": "Task 2 part ss: LR >= 0",
+   "status": "PASS",
+   "detail": "384000 values"
+  },
+  {
+   "check": "Task 2 part prof: every planned study simulated",
+   "status": "PASS",
+   "detail": "4800 of 4800"
+  },
+  {
+   "check": "Task 2 part prof: LR >= 0",
+   "status": "PASS",
+   "detail": "62400 values"
+  },
+  {
+   "check": "Task 2 part pooled: every planned study simulated",
+   "status": "PASS",
+   "detail": "19200 of 19200"
+  },
+  {
+   "check": "Task 2 part pooled: LR >= 0",
+   "status": "PASS",
+   "detail": "38400 values"
+  },
+  {
+   "check": "Task 2 part grid: every planned study simulated",
+   "status": "PASS",
+   "detail": "614400 of 614400"
+  },
+  {
+   "check": "Task 2 part grid: LR >= 0",
+   "status": "PASS",
+   "detail": "1228800 values"
+  },
+  {
+   "check": "Task 2: calibrated test has about 5% false positives in null cells (by construction)",
+   "status": "PASS",
+   "detail": "5.0%"
+  },
+  {
+   "check": "Task 3: every library candidate meets the constraints (<= 30 min at 1.5 s/sequence, rests >= 2 s)",
+   "status": "PASS",
+   "detail": "356 designs; 0 infeasible"
+  },
+  {
+   "check": "Task 3 part validate: every planned study simulated",
+   "status": "PASS",
+   "detail": "65000 of 65000"
+  },
+  {
+   "check": "Task 3 part validate: LR >= 0",
+   "status": "PASS",
+   "detail": "65000 studies"
+  },
+  {
+   "check": "Task 3 part audit: every planned study simulated",
+   "status": "PASS",
+   "detail": "4900 of 4900"
+  },
+  {
+   "check": "Task 3 part audit: LR >= 0",
+   "status": "PASS",
+   "detail": "4900 studies"
+  },
+  {
+   "check": "Task 3 part audit_rec: every planned study simulated",
+   "status": "PASS",
+   "detail": "2800 of 2800"
+  },
+  {
+   "check": "Task 3: calibrated test has about 5% false positives in null cells (by construction)",
+   "status": "PASS",
+   "detail": "5.0%"
+  },
+  {
+   "check": "Task 3: docs/recommended_protocol.md generated after the summary",
+   "status": "PASS",
+   "detail": "True"
+  },
+  {
+   "check": "Task 4 bootstrap RI2/spread: B = 200 for all 5 data sets",
+   "status": "PASS",
+   "detail": "5 data sets; B [200]"
+  },
+  {
+   "check": "Task 4 bootstrap RI1/spread: B = 100 for all 5 data sets",
+   "status": "PASS",
+   "detail": "5 data sets; B [100]"
+  },
+  {
+   "check": "Task 4 bootstrap RI2/no spread: B = 50 for all 5 data sets",
+   "status": "PASS",
+   "detail": "5 data sets; B [50]"
+  },
+  {
+   "check": "Task 4: observed LR (2 starts + seeds) within 5% of the Task 1 pooled LR",
+   "status": "PASS",
+   "detail": "das_2025_exp1: 95.0 vs 95.0; das_2025_exp2: 1227.9 vs 1227.9; gupta_rickard_2022: 263.1 vs 263.1; gupta_rickard_2024: 156.5 vs 156.5; openneuro_ds006502: 166.6 vs 166.6"
+  },
+  {
+   "check": "Task 4: all 20 hierarchical fits exist",
+   "status": "PASS",
+   "detail": "20 of 20"
+  },
+  {
+   "check": "Task 4: every fit passes the NUTS diagnostics (first run or retry)",
    "status": "FLAG",
-   "detail": "results/task2_report.md missing (simulations not run yet)"
+   "detail": "gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2024/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2024/Hyb_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/On_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/Hyb_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/On_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/Hyb_RI1_R1: SVI (plan fallback, secondary pair)"
+  },
+  {
+   "check": "Task 4: LOO comparisons reliable (<= 5 participants with Pareto-k > 0.7 per fit, all refitted)",
+   "status": "FLAG",
+   "detail": "8 of 10 comparisons flagged"
+  },
+  {
+   "check": "Task 4: prior predictive rule applied as planned (mu widths halved once if > 20% outside)",
+   "status": "PASS",
+   "detail": "triggered True; sd used [1.0, 1.0, 2.5, 1.0]"
   },
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "734 numbers; missing sources: none"
+   "detail": "1256 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
