@@ -14,7 +14,7 @@ import pandas as pd
 from PIL import Image
 
 from . import models as M
-from .config import FIGURES, RESULTS, SMOKE, save_json
+from .config import FIGURES, RESULTS, ROOT, SMOKE, save_json
 from .data_preprocess import RAW
 from .fit_and_eval import holdout, phases
 from .human import load, series
@@ -256,9 +256,81 @@ def audit_task2() -> None:
         ok("Task 2: calibrated test has about 5% false positives in null cells (by construction)", 0.02 <= fp <= 0.08, f"{100 * fp:.1f}%", "FLAG")
 
 
+def audit_task3() -> None:
+    """Task 3 design: constraints of every candidate, completeness of validation and audit, generated protocol."""
+    from . import design3 as D
+    if not (RESULTS / "task3_report.md").exists():
+        ok("Task 3 report exists", False, "results/task3_report.md missing", "FLAG")
+        return
+    des = json.loads((RESULTS / "task3_library_designs.json").read_text())
+    bad = [n for n, d in des.items() if d.get("family") != "benchmark2" and not D.feasible(d)]
+    ok("Task 3: every library candidate meets the constraints (<= 30 min at 1.5 s/sequence, rests >= 2 s)", not bad, f"{len(des)} designs; {len(bad)} infeasible")
+    for part, U in (("validate", D.validation_units() if (RESULTS / "task3_selected.json").exists() else []),
+                    ("audit", [u for u in D.audit_units() if u["part"] == "audit"]),
+                    ("audit_rec", [u for u in D.audit_units() if u["part"] == "audit_rec"])):
+        f = D.RAW / f"{part}.csv.gz"
+        if not f.exists():
+            ok(f"Task 3 part {part} collected", False, "missing", "FLAG")
+            continue
+        x = pd.read_csv(f, low_memory=False)
+        want = sum(u["reps"] for u in U)
+        ok(f"Task 3 part {part}: every planned study simulated", len(x) == want, f"{len(x)} of {want}")
+        if "lr_RI2" in x:
+            ok(f"Task 3 part {part}: LR >= 0", bool((x.filter(like="lr_").fillna(0) >= -1e-9).all().all()), f"{len(x)} studies")
+    f = RESULTS / "task3_validation_power.csv"
+    if f.exists():
+        g = pd.read_csv(f)
+        null = g[g.effect_ms == 0]
+        fp = float((null.power_RI2 * null.n).sum() / null.n.sum())
+        ok("Task 3: calibrated test has about 5% false positives in null cells (by construction)", 0.02 <= fp <= 0.08, f"{100 * fp:.1f}%", "FLAG")
+    proto = ROOT / "docs" / "recommended_protocol.md"
+    ok("Task 3: docs/recommended_protocol.md generated after the summary", proto.exists() and
+       proto.stat().st_mtime >= (RESULTS / "task3_summary.json").stat().st_mtime - 5, str(proto.exists()), "FLAG")
+
+
+def audit_task4() -> None:
+    """Task 4: bootstrap completeness, observed LR vs Task 1, hierarchical fit diagnostics, LOO reliability."""
+    from . import bootstrap4 as B4
+    from . import hier as H
+    if not (RESULTS / "task4_report.md").exists():
+        ok("Task 4 report exists", False, "results/task4_report.md missing", "FLAG")
+        return
+    f = RESULTS / "task4_bootstrap.csv"
+    if f.exists():
+        b = pd.read_csv(f)
+        for (pair, spread), B in B4.BS.items():
+            x = b[(b.pair == pair) & (b.spread == spread)]
+            ok(f"Task 4 bootstrap {pair}/{'spread' if spread else 'no spread'}: B = {B} for all 5 data sets",
+               len(x) == len(B4.DATASETS) and bool((x.B == B).all()), f"{len(x)} data sets; B {sorted(set(x.B))}")
+        x = b[(b.pair == "RI2") & b.spread]
+        rel = (x.lr_obs - x.lr_task1).abs() / x.lr_task1.abs().clip(lower=10)
+        ok("Task 4: observed LR (2 starts + seeds) within 5% of the Task 1 pooled LR", bool((rel < 0.05).all()),
+           "; ".join(f"{r.dataset}: {r.lr_obs:.1f} vs {r.lr_task1:.1f}" for r in x.itertuples()), "FLAG")
+    else:
+        ok("Task 4 bootstrap collected", False, "missing", "FLAG")
+    used = {}
+    for ds in H.DATASETS:
+        for m in H.MODELS:
+            o, how = H.best_fit(ds, m)
+            used[(ds, m)] = how
+    ok("Task 4: all 20 hierarchical fits exist", all(h != "missing" for h in used.values()),
+       f"{sum(h != 'missing' for h in used.values())} of 20")
+    bad = [f"{ds}/{m}: {h}" for (ds, m), h in used.items() if h not in ("NUTS", "NUTS retry", "missing")]
+    ok("Task 4: every fit passes the NUTS diagnostics (first run or retry)", not bad, "; ".join(bad) or "all pass", "FLAG")
+    f = RESULTS / "task4_loo.csv"
+    if f.exists():
+        l = pd.read_csv(f)
+        ok("Task 4: LOO comparisons reliable (<= 5 participants with Pareto-k > 0.7 per fit, all refitted)", not l.flagged_unreliable.any(),
+           f"{int(l.flagged_unreliable.sum())} of {len(l)} comparisons flagged", "FLAG")
+    pc = json.loads((RESULTS / "task4_prior_check.json").read_text())
+    ok("Task 4: prior predictive rule applied as planned (mu widths halved once if > 20% outside)",
+       (not pc["rule_triggered_at_planned"]) or np.allclose(pc["mu_prior_used"]["sd"], np.array([2.0, 2.0, 5.0, 2.0]) / 2),
+       f"triggered {pc['rule_triggered_at_planned']}; sd used {pc['mu_prior_used']['sd']}")
+
+
 def run() -> int:
     for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1, audit_task2,
-              audit_paper_numbers):
+              audit_task3, audit_task4, audit_paper_numbers):
         f()
     n = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FLAG", "FAIL")}
     save_json("audit.json", dict(counts=n, checks=checks))

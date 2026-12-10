@@ -167,11 +167,78 @@ def task2(N: Numbers) -> None:
                   "N for 80% calibrated power, RI2 test (text '> N' = not reached)")
 
 
+def task3(N: Numbers) -> None:
+    """Task 3 design (analysis_plan/03_design.md). Skipped until results/task3_summary.json exists."""
+    f = RESULTS / "task3_summary.json"
+    if not f.exists():
+        return
+    src = "results/task3_summary.json"
+    s = json.loads(f.read_text())
+    lib = s["library"]
+    N.add("t3.library.n", lib["n"], src, "feasible candidate designs evaluated")
+    N.add("t3.library.best", lib["best"], src, "best library design by worst-case N80_FIM")
+    for k in ("best_n80_worst", "best_single_n80_worst", "best_multi_n80_worst", "D4_n80_worst", "D1_n80_worst"):
+        N.add(f"t3.library.{k}", lib[k], src, "worst-case N80 from the Fisher information over 32 prior draws (identical people)")
+    N.add("t3.library.counterbalancing_helps", lib["counterbalancing_helps"], src, "plan 03 §8")
+    if "validation" in s:
+        v = s["validation"]
+        for k, txt in (("recommended", "recommended design (plan 03 §5 rule)"), ("recommended_session_min", "session length (min) at 1.5 s per sequence"),
+                       ("power_N40_50ms_T2", "calibrated power, N = 40, 50 ms, truth T2"), ("power_N40_50ms_T2_se", "its Monte Carlo SE"),
+                       ("N80_50ms_T2", "N for 80% power, 50 ms, truth T2 (null = not reached by 160)"),
+                       ("N80_50ms_W", "N for 80% power, 50 ms, truth W"), ("N80_100ms_T2", "N for 80% power, 100 ms, truth T2"),
+                       ("reaches_80_at_N160", "plan 03 §8 rule"), ("fim_validation_agree", "plan 03 §8 rule")):
+            N.add(f"t3.validation.{k}", v[k], src, txt)
+    for r in s.get("audit", []):
+        key = "".join(ch for ch in r["study"] if ch.isalnum())
+        N.add(f"t3.audit.{key}.power_50ms", r["power_50ms"], "results/task3_audit.csv", f"{r['study']}: calibrated power, 50 ms, own N = {r['N']}")
+        N.add(f"t3.audit.{key}.fp_uncalibrated", r["fp_uncalibrated"], "results/task3_audit.csv", f"{r['study']}: LR > 2.71 rate without offline learning")
+        if "recovery_Hyb_RI2" in r:
+            N.add(f"t3.audit.{key}.recovery_Hyb", r["recovery_Hyb_RI2"], "results/task3_audit.csv", f"{r['study']}: BIC picks Hyb_RI2_R1 when it is true (50 ms)")
+
+
+def task4(N: Numbers) -> None:
+    """Task 4 inference (analysis_plan/04_inference.md). Skipped until results/task4_summary.json exists."""
+    f = RESULTS / "task4_summary.json"
+    if not f.exists():
+        return
+    src = "results/task4_summary.json"
+    s = json.loads(f.read_text())
+    if "bootstrap" in s:
+        for r in s["bootstrap"]["rows"]:
+            k = f"t4.boot.{r['dataset']}.{r['pair']}.{'spread' if r['spread'] else 'nospread'}"
+            for c in ("lr_obs", "p_boot", "p_holm", "p_chi2mix", "lr_null_q95", "false_pos_271", "B"):
+                if r.get(c) is not None:
+                    N.add(f"{k}.{c}", r[c], "results/task4_bootstrap.csv", "calibrated parametric bootstrap (plan 04 §3)")
+        N.add("t4.boot.n_significant", s["bootstrap"]["n_significant"], src, "data sets with Holm p < 0.05, primary pair")
+    if "loo" in s:
+        for r in s["loo"]["rows"]:
+            k = f"t4.loo.{r['dataset']}.{r['ri']}"
+            N.add(f"{k}.delta", r["delta_Hyb_minus_On"], "results/task4_loo.csv", "elpd_loo(Hyb) - elpd_loo(On), participants")
+            N.add(f"{k}.se", r["se"], "results/task4_loo.csv", "SE of the difference")
+        for ri, d in s["loo"]["decision"].items():
+            N.add(f"t4.loo.decisive.{ri}", d["decisive"], src, "plan 04 §5 rule")
+    for r in s.get("upper_bounds", []):
+        k = f"t4.ub.{r['scope']}.{r['ri']}.{r['gain']}".replace(" ", "_").replace(":", "").replace(",", "")
+        N.add(f"{k}.ms", r["upper95_ms"], "results/task4_upper_bounds.csv", "one-sided 95% upper bound (ms)")
+        N.add(f"{k}.prior_dominated", r["prior_dominated"], "results/task4_upper_bounds.csv", "posterior SD > 0.8 prior SD")
+    if "primary_bound_ms" in s:
+        N.add("t4.primary_bound_ms", s["primary_bound_ms"], src, "combined common-effect 95% bound, 60 s gain, two-timescale RI")
+    for r in s.get("das_control", []):
+        k = f"t4.das.{r['dataset']}.{r['model']}.{r['test']}".replace(" ", "_")
+        N.add(f"{k}.observed", r["observed"], "results/task4_das_control.csv", "Breaks - No-Breaks (s), positions 2-10 after 303 s rests")
+        N.add(f"{k}.fails", r["fails"], "results/task4_das_control.csv", "observed outside the 95% posterior predictive interval")
+    if "diagnostics" in s:
+        N.add("t4.fits.n", s["diagnostics"]["n_fits"], src, "hierarchical fits")
+        N.add("t4.fits.passed_first", s["diagnostics"]["n_passed_first"], src, "fits passing R-hat/ESS/divergence rules at the first run")
+
+
 def main() -> None:
     N = Numbers()
     task1(N)
     plan01c(N)
     task2(N)
+    task3(N)
+    task4(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")
 
