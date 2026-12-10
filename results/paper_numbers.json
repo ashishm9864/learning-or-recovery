@@ -5220,32 +5220,32 @@
   "note": "SE of the difference"
  },
  "t4.loo.G&R 2022.RI1.delta": {
-  "value": -57.337559535759766,
+  "value": -51.341887918561696,
   "source": "results/task4_loo.csv",
   "note": "elpd_loo(Hyb) - elpd_loo(On), participants"
  },
  "t4.loo.G&R 2022.RI1.se": {
-  "value": 108.66547969548684,
+  "value": 107.15155501003707,
   "source": "results/task4_loo.csv",
   "note": "SE of the difference"
  },
  "t4.loo.Das Exp. 1.RI2.delta": {
-  "value": 9.300680739761777,
+  "value": 9.207151992519155,
   "source": "results/task4_loo.csv",
   "note": "elpd_loo(Hyb) - elpd_loo(On), participants"
  },
  "t4.loo.Das Exp. 1.RI2.se": {
-  "value": 9.230155118156325,
+  "value": 9.227675124830665,
   "source": "results/task4_loo.csv",
   "note": "SE of the difference"
  },
  "t4.loo.Das Exp. 1.RI1.delta": {
-  "value": 12.378223648297727,
+  "value": 12.783085263609223,
   "source": "results/task4_loo.csv",
   "note": "elpd_loo(Hyb) - elpd_loo(On), participants"
  },
  "t4.loo.Das Exp. 1.RI1.se": {
-  "value": 12.092293436293799,
+  "value": 12.0456619311447,
   "source": "results/task4_loo.csv",
   "note": "SE of the difference"
  },
@@ -5270,22 +5270,22 @@
   "note": "SE of the difference"
  },
  "t4.loo.ds006502.RI2.delta": {
-  "value": 0.39557571510762735,
+  "value": -17.518193697362708,
   "source": "results/task4_loo.csv",
   "note": "elpd_loo(Hyb) - elpd_loo(On), participants"
  },
  "t4.loo.ds006502.RI2.se": {
-  "value": 5.493212161313951,
+  "value": 12.4658217680421,
   "source": "results/task4_loo.csv",
   "note": "SE of the difference"
  },
  "t4.loo.ds006502.RI1.delta": {
-  "value": -9.277729872189976,
+  "value": 34.11796365608081,
   "source": "results/task4_loo.csv",
   "note": "elpd_loo(Hyb) - elpd_loo(On), participants"
  },
  "t4.loo.ds006502.RI1.se": {
-  "value": 4.50157139520286,
+  "value": 42.99456955616822,
   "source": "results/task4_loo.csv",
   "note": "SE of the difference"
  },

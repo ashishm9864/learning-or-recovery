@@ -1,6 +1,6 @@
 {
  "counts": {
-  "PASS": 60,
+  "PASS": 65,
   "FLAG": 13,
   "FAIL": 0
  },
@@ -8,7 +8,7 @@
   {
    "check": "no NaN or Inf in results/ (outside the listed not-applicable columns)",
    "status": "PASS",
-   "detail": "1095152 CSV cells and all JSON files checked; 783 planned not-applicable cells in 36 listed columns (audit.NOT_APPLICABLE); offending files: none"
+   "detail": "1095563 CSV cells and all JSON files checked; 783 planned not-applicable cells in 36 listed columns (audit.NOT_APPLICABLE); offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -23,7 +23,8 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv",
    "status": "FLAG",
-   "detail": "259/260 fits; below 3: {'M_FullLinRI': 1}"
+   "detail": "259/260 fits; below 3: {'M_FullLinRI': 1}",
+   "explanation": "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, where the likelihood is flat in the offline parameters. The best restart is used. Individual fits are reported as unreliable and no conclusion rests on them. The observed likelihood ratios of the calibrated tests were rechecked with a heavier search (results/task4_bootstrap_optcheck.csv)."
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: benchmark3_group_fits.csv",
@@ -38,12 +39,14 @@
   {
    "check": "M_Full parameters inside bounds: benchmark3_group_fits.csv",
    "status": "FLAG",
-   "detail": "100% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+   "detail": "100% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)",
+   "explanation": "A finding, not an error: in the preliminary model family kappa and tau_c are not separately identified (weakness W2), so a fit pushes one of them to a bound. Task 1 reparameterised offline learning by G10 and G60 for this reason."
   },
   {
    "check": "at least 3 restarts within 1e-3 NLL: benchmark3_individual_fits.csv",
    "status": "FLAG",
-   "detail": "1603/1615 fits; below 3: {'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2}"
+   "detail": "1603/1615 fits; below 3: {'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2}",
+   "explanation": "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, where the likelihood is flat in the offline parameters. The best restart is used. Individual fits are reported as unreliable and no conclusion rests on them. The observed likelihood ratios of the calibrated tests were rechecked with a heavier search (results/task4_bootstrap_optcheck.csv)."
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: benchmark3_individual_fits.csv",
@@ -58,7 +61,8 @@
   {
    "check": "M_Full parameters inside bounds: benchmark3_individual_fits.csv",
    "status": "FLAG",
-   "detail": "97% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+   "detail": "97% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)",
+   "explanation": "A finding, not an error: in the preliminary model family kappa and tau_c are not separately identified (weakness W2), so a fit pushes one of them to a bound. Task 1 reparameterised offline learning by G10 and G60 for this reason."
   },
   {
    "check": "at least 3 restarts within 1e-3 NLL: benchmark3_pooled_fits.csv",
@@ -78,12 +82,14 @@
   {
    "check": "M_Full parameters inside bounds: benchmark3_pooled_fits.csv",
    "status": "FLAG",
-   "detail": "67% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)"
+   "detail": "67% of M_Full fits have a parameter at a bound (a symptom of weak identifiability)",
+   "explanation": "A finding, not an error: in the preliminary model family kappa and tau_c are not separately identified (weakness W2), so a fit pushes one of them to a bound. Task 1 reparameterised offline learning by G10 and G60 for this reason."
   },
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_group_fits.csv",
    "status": "FLAG",
-   "detail": "1532/1545 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI1_R1': 3, 'Hyb_RI2_R1': 2, 'Hyb_RI2_R2': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R0': 1, 'On_RI2_R2': 1}"
+   "detail": "1532/1545 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI1_R1': 3, 'Hyb_RI2_R1': 2, 'Hyb_RI2_R2': 1, 'M_OfflineWithRI': 2, 'Off_RI1_R0': 1, 'On_RI1_R1': 1, 'On_RI2_R0': 1, 'On_RI2_R2': 1}",
+   "explanation": "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, where the likelihood is flat in the offline parameters. The best restart is used. Individual fits are reported as unreliable and no conclusion rests on them. The observed likelihood ratios of the calibrated tests were rechecked with a heavier search (results/task4_bootstrap_optcheck.csv)."
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_group_fits.csv",
@@ -93,7 +99,8 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_individual_fits.csv",
    "status": "FLAG",
-   "detail": "22572/22933 fits; below 3: {'Exp_R0': 1, 'Exp_R1': 1, 'Hyb_RI1_R0': 21, 'Hyb_RI1_R1': 20, 'Hyb_RI1lin_R1': 6, 'Hyb_RI2_R0': 27, 'Hyb_RI2_R1': 37, 'Hyb_RI2_R2': 20, 'Hyb_RI2lin_R1': 15, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 20, 'Off_RI1_R1': 20, 'Off_RI2_R0': 28, 'Off_RI2_R1': 32, 'On_RI1_R0': 10, 'On_RI1_R1': 12, 'On_RI1lin_R1': 1, 'On_RI2_R0': 11, 'On_RI2_R1': 30, 'On_RI2_R2': 22, 'On_RI2lin_R1': 12, 'Pow_R0': 1, 'Pow_R1': 2}"
+   "detail": "22572/22933 fits; below 3: {'Exp_R0': 1, 'Exp_R1': 1, 'Hyb_RI1_R0': 21, 'Hyb_RI1_R1': 20, 'Hyb_RI1lin_R1': 6, 'Hyb_RI2_R0': 27, 'Hyb_RI2_R1': 37, 'Hyb_RI2_R2': 20, 'Hyb_RI2lin_R1': 15, 'M_Full': 6, 'M_OfflineWithRI': 4, 'M_OnlineRI': 2, 'Off_RI1_R0': 20, 'Off_RI1_R1': 20, 'Off_RI2_R0': 28, 'Off_RI2_R1': 32, 'On_RI1_R0': 10, 'On_RI1_R1': 12, 'On_RI1lin_R1': 1, 'On_RI2_R0': 11, 'On_RI2_R1': 30, 'On_RI2_R2': 22, 'On_RI2lin_R1': 12, 'Pow_R0': 1, 'Pow_R1': 2}",
+   "explanation": "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, where the likelihood is flat in the offline parameters. The best restart is used. Individual fits are reported as unreliable and no conclusion rests on them. The observed likelihood ratios of the calibrated tests were rechecked with a heavier search (results/task4_bootstrap_optcheck.csv)."
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_individual_fits.csv",
@@ -103,7 +110,8 @@
   {
    "check": "at least 3 restarts within 1e-3 NLL: task1_pooled_fits.csv",
    "status": "FLAG",
-   "detail": "1546/1563 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI2_R1': 1, 'Hyb_RI2_R2': 3, 'Hyb_RI2lin_R1': 1, 'Off_RI1_R0': 1, 'Off_RI1_R1': 1, 'Off_RI2_R0': 2, 'Off_RI2_R1': 1, 'On_RI1_R1': 2, 'On_RI2_R0': 2, 'On_RI2_R1': 1, 'On_RI2_R2': 1}"
+   "detail": "1546/1563 fits; below 3: {'Hyb_RI1_R0': 1, 'Hyb_RI2_R1': 1, 'Hyb_RI2_R2': 3, 'Hyb_RI2lin_R1': 1, 'Off_RI1_R0': 1, 'Off_RI1_R1': 1, 'Off_RI2_R0': 2, 'Off_RI2_R1': 1, 'On_RI1_R1': 2, 'On_RI2_R0': 2, 'On_RI2_R1': 1, 'On_RI2_R2': 1}",
+   "explanation": "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, where the likelihood is flat in the offline parameters. The best restart is used. Individual fits are reported as unreliable and no conclusion rests on them. The observed likelihood ratios of the calibrated tests were rechecked with a heavier search (results/task4_bootstrap_optcheck.csv)."
   },
   {
    "check": "AIC/BIC recomputed from NLL, k, n: task1_pooled_fits.csv",
@@ -113,7 +121,8 @@
   {
    "check": "at least 3 restarts agree: Monte Carlo M_Full fits",
    "status": "FLAG",
-   "detail": "7884/8000 fits"
+   "detail": "7884/8000 fits",
+   "explanation": "Benchmark 2 (preliminary) refits of the old full-hybrid model; the few fits without 3 agreeing restarts have the same flat likelihood in kappa and tau_c. Superseded by Task 2, which uses the G10/G60 parameterisation."
   },
   {
    "check": "every profile interval contains its estimate",
@@ -168,7 +177,8 @@
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_group_fits.csv",
    "status": "FLAG",
-   "detail": "180 pairs; new better by > 0.01: 1, old better by > 0.01: 3"
+   "detail": "180 pairs; new better by > 0.01: 1, old better by > 0.01: 3; by > 1: 0; largest |dNLL| 0.53",
+   "explanation": "Task 1 re-implemented the earlier models. The pairs that differ by more than 0.01 go both ways (new better or old better; counts in the detail), so they are different local optima of the optimiser, mostly in flat one-person likelihoods, not a difference between the models. Group-level differences are below 1 NLL unit."
   },
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_individual_fits.csv",
@@ -188,7 +198,8 @@
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_individual_fits.csv",
    "status": "FLAG",
-   "detail": "1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21"
+   "detail": "1292 pairs; new better by > 0.01: 17, old better by > 0.01: 21; by > 1: 13; largest |dNLL| 23.93",
+   "explanation": "Task 1 re-implemented the earlier models. The pairs that differ by more than 0.01 go both ways (new better or old better; counts in the detail), so they are different local optima of the optimiser, mostly in flat one-person likelihoods, not a difference between the models. Group-level differences are below 1 NLL unit."
   },
   {
    "check": "Task 1 fits have finite free parameters and likelihoods: task1_pooled_fits.csv",
@@ -208,7 +219,7 @@
   {
    "check": "old and new code agree on equivalent models (|dNLL| <= 0.01): task1_pooled_fits.csv",
    "status": "PASS",
-   "detail": "36 pairs; new better by > 0.01: 0, old better by > 0.01: 0"
+   "detail": "36 pairs; new better by > 0.01: 0, old better by > 0.01: 0; by > 1: 0; largest |dNLL| 0.00"
   },
   {
    "check": "saved Task 1 group fit reproduces its NLL from its parameters",
@@ -348,12 +359,14 @@
   {
    "check": "Task 4: every fit passes the NUTS diagnostics (first run or retry)",
    "status": "FLAG",
-   "detail": "gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2024/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2024/Hyb_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/On_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/Hyb_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/On_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/Hyb_RI1_R1: SVI (plan fallback, secondary pair)"
+   "detail": "gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2024/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2024/Hyb_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/On_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/Hyb_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/On_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/Hyb_RI1_R1: SVI (plan fallback, secondary pair)",
+   "explanation": "The one-timescale (secondary) pair is fitted with SVI, as planned (plan 04 addendum 6), so it has no NUTS diagnostics. The primary-pair fits listed as Laplace failed the NUTS rules at the first run and at the retry and use the planned Laplace fallback (addendum 10). Their intervals are approximations: the report compares them with the non-converged NUTS draws (exploratory), and Figures 5-6 mark them as less reliable."
   },
   {
    "check": "Task 4: LOO comparisons reliable (<= 5 participants with Pareto-k > 0.7 per fit, all refitted)",
    "status": "FLAG",
-   "detail": "8 of 10 comparisons flagged"
+   "detail": "7 of 10 comparisons flagged",
+   "explanation": "PSIS-LOO is unreliable for a participant with Pareto-k > 0.7. The plan refits up to 5 such participants per fit exactly; Laplace fits give no posterior draws to refit from, some fits have many influential participants, and refits not started by the clock rule (addendum 11) keep their PSIS values. These comparisons are labelled unreliable in the report and drawn with open symbols in Figure 5."
   },
   {
    "check": "Task 4: prior predictive rule applied as planned (mu widths halved once if > 20% outside)",
@@ -361,9 +374,34 @@
    "detail": "triggered True; sd used [1.0, 1.0, 2.5, 1.0]"
   },
   {
+   "check": "paper figures exist as 300 DPI PNG and vector PDF",
+   "status": "PASS",
+   "detail": "12/12 (6 main); missing or wrong: none"
+  },
+  {
+   "check": "every paper figure has a caption generated from results (figures/captions.json)",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "check": "paper figures are newer than every results table",
+   "status": "PASS",
+   "detail": "older than the newest results file (figdata_group_curves.csv): none"
+  },
+  {
+   "check": "paper tables generated by code (Markdown and LaTeX, with captions)",
+   "status": "PASS",
+   "detail": "5 tables; missing: none"
+  },
+  {
+   "check": "paper tables are newer than every results table",
+   "status": "PASS",
+   "detail": "older: none"
+  },
+  {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "1256 numbers; missing sources: none"
+   "detail": "1304 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",

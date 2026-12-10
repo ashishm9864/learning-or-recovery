@@ -24,7 +24,7 @@ def main() -> None:
         g = g22[g22.condition == c]
         ax = fig.add_subplot(gs[0, k], sharey=ax0)
         rest = int(np.median(g.rest_before[g.rest_before > 0]))
-        curve_panel(ax, g, f"G&R 2022, {c}: {g.block.nunique()} blocks,\n{rest} s rests (N = {int(g.n.max())})", k == 0)
+        curve_panel(ax, g, f"G&R 2022, {c}: {g.block.nunique()} blocks,\n{rest} s rests (N = {int(g.n_total.iloc[0])})", k == 0)
         ax.set_xlabel("Time in session (min)")
         if k:
             plt.setp(ax.get_yticklabels(), visible=False)
@@ -35,7 +35,7 @@ def main() -> None:
         g = T[(T.dataset == ds) & (T.condition == c)]
         ax = fig.add_subplot(gs[1, k], sharey=ax1 if ds == "das_2025_exp1" and ax1 is not None else None)
         name = {"Breaks": "Das Exp. 1, Breaks", "NoBreaks": "Das Exp. 1, No-Breaks", "Training": "ds006502 (Dash 2025)"}[c]
-        curve_panel(ax, g, f"{name}\n(N = {int(g.n.max())})", k in (0, 2))
+        curve_panel(ax, g, f"{name}\n(N = {int(g.n_total.iloc[0])})", k in (0, 2))
         ax.set_xlabel("Time in session (min)")
         if k == 1:
             plt.setp(ax.get_yticklabels(), visible=False)

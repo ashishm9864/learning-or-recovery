@@ -55,7 +55,8 @@ def table(ds: str) -> pd.DataFrame:
                 observed=("observed", "mean"),
                 observed_se=("observed", lambda x: x.std(ddof=1) / np.sqrt(len(x)) if len(x) > 1 else np.nan),
                 **{m: (m, "mean") for m in P}).reset_index()
-    return out
+    tot = d.groupby(["dataset", "condition"]).person.nunique().rename("n_total")   # people analysed (label "N =")
+    return out.merge(tot.reset_index(), on=["dataset", "condition"])
 
 
 def main() -> None:
