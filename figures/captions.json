@@ -82,7 +82,7 @@
   }
  },
  "fig3_design": {
-  "text": "Design. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (likelihood-ratio test of Hyb·RI2 against On·RI2, threshold from matched simulated null studies) against the number of participants, for the fixed and optimised designs of Task 2 and the design recommended in Task 3. Truth: online learning, two-timescale RI (τr = 50 s and 180 s), restart terms, offline learning with τc = 30 s, realistic between-person spread and AR(1) noise. Bands: ± 2 Monte Carlo SE. Session lengths (legend; 1.23 s per sequence, the 2024 median) differ: the Task 2 designs have 120 sequences, the recommended design 200 sequences in about 29 min, so panel a does not compare designs at equal length. (b) N needed for 80% power, interpolated in log N, for gains of 25, 50 and 100 ms; arrows: not reached by the largest N run (320 for Task 2 designs, 160 for the recommended design). Recommended design: N80 = 127 for 50 ms and 52 for 100 ms; D1: not reached by 320 and not reached by 320. (c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests {2, 10, 30, 60, 120} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; line: median over 200 studies; band: interquartile range). A G60 value is ruled out where the curve exceeds 3.84. Legend: share of studies whose 95% interval for G60 has an upper end below 0.95.",
+  "text": "Design. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (likelihood-ratio test of Hyb·RI2 against On·RI2, threshold from matched simulated null studies) against the number of participants, for the fixed and optimised designs of Task 2 and the design recommended in Task 3. Truth: online learning, two-timescale RI (τr = 50 s and 180 s), restart terms, offline learning with τc = 30 s, realistic between-person spread and AR(1) noise. Bands: ± 2 Monte Carlo SE. Session lengths (legend; 1.23 s per sequence, the 2024 median) differ: the Task 2 designs have 120 sequences, the recommended design 200 sequences in about 29 min, so panel a does not compare designs at equal length. (b) N needed for 80% power, interpolated in log N, for gains of 25, 50 and 100 ms; arrows: not reached by the largest N run (320 for Task 2 designs, 160 for the recommended design). Recommended design: N80 = 127 for 50 ms and 52 for 100 ms; D1: 80% not reached by N = 320 for either gain. (c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests {2, 10, 30, 60, 120} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; line: median over 200 studies; band: interquartile range). A G60 value is ruled out where the curve exceeds 3.84. Legend: share of studies whose 95% interval for G60 has an upper end below 0.95.",
   "numbers": {
    "n80": {
     "D1_25ms": null,
@@ -181,38 +181,74 @@
     0.056,
     0.22
    ],
+   "range_D1_RI2": [
+    0.055,
+    0.105
+   ],
    "range_D1b_RI1": [
     0.065,
     0.195
+   ],
+   "range_D1b_RI2": [
+    0.06,
+    0.115
    ],
    "range_D2_RI1": [
     0.08,
     0.175
    ],
+   "range_D2_RI2": [
+    0.085,
+    0.23
+   ],
    "range_D3_RI1": [
     0.095,
     0.19
+   ],
+   "range_D3_RI2": [
+    0.095,
+    0.21
    ],
    "range_D4_RI1": [
     0.24,
     0.505
    ],
+   "range_D4_RI2": [
+    0.205,
+    0.395
+   ],
    "range_D5_RI1": [
     0.235,
     0.53
    ],
+   "range_D5_RI2": [
+    0.2,
+    0.375
+   ],
    "fp_rej_lr_RI1_D1_RI1truth": 0.08800000000000001,
    "fp_rej_lr_RI2_D1_RI1truth": 0.04016666666666666,
+   "fp_rej_lr_RI1_D1_RI2truth": 0.0705,
+   "fp_rej_lr_RI2_D1_RI2truth": 0.04416666666666667,
    "fp_rej_lr_RI1_D1b_RI1truth": 0.0785,
    "fp_rej_lr_RI2_D1b_RI1truth": 0.04549999999999999,
+   "fp_rej_lr_RI1_D1b_RI2truth": 0.09416666666666668,
+   "fp_rej_lr_RI2_D1b_RI2truth": 0.0415,
    "fp_rej_lr_RI1_D2_RI1truth": 0.2663333333333333,
    "fp_rej_lr_RI2_D2_RI1truth": 0.12716666666666668,
+   "fp_rej_lr_RI1_D2_RI2truth": 0.24216666666666664,
+   "fp_rej_lr_RI2_D2_RI2truth": 0.0875,
    "fp_rej_lr_RI1_D3_RI1truth": 0.2813333333333333,
    "fp_rej_lr_RI2_D3_RI1truth": 0.169,
+   "fp_rej_lr_RI1_D3_RI2truth": 0.36283333333333334,
+   "fp_rej_lr_RI2_D3_RI2truth": 0.16233333333333333,
    "fp_rej_lr_RI1_D4_RI1truth": 0.3081666666666667,
    "fp_rej_lr_RI2_D4_RI1truth": 0.27233333333333337,
+   "fp_rej_lr_RI1_D4_RI2truth": 0.12166666666666665,
+   "fp_rej_lr_RI2_D4_RI2truth": 0.145,
    "fp_rej_lr_RI1_D5_RI1truth": 0.23550000000000001,
-   "fp_rej_lr_RI2_D5_RI1truth": 0.22099999999999997
+   "fp_rej_lr_RI2_D5_RI1truth": 0.22099999999999997,
+   "fp_rej_lr_RI1_D5_RI2truth": 0.11816666666666667,
+   "fp_rej_lr_RI2_D5_RI2truth": 0.12599999999999997
   }
  },
  "figS4_task3_validation": {

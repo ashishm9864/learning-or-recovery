@@ -177,8 +177,9 @@ def main() -> None:
             "of 25, 50 and 100 ms; arrows: not reached by the largest N run (320 for Task 2 designs, 160 for the recommended "
             "design). "
             f"Recommended design: N80 = {f(n80[(REC, 50.0)])} for 50 ms and {f(n80[(REC, 100.0)])} for 100 ms; "
-            f"D1: {f(n80[('D1', 50.0)])} and {f(n80[('D1', 100.0)])}. "
-            "(c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests "
+            + (f"D1: 80% not reached by N = 320 for either gain. " if not (np.isfinite(n80[('D1', 50.0)]) or np.isfinite(n80[('D1', 100.0)]))
+               else f"D1: N80 = {f(n80[('D1', 50.0)])} for 50 ms and {f(n80[('D1', 100.0)])} for 100 ms. ")
+            + "(c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests "
             f"{{{', '.join(f'{r:g}' for r in rests)}}} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated "
             "studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; line: median over 200 studies; band: "
             "interquartile range). A G60 value is ruled out where the curve exceeds 3.84. Legend: share of studies whose "
