@@ -146,7 +146,8 @@ def task2(N: Numbers) -> None:
         N.add("t2.Q1.n_D1_N40", q["n"], src, "simulated studies in that cell")
         N.add("t2.Q1.verdict", q["verdict"], src, "held / weakened / failed (plan 02 §5)")
         for n, v in q["by_N"].items():
-            N.add(f"t2.Q1.any_offline_D1_N{n}", v["any_offline"], src, f"as above, N = {n}")
+            if str(n) != "40":                    # N = 40 is the headline value above
+                N.add(f"t2.Q1.any_offline_D1_N{n}", v["any_offline"], src, f"as above, N = {n}")
     if "Q2" in s:
         N.add("t2.Q2.r_G60_D4_N40", s["Q2"]["r_G60_D4_N40"], src, "r(G60 estimate, truth), D4, N = 40, RI2 truth and analysis")
         N.add("t2.Q2.verdict", s["Q2"]["verdict"], src, "plan 02 §5")
@@ -210,6 +211,19 @@ def task4(N: Numbers) -> None:
                 if r.get(c) is not None:
                     N.add(f"{k}.{c}", r[c], "results/task4_bootstrap.csv", "calibrated parametric bootstrap (plan 04 §3)")
         N.add("t4.boot.n_significant", s["bootstrap"]["n_significant"], src, "data sets with Holm p < 0.05, primary pair")
+        ext = s["bootstrap"].get("extension")
+        if ext:                                   # B = 1,000 where p was near 0.05 (plan 04 addendum 8; exploratory)
+            for r in ext["rows"]:
+                k = f"t4.boot_ext.{r['dataset']}.{r['pair']}"
+                for c in ("B", "lr_obs", "p_boot", "p_holm", "p_mc_hi", "p_holm_mc_hi", "lr_null_q95", "false_pos_271", "G60_obs"):
+                    if r.get(c) is not None:
+                        N.add(f"{k}.{c}", r[c], "results/task4_bootstrap_ext.csv", "bootstrap extension (exploratory, plan 04 addendum 8)")
+            N.add("t4.boot_ext.n_significant", len(ext["significant"]), src, "data sets with Holm p < 0.05 after the extension")
+            N.add("t4.boot_ext.n_robust", len(ext["robust_to_mc_error"]), src, "of these, Holm p still < 0.05 at the Monte Carlo upper limit")
+        oc = s["bootstrap"].get("optcheck")
+        if oc:
+            N.add("t4.optcheck.n", oc["n"], "results/task4_bootstrap_optcheck.csv", "null data sets refitted with the heavy search")
+            N.add("t4.optcheck.n_same", oc["n_same"], "results/task4_bootstrap_optcheck.csv", "light and heavy search agree")
     if "loo" in s:
         for r in s["loo"]["rows"]:
             k = f"t4.loo.{r['dataset']}.{r['ri']}"
@@ -220,6 +234,9 @@ def task4(N: Numbers) -> None:
     for r in s.get("upper_bounds", []):
         k = f"t4.ub.{r['scope']}.{r['ri']}.{r['gain']}".replace(" ", "_").replace(":", "").replace(",", "")
         N.add(f"{k}.ms", r["upper95_ms"], "results/task4_upper_bounds.csv", "one-sided 95% upper bound (ms)")
+        if r.get("median_ms") not in (None, "–"):
+            N.add(f"{k}.median_ms", r["median_ms"], "results/task4_upper_bounds.csv", "posterior median (ms)")
+        N.add(f"{k}.fraction", r["upper95_fraction"], "results/task4_upper_bounds.csv", "one-sided 95% upper bound (fraction of the gap)")
         N.add(f"{k}.prior_dominated", r["prior_dominated"], "results/task4_upper_bounds.csv", "posterior SD > 0.8 prior SD")
     if "primary_bound_ms" in s:
         N.add("t4.primary_bound_ms", s["primary_bound_ms"], src, "combined common-effect 95% bound, 60 s gain, two-timescale RI")
@@ -230,6 +247,25 @@ def task4(N: Numbers) -> None:
     if "diagnostics" in s:
         N.add("t4.fits.n", s["diagnostics"]["n_fits"], src, "hierarchical fits")
         N.add("t4.fits.passed_first", s["diagnostics"]["n_passed_first"], src, "fits passing R-hat/ESS/divergence rules at the first run")
+        for c in ("n_nuts", "n_nuts_passed_first", "n_nuts_retry", "n_laplace", "n_svi"):
+            if c in s["diagnostics"]:
+                N.add(f"t4.fits.{c}", s["diagnostics"][c], src, "fit outcomes (plan 04 addenda 6 and 10)")
+    for ds, v in s.get("scale_ms", {}).items():
+        N.add(f"t4.scale_ms.{ds}", v, src, "ms per unit G: posterior median of mu_A x U1 x 1000 (Hyb_RI2_R1)")
+    h = s.get("heterogeneity")
+    if h:
+        N.add("t4.heterogeneity.ub_fraction", h["ub_fraction"], src, "combined common-effect bound, fraction scale")
+        N.add("t4.heterogeneity.above_fraction", "; ".join(h["above_fraction"]), src, "data sets whose median alone exceeds it")
+        N.add("t4.heterogeneity.above_ms", "; ".join(h["above_ms"]), src, "same, in ms at each data set's own scale")
+    for r in s.get("laplace_vs_nuts", []):
+        k = f"t4.laplace_vs_nuts.{r['dataset']}.{r['gain']}".replace(" ", "_").replace("&", "")
+        for c in ("laplace_median_ms", "laplace_upper95_ms", "nuts_median_ms", "nuts_upper95_ms"):
+            N.add(f"{k}.{c}", r[c], "results/task4_bounds_laplace_vs_nuts.csv", "exploratory: Laplace vs non-converged NUTS")
+    for r in s.get("ppc", []):
+        stat = "long_rest_mean" if r["statistic"].startswith("mean after") else ("slowing" if "slowing" in r["statistic"] else r["statistic"][:20])
+        k = f"t4.ppc.{r['dataset']}.{r['model']}.{stat}".replace(" ", "_").replace("&", "")
+        N.add(f"{k}.ppp", r["ppp"], "results/task4_ppc.csv", r["statistic"])
+        N.add(f"{k}.outside_95", r["outside_95"], "results/task4_ppc.csv", r["statistic"])
 
 
 def main() -> None:
