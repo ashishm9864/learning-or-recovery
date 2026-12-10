@@ -175,3 +175,8 @@ A model "fails" this check if the observed difference is outside its 95% posteri
 
      Positions are capped at 10 because the No-Breaks block 3 runs for 17–28 sequences while Breaks block 6 has about 10. The first 10 sequences are comparable in both groups. Each person's mean over these positions is taken first; then the group difference (Breaks − No-Breaks). It is reported for each 303 s test and for their average (primary).
    - **Combined bound for G10 (§6a):** G60 has the same flat prior everywhere, so its common-effect posterior is the product of the per-data-set posteriors. G10 does not have a flat prior (it is derived from G60 and s). Its combined posterior is therefore Π_k post_k(g) / prior(g)^(K−1), with the prior density estimated from 20,000 prior draws. The same likelihood kernels post_k(g) / prior(g) are used in the random-effects combination (§6b).
+5. **Retry initialisation (§4), fixed on 10 Dec after the first fit failed and before any other posterior was inspected.**
+   - **What happened:** in Das Exp. 1 Hyb_RI2_R1 the two chains settled in different modes. The mean total log-likelihood was −722 in one chain and −798 in the other (100 divergences in the second). Max R-hat was 1.83.
+   - **The rule:** the planned retry (2000/2000, target 0.95) starts **every chain at the draw of the first run with the highest total log-likelihood**. All other settings are as planned.
+   - **What is reported:** if the first run found a second mode, its log-likelihood gap to the main mode is given next to the fit. The posterior is then the posterior around the main mode, and the report says so.
+   - **If the retry still fails:** the Laplace fallback applies, as planned.

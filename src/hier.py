@@ -319,8 +319,14 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
         data["labels"] = [l for i, l in enumerate(prepare(ds, n_max)["labels"]) if i != drop]
         data["n"] -= 1
     t0 = time.time()
-    kern = NUTS(nmodel, target_accept_prob=CAP_TARGET.get(tag, 0.9), dense_mass=True, max_tree_depth=8,
-                init_strategy=init_to_median(num_samples=15))
+    init = init_to_median(num_samples=15)
+    first = load_fit(ds, model) if tag == "retry" else None
+    if first is not None:           # plan 04 addendum item 5: retries start every chain at the first run's best draw
+        from numpyro.infer import init_to_value
+        tot = first["ll"].sum(-1).ravel()
+        i = int(np.argmax(tot))
+        init = init_to_value(values={k: v.reshape((-1,) + v.shape[2:])[i] for k, v in first["post"].items()})
+    kern = NUTS(nmodel, target_accept_prob=CAP_TARGET.get(tag, 0.9), dense_mass=True, max_tree_depth=8, init_strategy=init)
     mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains, chain_method="sequential", progress_bar=PROGRESS)
     mc.run(jax.random.PRNGKey(SEED % 2**31 + seed), data, model, extra_fields=("diverging", "num_steps"))
     post = {k: np.asarray(v) for k, v in mc.get_samples(group_by_chain=True).items()}
