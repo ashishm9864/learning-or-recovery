@@ -214,5 +214,31 @@
    "fp_rej_lr_RI1_D5_RI1truth": 0.23550000000000001,
    "fp_rej_lr_RI2_D5_RI1truth": 0.22099999999999997
   }
+ },
+ "figS4_task3_validation": {
+  "text": "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). (c) The Fisher-information prediction of N80 used to choose designs (worst of 32 prior draws) against the N80 found by simulation (arrows: not reached). For the recommended design the prediction was 32 and the validated value 127: the Fisher approximation is optimistic, so the design ranking, not the predicted N, is what it can be trusted for, and every N in the protocol comes from simulation.",
+  "numbers": {
+   "fim_n80": {
+    "refined<latin4|menu|L5|P200>": 32.21657023534624,
+    "refined<crossover|menu|L5|P300>": 35.51927044114282,
+    "refined<latin4|menu|L5|P200|probes>": 37.16142648346925,
+    "latin4|menu|L5|P300|probes": 138.52619768060742,
+    "D1": 3501595491.7376065,
+    "D1L": 223606622.5083777,
+    "D4": 269.5390272343384
+   },
+   "validated_n80_T2": {
+    "refined<latin4|menu|L5|P200>": 126.63906487567354,
+    "D1": null,
+    "D1L": null,
+    "D4": null
+   },
+   "validated_n80_W": {
+    "refined<latin4|menu|L5|P200>": 109.1526962112059,
+    "D1": null,
+    "D1L": null,
+    "D4": null
+   }
+  }
  }
 }
