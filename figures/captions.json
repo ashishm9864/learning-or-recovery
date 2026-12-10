@@ -173,5 +173,46 @@
    "optcheck_agree": 24,
    "optcheck_n": 24
   }
+ },
+ "figS3_task2_sensitivity": {
+  "text": "Task 2 sensitivity analyses (group-mean analysis, realistic cohorts with between-person spread and AR(1) noise). (a, b) Calibrated power of the primary test against the true G60 for every offline-learning cell (κ ∈ {0.05, 0.10, 0.15, 0.25, 0.40}, τc ∈ {5, 30, 120} s; τr = 50 s, restart terms on, N = 40). At the same G60, a short τc gives more power because more of the gain happens within short rests. (c) Calibrated power at κ = 0.15, τc = 30 s over the nuisance values. (d) False-positive rate of the uncalibrated test (LR > 2.71) when there is no offline learning, averaged over τr and restart; the nominal rate is 5%. A one-timescale analysis of data with slow fatigue (lower rows) is the case of Q4. (e, f) Correlation between the estimated and true G60 across simulated studies with κ > 0. Two-timescale truths: only the cells that ran (plan 02, addendum 2).",
+  "numbers": {
+   "range_D1_RI1": [
+    0.056,
+    0.22
+   ],
+   "range_D1b_RI1": [
+    0.065,
+    0.195
+   ],
+   "range_D2_RI1": [
+    0.08,
+    0.175
+   ],
+   "range_D3_RI1": [
+    0.095,
+    0.19
+   ],
+   "range_D4_RI1": [
+    0.24,
+    0.505
+   ],
+   "range_D5_RI1": [
+    0.235,
+    0.53
+   ],
+   "fp_rej_lr_RI1_D1_RI1truth": 0.08800000000000001,
+   "fp_rej_lr_RI2_D1_RI1truth": 0.04016666666666666,
+   "fp_rej_lr_RI1_D1b_RI1truth": 0.0785,
+   "fp_rej_lr_RI2_D1b_RI1truth": 0.04549999999999999,
+   "fp_rej_lr_RI1_D2_RI1truth": 0.2663333333333333,
+   "fp_rej_lr_RI2_D2_RI1truth": 0.12716666666666668,
+   "fp_rej_lr_RI1_D3_RI1truth": 0.2813333333333333,
+   "fp_rej_lr_RI2_D3_RI1truth": 0.169,
+   "fp_rej_lr_RI1_D4_RI1truth": 0.3081666666666667,
+   "fp_rej_lr_RI2_D4_RI1truth": 0.27233333333333337,
+   "fp_rej_lr_RI1_D5_RI1truth": 0.23550000000000001,
+   "fp_rej_lr_RI2_D5_RI1truth": 0.22099999999999997
+  }
  }
 }
