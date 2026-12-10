@@ -199,11 +199,65 @@ def summarise(df: pd.DataFrame | None = None) -> pd.DataFrame:
     return out
 
 
+CHECK_DS = ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp2")
+CHECK_B = 8 if not SMOKE else 1
+
+
+def _check_job(a: tuple) -> dict:
+    """One bootstrap data set (regenerated exactly) refitted with Task 1 effort: 12 starts, restarts if < 3 agree."""
+    ds, b = a
+    f = CK / f"check_{ds}_{b}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    S = real_series(ds)
+    ob = observed(ds)["RI2"]
+    rng = np.random.default_rng([SEED, 4, zlib.crc32(ds.encode()), b, 1, 1])        # as _job for (RI2, spread)
+    Sb = simulate_null(S, ob, "RI2", True, rng)
+    seeds = {PAIRS["RI2"][0]: [ob["theta"]], PAIRS["RI2"][1]: [ob["hyb_theta"]]}
+    on, hyb = (_gm(m) for m in PAIRS["RI2"])
+    g = M.gfit_all([on, hyb], Sb, "time", seed=b, extra_seeds=seeds)              # Task 1 settings (defaults)
+    r = dict(dataset=ds, b=b, lr_heavy=max(0.0, 2 * (g[on.name].nll - g[hyb.name].nll)),
+             nll_on_heavy=g[on.name].nll, nll_hyb_heavy=g[hyb.name].nll)
+    f.write_bytes(pickle.dumps(r))
+    return r
+
+
+def _check_obs(ds: str) -> dict:
+    """The real data refitted with the bootstrap effort but without the Task 1 seeds."""
+    f = CK / f"check_obs_{ds}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    r = fit_pair(real_series(ds), "RI2", seed=11)
+    out = dict(dataset=ds, lr_light_noseeds=r["lr"])
+    f.write_bytes(pickle.dumps(out))
+    return out
+
+
+def optimizer_check(jobs: int) -> pd.DataFrame:
+    """Does the light fitting effort of the bootstrap (2 starts + seeds) understate the null LRs? (check of the
+    plan 04 addendum 2 procedure; results/task4_bootstrap_optcheck.csv)."""
+    todo = [(ds, b) for ds in CHECK_DS for b in range(CHECK_B)]
+    with ProcessPoolExecutor(jobs) as ex:
+        rows = list(ex.map(_check_job, todo))
+        obs = list(ex.map(_check_obs, CHECK_DS))
+    d = pd.DataFrame(rows)
+    draws = pd.read_csv(RESULTS / "task4_bootstrap_draws.csv")
+    light = draws[(draws.pair == "RI2") & draws.spread][["dataset", "b", "lr"]].rename(columns={"lr": "lr_light"})
+    d = d.merge(light, on=["dataset", "b"], how="left").merge(pd.DataFrame(obs), on="dataset", how="left")
+    d["lr_obs_seeded"] = [observed(ds)["RI2"]["lr"] for ds in d.dataset]
+    d.to_csv(RESULTS / "task4_bootstrap_optcheck.csv", index=False)
+    return d
+
+
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=int(os.environ.get("BOOT_JOBS", 4)))
     ap.add_argument("--summarise", action="store_true")
+    ap.add_argument("--check", action="store_true", help="optimizer-effort check (after the bootstrap)")
     a = ap.parse_args(argv)
+    if a.check:
+        print(optimizer_check(a.jobs).to_string())
+        return
     if a.summarise:
         print(summarise().to_string())
         return
