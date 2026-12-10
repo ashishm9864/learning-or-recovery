@@ -215,3 +215,68 @@ Each unit is checkpointed in `results/task2_ckpt/<part>/`. `--collect` writes `r
 - the slow component of two-timescale truths;
 - simulate-then-fit recovery in an easy case;
 - profile intervals contain the estimate.
+
+## 12. Task 3: robust design (`src/design3.py`, `src/task3_report.py`)
+
+The plan is `analysis_plan/03_design.md`, committed before the runs. Its addendum records how the code differs from §3.
+
+**Designs.** A design is a list of arms. Each arm has block lengths (`lens`) and rests (`rests`); people are split equally over arms. `feasible` checks:
+- session ≤ 30 min at 1.5 s per sequence;
+- every rest ≥ 2 s;
+- block lengths in {5, 10, 15, 20}.
+
+`library()` builds the families of plan §3 at training practice P ∈ {200, 300} sequences, each with and without probes, plus the Benchmark 2 designs.
+
+**Criteria** (`Problem`, `evaluate`):
+- **T-criterion.** On_RI2_R1 is fitted (least squares, several starts) to the noise-free Hyb_RI2_R1 means of every arm. Residuals are whitened for AR(1) and scaled by the per-person SD, and the linear terms are profiled out per arm. The criterion is λ₁ = the residual sum of squares, and N80_FIM = 6.18 / λ₁.
+- **Fisher SD(G60).** Finite-difference Jacobian of the means in the dynamic parameters, plus the per-arm linear Jacobian. The SVD gives the rank. G60 counts as estimable only if it has no weight in the null space. The returned value is the SD at N = 1.
+- Both criteria are computed at 32 Sobol prior draws (`prior_draws`), with G60 set for a 50 ms gain. Designs are ranked by the worst case.
+
+**Refinement** (`refine`): coordinate exchange over the rest menu {2, 5, 10, 20, 30, 60, 120, 300} s, scored on the 8 hardest draws, at most 3 passes. The result is re-evaluated on all 32 draws.
+
+**Validation** (`simulate_arm`, `simulate_design`, `run_units`). The general-layout copy of the Task 2 simulator produces group means per arm, which go to `S2.test_pairs`.
+- Truth families T2 and W (`truth`).
+- Calibration per (design, family, N) in `task3_report.calibrated`.
+- Units are checkpointed in `results/task3_ckpt/<part>/` and collected to `results/task3_raw/<part>.csv.gz`.
+
+**Audit** (`audit_designs`, `audit_units`, `audit_fim`). Published schedules are rebuilt from `src.human.SCHEDULES`, using the median sequences per block in the data. Each study is simulated at its own N with the T2 truth (power) and the W truth (BIC recovery among 8 models).
+
+**Report.** `src/task3_report.py` writes:
+- `results/task3_report.md`, `task3_summary.json`, `task3_validation_power.csv` and `task3_audit.csv`;
+- `figures/task3_*.png/.pdf`;
+- `docs/recommended_protocol.md`.
+
+**Tests** (`tests/test_design3.py`): whitening; the T-criterion is about 0 for nested truths; fixed rests do not separate the models; finite-difference vs analytic dμ/dG60; Fisher SD is stable across step sizes; the general simulator matches the Task 2 simulator; easy-case recovery; constraints; the 2 s check.
+
+## 13. Task 4: calibrated tests and the hierarchical model (`src/bootstrap4.py`, `src/hier.py`, `src/task4_report.py`)
+
+The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every change.
+
+**Bootstrap** (`bootstrap4.py`).
+- `observed` refits the pooled On/Hyb pair to the real data and stores the null world: the On fit's dynamics, each person's linear terms and residual SD, and the within-block AR(1) ρ.
+- `simulate_null` resamples real people with their layouts and masks. It applies the Task 2 log-normal spreads to η and τr, adds AR(1) noise, and recomputes the Task 1 precision weights (`reweight`).
+- `_job` runs chunks of 5 bootstrap data sets, with checkpoints in `results/task4_ckpt/boot/`.
+- `summarise` writes `results/task4_bootstrap.csv` (p = (1 + #{LR* ≥ LR})/(B + 1), Holm over data sets).
+- `optimizer_check` refits 8 bootstrap data sets per data set with the full Task 1 search effort, to check that the light search of the bootstrap does not understate the null LRs (`results/task4_bootstrap_optcheck.csv`).
+
+**Hierarchical model** (`hier.py`, NumPyro + JAX in float64).
+- `prepare` builds padded per-person arrays with the same masking as the pooled fits.
+- `states_fast` gives the latent states in closed form within blocks, with an associative scan across blocks.
+- `suff_stats` whitens each person's design and data for AR(1), exactly for gaps (correlation ρ^g).
+- `person_ll` gives each person's marginal log-likelihood:
+  - the random effects b_i (y∞, A, β, ω) ~ N(μ, Σ) are integrated by Woodbury, using an unrolled 4×4 Cholesky;
+  - log σ_i is integrated by **adaptive** Gauss–Hermite quadrature (`adaptive_nodes`, 8 nodes centred per person), which replaced the inaccurate fixed-node version (plan addendum 6).
+- `nmodel` holds the priors of plan §4 (μ widths halved by the prior predictive rule).
+- `fit`: NUTS with a dense mass matrix and 2 chains × 1000/1000. Retries use 2000/2000 at target 0.95, with every chain started at the first run's best draw.
+- `svi_fit` is the SVI fallback for the one-timescale pair; `laplace` is the fallback for fits that fail twice.
+- `pointwise_ll` gives per-person log-likelihood draws for PSIS-LOO; `run_fallbacks_and_loo` runs exact refits for Pareto-k > 0.7.
+- `derived` gives G10 and G60 as fractions and in ms. `ppc` gives posterior predictive replicates for the same people.
+- Fits are saved in `results/task4_ckpt/hier/<dataset>__<model>[__tag].pkl`.
+
+**Report** (`task4_report.py`). Writes `results/task4_report.md`, `task4_summary.json`, `task4_{diagnostics,posteriors,loo,ppc,das_control,upper_bounds}.csv` and `figures/task4_{bootstrap,forest}.png/.pdf`. Combined bounds come from reflected-KDE posterior densities on a grid:
+- common effect: the product of the posteriors divided by the prior^(K−1);
+- random effects: G_k ~ N⁺(m, τ), by grid integration.
+
+**Tests.**
+- `tests/test_hier.py`: states vs the numpy kernel; fast vs scan states; Woodbury vs a brute-force multivariate normal; quadrature vs a 4,001-point grid; finite gradients.
+- `tests/test_task4.py`: the bootstrap simulator (layouts, masks, AR(1) moments, easy-case refit); common and random-effects combinations; the reflected KDE.
