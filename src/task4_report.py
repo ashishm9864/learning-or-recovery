@@ -295,7 +295,11 @@ def main() -> None:
           "NUTS with 2 chains × 1000 warm-up + 1000 draws (plan addendum item 3). Pass: max R-hat < 1.01, min bulk ESS > 400 and "
           "divergences < 1%. Failed fits were rerun with 2000/2000 at target acceptance 0.95. Fits that failed twice are reported "
           "from a Laplace approximation and are labelled as such.", "", md(Dg, 3), ""]
+    nuts = ~Dg.used.str.startswith("SVI")
     summary["diagnostics"] = dict(n_fits=len(Dg), n_passed_first=int(Dg.passed.sum()),
+                                  n_nuts=int(nuts.sum()), n_nuts_passed_first=int((Dg.passed & nuts).sum()),
+                                  n_nuts_retry=int((Dg.used == "NUTS retry").sum()),
+                                  n_laplace=int(Dg.used.str.startswith("Laplace").sum()), n_svi=int((~nuts).sum()),
                                   used=pd.Series([how[k] for k in fits]).value_counts().to_dict())
 
     # posterior summaries
@@ -497,6 +501,25 @@ def main() -> None:
               f"{ub:.0f} ms. " + (f"Gains above {min(out)} ms over a 60 s rest are ruled out under the model." if out else
                                     "None of 25, 50 or 100 ms is ruled out."), ""]
         summary["primary_bound_ms"] = ub
+        # heterogeneity caveat (reporting only; the statement above is the pre-specified one)
+        ub_frac = float(pri.upper95_fraction.iloc[0])
+        hy = PAIRS["RI2"][1]
+        own = {ds: (q(der[(ds, hy)]["G60"], 0.5), q(der[(ds, hy)]["G60_ms"], 0.5)) for ds in H.DATASETS if (ds, hy) in der}
+        above_f = [f"{DSL[ds]} ({f:.2f})" for ds, (f, m) in own.items() if f > ub_frac]
+        above_ms = [f"{DSL[ds]} ({m:.0f} ms)" for ds, (f, m) in own.items() if m > ub]
+        new = Bd[(Bd.ri == "RI2") & (Bd.gain == "G60") & (Bd.scope == "combined: random effects, new study")]
+        tau = Bd[(Bd.ri == "RI2") & (Bd.gain == "G60") & (Bd.scope == "combined: random effects, mean m")].tau_median
+        if above_f or above_ms:
+            L += ["**Caveat: the data sets disagree.** "
+                  + (f"On the fraction scale the combined upper bound is {ub_frac:.2f}, and the posterior median alone is above it in "
+                     f"{', '.join(above_f)}. " if above_f else "")
+                  + (f"In ms at each data set's own scale, the posterior median alone is above the combined bound in {', '.join(above_ms)}; "
+                     "these data sets have slower sequences, so the same fraction is more ms. " if above_ms else "")
+                  + (f"The random-effects SD between data sets is τ = {float(tau.iloc[0]):.2f} on the fraction scale, and the bound for a "
+                     f"new study is {float(new.upper95_ms.iloc[0]):.0f} ms. " if len(new) and len(tau) else "")
+                  + "A single common effect does not describe these data sets, so the common-effect bound must be read with the "
+                    "per-data-set bounds and the random-effects bounds.", ""]
+            summary["heterogeneity"] = dict(above_fraction=above_f, above_ms=above_ms, ub_fraction=ub_frac)
     # exploratory: for fits that fell back to Laplace, the same bounds from the NUTS draws that failed the diagnostics
     srows = []
     for (ds, m), h in how.items():
@@ -566,8 +589,12 @@ def main() -> None:
     v.append(f"- LOO (two-timescale RI): decisive = {dec.get('RI2', {}).get('decisive', 'n/a')}.")
     if "primary_bound_ms" in summary:
         v.append(f"- Combined 95% upper bound on the 60 s gain (two-timescale RI, common effect): {summary['primary_bound_ms']:.0f} ms.")
-    v.append(f"- Fits: {summary['diagnostics']['n_passed_first']} of {summary['diagnostics']['n_fits']} passed the diagnostics at the first run; "
-             f"used: {summary['diagnostics']['used']}.")
+    dg = summary["diagnostics"]
+    v.append(f"- Fits: of the {dg['n_nuts']} NUTS fits (primary pair), {dg['n_nuts_passed_first']} passed the diagnostics at the first run, "
+             f"{dg['n_nuts_retry']} more on the retry, and {dg['n_laplace']} use the Laplace fallback; the {dg['n_svi']} secondary-pair "
+             "fits use SVI, as planned (addendum 6).")
+    if "heterogeneity" in summary:
+        v.append("- The per-data-set estimates disagree with each other: a common effect does not fit (see §6).")
     L[4:4] = v + [""]
     (RESULTS / "task4_report.md").write_text("\n".join(L) + "\n")
     save_json("task4_summary.json", summary)
