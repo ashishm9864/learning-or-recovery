@@ -204,7 +204,7 @@ A model "fails" this check if the observed difference is outside its 95% posteri
 
      The planned retry (2 sequential chains × 2000/2000, target 0.95) ran at 3–6 s per iteration on the shared machine. That projects to 12 h or more, well beyond the 3 h job limit.
    - **The reduced retry.** Same start as addendum 5 (every chain starts at the first run's best draw), with these changes:
-     - 2 chains run in parallel;
+     - 2 chains, each run as its own single-chain process with seeds 0 and 1, then joined (`--merge`). numpyro's parallel chain method failed at initialisation for this model;
      - 1000 warm-up and 1000 samples per chain;
      - target acceptance 0.9.
    - **Fallback.** If a reduced retry still fails the diagnostics, the plan's Laplace fallback is used and labelled.

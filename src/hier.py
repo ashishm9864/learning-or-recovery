@@ -369,17 +369,15 @@ def fit(ds: str, model: str, chains: int, warmup: int, samples: int, seed: int =
         data = drop_person(data, drop)
     t0 = time.time()
     init = init_to_median(num_samples=15)
-    first = load_fit(ds, model) if tag == "retry" else None
+    first = load_fit(ds, model) if tag.startswith("retry") else None
     if first is not None:           # plan 04 addendum item 5: retries start every chain at the first run's best draw
         from numpyro.infer import init_to_value
         tot = first["ll"].sum(-1).ravel()
         i = int(np.argmax(tot))
         init = init_to_value(values={k: v.reshape((-1,) + v.shape[2:])[i] for k, v in first["post"].items()})
     target = float(os.environ.get("HIER_TARGET", CAP_TARGET.get(tag, 0.9)))      # addendum 9: reduced G&R 2022 retries
-    par = os.environ.get("HIER_PARALLEL") == "1" and jax.local_device_count() >= chains
     kern = NUTS(nmodel, target_accept_prob=target, dense_mass=True, max_tree_depth=8, init_strategy=init)
-    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains,
-              chain_method="parallel" if par else "sequential", progress_bar=PROGRESS)
+    mc = MCMC(kern, num_warmup=warmup, num_samples=samples, num_chains=chains, chain_method="sequential", progress_bar=PROGRESS)
     mc.run(jax.random.PRNGKey(SEED % 2**31 + seed), data, model, extra_fields=("diverging", "num_steps"))
     post = {k: np.asarray(v) for k, v in mc.get_samples(group_by_chain=True).items()}
     ex = mc.get_extra_fields(group_by_chain=True)
@@ -409,6 +407,19 @@ def pointwise_ll(data: dict, model: str, post: dict, chunk: int = 50) -> np.ndar
 
 def path(ds: str, model: str, tag: str = "") -> "Path":
     return OUT / f"{ds}__{model}{('__' + tag) if tag else ''}.npz"
+
+
+def merge_chains(ds: str, model: str, parts: list[str], tag: str) -> dict:
+    """Join single-chain fits run as separate processes (addendum 9) into one fit with recomputed diagnostics."""
+    fs = [load_fit(ds, model, t) for t in parts]
+    o = dict(fs[0])
+    o["post"] = {k: np.concatenate([f["post"][k] for f in fs], axis=0) for k in fs[0]["post"]}
+    for k in ("diverging", "num_steps", "ll"):
+        o[k] = np.concatenate([f[k] for f in fs], axis=0)
+    o["chains"], o["secs"] = sum(f["chains"] for f in fs), max(f["secs"] for f in fs)
+    o["diag"] = diagnostics(o)
+    save_fit(o, tag)
+    return o
 
 
 def save_fit(o: dict, tag: str = "") -> None:
@@ -747,7 +758,7 @@ def _prior_check(mu_prior, n_draws: int, n_people: int) -> dict:
 
 
 # ---------------------------------------------------------------------------------- driver
-def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: str, drop: int | None) -> None:
+def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: str, drop: int | None, seed: int = 0) -> None:
     if model in SVI_MODELS and drop is not None:   # exact LOO refit of an SVI fit: also SVI
         o = svi_fit(ds, model, drop=drop)
         print(f"{ds} {model} drop {drop}: SVI {o['secs'] / 60:.1f} min", flush=True)
@@ -761,7 +772,7 @@ def _fit_cli(ds: str, model: str, chains: int, warmup: int, samples: int, tag: s
               f"drift over the last 2000 steps {o['diag']['loss_drift_last2000']:.2f}", flush=True)
         save_fit(o)
         return
-    o = fit(ds, model, chains, warmup, samples, drop=drop, tag=tag, n_max=12 if SMOKE else None)
+    o = fit(ds, model, chains, warmup, samples, seed=seed, drop=drop, tag=tag, n_max=12 if SMOKE else None)
     if drop is None:
         o["diag"] = diagnostics(o)
         print(f"{ds} {model}{' ' + tag if tag else ''}: {o['secs'] / 60:.1f} min; max R-hat {o['diag']['max_rhat']:.3f}, "
@@ -812,6 +823,8 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--prior-check", action="store_true")
     ap.add_argument("--fit", nargs=2)
     ap.add_argument("--drop", type=int)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--merge", nargs="+", help="DS MODEL TAG PART1 PART2 ...: join single-chain fits")
     ap.add_argument("--chains", type=int, default=CAP["chains"])
     ap.add_argument("--warmup", type=int, default=CAP["warmup"])
     ap.add_argument("--samples", type=int, default=CAP["samples"])
@@ -825,7 +838,11 @@ def main(argv: list[str]) -> None:
     if a.prior_check:
         print(json.dumps(prior_check(n_draws=40 if SMOKE else 500), indent=1))
     if a.fit:
-        _fit_cli(a.fit[0], a.fit[1], a.chains, a.warmup, a.samples, a.tag, a.drop)
+        _fit_cli(a.fit[0], a.fit[1], a.chains, a.warmup, a.samples, a.tag, a.drop, a.seed)
+    if a.merge:
+        o = merge_chains(a.merge[0], a.merge[1], a.merge[3:], a.merge[2])
+        print(f"merged {a.merge[0]} {a.merge[1]} -> {a.merge[2]}: max R-hat {o['diag']['max_rhat']:.3f}, "
+              f"min ESS bulk {o['diag']['min_ess_bulk']:.0f}, divergences {o['diag']['divergences']}", flush=True)
     if a.all:
         run_all(a.jobs)
     if a.refresh_diag:
