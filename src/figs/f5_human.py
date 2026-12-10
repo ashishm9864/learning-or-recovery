@@ -20,7 +20,9 @@ PAIR = ("On_RI2_R1", "Hyb_RI2_R1")
 def curve_panel(ax, g: pd.DataFrame, title: str, ylab: bool) -> None:
     g = g.sort_values("block")
     t, y, se = g.t_mid_min.values, g.observed.values, g.observed_se.values
-    long = g.rest_before.values >= 290
+    gap = np.r_[0.0, np.diff(t)]
+    # a 300 s rest, either scheduled before a scored block or before an unscored warm-up block (G&R 2022): > 3 min of clock
+    long = (g.rest_before.values >= 290) | (gap > 3.0)
     seg = np.cumsum(long)                                   # break lines at the long rests
     for m in PAIR:
         for k in np.unique(seg):

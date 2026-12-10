@@ -124,5 +124,54 @@
     "REC": 28.978333333333335
    }
   }
+ },
+ "figS1_group_curves": {
+  "text": "Group fits for the other data sets: block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of On·RI2 (no offline learning) and Hyb·RI2 (offline learning). (a) Gupta & Rickard 2022: the last blocks are the test, after a 300 s break (an addition task) and an unscored 10 s warm-up block (grey band). (b) Das et al. 2025, Exp. 1, with the 300 s retention tests (grey bands). (c) OpenNeuro ds006502. RMS difference between block means and predictions: das_2025_exp1: On·RI2 58 ms, Hyb·RI2 54 ms; das_2025_exp2: On·RI2 72 ms, Hyb·RI2 47 ms; gupta_rickard_2022: On·RI2 62 ms, Hyb·RI2 56 ms; gupta_rickard_2024: On·RI2 44 ms, Hyb·RI2 42 ms; openneuro_ds006502: On·RI2 83 ms, Hyb·RI2 85 ms.",
+  "numbers": {
+   "rms_ms": {
+    "das_2025_exp1": {
+     "On_RI2_R1": 58.32105429665953,
+     "Hyb_RI2_R1": 54.084786306458135
+    },
+    "das_2025_exp2": {
+     "On_RI2_R1": 71.85882023992873,
+     "Hyb_RI2_R1": 46.50412071309108
+    },
+    "gupta_rickard_2022": {
+     "On_RI2_R1": 61.5095165632224,
+     "Hyb_RI2_R1": 56.40772899289515
+    },
+    "gupta_rickard_2024": {
+     "On_RI2_R1": 43.87251493105691,
+     "Hyb_RI2_R1": 41.92091174767604
+    },
+    "openneuro_ds006502": {
+     "On_RI2_R1": 82.9684095183651,
+     "Hyb_RI2_R1": 84.9956287920838
+    }
+   }
+  }
+ },
+ "figS2_scoring_scale": {
+  "text": "Scoring and scale checks (Task 1). (a) ΔBIC between the online and hybrid models with two-timescale RI and restart terms, for each data set (group: joint fit to the 2024 group means; pooled: one curve for all people), each response scale and each scoring rule for the first sequence of a block. Axis: sign(x)·log10(1 + |x|); dashed lines: ±10. ΔBIC > 10 in 32 of 44 versions and < −10 in 4. (b) The model with the lowest BIC among all models fitted in Task 1 in each version (+R: with restart terms; RI2lin: two-timescale RI with a linear slow component; Off (old): the earlier offline-only model). These BIC values come from fits that treat residuals as independent, so they overstate the evidence (Task 4 calibrates it).",
+  "numbers": {
+   "n_versions": 44,
+   "n_offline_favoured": 32,
+   "n_online_favoured": 4
+  }
+ },
+ "figS6_bootstrap": {
+  "text": "Calibrated likelihood-ratio tests of G60 = 0 (Task 4). (a–e) Null distributions of the LR (Hyb vs On) from parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and (except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 is the textbook threshold, which the null LR exceeds in G&R 2024 54%, G&R 2022 78%, Das Exp. 1 69%, Das Exp. 2 100%, ds006502 95% of the primary null data sets. Without person spread the null is much narrower, so the test would be anti-conservative. (f) Optimizer check: LR of null data sets refitted with a heavier multistart search against the light search used for the null distributions.",
+  "numbers": {
+   "false_pos_271": {
+    "Das Exp. 1": 0.69,
+    "Das Exp. 2": 1.0,
+    "G&R 2022": 0.775,
+    "G&R 2024": 0.535,
+    "ds006502": 0.95
+   },
+   "optcheck_agree": 24,
+   "optcheck_n": 24
+  }
  }
 }
