@@ -149,3 +149,21 @@ A model "fails" this check if the observed difference is outside its 95% posteri
 - Everything above is confirmatory, as planned here.
 - The two-timescale RI form and the held-out-participant test remain exploratory in origin (CLAUDE.md §4). The paper says so where they appear.
 - Any analysis added after seeing these results will be labelled exploratory.
+
+## Addendum (10 Dec 2026, before the bootstrap and before any posterior was inspected)
+
+1. **Prior predictive check (§4).**
+   - At the planned μ widths, 37.8% of prior draws gave a group mean outside [0.2, 10] s, so the rule fired.
+   - As planned, the μ widths were halved once: y∞ ~ N(1, 1), A ~ N(1, 1), β ~ N(0, 2.5), ω ~ N(0, 1).
+   - After halving, 28.2% of draws are still outside. The rule allows only one change, so no further change was made.
+   - Both checks are in `results/task4_prior_check.json`.
+2. **Bootstrap size (§3), cut for compute.** A pooled fit pair takes 10–28 s on the busy machine, so the planned 2 × 5 × 200 refits (about 11 core-hours) do not fit next to the other Task 2–4 runs. The cut:
+   - B = 200 for the primary pair (two-timescale RI), as planned;
+   - B = 100 for the secondary pair (one-timescale RI);
+   - B = 50 for the no-spread sensitivity check (primary pair only).
+
+   For speed, every fit uses 2 random starts plus seeds, for the real data and for every bootstrap data set alike:
+   - real data: seeded at the Task 1 pooled estimates;
+   - bootstrap data: seeded at the null world's and the real-data hybrid's estimates.
+
+   The same procedure is used on both sides, so the calibration stays valid. With B = 100 the smallest possible p is about 0.01.
