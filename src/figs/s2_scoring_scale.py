@@ -70,7 +70,7 @@ def main() -> None:
     bx.spines[:].set_visible(False)
     bx.tick_params(length=0)
     panel(bx, "b", "")
-    bx.set_title("Lowest-BIC model (red: contains offline learning)", pad=22)
+    bx.set_title("Lowest-BIC model (orange: contains offline learning)", pad=22)
     save(fig, "figS2_scoring_scale", supp=True)
     n_off = int((T.primary_dbic > 10).sum())
     n_on = int((T.primary_dbic < -10).sum())
