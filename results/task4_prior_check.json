@@ -1,0 +1,60 @@
+{
+ "planned": {
+  "n_draws": 500,
+  "n_people": 40,
+  "first_block_q": [
+   -2.88,
+   -0.133,
+   1.821,
+   3.922,
+   6.702
+  ],
+  "last_block_q": [
+   -4.175,
+   -0.799,
+   1.001,
+   3.148,
+   6.593
+  ],
+  "share_draws_mean_outside": 0.378,
+  "mean_share_points_outside": 0.3814795918367347,
+  "note": "LKJ correlations set to 0 in these prior draws; the quantiles are of the group mean sequence time (s); a draw is 'outside' if most of its group-mean points are outside [0.2, 10] s"
+ },
+ "used": {
+  "n_draws": 500,
+  "n_people": 40,
+  "first_block_q": [
+   -0.626,
+   0.783,
+   1.811,
+   2.94,
+   4.385
+  ],
+  "last_block_q": [
+   -1.644,
+   0.113,
+   1.005,
+   2.106,
+   3.87
+  ],
+  "share_draws_mean_outside": 0.282,
+  "mean_share_points_outside": 0.2782959183673469,
+  "note": "LKJ correlations set to 0 in these prior draws; the quantiles are of the group mean sequence time (s); a draw is 'outside' if most of its group-mean points are outside [0.2, 10] s"
+ },
+ "rule": "plan 04 \u00a74: if > 20% of draws give a group mean outside [0.2, 10] s, halve the mu prior widths once",
+ "rule_triggered_at_planned": true,
+ "mu_prior_used": {
+  "mean": [
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "sd": [
+   1.0,
+   1.0,
+   2.5,
+   1.0
+  ]
+ }
+}

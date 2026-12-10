@@ -237,7 +237,8 @@ def main() -> None:
             dg = first["diag"]
             r = dict(dataset=DSL[ds], model=m, used=h, n=o["n"], chains=first["chains"], minutes=dg["secs"] / 60,
                      max_rhat=dg["max_rhat"], min_ess_bulk=dg["min_ess_bulk"], min_ess_tail=dg["min_ess_tail"],
-                     divergences=dg["divergences"], mean_steps=dg["mean_steps"], passed=dg["passed"])
+                     divergences=dg["divergences"], mean_steps=dg["mean_steps"], passed=dg["passed"],
+                     chain_ll_gap=float(np.ptp(first["ll"].sum(-1).mean(1))))     # addendum 5: gap between chains' modes
             rt = H.load_fit(ds, m, "retry")
             if rt is not None:
                 r.update(retry_rhat=rt["diag"]["max_rhat"], retry_ess=rt["diag"]["min_ess_bulk"], retry_div=rt["diag"]["divergences"],
