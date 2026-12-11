@@ -8,8 +8,8 @@
   }
  },
  "table2_human_evidence": {
-  "text": "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart terms in both). Pre-planned calibrated likelihood-ratio test: Holm p < 0.05 in 3 of 5 data sets at B = 200; in the exploratory extension to B = 1,000, 2 stay below 0.05 even at the Monte Carlo upper limit. Leave-one-participant-out comparison (positive favours the model with offline learning) and the hierarchical estimate of G60, the gain over a 60 s rest. Between-data-set SD of G60 (random effects): τ = 0.15 [0.09, 0.25]; I² = 88% (normal approximation, descriptive).",
-  "notes": "LR: observed likelihood ratio; Null 95%: 95th percentile of the LR in data simulated without offline learning. MC upper: Holm multiplier applied to the upper end of the Clopper–Pearson 95% interval of p, i.e. the Holm p allowing for Monte Carlo error from the finite number of simulated data sets. The extension (more simulations where p was near 0.05) was decided after the planned run and is exploratory. † LOO unreliable (more than 5 participants with Pareto-k > 0.7, or not all refitted). CrI: credible interval. G60 as a fraction of the remaining skill gap, and in ms at each data set's own speed scale. Laplace: NUTS failed its diagnostics twice and the planned Laplace approximation is used (Table S3). A rejected model shows that something is missing from it, not what is missing.",
+  "text": "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart terms in both). Pre-planned calibrated likelihood-ratio test: Holm p < 0.05 in 3 of 5 data sets at B = 200; in the exploratory extension to B = 1,000, 2 stay below 0.05 even at the Monte Carlo upper limit. Last three columns (exploratory): the gain over a 60 s rest in three versions of the model with offline learning, with 90% intervals. They disagree, so the size of the gain is not established.",
+  "notes": "LR: observed likelihood ratio; Null 95%: 95th percentile of the LR in data simulated without offline learning. MC upper: Holm multiplier applied to the upper end of the Clopper–Pearson 95% interval of p, i.e. the Holm p allowing for Monte Carlo error from the finite number of simulated data sets. The extension (more simulations where p was near 0.05) was decided after the planned run and is exploratory. Pooled fits: the fits behind the tests, in which RI and warm-up can only slow each person (interval from resampling participants). Hierarchical, slowing only: the average RI and warm-up terms are constrained to slow people. Hierarchical, as planned: they may also speed people up, and did (Table S4 gives these fits in full). A rejected model shows that something is missing from it, not what is missing.",
   "numbers": {
    "G&R 2024": {
     "lr": 156.53333132399484,
@@ -17,10 +17,9 @@
     "p_holm_mc_hi": 0.11016759382882248,
     "p_holm_ext": 0.007992007992007992,
     "p_holm_ext_mc_hi": 0.022235697119306688,
-    "loo": 19.41160796622131,
-    "loo_se": 77.67156808441821,
-    "g60": 0.27767064197247016,
-    "g60_ms": 53.921664489602605
+    "ms_pooled": 91.254,
+    "ms_hier_pos": 49.0,
+    "ms_hier_planned": 53.922
    },
    "G&R 2022": {
     "lr": 263.0679034383247,
@@ -28,10 +27,9 @@
     "p_holm_mc_hi": 0.10696400519171934,
     "p_holm_ext": 0.09890109890109891,
     "p_holm_ext_mc_hi": 0.13462770850502784,
-    "loo": -50.093385253955745,
-    "loo_se": 120.10234631101697,
-    "g60": 0.34710793661424366,
-    "g60_ms": 83.96326209654862
+    "ms_pooled": 53.54,
+    "ms_hier_pos": 64.0,
+    "ms_hier_planned": 83.963
    },
    "Das Exp. 1": {
     "lr": 94.95850105235559,
@@ -39,10 +37,9 @@
     "p_holm_mc_hi": 0.21717447300763038,
     "p_holm_ext": null,
     "p_holm_ext_mc_hi": null,
-    "loo": 9.207151992519155,
-    "loo_se": 9.227675124830665,
-    "g60": 0.2541811996434352,
-    "g60_ms": 243.85285786856724
+    "ms_pooled": 190.1,
+    "ms_hier_pos": 288.0,
+    "ms_hier_planned": 243.85
    },
    "Das Exp. 2": {
     "lr": 1227.9024047347207,
@@ -50,10 +47,9 @@
     "p_holm_mc_hi": 0.0913767017756812,
     "p_holm_ext": 0.004995004995004995,
     "p_holm_ext_mc_hi": 0.018410419484328353,
-    "loo": 75.04450481094221,
-    "loo_se": 31.818278807860196,
-    "g60": 0.6212904674773998,
-    "g60_ms": 144.3844338387545
+    "ms_pooled": 279.34,
+    "ms_hier_pos": 304.0,
+    "ms_hier_planned": 144.38
    },
    "ds006502": {
     "lr": 166.55616534566798,
@@ -61,18 +57,9 @@
     "p_holm_mc_hi": 0.4255861669265797,
     "p_holm_ext": null,
     "p_holm_ext_mc_hi": null,
-    "loo": -17.518193697362708,
-    "loo_se": 12.4658217680421,
-    "g60": 0.13610599759557937,
-    "g60_ms": 22.87250882327634
-   },
-   "heterogeneity": {
-    "tau_median": 0.15017201266395816,
-    "tau_q05": 0.08665940850516198,
-    "tau_q95": 0.24984245099447847,
-    "I2": 0.8828710731158778,
-    "Q": 34.15040252146486,
-    "ms_fold": 10.661395291294367
+    "ms_pooled": 581.73,
+    "ms_hier_pos": 90.0,
+    "ms_hier_planned": 22.873
    }
   }
  },
@@ -116,7 +103,7 @@
  },
  "tableS3_fallback_fits": {
   "text": "The 3 hierarchical fits that used the pre-planned Laplace fallback. NUTS failed the convergence rule (max R-hat < 1.01 and min bulk ESS > 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).",
-  "notes": "ESS: effective sample size (bulk). In all fallback fits the worst-mixing parameters are the slow-fatigue terms of two-timescale RI, not G60. † In these data sets the LOO comparison is unreliable for other reasons as well (many participants with Pareto-k > 0.7). The Laplace and unconverged NUTS estimates differ by up to 15 ms in the median and 42 ms in the 95% bound, so the G60 estimates of these data sets carry extra approximation error.",
+  "notes": "ESS: effective sample size (bulk). In all fallback fits the worst-mixing parameters are the slow-fatigue terms of two-timescale RI, not G60. † In these data sets the LOO comparison is unreliable for other reasons as well (many participants with Pareto-k > 0.7). The Laplace and unconverged NUTS estimates differ by up to 15 ms in the median and 42 ms in the 95% bound, so the G60 estimates of these data sets carry extra approximation error. A later search from more starting points (exploratory) found better solutions for both hybrid fits: log posterior higher by 37 (G&R 2024) and 184 (G&R 2022), with gains of 42 and 62 ms. Neither the Laplace fits nor the NUTS runs in this table had reached them.",
   "numbers": {
    "G&R 2024 Hyb_RI2_R1": {
     "rhat": 1.0242333845821665,
@@ -141,6 +128,59 @@
     "retry_ess": 198.70104581249151,
     "laplace_median_ms": 83.96326209654862,
     "nuts_median_ms": 69.41053004859143
+   },
+   "better_solutions": {
+    "G&R 2024": 37.378,
+    "G&R 2022": 184.24
+   }
+  }
+ },
+ "tableS4_hierarchical": {
+  "text": "The planned hierarchical fits of the model with offline learning. Read with caution: RI and warm-up could speed people up in these fits, and on average they did, so the gain is not what is left after recovery. Between-data-set SD of G60 (random effects, exploratory): τ = 0.15 [0.09, 0.25]; I² = 88% (normal approximation).",
+  "notes": "G60 as a fraction of the remaining skill gap, and as a gain over a 60 s rest in ms at each data set's own speed scale. CrI: credible interval; its upper end is the one-sided 95% upper bound. P(mean < 0): posterior probability that the average term speeds people up. ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline learning. † LOO unreliable (more than 5 participants with Pareto-k > 0.7, or not all refitted). Laplace: NUTS failed its diagnostics twice and the planned Laplace approximation is used (Table S3).",
+  "numbers": {
+   "G&R 2024": {
+    "g60": 0.27767064197247016,
+    "g60_ms": 53.921664489602605,
+    "p_beta_neg": 1.0,
+    "loo": 19.41160796622131,
+    "loo_se": 77.67156808441821
+   },
+   "G&R 2022": {
+    "g60": 0.34710793661424366,
+    "g60_ms": 83.96326209654862,
+    "p_beta_neg": 1.0,
+    "loo": -50.093385253955745,
+    "loo_se": 120.10234631101697
+   },
+   "Das Exp. 1": {
+    "g60": 0.2541811996434352,
+    "g60_ms": 243.85285786856724,
+    "p_beta_neg": 1.0,
+    "loo": 9.207151992519155,
+    "loo_se": 9.227675124830665
+   },
+   "Das Exp. 2": {
+    "g60": 0.6212904674773998,
+    "g60_ms": 144.3844338387545,
+    "p_beta_neg": 1.0,
+    "loo": 75.04450481094221,
+    "loo_se": 31.818278807860196
+   },
+   "ds006502": {
+    "g60": 0.13610599759557937,
+    "g60_ms": 22.87250882327634,
+    "p_beta_neg": 1.0,
+    "loo": -17.518193697362708,
+    "loo_se": 12.4658217680421
+   },
+   "heterogeneity": {
+    "tau_median": 0.15017201266395816,
+    "tau_q05": 0.08665940850516198,
+    "tau_q95": 0.24984245099447847,
+    "I2": 0.8828710731158778,
+    "Q": 34.15040252146486,
+    "ms_fold": 10.661395291294367
    }
   }
  }

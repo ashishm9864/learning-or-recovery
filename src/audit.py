@@ -124,6 +124,9 @@ NOT_APPLICABLE = {
     ("task4_diagnostics.csv", "worst_mixing"): "listed only for fits whose last NUTS run failed the diagnostics",
     **{("task4_upper_bounds.csv", f"ub_ms_at_{d}_scale"): "per-scale conversion is given for the combined rows only"
        for d in ("G&R 2024", "G&R 2022", "Das Exp. 1", "Das Exp. 2", "ds006502")},
+    **{("gain_sizes.csv", c): "reported only for the estimates that have it (plan 09)" for c in
+       ("G60_lo", "G60_hi", "B", "beta", "beta_lo", "beta_hi", "p_beta_neg", "p_omega_neg", "fit", "log_units_better")},
+    ("hier_check_real.csv", "log_units_better"): "only for the fits that used the Laplace approximation",
 }
 NA_KEYS = {c for _, c in NOT_APPLICABLE}      # the same names inside the JSON summaries
 
@@ -270,7 +273,7 @@ def audit_tables() -> None:
     """Paper tables (src/tables.py): each in Markdown and LaTeX, with a caption, newer than the results."""
     from .tables import OUT as TAB
     names = ("table1_datasets", "table2_human_evidence", "table3_designs", "tableS1_task2_verdicts", "tableS2_published_designs",
-             "tableS3_fallback_fits")
+             "tableS3_fallback_fits", "tableS4_hierarchical")
     miss = [t for t in names if not ((TAB / f"{t}.md").exists() and (TAB / f"{t}.tex").exists())]
     cap = json.loads((TAB / "captions.json").read_text()) if (TAB / "captions.json").exists() else {}
     miss += [f"{t} (caption)" for t in names if not cap.get(t, {}).get("text")]

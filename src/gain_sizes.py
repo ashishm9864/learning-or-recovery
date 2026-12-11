@@ -7,7 +7,7 @@ Estimates per data set, all with two-timescale RI and restart terms:
   hier_planned  the hierarchical fit planned and run in Task 4 (signs free);
   hier_best     the same model at the best solution found from 18 starts (src.hier_check --real).
 
-    python -m src.gain_sizes [--B 100] [--jobs 5]    -> results/gain_sizes.csv, results/gain_sizes_summary.json
+    python -m src.gain_sizes [--B 100] [--jobs 5] [--reuse]    -> results/gain_sizes.csv, results/gain_sizes_summary.json
 """
 from __future__ import annotations
 
@@ -49,20 +49,42 @@ def _planned(ds: str) -> list[dict]:
     if o is None:
         return []
     d = H.derived(o)
-    b = o["post"]["mu"].reshape(-1, H.D)[:, 2]
+    b, w = o["post"]["mu"].reshape(-1, H.D)[:, 2], o["post"]["mu"].reshape(-1, H.D)[:, 3]
     g, ms, be = (np.quantile(x, Q) for x in (d["G60"], d["G60_ms"], b))
     return [dict(dataset=ds, estimator="hier_planned", G60=g[1], G60_lo=g[0], G60_hi=g[2], ms=ms[1], ms_lo=ms[0], ms_hi=ms[2],
-                 beta=be[1], beta_lo=be[0], beta_hi=be[2], p_beta_neg=float((b < 0).mean()), fit=how)]
+                 beta=be[1], beta_lo=be[0], beta_hi=be[2], p_beta_neg=float((b < 0).mean()), p_omega_neg=float((w < 0).mean()), fit=how)]
+
+
+def _long_rest() -> dict:
+    """First test block after the 300 s rest, G&R 2024: observed minus predicted (ms) in the pooled fits, which include the
+    tests. Mean over the four groups weighted by people, and the number of groups that were slower than predicted."""
+    from .figs import curves
+    f = RESULTS / "figdata_group_curves.csv"
+    if not f.exists():
+        curves.main()
+    t = pd.read_csv(f)
+    t = t[(t.dataset == "gupta_rickard_2024") & (t.rest_before >= 290)]
+    out = dict(n_groups=int(t.condition.nunique()))
+    for m in ("On_RI2_R1", HYB):
+        r = 1000 * (t.observed - t[m])
+        out[m] = dict(mean_ms=float(np.average(r, weights=t.n_total)) if len(t) else None, n_slower=int((r > 0).sum()))
+    return out
 
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--B", type=int, default=3 if SMOKE else 100)
     ap.add_argument("--jobs", type=int, default=5)
+    ap.add_argument("--reuse", action="store_true", help="keep the pooled rows of an earlier run (the slow part)")
     a = ap.parse_args(argv)
     sets = [d for d in B4.DATASETS if (B4.CK / f"obs_{d}.pkl").exists()]
-    with ProcessPoolExecutor(a.jobs) as ex:
-        rows = list(ex.map(_pooled, [(d, a.B) for d in sets]))
+    old = RESULTS / "gain_sizes.csv"
+    if a.reuse and old.exists():
+        o = pd.read_csv(old)
+        rows = o[o.estimator == "pooled"][["dataset", "estimator", "G60", "G60_lo", "G60_hi", "ms", "ms_lo", "ms_hi", "B"]].to_dict("records")
+    else:
+        with ProcessPoolExecutor(a.jobs) as ex:
+            rows = list(ex.map(_pooled, [(d, a.B) for d in sets]))
     for ds in sets:
         rows += _planned(ds)
     f = RESULTS / "hier_check_pos.json"
@@ -79,9 +101,12 @@ def main(argv: list[str] | None = None) -> None:
     g = main3.groupby("dataset").ms
     fold = (g.max() / g.min()).to_dict()
     pl = d[d.estimator == "hier_planned"]
-    s = dict(fold=fold, fold_min=min(fold.values()), fold_max=max(fold.values()), fold_max_dataset=max(fold, key=fold.get),
+    by = {ds: dict(ms_min=float(x.min()), ms_max=float(x.max())) for ds, x in g}
+    s = dict(by_dataset=by, fold=fold, fold_min=min(fold.values()), fold_max=max(fold.values()), fold_max_dataset=max(fold, key=fold.get),
              ms_min=float(main3.ms.min()), ms_max=float(main3.ms.max()),
              n_beta_negative=int((pl.p_beta_neg > 0.95).sum()) if len(pl) else 0,
+             n_omega_negative=int((pl.p_omega_neg > 0.95).sum()) if len(pl) else 0,
+             long_rest=_long_rest(),
              rank_by_estimator={e: list(x.sort_values("ms").dataset) for e, x in main3.groupby("estimator")})
     (RESULTS / "gain_sizes_summary.json").write_text(json.dumps(s, indent=1))
     print(d.round(3).to_string())

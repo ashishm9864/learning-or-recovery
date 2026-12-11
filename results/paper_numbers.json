@@ -8828,5 +8828,785 @@
   "value": 0.1107861458318915,
   "source": "results/task4_ppc.csv",
   "note": "within-block slowing [pos 8-10 minus pos 2-4 (blocks >= 10 sequences)] (rep_q975)"
+ },
+ "t9.size.GR2024.pooled.G60": {
+  "value": 0.12143,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.pooled.G60_lo": {
+  "value": 0.048793,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.pooled.G60_hi": {
+  "value": 0.253,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.pooled.ms": {
+  "value": 91.254,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.pooled.ms_lo": {
+  "value": 36.079,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.pooled.ms_hi": {
+  "value": 194.15,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.G60": {
+  "value": 0.059428,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.G60_lo": {
+  "value": 0.045214,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.G60_hi": {
+  "value": 0.12783,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.ms": {
+  "value": 53.54,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.ms_lo": {
+  "value": 34.486,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.pooled.ms_hi": {
+  "value": 113.25,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.G60": {
+  "value": 0.16393,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.G60_lo": {
+  "value": 0.08679,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.G60_hi": {
+  "value": 0.25783,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.ms": {
+  "value": 190.1,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.ms_lo": {
+  "value": 82.642,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.pooled.ms_hi": {
+  "value": 323.43,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.G60": {
+  "value": 0.25754,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.G60_lo": {
+  "value": 0.2269,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.G60_hi": {
+  "value": 0.30692,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.ms": {
+  "value": 279.34,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.ms_lo": {
+  "value": 222.28,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.pooled.ms_hi": {
+  "value": 313.35,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.G60": {
+  "value": 0.27889,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.G60_lo": {
+  "value": 0.12142,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.G60_hi": {
+  "value": 0.55891,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.ms": {
+  "value": 581.73,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.ms_lo": {
+  "value": 138.47,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.pooled.ms_hi": {
+  "value": 1593.3,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.G60": {
+  "value": 0.27767,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.G60_lo": {
+  "value": 0.15174,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.G60_hi": {
+  "value": 0.44891,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.ms": {
+  "value": 53.922,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.ms_lo": {
+  "value": 27.566,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.ms_hi": {
+  "value": 94.137,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.p_beta_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_planned.p_omega_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.G60": {
+  "value": 0.34711,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.G60_lo": {
+  "value": 0.23728,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.G60_hi": {
+  "value": 0.47359,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.ms": {
+  "value": 83.963,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.ms_lo": {
+  "value": 53.554,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.ms_hi": {
+  "value": 121.84,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.p_beta_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_planned.p_omega_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.G60": {
+  "value": 0.25418,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.G60_lo": {
+  "value": 0.1439,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.G60_hi": {
+  "value": 0.33489,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.ms": {
+  "value": 243.85,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.ms_lo": {
+  "value": 128.45,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.ms_hi": {
+  "value": 344.28,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.p_beta_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_planned.p_omega_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.G60": {
+  "value": 0.62129,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.G60_lo": {
+  "value": 0.55315,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.G60_hi": {
+  "value": 0.6975,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.ms": {
+  "value": 144.38,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.ms_lo": {
+  "value": 117.48,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.ms_hi": {
+  "value": 176.6,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.p_beta_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_planned.p_omega_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.G60": {
+  "value": 0.13611,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.G60_lo": {
+  "value": 0.0095441,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.G60_hi": {
+  "value": 0.45722,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.ms": {
+  "value": 22.873,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.ms_lo": {
+  "value": 1.1925,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.ms_hi": {
+  "value": 130.32,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.p_beta_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_planned.p_omega_neg": {
+  "value": 1.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.G60": {
+  "value": 0.285,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.G60_lo": {
+  "value": 0.077,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.G60_hi": {
+  "value": 0.657,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.ms": {
+  "value": 90.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.ms_lo": {
+  "value": 18.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_pos.ms_hi": {
+  "value": 322.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.G60": {
+  "value": 0.382,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.G60_lo": {
+  "value": 0.334,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.G60_hi": {
+  "value": 0.432,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.ms": {
+  "value": 304.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.ms_lo": {
+  "value": 263.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_pos.ms_hi": {
+  "value": 350.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.G60": {
+  "value": 0.25,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.G60_lo": {
+  "value": 0.178,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.G60_hi": {
+  "value": 0.337,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.ms": {
+  "value": 288.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.ms_lo": {
+  "value": 199.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_pos.ms_hi": {
+  "value": 402.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.G60": {
+  "value": 0.107,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.G60_lo": {
+  "value": 0.097,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.G60_hi": {
+  "value": 0.118,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.ms": {
+  "value": 64.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.ms_lo": {
+  "value": 55.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_pos.ms_hi": {
+  "value": 76.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.G60": {
+  "value": 0.069,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.G60_lo": {
+  "value": 0.053,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.G60_hi": {
+  "value": 0.091,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.ms": {
+  "value": 49.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.ms_lo": {
+  "value": 38.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_pos.ms_hi": {
+  "value": 63.0,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_best.G60": {
+  "value": 0.058969,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_best.ms": {
+  "value": 42.304,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_best.ms_lo": {
+  "value": 33.177,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_best.ms_hi": {
+  "value": 53.631,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2024.hier_best.log_units_better": {
+  "value": 37.378,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_best.G60": {
+  "value": 0.1001,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_best.ms": {
+  "value": 61.861,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_best.ms_lo": {
+  "value": 54.662,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_best.ms_hi": {
+  "value": 69.397,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.GR2022.hier_best.log_units_better": {
+  "value": 184.24,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_best.G60": {
+  "value": 0.27876,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_best.ms": {
+  "value": 267.32,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_best.ms_lo": {
+  "value": 183.97,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp1.hier_best.ms_hi": {
+  "value": 377.26,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_best.G60": {
+  "value": 0.61528,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_best.ms": {
+  "value": 143.01,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_best.ms_lo": {
+  "value": 116.29,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.DasExp2.hier_best.ms_hi": {
+  "value": 174.68,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_best.G60": {
+  "value": 0.19779,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_best.ms": {
+  "value": 34.674,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_best.ms_lo": {
+  "value": 4.9793,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.size.ds006502.hier_best.ms_hi": {
+  "value": 170.39,
+  "source": "results/gain_sizes.csv",
+  "note": "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)"
+ },
+ "t9.n_resamples": {
+  "value": 100,
+  "source": "results/gain_sizes.csv",
+  "note": "participant resamples behind the interval of the pooled estimate"
+ },
+ "t9.fold_min": {
+  "value": 1.5149921094160967,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.fold_max": {
+  "value": 25.43358948922993,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.ms_min": {
+  "value": 22.87250882327634,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.ms_max": {
+  "value": 581.73,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.n_beta_negative": {
+  "value": 5,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.n_omega_negative": {
+  "value": 5,
+  "source": "results/gain_sizes_summary.json",
+  "note": "three versions of the model compared (exploratory, plan 09)"
+ },
+ "t9.range.DasExp1.ms_min": {
+  "value": 190.1,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.DasExp1.ms_max": {
+  "value": 288.0,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.DasExp2.ms_min": {
+  "value": 144.3844338387545,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.DasExp2.ms_max": {
+  "value": 304.0,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.GR2022.ms_min": {
+  "value": 53.54,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.GR2022.ms_max": {
+  "value": 83.96326209654862,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.GR2024.ms_min": {
+  "value": 49.0,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.GR2024.ms_max": {
+  "value": 91.254,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.ds006502.ms_min": {
+  "value": 22.87250882327634,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.range.ds006502.ms_max": {
+  "value": 581.73,
+  "source": "results/gain_sizes_summary.json",
+  "note": "smallest and largest of the three estimates (ms)"
+ },
+ "t9.long_rest.On_RI2_R1.mean_ms": {
+  "value": 84.68363780691335,
+  "source": "results/gain_sizes_summary.json",
+  "note": "pooled fit, G&R 2024 first test block: observed minus predicted"
+ },
+ "t9.long_rest.On_RI2_R1.n_slower": {
+  "value": 4,
+  "source": "results/gain_sizes_summary.json",
+  "note": "pooled fit, G&R 2024 first test block: observed minus predicted"
+ },
+ "t9.long_rest.Hyb_RI2_R1.mean_ms": {
+  "value": 89.88481762845255,
+  "source": "results/gain_sizes_summary.json",
+  "note": "pooled fit, G&R 2024 first test block: observed minus predicted"
+ },
+ "t9.long_rest.Hyb_RI2_R1.n_slower": {
+  "value": 4,
+  "source": "results/gain_sizes_summary.json",
+  "note": "pooled fit, G&R 2024 first test block: observed minus predicted"
+ },
+ "t9.long_rest.n_groups": {
+  "value": 4,
+  "source": "results/gain_sizes_summary.json",
+  "note": "G&R 2024 groups"
+ },
+ "t9.pooled_starts.n": {
+  "value": 5,
+  "source": "results/pooled_starts_check.json",
+  "note": "data sets refitted from many starts"
+ },
+ "t9.pooled_starts.n_same": {
+  "value": 5,
+  "source": "results/pooled_starts_check.json",
+  "note": "of these, same likelihood ratio"
+ },
+ "t9.sim.n_done": {
+  "value": 92,
+  "source": "results/hier_check.csv",
+  "note": "plan 09 simulated data sets completed"
+ },
+ "t9.sim.n_datasets": {
+  "value": 1,
+  "source": "results/hier_check.csv",
+  "note": "data sets covered"
+ },
+ "t9.sim.GR2024.spread.true_ms": {
+  "value": 44.8838,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.spread.est_ms_mean": {
+  "value": 35.84318967741936,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.spread.coverage": {
+  "value": 0.45161290322580644,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.shared.true_ms": {
+  "value": 54.63460000000001,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.shared.est_ms_mean": {
+  "value": 49.455748387096776,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.shared.coverage": {
+  "value": 0.9032258064516129,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.no_gain.true_ms": {
+  "value": 0.0,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
+ },
+ "t9.sim.GR2024.no_gain.est_ms_mean": {
+  "value": 16.947309333333337,
+  "source": "results/hier_check_summary.json",
+  "note": "plan 09: simulate from the planned hierarchical model and refit it"
  }
 }

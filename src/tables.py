@@ -3,7 +3,7 @@
 python -m src.tables   ->  paper/tables/<name>.md (pandoc pipe table) and <name>.tex (booktabs), plus captions.json
 
 Main:          table1_datasets, table2_human_evidence, table3_designs
-Supplementary: tableS1_task2_verdicts, tableS2_published_designs, tableS3_fallback_fits
+Supplementary: tableS1_task2_verdicts, tableS2_published_designs, tableS3_fallback_fits, tableS4_hierarchical
 """
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ DESIGN = {
     "openneuro_ds006502": "36 blocks of 10 s practice and 10 s rest",
 }
 USE = {"das_2025_exp3": "Task 1 only", "das_2025_exp4": "Task 1 only"}
+DATASETS4 = ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502")
 GROUP_LABEL = {"NoBreaks": "No-Breaks", "Nonrepeating": "non-repeating", "Repeating": "repeating"}
 
 
@@ -105,17 +106,15 @@ def table2_human_evidence() -> None:
     s = json.loads((RESULTS / "task4_summary.json").read_text())
     boot = {r["dataset"]: r for r in s["bootstrap"]["rows"] if r["pair"] == "RI2" and r["spread"]}
     ext = {r["dataset"]: r for r in s["bootstrap"].get("extension", {}).get("rows", [])}
-    loo = {r["dataset"]: r for r in s.get("loo", {}).get("rows", []) if r["ri"] == "RI2"}
-    post = pd.read_csv(RESULTS / "task4_posteriors.csv") if (RESULTS / "task4_posteriors.csv").exists() else pd.DataFrame()
-    post = {r.dataset: r for r in post.itertuples() if r.model == "Hyb_RI2_R1"} if len(post) else {}
-    hf = RESULTS / "task4_heterogeneity.csv"
-    het = {r.dataset: r for r in pd.read_csv(hf).itertuples()} if hf.exists() else {}
-    hs = s.get("heterogeneity", {})
+    gf = RESULTS / "gain_sizes.csv"
+    size = {(r.dataset, r.estimator): r for r in pd.read_csv(gf).itertuples()} if gf.exists() else {}
     n = pd.read_csv(RESULTS / "data_summary.csv").groupby("dataset").analysed.sum()
     rows, nums, B, Be = [], {}, None, None
-    for ds in ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502"):
+    EST = {"pooled": "Gain, ms: pooled fits", "hier_pos": "Gain, ms: hierarchical, slowing only",
+           "hier_planned": "Gain, ms: hierarchical, as planned"}
+    for ds in DATASETS4:
         short = DS[ds][0]
-        b, e, lo, pr, h = boot.get(ds), ext.get(ds), loo.get(short), post.get(short), het.get(short)
+        b, e = boot.get(ds), ext.get(ds)
         if b is None:                              # smoke runs may skip a data set
             continue
         B = b["B"]
@@ -123,19 +122,15 @@ def table2_human_evidence() -> None:
         if extended:
             Be = e["B"]
         e_txt = f"{_p(e['p_holm'])} ({_p(e['p_holm_mc_hi'])})" if extended else "not extended"
-        loo_txt = (f"{_num(lo['delta_Hyb_minus_On'], 1)} ± {_num(lo['se'], 1)}{' †' if lo['flagged_unreliable'] else ''}"
-                   if lo is not None else "–")
-        f_txt = f"{h.G60_median:.2f} [{h.G60_q05:.2f}, {h.G60_q95:.2f}]" if h is not None else "–"
-        g_txt = f"{_num(pr.G60_ms_median)} [{_num(pr.G60_ms_q05)}, {_num(pr.G60_ms_q95)}]" if pr is not None else "–"
+        g = {k: size.get((ds, k)) for k in EST}
         rows.append({"Data set": short, "N": int(n.get(ds, 0)), "LR": _num(b["lr_obs"], 1), "Null 95%": _num(b["lr_null_q95"], 1),
                      "Holm p, planned (MC upper)": f"{_p(b['p_holm'])} ({_p(b['p_holm_mc_hi'])})",
-                     "Holm p, extended (MC upper)": e_txt, "ΔLOO ± SE": loo_txt,
-                     "G60, fraction [90% CrI]": f_txt, "G60 gain, ms [90% CrI]": g_txt,
-                     "Fit": pr.used.split(" (")[0] if pr is not None else "–"})
+                     "Holm p, extended (MC upper)": e_txt,
+                     **{lab: f"{_num(g[k].ms)} [{_num(g[k].ms_lo)}, {_num(g[k].ms_hi)}]" if g[k] is not None else "–"
+                        for k, lab in EST.items()}})
         nums[short] = dict(lr=b["lr_obs"], p_holm=b["p_holm"], p_holm_mc_hi=b["p_holm_mc_hi"],
                            p_holm_ext=e["p_holm"] if extended else None, p_holm_ext_mc_hi=e["p_holm_mc_hi"] if extended else None,
-                           loo=lo["delta_Hyb_minus_On"] if lo else None, loo_se=lo["se"] if lo else None,
-                           g60=h.G60_median if h is not None else None, g60_ms=pr.G60_ms_median if pr is not None else None)
+                           **{f"ms_{k}": g[k].ms if g[k] is not None else None for k in EST})
     if B is not None:
         rows = [{(f"Holm p, B = {B} (MC upper)" if k == "Holm p, planned (MC upper)" else
                   f"Holm p, B = {Be:,} (MC upper)" if (k == "Holm p, extended (MC upper)" and Be) else k): v
@@ -143,25 +138,66 @@ def table2_human_evidence() -> None:
     t = pd.DataFrame(rows)
     nsig = s["bootstrap"]["n_significant"]
     ext_all = s["bootstrap"].get("extension", {})
-    het_txt = (f" Between-data-set SD of G60 (random effects): τ = {hs['tau_median']:.2f} [{hs['tau_q05']:.2f}, "
-               f"{hs['tau_q95']:.2f}]; I² = {100 * hs['I2']:.0f}% (normal approximation, descriptive)." if "I2" in hs else "")
-    nums["heterogeneity"] = {k: hs.get(k) for k in ("tau_median", "tau_q05", "tau_q95", "I2", "Q", "ms_fold")}
     write("table2_human_evidence", t,
           "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart "
           f"terms in both). Pre-planned calibrated likelihood-ratio test: Holm p < 0.05 in {nsig} of 5 data sets at B = {B}"
           + (f"; in the exploratory extension to B = {Be:,}, {len(ext_all.get('robust_to_mc_error', []))} stay below 0.05 even at "
              "the Monte Carlo upper limit" if Be else "")
-          + ". Leave-one-participant-out comparison (positive favours the model with offline learning) and the hierarchical "
-          "estimate of G60, the gain over a 60 s rest." + het_txt,
+          + ". Last three columns (exploratory): the gain over a 60 s rest in three versions of the model with offline "
+          "learning, with 90% intervals. They disagree, so the size of the gain is not established.",
           nums,
           "LR: observed likelihood ratio; Null 95%: 95th percentile of the LR in data simulated without offline learning. "
           "MC upper: Holm multiplier applied to the upper end of the Clopper–Pearson 95% interval of p, i.e. the Holm p "
           "allowing for Monte Carlo error from the finite number of simulated data sets. The extension (more simulations where "
-          "p was near 0.05) was decided after the planned run and is exploratory. † LOO unreliable (more than 5 participants "
-          "with Pareto-k > 0.7, or not all refitted). CrI: credible interval. G60 as a fraction of the remaining skill gap, "
-          "and in ms at each data set's own speed scale. Laplace: NUTS failed its diagnostics twice and the planned Laplace "
-          "approximation is used (Table S3). A rejected model shows that something is missing from it, not what is missing.",
-          align="lrrrrrrrrl")
+          "p was near 0.05) was decided after the planned run and is exploratory. Pooled fits: the fits behind the tests, in "
+          "which RI and warm-up can only slow each person (interval from resampling participants). Hierarchical, slowing only: "
+          "the average RI and warm-up terms are constrained to slow people. Hierarchical, as planned: they may also speed "
+          "people up, and did (Table S4 gives these fits in full). A rejected model shows that something is missing from it, "
+          "not what is missing.",
+          align="lrrrrrrrr")
+
+
+def tableS4_hierarchical() -> None:
+    """The planned hierarchical fits: size of the gain, upper bound and leave-one-participant-out comparison (Task 4)."""
+    s = json.loads((RESULTS / "task4_summary.json").read_text())
+    if not (RESULTS / "task4_posteriors.csv").exists() or not (RESULTS / "gain_sizes.csv").exists():
+        return
+    loo = {r["dataset"]: r for r in s.get("loo", {}).get("rows", []) if r["ri"] == "RI2"}
+    post = {r.dataset: r for r in pd.read_csv(RESULTS / "task4_posteriors.csv").itertuples() if r.model == "Hyb_RI2_R1"}
+    hf = RESULTS / "task4_heterogeneity.csv"
+    het = {r.dataset: r for r in pd.read_csv(hf).itertuples()} if hf.exists() else {}
+    size = {r.dataset: r for r in pd.read_csv(RESULTS / "gain_sizes.csv").itertuples() if r.estimator == "hier_planned"}
+    hs = s.get("heterogeneity", {})
+    rows, nums = [], {}
+    for ds in DATASETS4:
+        short = DS[ds][0]
+        lo, pr, h, z = loo.get(short), post.get(short), het.get(short), size.get(ds)
+        if pr is None:
+            continue
+        rows.append({"Data set": short, "Fit": pr.used.split(" (")[0],
+                     "G60, fraction [90% CrI]": f"{h.G60_median:.2f} [{h.G60_q05:.2f}, {h.G60_q95:.2f}]" if h is not None else "–",
+                     "Gain, ms [90% CrI]": f"{_num(pr.G60_ms_median)} [{_num(pr.G60_ms_q05)}, {_num(pr.G60_ms_q95)}]",
+                     "95% upper bound, ms": _num(pr.G60_ms_q95),
+                     "P(mean RI term < 0)": f"{z.p_beta_neg:.2f}" if z is not None else "–",
+                     "P(mean warm-up < 0)": f"{z.p_omega_neg:.2f}" if z is not None else "–",
+                     "ΔLOO ± SE": (f"{_num(lo['delta_Hyb_minus_On'], 1)} ± {_num(lo['se'], 1)}{' †' if lo['flagged_unreliable'] else ''}"
+                                   if lo is not None else "–")})
+        nums[short] = dict(g60=h.G60_median if h is not None else None, g60_ms=pr.G60_ms_median,
+                           p_beta_neg=z.p_beta_neg if z is not None else None,
+                           loo=lo["delta_Hyb_minus_On"] if lo else None, loo_se=lo["se"] if lo else None)
+    nums["heterogeneity"] = {k: hs.get(k) for k in ("tau_median", "tau_q05", "tau_q95", "I2", "Q", "ms_fold")}
+    het_txt = (f" Between-data-set SD of G60 (random effects, exploratory): τ = {hs['tau_median']:.2f} [{hs['tau_q05']:.2f}, "
+               f"{hs['tau_q95']:.2f}]; I² = {100 * hs['I2']:.0f}% (normal approximation)." if "I2" in hs else "")
+    write("tableS4_hierarchical", pd.DataFrame(rows),
+          "The planned hierarchical fits of the model with offline learning. Read with caution: RI and warm-up could speed "
+          "people up in these fits, and on average they did, so the gain is not what is left after recovery." + het_txt,
+          nums,
+          "G60 as a fraction of the remaining skill gap, and as a gain over a 60 s rest in ms at each data set's own speed "
+          "scale. CrI: credible interval; its upper end is the one-sided 95% upper bound. P(mean < 0): posterior probability "
+          "that the average term speeds people up. ΔLOO: leave-one-participant-out difference in expected log predictive "
+          "density, positive favours the model with offline learning. † LOO unreliable (more than 5 participants with "
+          "Pareto-k > 0.7, or not all refitted). Laplace: NUTS failed its diagnostics twice and the planned Laplace "
+          "approximation is used (Table S3).", align="llrrrrrr")
 
 
 def table3_designs() -> None:
@@ -276,6 +312,13 @@ def tableS3_fallback_fits() -> None:
 
     def _d(col: str) -> float:
         return float(np.nanmax(np.abs(g[f"laplace_{col}"] - g[f"nuts_{col}"])))
+    gf = RESULTS / "hier_check_real.csv"
+    bt = [r for r in pd.read_csv(gf).itertuples() if r.log_units_better == r.log_units_better] if gf.exists() else []
+    better = (" A later search from more starting points (exploratory) found better solutions for both hybrid fits: log "
+              "posterior higher by " + " and ".join(f"{r.log_units_better:.0f} ({DS[r.dataset][0]})" for r in bt)
+              + ", with gains of " + " and ".join(f"{r.check_ms_median:.0f}" for r in bt) + " ms. Neither the Laplace fits nor the "
+              "NUTS runs in this table had reached them.") if bt else ""
+    nums["better_solutions"] = {DS[r.dataset][0]: r.log_units_better for r in bt}
     write("tableS3_fallback_fits", t,
           f"The {len(t)} hierarchical fits that used the pre-planned Laplace fallback. NUTS failed the convergence rule "
           "(max R-hat < 1.01 and min bulk ESS > 400) at the first run and again at the retry, so inference uses a Laplace "
@@ -287,13 +330,13 @@ def tableS3_fallback_fits() -> None:
           "(many participants with Pareto-k > 0.7). "
           + (f"The Laplace and unconverged NUTS estimates differ by up to {_d('median_ms'):.0f} ms in the median and "
              f"{_d('upper95_ms'):.0f} ms in the 95% bound, so the G60 estimates of these data sets carry extra approximation error."
-             if len(cmp_) else ""),
+             if len(cmp_) else "") + better,
           align="llrrrp{2.6cm}rrl")
 
 
 def main() -> None:
     for f in (table1_datasets, table2_human_evidence, table3_designs, tableS1_task2_verdicts, tableS2_published_designs,
-              tableS3_fallback_fits):
+              tableS3_fallback_fits, tableS4_hierarchical):
         f()
 
 

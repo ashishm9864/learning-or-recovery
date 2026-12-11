@@ -1,7 +1,7 @@
-"""Figure 5: human data. Group fits of the primary pair (with the 300 s retention tests), the calibrated likelihood-ratio
-tests (Task 4 bootstrap), leave-one-participant-out comparison and the Das control check (Task 4).
+"""Figure 5: human data. Group fits of the primary pair (with the 300 s retention tests) and the calibrated likelihood-ratio
+tests (Task 4 bootstrap). The checks that use the hierarchical fits are in Figure S8.
 
-Reads results/figdata_group_curves.csv (src/figs/curves.py), task4_bootstrap*.csv, task4_loo.csv, task4_das_control.csv.
+Reads results/figdata_group_curves.csv (src/figs/curves.py) and task4_bootstrap*.csv.
 """
 from __future__ import annotations
 
@@ -84,71 +84,10 @@ def lr_panel(ax) -> dict:
     return out
 
 
-def loo_panel(ax) -> pd.DataFrame | None:
-    f = RESULTS / "task4_loo.csv"
-    if not f.exists():
-        ax.text(0.5, 0.5, "LOO pending", transform=ax.transAxes, ha="center")
-        return None
-    C = pd.read_csv(f)
-    lab = {v: k for k, v in DSL.items()}
-    for k, (ri, col, mk, off) in enumerate((("RI2", VERM, "o", -0.14), ("RI1", "#E69F00", "s", 0.14))):
-        c = C[C.ri == ri]
-        for _, r in c.iterrows():
-            i = DS_ORDER.index(lab[r.dataset])
-            ax.errorbar(r.delta_Hyb_minus_On, i + off, xerr=2 * r.se, fmt=mk, color=col, ms=3.6,
-                        mec=col if r.flagged_unreliable else "white", mew=0.9 if r.flagged_unreliable else 0.4,
-                        elinewidth=0.9, capsize=1.5, mfc=col if not r.flagged_unreliable else "white", zorder=3)
-    ax.axvline(0, color=MUTED, lw=0.7)
-    ax.set_yticks(range(len(DS_ORDER)), [DSL[d] for d in DS_ORDER])
-    ax.set_ylim(len(DS_ORDER) - 0.5, -0.6)
-    ax.tick_params(axis="y", length=0, pad=5)
-    ax.set_xlabel("Δ elpd, Hyb − On (± 2 SE); > 0 favours offline learning")
-    ax.legend(handles=[Line2D([], [], ls="none", marker="o", color=VERM, label="two-timescale RI"),
-                       Line2D([], [], ls="none", marker="s", color="#E69F00", label="one-timescale RI (SVI)"),
-                       Line2D([], [], ls="none", marker="o", mfc="white", mec=MUTED, mew=0.9, label="open: less reliable (high Pareto-k)")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=5.6, handletextpad=0.2, columnspacing=0.9)
-    return C
-
-
-def das_panel(ax) -> pd.DataFrame | None:
-    f = RESULTS / "task4_das_control.csv"
-    if not f.exists():
-        ax.text(0.5, 0.5, "Das control pending", transform=ax.transAxes, ha="center")
-        return None
-    C = pd.read_csv(f)
-    rows = [(d, t) for d in ("Das Exp. 1", "Das Exp. 2") for t in ("test 1", "test 2")]
-    for i, (d, t) in enumerate(rows):
-        c = C[(C.dataset == d) & (C.test == t)]
-        if not len(c):
-            continue
-        o = c.iloc[0]
-        ax.errorbar(o.observed, i, xerr=[[o.observed - o.obs_ci_lo], [o.obs_ci_hi - o.observed]], fmt="o", color=INK, ms=3.5,
-                    elinewidth=0.9, capsize=1.5, zorder=4)
-        for m, off, mk in ((PAIR[0], -0.25, "s"), (PAIR[1], 0.25, "D")):
-            r = c[c.model == m]
-            if len(r):
-                r = r.iloc[0]
-                ax.errorbar(r.pred_median, i + off, xerr=[[r.pred_median - r.pred_lo], [r.pred_hi - r.pred_median]], fmt=mk,
-                            color=MCOL[m], ms=3.2, mec="white", mew=0.4, elinewidth=0.9, capsize=1.5)
-                if r.fails:
-                    ax.text(r.pred_hi, i + off, "  fails", fontsize=5.6, va="center", color=MCOL[m])
-    ax.axvline(0, color=MUTED, lw=0.7)
-    ax.set_yticks(range(len(rows)), [f"{d.replace('Das ', '')}, {t}" for d, t in rows])
-    ax.set_ylim(len(rows) - 0.5, -0.6)
-    ax.tick_params(axis="y", length=0, pad=5)
-    ax.set_xlabel("Breaks − No-Breaks, positions 2–10 after the 303 s rest (s)")
-    ax.legend(handles=[Line2D([], [], ls="none", marker="o", color=INK, label="observed (95% CI)"),
-                       Line2D([], [], ls="none", marker="s", color=MCOL[PAIR[0]], label="On·RI2 predicted"),
-                       Line2D([], [], ls="none", marker="D", color=MCOL[PAIR[1]], label="Hyb·RI2 predicted")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=5.6, handletextpad=0.2, columnspacing=0.9)
-    return C
-
-
 def main() -> None:
     T = pd.read_csv(RESULTS / "figdata_group_curves.csv")
-    fig = plt.figure(figsize=(W2, 6.0))
-    gs = GridSpec(3, 4, figure=fig, height_ratios=[1, 1, 1.05], hspace=0.62, wspace=0.42)
-    gs3 = gs[2, :].subgridspec(1, 2, wspace=0.42)
+    fig = plt.figure(figsize=(W2, 4.1))
+    gs = GridSpec(2, 4, figure=fig, hspace=0.66, wspace=0.42)
     g24 = T[T.dataset == "gupta_rickard_2024"]
     axes = []
     for k, c in enumerate(sorted(g24.condition.unique())):
@@ -175,18 +114,12 @@ def main() -> None:
     panel(bx[0], "b")
     fig.legend(handles=[Line2D([], [], color=MCOL[m], ls=MSTY[m], label=MNAME[m] + (" (no offline)" if m.startswith("On") else " (offline)"))
                         for m in PAIR] + [Line2D([], [], ls="none", marker="o", color=INK, ms=3, label="observed block mean ± SE")],
-               loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3, fontsize=6.3)
+               loc="upper center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=6.3)
     ax = fig.add_subplot(gs[1, 2:])
     pos = ax.get_position()                      # leave room for the data-set labels next to panel b
     ax.set_position([pos.x0 + 0.045, pos.y0, pos.width - 0.045, pos.height])
     lr = lr_panel(ax)
     panel(ax, "c", "Calibrated likelihood-ratio tests")
-    ax = fig.add_subplot(gs3[0, 0])
-    C = loo_panel(ax)
-    panel(ax, "d", "Predicting a new person (LOO)")
-    ax = fig.add_subplot(gs3[0, 1])
-    das = das_panel(ax)
-    panel(ax, "e", "Das control: Breaks − No-Breaks after 5 min")
     save(fig, "fig5_human")
 
     sig = [DSL[d] for d, v in lr.items() if v["p_holm"] < 0.05]
@@ -202,14 +135,7 @@ def main() -> None:
             f"data sets: p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}); in brackets, the Holm p at the upper end of the "
             "Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. "
             "Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which "
-            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}). "
-            "(d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits "
-            "for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: "
-            "less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every "
-            "fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. "
-            "(e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of "
-            "the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model "
-            "(posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
+            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}).",
             dict(lr={DSL[k]: v for k, v in lr.items()}, n_sig=len(sig)))
 
 

@@ -1,0 +1,55 @@
+{
+ "gupta_rickard_2024": {
+  "published_ms": 53.921664489602605,
+  "published_fit": "Laplace (NUTS failed twice)",
+  "no gain": {
+   "n": 30,
+   "true_ms": 0.0,
+   "est_ms_mean": 16.947309333333337,
+   "est_ms_median": 13.20805,
+   "true_G60": 0.0,
+   "est_G60_mean": 0.033226462666666665,
+   "bias_ms": 16.947309333333337,
+   "bias_lo": 11.859556151764266,
+   "bias_hi": 22.035062514902407,
+   "share_ge_published": 0.0,
+   "share_lo": 0.0,
+   "share_hi": 0.11570330822202778,
+   "size_not_distinguishable": false
+  },
+  "shared": {
+   "n": 31,
+   "true_ms": 54.63460000000001,
+   "est_ms_mean": 49.455748387096776,
+   "est_ms_median": 49.6944,
+   "true_G60": 0.28769812903225805,
+   "est_G60_mean": 0.29375509677419354,
+   "bias_ms": -5.178851612903227,
+   "bias_lo": -9.168917887903397,
+   "bias_hi": -1.188785337903055,
+   "ratio": 0.905209306686546,
+   "coverage": 0.9032258064516129,
+   "coverage_lo": 0.7424609353722644,
+   "coverage_hi": 0.9795801373122079,
+   "too_narrow": false,
+   "verdict": "no clear bias"
+  },
+  "spread": {
+   "n": 31,
+   "true_ms": 44.8838,
+   "est_ms_mean": 35.84318967741936,
+   "est_ms_median": 31.2839,
+   "true_G60": 0.22685954838709677,
+   "est_G60_mean": 0.24155122161290324,
+   "bias_ms": -9.040610322580644,
+   "bias_lo": -19.662628029298276,
+   "bias_hi": 1.5814073841369858,
+   "ratio": 0.7985774305522118,
+   "coverage": 0.45161290322580644,
+   "coverage_lo": 0.2731649860037351,
+   "coverage_hi": 0.6396576728391827,
+   "too_narrow": true,
+   "verdict": "no clear bias"
+  }
+ }
+}

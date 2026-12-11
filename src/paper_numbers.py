@@ -424,6 +424,51 @@ def task4(N: Numbers) -> None:
                 N.add(f"{k}.{c}", r[c], "results/task4_ppc.csv", r["statistic"] + f" ({c})")
 
 
+def gain_sizes(N: Numbers) -> None:
+    """Plan 09 (exploratory): how the estimated gain depends on the version of the model (src/gain_sizes.py)."""
+    f = RESULTS / "gain_sizes.csv"
+    if not f.exists():
+        return
+    src = "results/gain_sizes.csv"
+    d = pd.read_csv(f)
+    short = {"gupta_rickard_2024": "GR2024", "gupta_rickard_2022": "GR2022", "das_2025_exp1": "DasExp1", "das_2025_exp2": "DasExp2",
+             "openneuro_ds006502": "ds006502"}
+    for r in d.itertuples():
+        k = f"t9.size.{short[r.dataset]}.{r.estimator}"
+        for c in ("G60", "G60_lo", "G60_hi", "ms", "ms_lo", "ms_hi", "p_beta_neg", "p_omega_neg", "log_units_better"):
+            v = getattr(r, c)
+            if v == v:
+                N.add(f"{k}.{c}", v, src, "gain over a 60 s rest (5-95% interval) and checks, by version of the model (exploratory, plan 09)")
+    s, src = json.loads((RESULTS / "gain_sizes_summary.json").read_text()), "results/gain_sizes_summary.json"
+    N.add("t9.n_resamples", int(d.B.max()), "results/gain_sizes.csv", "participant resamples behind the interval of the pooled estimate")
+    for c in ("fold_min", "fold_max", "ms_min", "ms_max", "n_beta_negative", "n_omega_negative"):
+        N.add(f"t9.{c}", s[c], src, "three versions of the model compared (exploratory, plan 09)")
+    for ds, v in s["by_dataset"].items():
+        for c in ("ms_min", "ms_max"):
+            N.add(f"t9.range.{short[ds]}.{c}", v[c], src, "smallest and largest of the three estimates (ms)")
+    for m in ("On_RI2_R1", "Hyb_RI2_R1"):
+        for c in ("mean_ms", "n_slower"):
+            N.add(f"t9.long_rest.{m}.{c}", s["long_rest"][m][c], src, "pooled fit, G&R 2024 first test block: observed minus predicted")
+    N.add("t9.long_rest.n_groups", s["long_rest"]["n_groups"], src, "G&R 2024 groups")
+    f = RESULTS / "pooled_starts_check.json"
+    if f.exists():
+        c = json.loads(f.read_text())
+        N.add("t9.pooled_starts.n", len(c), "results/pooled_starts_check.json", "data sets refitted from many starts")
+        N.add("t9.pooled_starts.n_same", sum(abs(r["lr_paper"] - r["lr_many"]) < 0.01 for r in c), "results/pooled_starts_check.json",
+              "of these, same likelihood ratio")
+    f = RESULTS / "hier_check.csv"
+    if f.exists():
+        c = pd.read_csv(f)
+        N.add("t9.sim.n_done", len(c), "results/hier_check.csv", "plan 09 simulated data sets completed")
+        N.add("t9.sim.n_datasets", c.dataset.nunique(), "results/hier_check.csv", "data sets covered")
+        for ds, v in json.loads((RESULTS / "hier_check_summary.json").read_text()).items():
+            for w in ("spread", "shared", "no gain"):
+                for q in ("true_ms", "est_ms_mean", "coverage"):
+                    if q in v.get(w, {}):
+                        N.add(f"t9.sim.{short[ds]}.{w.replace(' ', '_')}.{q}", v[w][q], "results/hier_check_summary.json",
+                              "plan 09: simulate from the planned hierarchical model and refit it")
+
+
 def main() -> None:
     N = Numbers()
     task1(N)
@@ -435,6 +480,7 @@ def main() -> None:
     benchmarks(N)
     benchmark3_cv(N)
     task4(N)
+    gain_sizes(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")
 

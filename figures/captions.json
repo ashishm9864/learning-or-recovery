@@ -16,7 +16,7 @@
   }
  },
  "fig5_human": {
-  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond), from the pre-planned run of B = 200 null data sets per data set. Holm-adjusted p over the five data sets: p < 0.05 in 3 of 5 (G&R 2024, G&R 2022, Das Exp. 2); in brackets, the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which 2 stay below 0.05 even at the Monte Carlo upper limit (G&R 2024, Das Exp. 2). (d) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. (e) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each hierarchical model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
+  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond), from the pre-planned run of B = 200 null data sets per data set. Holm-adjusted p over the five data sets: p < 0.05 in 3 of 5 (G&R 2024, G&R 2022, Das Exp. 2); in brackets, the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which 2 stay below 0.05 even at the Monte Carlo upper limit (G&R 2024, Das Exp. 2).",
   "numbers": {
    "lr": {
     "G&R 2024": {
@@ -424,5 +424,283 @@
    "n_ppc_outside": 15,
    "n_ppc": 36
   }
+ },
+ "fig6_sizes": {
+  "text": "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to 95th percentile over 100 resamples of the participants). Squares: the hierarchical model with the average RI and warm-up terms constrained to slow people (median and 90% credible interval). Diamonds: the hierarchical model as planned, in which the average RI term came out with the wrong sign in 5 of 5 data sets. (a) In milliseconds, on a log axis. (b) As a fraction of the skill gap still to be learned.",
+  "numbers": {
+   "estimates": {
+    "G&R 2024 pooled ms": [
+     91.254,
+     36.079,
+     194.15
+    ],
+    "G&R 2024 hier_pos ms": [
+     49.0,
+     38.0,
+     63.0
+    ],
+    "G&R 2024 hier_planned ms": [
+     53.922,
+     27.566,
+     94.137
+    ],
+    "G&R 2022 pooled ms": [
+     53.54,
+     34.486,
+     113.25
+    ],
+    "G&R 2022 hier_pos ms": [
+     64.0,
+     55.0,
+     76.0
+    ],
+    "G&R 2022 hier_planned ms": [
+     83.963,
+     53.554,
+     121.84
+    ],
+    "Das Exp. 1 pooled ms": [
+     190.1,
+     82.642,
+     323.43
+    ],
+    "Das Exp. 1 hier_pos ms": [
+     288.0,
+     199.0,
+     402.0
+    ],
+    "Das Exp. 1 hier_planned ms": [
+     243.85,
+     128.45,
+     344.28
+    ],
+    "Das Exp. 2 pooled ms": [
+     279.34,
+     222.28,
+     313.35
+    ],
+    "Das Exp. 2 hier_pos ms": [
+     304.0,
+     263.0,
+     350.0
+    ],
+    "Das Exp. 2 hier_planned ms": [
+     144.38,
+     117.48,
+     176.6
+    ],
+    "ds006502 pooled ms": [
+     581.73,
+     138.47,
+     1593.3
+    ],
+    "ds006502 hier_pos ms": [
+     90.0,
+     18.0,
+     322.0
+    ],
+    "ds006502 hier_planned ms": [
+     22.873,
+     1.1925,
+     130.32
+    ],
+    "G&R 2024 pooled G60": [
+     0.12143,
+     0.048793,
+     0.253
+    ],
+    "G&R 2024 hier_pos G60": [
+     0.069,
+     0.053,
+     0.091
+    ],
+    "G&R 2024 hier_planned G60": [
+     0.27767,
+     0.15174,
+     0.44891
+    ],
+    "G&R 2022 pooled G60": [
+     0.059428,
+     0.045214,
+     0.12783
+    ],
+    "G&R 2022 hier_pos G60": [
+     0.107,
+     0.097,
+     0.118
+    ],
+    "G&R 2022 hier_planned G60": [
+     0.34711,
+     0.23728,
+     0.47359
+    ],
+    "Das Exp. 1 pooled G60": [
+     0.16393,
+     0.08679,
+     0.25783
+    ],
+    "Das Exp. 1 hier_pos G60": [
+     0.25,
+     0.178,
+     0.337
+    ],
+    "Das Exp. 1 hier_planned G60": [
+     0.25418,
+     0.1439,
+     0.33489
+    ],
+    "Das Exp. 2 pooled G60": [
+     0.25754,
+     0.2269,
+     0.30692
+    ],
+    "Das Exp. 2 hier_pos G60": [
+     0.382,
+     0.334,
+     0.432
+    ],
+    "Das Exp. 2 hier_planned G60": [
+     0.62129,
+     0.55315,
+     0.6975
+    ],
+    "ds006502 pooled G60": [
+     0.27889,
+     0.12142,
+     0.55891
+    ],
+    "ds006502 hier_pos G60": [
+     0.285,
+     0.077,
+     0.657
+    ],
+    "ds006502 hier_planned G60": [
+     0.13611,
+     0.0095441,
+     0.45722
+    ]
+   }
+  }
+ },
+ "figS7_hier_sizes": {
+  "text": "The offline gain in the planned hierarchical fits. Read with caution: in these fits RI and warm-up could speed people up, so the gain is not what is left after recovery (see text and Fig. 6 of the main text). Posterior median (dot) and 90% credible interval (line) of the gain after the first block, for each data set. (a) G60, the gain over a 60 s rest, as a fraction of the skill gap still to be learned (two-timescale RI). (b) G60 in ms, and (c) G10, the gain over a 10 s rest, in ms, at each data set's own speed scale (two-timescale RI: primary; one-timescale RI: secondary). Row labels give each experiment's block type, rests, countdown and setting (G&R did not state the setting). Between-data-set SD of G60 on the fraction scale: τ = 0.15 [0.09, 0.25]; I² = 88% (normal approximation, descriptive); without Das Exp. 2, I² = 0%. In ms the medians range from 23 to 244 ms, partly because a slower data set turns the same fraction into more ms. Two-timescale fits for G&R 2022 and G&R 2024 use the planned Laplace fallback (Table S3). Heterogeneity statistics are exploratory. Dashed lines: 25, 50 and 100 ms.",
+  "numbers": {
+   "estimates": {
+    "gupta_rickard_2024_G60_fraction": {
+     "median": 0.27767064197247016,
+     "q05": 0.1517376710112771,
+     "q95": 0.4489051563196745
+    },
+    "gupta_rickard_2022_G60_fraction": {
+     "median": 0.34710793661424366,
+     "q05": 0.23728037567157692,
+     "q95": 0.4735938944449845
+    },
+    "das_2025_exp1_G60_fraction": {
+     "median": 0.2541811996434352,
+     "q05": 0.14389970117178655,
+     "q95": 0.33489322050380366
+    },
+    "das_2025_exp2_G60_fraction": {
+     "median": 0.6212904674773998,
+     "q05": 0.5531547070410343,
+     "q95": 0.6975029978959646
+    },
+    "openneuro_ds006502_G60_fraction": {
+     "median": 0.13610599759557937,
+     "q05": 0.009544122165439041,
+     "q95": 0.4572207996596253
+    },
+    "gupta_rickard_2024_G60_ms": {
+     "median": 53.921664489602605,
+     "q05": 27.56606451201012,
+     "q95": 94.13661125131212
+    },
+    "gupta_rickard_2022_G60_ms": {
+     "median": 83.96326209654862,
+     "q05": 53.554217305514754,
+     "q95": 121.84239821641535
+    },
+    "das_2025_exp1_G60_ms": {
+     "median": 243.85285786856724,
+     "q05": 128.4460353635765,
+     "q95": 344.28343304063736
+    },
+    "das_2025_exp2_G60_ms": {
+     "median": 144.3844338387545,
+     "q05": 117.48087459792912,
+     "q95": 176.60035466939274
+    },
+    "openneuro_ds006502_G60_ms": {
+     "median": 22.87250882327634,
+     "q05": 1.192502193878509,
+     "q95": 130.3236303500428
+    },
+    "gupta_rickard_2024_G10_ms": {
+     "median": 22.00497616159867,
+     "q05": 12.72966164863614,
+     "q95": 38.51641672962156
+    },
+    "gupta_rickard_2022_G10_ms": {
+     "median": 25.1221471519683,
+     "q05": 16.56724233626203,
+     "q95": 43.08726108054686
+    },
+    "das_2025_exp1_G10_ms": {
+     "median": 81.347937234186,
+     "q05": 30.535214855529592,
+     "q95": 140.15973952245415
+    },
+    "das_2025_exp2_G10_ms": {
+     "median": 143.2884261998921,
+     "q05": 116.70797951272635,
+     "q95": 172.22101348255387
+    },
+    "openneuro_ds006502_G10_ms": {
+     "median": 7.374468404643798,
+     "q05": 0.39717550973316457,
+     "q95": 50.5880756051664
+    }
+   },
+   "laplace": [
+    "G&R 2022",
+    "G&R 2024"
+   ],
+   "heterogeneity": {
+    "above_fraction": [
+     "Das Exp. 2 (0.62)"
+    ],
+    "above_ms": [
+     "Das Exp. 1 (244 ms)",
+     "Das Exp. 2 (144 ms)"
+    ],
+    "ub_fraction": 0.4611575347460482,
+    "tau_median": 0.15017201266395816,
+    "tau_q05": 0.08665940850516198,
+    "tau_q95": 0.24984245099447847,
+    "Q": 34.15040252146486,
+    "Q_df": 4,
+    "Q_p": 6.940926679885197e-07,
+    "I2": 0.8828710731158778,
+    "tau_DL": 0.19498428338550855,
+    "weighted_mean": 0.42430800565264654,
+    "ms_fold": 10.661395291294367,
+    "ms_min": 22.87250882327634,
+    "ms_max": 243.85285786856724,
+    "ms_min_dataset": "ds006502",
+    "ms_max_dataset": "Das Exp. 1"
+   },
+   "without_das_exp2": {
+    "dropped": "Das Exp. 2",
+    "Q": 1.7719097627559066,
+    "df": 3,
+    "Q_p": 0.6210666794689002,
+    "I2": 0.0
+   }
+  }
+ },
+ "figS8_prediction_checks": {
+  "text": "Prediction checks of the planned hierarchical fits. Read with caution: in these fits RI and warm-up could speed people up (see text). (a) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. (b) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
+  "numbers": {}
  }
 }

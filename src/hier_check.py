@@ -222,7 +222,7 @@ def summarise(df: pd.DataFrame) -> dict:
             r = dict(n=n, true_ms=float(g.true_ms.mean()), est_ms_mean=float(g.est_ms.mean()), est_ms_median=float(g.est_ms.median()),
                      true_G60=float(g.true_G60.mean()), est_G60_mean=float(g.est_G60.mean()),
                      bias_ms=float(e.mean()), bias_lo=float(e.mean() - q * se), bias_hi=float(e.mean() + q * se))
-            if w == "null":
+            if w == "no gain":
                 m = int((g.est_ms >= pub).sum())
                 lo, hi = _cp(m, n)
                 r.update(share_ge_published=m / n, share_lo=lo, share_hi=hi, size_not_distinguishable=bool(m / n > 0.05))
@@ -236,15 +236,26 @@ def summarise(df: pd.DataFrame) -> dict:
     return out
 
 
+def _save(rows: list[dict]) -> None:                       # "null" would be read back as a missing value
+    d = pd.DataFrame(rows).sort_values(["dataset", "world", "rep"])
+    d["world"] = d["world"].replace("null", "no gain")
+    d.to_csv(RESULTS / "hier_check.csv", index=False, float_format="%.6g")
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--real", action="store_true")
     ap.add_argument("--reps", type=int, default=2 if SMOKE else 40)
     ap.add_argument("--jobs", type=int, default=min(8, N_JOBS))
     ap.add_argument("--summary", action="store_true", help="only recompute the summary from results/hier_check.csv")
+    ap.add_argument("--collect", action="store_true", help="summarise the checkpoints of an unfinished run")
     a = ap.parse_args(argv)
     if a.real:
         return real()
+    if a.collect:
+        done = [json.loads(f.read_text()) for f in sorted(CK.glob("*.json"))]
+        _save(done)
+        a.summary = True
     sets = [d for d in H.DATASETS if H.load_fit(d, HYB) is not None and H.load_fit(d, ON) is not None]    # smoke: one data set
     if not a.summary:
         CK.mkdir(parents=True, exist_ok=True)
@@ -256,7 +267,7 @@ def main(argv: list[str] | None = None) -> None:
                 if i % 20 == 0 or i == len(jobs):
                     el = time.time() - t0
                     print(f"{i}/{len(jobs)} fits, {el:.0f} s, about {el / i * (len(jobs) - i) / 60:.1f} min left", flush=True)
-        pd.DataFrame(rows).sort_values(["dataset", "world", "rep"]).to_csv(RESULTS / "hier_check.csv", index=False, float_format="%.6g")
+        _save(rows)
     s = summarise(pd.read_csv(RESULTS / "hier_check.csv"))
     (RESULTS / "hier_check_summary.json").write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))

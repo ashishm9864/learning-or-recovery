@@ -1,17 +1,51 @@
 {
- "fold": {
-  "das_2025_exp1": 1.515019038307624,
-  "das_2025_exp2": 2.10549012741568,
-  "gupta_rickard_2022": 1.568241018544318,
-  "gupta_rickard_2024": 1.862325995469854,
-  "openneuro_ds006502": 25.433476087601658
+ "by_dataset": {
+  "das_2025_exp1": {
+   "ms_min": 190.1,
+   "ms_max": 288.0
+  },
+  "das_2025_exp2": {
+   "ms_min": 144.3844338387545,
+   "ms_max": 304.0
+  },
+  "gupta_rickard_2022": {
+   "ms_min": 53.54,
+   "ms_max": 83.96326209654862
+  },
+  "gupta_rickard_2024": {
+   "ms_min": 49.0,
+   "ms_max": 91.254
+  },
+  "openneuro_ds006502": {
+   "ms_min": 22.87250882327634,
+   "ms_max": 581.73
+  }
  },
- "fold_min": 1.515019038307624,
- "fold_max": 25.433476087601658,
+ "fold": {
+  "das_2025_exp1": 1.5149921094160967,
+  "das_2025_exp2": 2.10549012741568,
+  "gupta_rickard_2022": 1.568234256566093,
+  "gupta_rickard_2024": 1.862326530612245,
+  "openneuro_ds006502": 25.43358948922993
+ },
+ "fold_min": 1.5149921094160967,
+ "fold_max": 25.43358948922993,
  "fold_max_dataset": "openneuro_ds006502",
  "ms_min": 22.87250882327634,
- "ms_max": 581.7274062202567,
+ "ms_max": 581.73,
  "n_beta_negative": 5,
+ "n_omega_negative": 5,
+ "long_rest": {
+  "n_groups": 4,
+  "On_RI2_R1": {
+   "mean_ms": 84.68363780691335,
+   "n_slower": 4
+  },
+  "Hyb_RI2_R1": {
+   "mean_ms": 89.88481762845255,
+   "n_slower": 4
+  }
+ },
  "rank_by_estimator": {
   "hier_planned": [
    "openneuro_ds006502",

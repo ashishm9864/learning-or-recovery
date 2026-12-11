@@ -1,4 +1,4 @@
-"""Figure 6: how big are offline gains, and do the data sets agree? Per-data-set estimates of the offline gain from the
+"""Supplementary Figure S7 (Figure 6 until plan 09): per-data-set estimates of the offline gain from the planned
 hierarchical fits (Task 4), with the heterogeneity between data sets (plan 04 addendum 12, exploratory).
 
 a: G60 as a fraction of the remaining skill gap (the scale on which data sets are compared), with tau and I^2.
@@ -102,14 +102,14 @@ def main() -> None:
                         Line2D([], [], color=ORANGE, marker="s", mfc="white", mec=ORANGE, mew=0.9, ms=3.4, lw=0.9,
                                label="one-timescale RI")],
                loc="upper center", bbox_to_anchor=(0.6, 1.04), ncol=2, fontsize=6, handletextpad=0.3, columnspacing=1.2)
-    save(fig, "fig6_bounds")
+    save(fig, "figS7_hier_sizes", supp=True)
 
     lap = sorted({r.dataset for r in P.itertuples() if r.model == PRIMARY and str(r.used).startswith("Laplace")})
     w2 = next((r for r in het.get("leave_one_out", []) if r["dropped"] == "Das Exp. 2"), None)
-    caption("fig6_bounds",
-            "How large are offline gains, and do the data sets agree? Posterior median (dot) and 90% credible interval (line) "
-            "of the offline gain after the first block, from the hierarchical fit of the model with offline learning to each "
-            "data set. (a) G60, the gain over a 60 s rest, as a fraction of the skill gap still to be learned (two-timescale "
+    caption("figS7_hier_sizes",
+            "The offline gain in the planned hierarchical fits. Read with caution: in these fits RI and warm-up could speed "
+            "people up, so the gain is not what is left after recovery (see text and Fig. 6 of the main text). Posterior median "
+            "(dot) and 90% credible interval (line) of the gain after the first block, for each data set. (a) G60, the gain over a 60 s rest, as a fraction of the skill gap still to be learned (two-timescale "
             "RI). (b) G60 in ms, and (c) G10, the gain over a 10 s rest, in ms, at each data set's own speed scale "
             "(two-timescale RI: primary; one-timescale RI: secondary). Row labels give each experiment's block type, "
             "rests, countdown and setting (G&R did not state the setting)."

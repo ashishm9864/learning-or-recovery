@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{The planned hierarchical fits of the model with offline learning. Read with caution: RI and warm-up could speed people up in these fits, and on average they did, so the gain is not what is left after recovery. Between-data-set SD of G60 (random effects, exploratory): $\tau$ = 0.15 [0.09, 0.25]; I² = 88\% (normal approximation).}
+\label{tab:tableS4_hierarchical}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Data set & Fit & G60, fraction [90\% CrI] & Gain, ms [90\% CrI] & 95\% upper bound, ms & P(mean RI term $<$ 0) & P(mean warm-up $<$ 0) & $\Delta$LOO $\pm$ SE \\
+\midrule
+G\&R 2024 & Laplace & 0.28 [0.15, 0.45] & 54 [28, 94] & 94 & 1.00 & 1.00 & 19.4 $\pm$ 77.7 $^{\dagger}$ \\
+G\&R 2022 & Laplace & 0.35 [0.24, 0.47] & 84 [54, 122] & 122 & 1.00 & 1.00 & -50.1 $\pm$ 120.1 $^{\dagger}$ \\
+Das Exp. 1 & NUTS retry & 0.25 [0.14, 0.33] & 244 [128, 344] & 344 & 1.00 & 1.00 & 9.2 $\pm$ 9.2 \\
+Das Exp. 2 & NUTS & 0.62 [0.55, 0.70] & 144 [117, 177] & 177 & 1.00 & 1.00 & 75.0 $\pm$ 31.8 \\
+ds006502 & NUTS & 0.14 [0.01, 0.46] & 23 [1, 130] & 130 & 1.00 & 1.00 & -17.5 $\pm$ 12.5 $^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize G60 as a fraction of the remaining skill gap, and as a gain over a 60 s rest in ms at each data set's own speed scale. CrI: credible interval; its upper end is the one-sided 95\% upper bound. P(mean $<$ 0): posterior probability that the average term speeds people up. $\Delta$LOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline learning. $^{\dagger}$ LOO unreliable (more than 5 participants with Pareto-k $>$ 0.7, or not all refitted). Laplace: NUTS failed its diagnostics twice and the planned Laplace approximation is used (Table S3).}
+\end{table}
