@@ -14,7 +14,7 @@ import numpy as np
 
 from . import hier as H
 from . import hier_check as C
-from .config import RESULTS
+from .config import RESULTS, SMOKE
 
 
 def main() -> None:
@@ -54,6 +54,7 @@ def main() -> None:
                 + [{**C._draw(ds, C.ON, rng), "G60": .1, "s": .5} for _ in range(6)])
         starts = [start(b) for b in base] + [start(C._generic(b, i % 2)) for i, b in enumerate(base)]
         starts += [starts[i] + rng.normal(0, 1.5, k) for i in range(16)] + [z0 + rng.normal(0, 2, k) for _ in range(12)]
+        starts = starts[:2] if SMOKE else starts
         fits = sorted([minimize(f, s, jac=True, method="L-BFGS-B", options=dict(maxiter=1200, maxfun=2500, maxcor=20))
                        for s in starts], key=lambda r: r.fun)
         v, h = fits[0].x, 1e-4

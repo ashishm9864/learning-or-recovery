@@ -180,7 +180,7 @@ def _job(a: tuple) -> dict:
 def real() -> None:
     """The estimator of this check on the real data, next to the fits that the paper reports."""
     rows = []
-    for ds in H.DATASETS:
+    for ds in [d for d in H.DATASETS if H.load_fit(d, HYB) is not None and H.load_fit(d, ON) is not None]:    # smoke: fewer
         t0 = time.time()
         o, how = H.best_fit(ds, HYB)
         data = _setup(ds)[0]

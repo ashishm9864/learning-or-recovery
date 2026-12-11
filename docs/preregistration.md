@@ -78,7 +78,7 @@ Not applicable.
   - false-positive rate: 5% (95% interval 2–11%).
   This is consistent with the 80% target.
 - **Bias of the estimate.** In the same check, the median estimated gain was 31 ms when the true gain was set to 50 ms, and 7 ms when there was none. More participants do not remove this bias: in the Task 3 simulations with 160 people, a mean true gain of 46 ms was estimated as 34 ms, and 89 ms as 52 ms. The test is not affected, because it is calibrated by simulation.
-- **Spread across studies.** For orientation only: in five earlier data sets, the estimated gain over a 60 s rest ranged from 23 to 244 ms.
+- **Earlier estimates.** Five earlier data sets do not tell us how large the gain is: within one data set, three versions of the model gave estimates that differed by a factor of 1.5 to 25 (exploratory). The sample size is therefore based on the smallest gain we want to detect, not on an expected gain.
 
 ### Stopping rule
 Data collection stops when every arm has 32 analysable participants. There are no interim analyses.
@@ -143,7 +143,7 @@ Unscored sequences and blocks that ended at the 60 s limit leave cells empty for
 
 ### Exploratory analysis
 These will be labelled exploratory:
-- the hierarchical model with per-person parameters (`src/hier.py`);
+- the hierarchical model with per-person parameters (`src/hier.py`), with the average RI and warm-up terms constrained to slow people (`pos=True`), because the unconstrained version let RI speed people up in earlier data;
 - scoring first sequences as well;
 - the log-time scale;
 - differences between arms;
