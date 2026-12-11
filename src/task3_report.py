@@ -94,7 +94,7 @@ def write_protocol(summary: dict, sel: dict, lib: pd.DataFrame) -> None:
           "against On_RI2_R1 (the same without offline learning). Group mean per arm; dynamics shared across arms; linear terms per arm.",
           "- **Calibration:** the 5% threshold comes from simulating the fitted no-offline model with realistic people "
           "(person spread, AR(1) noise, missing data and the QC rules), not from the χ² table. Use the procedure of `src/design3.py` / `src/simulate2.py`.",
-          "- **Secondary:** the same test with one-timescale RI; G10; the posterior upper bound on G60 from the hierarchical model (`src/hier.py`).",
+          "- **Secondary:** the same test with one-timescale RI; G10; the estimate of G60 with its interval, as a description and not as a bound: in existing data the estimated size depended on the version of the model (`analysis_plan/09_hier_bias.md`).",
           "- **Scoring:** as in this project's Task 1 (`src/data_preprocess.py`). The first sequence of each block, sequences after an error, "
           "sequences with wrong keys, and outliers are not scored. An outlier is a sequence more than 4 scaled MADs from the block median on "
           "the log scale, with the MAD computed per participant and phase. Unscored sequences still count as practice.", "",

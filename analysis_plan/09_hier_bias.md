@@ -51,3 +51,7 @@ A check of the optimiser on ten simulated data sets showed that three starts can
 The main run goes ahead as planned, because it answers the question as asked. Its truths inherit both problems, so its result describes the published estimator only.
 
 **Added, exploratory:** the real data are refitted with the population means of A, β and ω constrained to be non-negative (`--real --pos`, 60 starts), and compared with the published sizes and with the sign-constrained pooled fits that the calibrated tests use.
+
+## Addendum 3, 11 Dec 2026 (after the checks; the author decided)
+
+The author was told that the sizes depend on the version of the model, and approved changing the paper: all three estimates are reported (`results/gain_sizes.csv`), no upper bound is given, and every analysis that uses the planned hierarchical fits moves to the Supplement with a warning. The main run was stopped at 92 of 600 simulated data sets (all G&R 2024; `results/hier_check_summary.json`), because it describes an estimator that the paper no longer interprets. The constrained refit is `src/hier_pos.py` (52 starts, not the 60 planned above; there is no `--pos` flag).

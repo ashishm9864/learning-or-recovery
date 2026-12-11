@@ -169,9 +169,15 @@ Six citing sentences were wrong or stronger than the source. All are fixed in `p
 
 All six are now stated under Limitations in the paper, so the paper does not claim more than it shows.
 
+## Added 11 Dec: a problem this review missed
+
+Point 2.4 asked whether the hierarchical model's intervals are too narrow. Checking it (plan 09) turned up something worse. The model lets each person's RI weight take either sign, and the average came out negative in all five data sets, so "fatigue" speeds people up and G60 is not the gain left after recovery. For the two G&R data sets the published fit was also not the best solution of the model. Three versions of the model give sizes that differ by a factor of 1.5 to 25 within one data set (`results/gain_sizes.csv`).
+
+Fix: the paper reports all three sizes, says the size cannot be pinned down, and gives no upper bound. The analyses that use those fits (heterogeneity, upper bounds, LOO, predictive checks) are in the Supplement with a warning. The calibrated tests and the design results do not use them.
+
 ## Checks on the claims the author must be able to defend
 
 - The required wording is used: a model without offline learning "is rejected in two data sets, but the missing process is not identified". Offline consolidation is not claimed anywhere.
 - G60 is never called "well recovered" for realistic people. The idealised r = 0.87 appears only next to the realistic r = 0.28.
 - Every sample size comes from simulation (127, 109, 52). The Fisher value (32) is reported only as too optimistic.
-- There is no combined upper bound. G60 is given per data set, with heterogeneity labelled exploratory.
+- There is no upper bound in the main text. The size of the gain is given three ways and called not pinned down; the per-data-set bounds and the heterogeneity are in the Supplement with a warning (11 Dec).
