@@ -187,7 +187,11 @@ def real() -> None:
         rng = np.random.default_rng([SEED, 91])
         e = estimate(ds, data["y"], _starts(ds, _draw(ds, HYB, rng), 0), 0)
         d = H.derived(o)
-        rows.append(dict(dataset=ds, paper_fit=how, **{f"paper_ms_{k}": float(np.quantile(d["G60_ms"], q)) for k, q in
+        better = float("nan")
+        if how.startswith("Laplace"):             # log units by which the best solution beats the published Laplace mode
+            zs = [_to_z(ds, _draw(ds, HYB, rng)) for _ in range(40)]        # Gaussian draws, so their mean is the mode
+            better = estimate(ds, data["y"], [np.mean(zs, 0)], 0, draws=50)["nlp"] - e["nlp"]
+        rows.append(dict(dataset=ds, paper_fit=how, log_units_better=better, **{f"paper_ms_{k}": float(np.quantile(d["G60_ms"], q)) for k, q in
                                                        (("lo", 0.05), ("median", 0.5), ("hi", 0.95))},
                          check_ms_lo=e["ms"][0], check_ms_median=e["ms"][1], check_ms_hi=e["ms"][2],
                          paper_G60=float(np.median(d["G60"])), check_G60=e["G60"][1],

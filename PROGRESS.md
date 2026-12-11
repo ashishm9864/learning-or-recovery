@@ -450,7 +450,7 @@ Part 1 is commit `533b384`; part 2 is the commit that adds this entry. No human 
 1. The author reads the new sentences in `paper/main.pdf` (end of the recommended-design paragraph) and fills the paper's placeholders.
 2. Then, before 18:00 IST: make the repository public, archive it on Zenodo, rerun `python -m src.manuscript`, submit to bioRxiv.
 
-## 11 Dec 2026, 10:20 IST: check of the human-data gain sizes (plan 09) - AUTHOR DECISION NEEDED
+## 11 Dec 2026, 10:12 IST: check of the human-data gain sizes (plan 09) - AUTHOR DECISION NEEDED
 
 Plan: `analysis_plan/09_hier_bias.md` (exploratory; two addenda written before the main run). Code: `src/hier_check.py`, `analysis_plan/scripts_09/`. **The paper has not been changed yet and should not be submitted until the author decides.**
 

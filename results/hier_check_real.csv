@@ -1,6 +1,6 @@
-dataset,paper_fit,paper_ms_lo,paper_ms_median,paper_ms_hi,check_ms_lo,check_ms_median,check_ms_hi,paper_G60,check_G60,starts_agree,min_eig,seconds
-gupta_rickard_2024,Laplace (NUTS failed twice),27.566,53.922,94.137,33.177,42.304,53.631,0.27767,0.058969,2,1.189,23.9
-gupta_rickard_2022,Laplace (NUTS failed twice),53.554,83.963,121.84,54.662,61.861,69.397,0.34711,0.1001,2,1.0784,23.7
-das_2025_exp1,NUTS retry,128.45,243.85,344.28,183.97,267.32,377.26,0.25418,0.27876,16,0.5687,10
-das_2025_exp2,NUTS,117.48,144.38,176.6,116.29,143.01,174.68,0.62129,0.61528,12,0.60209,21.8
-openneuro_ds006502,NUTS,1.1925,22.873,130.32,4.9793,34.674,170.39,0.13611,0.19779,16,0.57025,11.2
+dataset,paper_fit,log_units_better,paper_ms_lo,paper_ms_median,paper_ms_hi,check_ms_lo,check_ms_median,check_ms_hi,paper_G60,check_G60,starts_agree,min_eig,seconds
+gupta_rickard_2024,Laplace (NUTS failed twice),37.378,27.566,53.922,94.137,33.177,42.304,53.631,0.27767,0.058969,2,1.189,25.6
+gupta_rickard_2022,Laplace (NUTS failed twice),184.24,53.554,83.963,121.84,54.662,61.861,69.397,0.34711,0.1001,2,1.0784,27.3
+das_2025_exp1,NUTS retry,,128.45,243.85,344.28,183.97,267.32,377.26,0.25418,0.27876,16,0.5687,10.4
+das_2025_exp2,NUTS,,117.48,144.38,176.6,116.29,143.01,174.68,0.62129,0.61528,12,0.60209,26.5
+openneuro_ds006502,NUTS,,1.1925,22.873,130.32,4.9793,34.674,170.39,0.13611,0.19779,16,0.57025,12.4

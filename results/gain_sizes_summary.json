@@ -1,0 +1,38 @@
+{
+ "fold": {
+  "das_2025_exp1": 1.515019038307624,
+  "das_2025_exp2": 2.10549012741568,
+  "gupta_rickard_2022": 1.568241018544318,
+  "gupta_rickard_2024": 1.862325995469854,
+  "openneuro_ds006502": 25.433476087601658
+ },
+ "fold_min": 1.515019038307624,
+ "fold_max": 25.433476087601658,
+ "fold_max_dataset": "openneuro_ds006502",
+ "ms_min": 22.87250882327634,
+ "ms_max": 581.7274062202567,
+ "n_beta_negative": 5,
+ "rank_by_estimator": {
+  "hier_planned": [
+   "openneuro_ds006502",
+   "gupta_rickard_2024",
+   "gupta_rickard_2022",
+   "das_2025_exp2",
+   "das_2025_exp1"
+  ],
+  "hier_pos": [
+   "gupta_rickard_2024",
+   "gupta_rickard_2022",
+   "openneuro_ds006502",
+   "das_2025_exp1",
+   "das_2025_exp2"
+  ],
+  "pooled": [
+   "gupta_rickard_2022",
+   "gupta_rickard_2024",
+   "das_2025_exp1",
+   "das_2025_exp2",
+   "openneuro_ds006502"
+  ]
+ }
+}
