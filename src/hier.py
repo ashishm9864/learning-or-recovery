@@ -317,7 +317,8 @@ def person_ll(data, th: dict, model: str):
 
 
 # ---------------------------------------------------------------------------------- NumPyro model
-def nmodel(data, model: str):
+def nmodel(data, model: str, pos: bool = False):
+    """``pos``: population means of A, beta and omega >= 0 (used only by src.hier_check)."""
     import jax.numpy as jnp
     import numpyro
     import numpyro.distributions as dist
@@ -332,7 +333,13 @@ def nmodel(data, model: str):
         th[k] = numpyro.sample(k, dist.TruncatedNormal(mu_, sd_, low=lo, high=hi))
     if two:
         th["phi"] = numpyro.sample("phi", dist.Uniform(0.0, 1.0))
-    th["mu"] = numpyro.sample("mu", dist.Normal(jnp.asarray(MU_PRIOR[0]), jnp.asarray(MU_PRIOR[1])).to_event(1))
+    if pos:
+        m0, sd0 = (jnp.asarray(q) for q in MU_PRIOR)
+        mu_y = numpyro.sample("mu_y", dist.Normal(m0[0], sd0[0]))
+        mu_pos = numpyro.sample("mu_pos", dist.TruncatedNormal(m0[1:], sd0[1:], low=0.0).to_event(1))
+        th["mu"] = jnp.concatenate([mu_y[None], mu_pos])
+    else:
+        th["mu"] = numpyro.sample("mu", dist.Normal(jnp.asarray(MU_PRIOR[0]), jnp.asarray(MU_PRIOR[1])).to_event(1))
     th["tau"] = numpyro.sample("tau", dist.HalfNormal(jnp.asarray(TAU_PRIOR)).to_event(1))
     th["L_corr"] = numpyro.sample("L_corr", dist.LKJCholesky(D, 2.0))
     th["m_sig"] = numpyro.sample("m_sig", dist.Normal(np.log(0.3), 1.0))

@@ -116,6 +116,15 @@ def _generic(th: dict, k: int = 0) -> dict:
     return s
 
 
+def _starts(ds: str, th: dict, seed: int) -> list[np.ndarray]:
+    """18 starts: ``th``, two generic ones, 10 random perturbations of ``th`` and 5 posterior draws of the real fit.
+    (Three starts were not enough in the two Gupta & Rickard data sets; plan 09, addendum.)"""
+    rng = np.random.default_rng([SEED, 92, seed])
+    z = _to_z(ds, th)
+    return ([z, _to_z(ds, _generic(th)), _to_z(ds, _generic(th, 1))] + [z + rng.normal(0, 1.5, len(z)) for _ in range(10)]
+            + [_to_z(ds, _draw(ds, HYB, rng)) for _ in range(5)])
+
+
 # ---------------------------------------------------------------------------------- simulation
 def simulate(data: dict, th: dict, world: str, rng) -> tuple[np.ndarray, dict]:
     """Sequence times for the people of ``data`` (n x T) and the true gains over a 60 s rest."""
@@ -159,7 +168,7 @@ def _job(a: tuple) -> dict:
     data = _setup(ds)[0]
     y, true = simulate(data, th, world, rng)
     st = {**th, "G60": th.get("G60", 0.05), "s": th.get("s", 0.5)}
-    e = estimate(ds, y, [_to_z(ds, st), _to_z(ds, _generic(st)), _to_z(ds, _generic(st, 1))], r)
+    e = estimate(ds, y, _starts(ds, st, r), r)
     row = dict(dataset=ds, world=world, rep=r, true_ms=true["ms"], true_ms_pop=true["ms_pop"], true_G60=true["G60"],
                true_G60_pop=true["G60_pop"], est_ms=e["ms"][1], ms_lo=e["ms"][0], ms_hi=e["ms"][2], est_G60=e["G60"][1],
                G60_lo=e["G60"][0], G60_hi=e["G60"][2], starts_agree=e["starts_agree"], min_eig=e["min_eig"],
@@ -176,8 +185,7 @@ def real() -> None:
         o, how = H.best_fit(ds, HYB)
         data = _setup(ds)[0]
         rng = np.random.default_rng([SEED, 91])
-        s = [_draw(ds, HYB, rng) for _ in range(2)]
-        e = estimate(ds, data["y"], [_to_z(ds, s[0]), _to_z(ds, _generic(s[1]))], 0)
+        e = estimate(ds, data["y"], _starts(ds, _draw(ds, HYB, rng), 0), 0)
         d = H.derived(o)
         rows.append(dict(dataset=ds, paper_fit=how, **{f"paper_ms_{k}": float(np.quantile(d["G60_ms"], q)) for k, q in
                                                        (("lo", 0.05), ("median", 0.5), ("hi", 0.95))},

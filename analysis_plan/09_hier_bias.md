@@ -38,3 +38,16 @@ For the null world: the median estimate, and the share of simulated data sets wh
 - **Bias or narrow intervals:** the paper says so where it reports the gains, with the direction and rough size, labelled exploratory. The published estimates are not corrected, because the correction would depend on the assumed spread between people.
 - **No clear bias:** the paper says that the check was run and found none.
 - **The headline** (what designs can identify, and the calibrated tests) does not use these sizes, so it cannot change. If the null-world rule fires in a data set, the author is told first, because the abstract quotes the range of sizes.
+
+## Addendum, 11 Dec 2026 (before the main run)
+
+A check of the optimiser on ten simulated data sets showed that three starts can miss the best fit in G&R 2024 (in one null data set they gave 2 ms, against 37 ms for a fit that was better by 24 log units). Each fit therefore uses 18 starts: the truth, two generic starts, 10 random perturbations of the truth, and 5 posterior draws of the real fit. The pilot fits made with three starts were discarded. The real data were refitted in the same way (`results/hier_check_real.csv`).
+
+## Addendum 2, 11 Dec 2026 (before the main run): two problems found while checking the estimator on the real data
+
+1. **The published G&R fits are not the best fits.** They use the Laplace fallback, which starts from a single point. With many starts, another solution is better by 37 log units (G&R 2024) and 184 log units (G&R 2022). It gives G60 = 0.06 instead of 0.28, and 0.10 instead of 0.35. The sampler runs (Table S3) sat in yet other, worse solutions. Their R-hat could not show this, because both retry chains start at the same point.
+2. **The weight of reactive inhibition is negative.** Plan 04 let each person's coefficients be negative, unlike the pooled fits (A, β, ω ≥ 0), and said so. The consequence was not noticed: the population mean of β is negative in all five Hyb_RI2_R1 fits (posterior probability 1.00). In these fits "inhibition" speeds people up as they practise and slows them after a rest, so the offline term also has to make up for that slowing. G60 is then not the gain that is left after recovery from inhibition.
+
+The main run goes ahead as planned, because it answers the question as asked. Its truths inherit both problems, so its result describes the published estimator only.
+
+**Added, exploratory:** the real data are refitted with the population means of A, β and ω constrained to be non-negative (`--real --pos`, 60 starts), and compared with the published sizes and with the sign-constrained pooled fits that the calibrated tests use.
