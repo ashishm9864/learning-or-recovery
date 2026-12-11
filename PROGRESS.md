@@ -449,3 +449,31 @@ Part 1 is commit `533b384`; part 2 is the commit that adds this entry. No human 
 **Exact next step**
 1. The author reads the new sentences in `paper/main.pdf` (end of the recommended-design paragraph) and fills the paper's placeholders.
 2. Then, before 18:00 IST: make the repository public, archive it on Zenodo, rerun `python -m src.manuscript`, submit to bioRxiv.
+
+## 11 Dec 2026, 10:20 IST: check of the human-data gain sizes (plan 09) - AUTHOR DECISION NEEDED
+
+Plan: `analysis_plan/09_hier_bias.md` (exploratory; two addenda written before the main run). Code: `src/hier_check.py`, `analysis_plan/scripts_09/`. **The paper has not been changed yet and should not be submitted until the author decides.**
+
+**Finding 1: RI has the wrong sign in the hierarchical fits.** Plan 04 let the RI weight β be negative. Its population mean is negative in all five Hyb_RI2_R1 fits (posterior probability 1.00): "inhibition" speeds people up during practice. G60 is then not the gain left after recovery. The paper does not say this.
+
+**Finding 2: both G&R Hyb fits are at a local solution.** Better by 37 (2024) and 184 (2022) log units: G60 0.06 instead of 0.28, and 0.10 instead of 0.35 (`results/hier_check_real.csv`).
+
+**The size depends on the model** (gain over 60 s, ms; posterior median or point estimate):
+
+| Data set | Paper (β free) | Hierarchical, mean β ≥ 0 (`results/hier_check_pos.json`) | Pooled, β ≥ 0 for everyone (the fits behind the tests) |
+|---|---|---|---|
+| G&R 2024 | 54 | 49 | 91 |
+| G&R 2022 | 84 | 64 | 54 |
+| Das Exp. 1 | 244 | 288 | 190 |
+| Das Exp. 2 | 144 | 304 | 279 |
+| ds006502 | 23 | 90 | 582 |
+
+The constrained hierarchical fits put mean β close to its limit of 0, so they are not a clean answer either. The pooled ms column was computed in a session command and is not yet in a results file.
+
+**Simulation (plan 09 main run): paused at 92 of 600** (battery). Partial, G&R 2024 only, about 30 of 40 per world: realistic people, true 45 ms, mean estimate 36 ms, 90% intervals contain the truth 45% of the time; no gain, mean estimate 17 ms. Resume with `python -m src.hier_check --reps 40 --jobs 7` (about 75 min). Its truths come from the published fits, so it describes that estimator only.
+
+**Not affected.** The calibrated tests: they use pooled fits with β ≥ 0, and 40 starts per model reproduce every one exactly (`results/pooled_starts_check.json`). Benchmarks, design and N80.
+
+**Affected in the paper:** abstract ("varies about tenfold", 23-244 ms); Results "How large is the remaining effect" and the heterogeneity analysis (I², tau); Table 2 and Fig. 6 sizes and upper bounds; LOO and posterior predictive checks (same model); preregistration and study guide lines quoting 23-244 ms; the Limitations statement that warm-up can only slow (true of the pooled fits, not the hierarchical ones).
+
+**Exact next step:** the author chooses how the paper handles the sizes.
