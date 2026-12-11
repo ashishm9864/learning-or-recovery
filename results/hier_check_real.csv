@@ -1,0 +1,6 @@
+dataset,paper_fit,paper_ms_lo,paper_ms_median,paper_ms_hi,check_ms_lo,check_ms_median,check_ms_hi,paper_G60,check_G60,starts_agree,min_eig,seconds
+gupta_rickard_2024,Laplace (NUTS failed twice),27.566,53.922,94.137,28.129,54.208,93.545,0.27767,0.27968,1,0.57117,19.9
+gupta_rickard_2022,Laplace (NUTS failed twice),53.554,83.963,121.84,55.575,84.834,124.02,0.34711,0.35569,1,0.58473,13.7
+das_2025_exp1,NUTS retry,128.45,243.85,344.28,184.04,267.44,377.29,0.25418,0.2787,1,0.56765,8.5
+das_2025_exp2,NUTS,117.48,144.38,176.6,116.19,143.05,173.18,0.62129,0.61681,1,0.60219,9.7
+openneuro_ds006502,NUTS,1.1925,22.873,130.32,4.9802,34.689,170.4,0.13611,0.19792,2,0.57041,9

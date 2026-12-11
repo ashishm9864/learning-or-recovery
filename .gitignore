@@ -30,3 +30,4 @@ paper/main.bbl
 
 # local app config
 .claude/
+results/hier_check_ckpt/
