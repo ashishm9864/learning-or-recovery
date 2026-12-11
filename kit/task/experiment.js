@@ -39,7 +39,8 @@
       const csv = KitCore.toCSV(rows);
       window.KIT_RESULT = { csv: csv, rows: rows.length, meta: meta };
       if (typeof window.KIT_ON_FINISH === "function") { window.KIT_ON_FINISH(csv, meta); return; }
-      if (q.get("save") !== "none") {
+      const saving = q.get("save") !== "none";
+      if (saving) {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
         a.download = "kit_" + meta.session + ".csv";
@@ -47,7 +48,8 @@
         a.click();
       }
       jsPsych.getDisplayElement().innerHTML =
-        '<div class="kit-text"><p>Finished. Thank you!</p><p>Your data file has been saved.</p></div>';
+        '<div class="kit-text"><p>Finished. Thank you!</p>' +
+        (saving ? "<p>Your data file has been downloaded. Please send it as instructed.</p>" : "") + "</div>";
     },
   });
 

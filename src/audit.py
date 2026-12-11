@@ -37,6 +37,10 @@ def ok(name: str, good: bool, detail: str, bad: str = "FAIL") -> None:
 # Why each FLAG is acceptable (CLAUDE.md §5: "the audit passes, with every flag explained"). Matched by check-name prefix.
 # A FLAG without an entry here turns into a FAIL.
 FLAG_EXPLAINED = [
+    ("kit: power of the pre-registered analysis",
+     "This is a property of the future experiment, not of the preprint's results. The preregistration draft states the "
+     "estimated power next to the target N and asks the author to choose a larger N before registering (CLAUDE.md §4: "
+     "the sample size is the author's decision). Plan: analysis_plan/08_kit_validation.md."),
     ("at least 3 restarts within 1e-3 NLL",
      "Each fit starts from several points and the check asks that at least 3 reach the same best value. The fits that fall "
      "short (counts in the detail; at most 2% of any table) are almost all hybrid or offline models fitted to one person, "
@@ -335,6 +339,38 @@ def audit_manuscript() -> None:
     ok("references: every bib entry is cited", not unused, f"uncited: {unused or 'none'}", "FLAG")
 
 
+def audit_kit() -> None:
+    """Task 8: the kit's generated files match the results they come from; the kit analysis is calibrated."""
+    from . import kit_build as KB
+    js = KB.SCHEDULE_JS
+    try:
+        want = KB.schedule()
+        t = js.read_text() if js.exists() else ""
+        have = json.loads(t[t.index("{"):t.rindex("}") + 1]) if t else None
+        ok("kit: browser schedule equals the recommended Task 3 design", have == json.loads(json.dumps(want)),
+           f"{want['name']}, {len(want['arms'])} arms x {want['n_blocks']} blocks")
+    except (FileNotFoundError, KeyError, ValueError) as e:
+        ok("kit: browser schedule equals the recommended Task 3 design", False, f"cannot check: {e}", "FLAG" if SMOKE else "FAIL")
+    pr, src = KB.PREREG, KB.PREREG_SRC
+    deps = [src, RESULTS / "paper_numbers.json", RESULTS / "kit_validation_summary.json", RESULTS / "task3_selected.json"]
+    stale = [d.name for d in deps if pr.exists() and d.exists() and d.stat().st_mtime > pr.stat().st_mtime]
+    text = pr.read_text() if pr.exists() else ""
+    ok("kit: preregistration rendered, complete and newer than its source and numbers", bool(text) and "**??**" not in text
+       and not stale, f"missing numbers: {text.count('**??**')}; older than: {stale or 'none'}", "FLAG" if SMOKE else "FAIL")
+    f = RESULTS / "kit_validation_summary.json"
+    if not f.exists():
+        ok("kit: validation run (analysis_plan/08)", False, "results/kit_validation_summary.json missing", "FLAG" if SMOKE else "FAIL")
+        return
+    v = json.loads(f.read_text())
+    n0, n5 = v["0ms"], v["50ms"]
+    ok("kit: calibrated test keeps its false-positive rate (95% interval includes or is below 5%)",
+       v["false_positive_check_pass"], f"{n0['rejections']}/{n0['studies']} null studies rejected "
+       f"({100 * n0['rate']:.1f}%, 95% interval {100 * n0['rate_lo']:.1f}-{100 * n0['rate_hi']:.1f}%)")
+    ok("kit: power of the pre-registered analysis at the target N reaches 80% (interval not wholly below)",
+       not v["power_below_80"], f"{n5['rejections']}/{n5['studies']} studies with a 50 ms gain rejected "
+       f"({100 * n5['rate']:.1f}%, 95% interval {100 * n5['rate_lo']:.1f}-{100 * n5['rate_hi']:.1f}%)", "FLAG")
+
+
 def audit_task1() -> None:
     """Task 1 refit: files, structure, nesting, equivalence with the old code, recomputation."""
     need = [*T1_FITS, "task1_group_retention.csv", "task1_pooled_retention.csv", "task1_ranking_stability.csv",
@@ -504,7 +540,7 @@ def audit_task4() -> None:
 
 
 def run() -> int:
-    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_task1, audit_task2,
+    for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_kit, audit_task1, audit_task2,
               audit_task3, audit_task4, audit_paper_figures, audit_tables, audit_paper_numbers, audit_manuscript):
         f()
     explain_flags()

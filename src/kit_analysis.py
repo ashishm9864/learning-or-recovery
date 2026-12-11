@@ -46,6 +46,7 @@ MIN_USABLE = 40                 # usable sequences per participant (the project'
 ALPHA = 0.05
 PAIRS = {"RI2": ("On_RI2_R1", "Hyb_RI2_R1"), "RI1": ("On_RI1_R1", "Hyb_RI1_R1")}
 FIT_ON = dict(n_starts=2, retry=False, n_screen=20)
+DEFAULTS = dict(B=1000, B_max=4000, B_ri1=200, ci=500)   # the pre-registered numbers (docs/preregistration.md)
 
 
 # ---------------------------------------------------------------------------------- loading
@@ -69,14 +70,14 @@ def load_sessions(folder: Path, allow_demo: bool = False) -> tuple[pd.DataFrame,
     keep = set(first.drop_duplicates("participant").session)
     log["repeat_sessions_dropped"] = int(ev.session.nunique() - len(keep))
     ev = ev[ev.session.isin(keep)].copy()
-    code = {p: f"K{i:03d}" for i, p in enumerate(sorted(ev.participant.unique()), 1)}
-    ev["participant"] = ev.participant.map(code)                       # the label never leaves memory
     n_blocks = ev[ev.event == "block_start"].groupby("participant").block.max()
     full = int(n_blocks.max()) if len(n_blocks) else 0
     short = set(n_blocks[n_blocks < full].index)
     log["incomplete_sessions_dropped"] = len(short)
-    ev = ev[~ev.participant.isin(short)]
+    ev = ev[~ev.participant.isin(short)].copy()
     log["n_blocks"] = full
+    code = {p: f"K{i:03d}" for i, p in enumerate(sorted(ev.participant.unique()), 1)}
+    ev["participant"] = ev.participant.map(code)                       # the label never leaves memory
     return ev.drop(columns=["session", "started", "schedule"]), log
 
 
@@ -271,12 +272,14 @@ def report(res: dict) -> str:
     lines += ["", "## Reading the result", "",
               "A rejection means that performance after rests improves by more than online learning, two-timescale "
               "recovery from reactive inhibition and the restart terms can explain. It does not by itself show "
-              "consolidation in the brain. A non-rejection is read through the interval for the gain: gains above its "
-              "upper limit are unlikely under this model family.", ""]
+              "consolidation in the brain. The estimated gain and its interval are descriptive: in simulations this estimate "
+              "is too low (docs/preregistration.md, Sample size rationale), so the upper limit must not be read as a bound "
+              "on the gain. A non-rejection is therefore absence of evidence, not evidence that the gain is small.", ""]
     return "\n".join(lines)
 
 
-def analyse(folder: Path, out: Path, B: int = 1000, B_max: int = 4000, B_ri1: int = 200, n_ci: int = 500,
+def analyse(folder: Path, out: Path, B: int = DEFAULTS["B"], B_max: int = DEFAULTS["B_max"], B_ri1: int = DEFAULTS["B_ri1"],
+            n_ci: int = DEFAULTS["ci"],
             n_jobs: int = N_JOBS, seed: int = 2027, allow_demo: bool = False, secondary: bool = True) -> dict:
     t0 = time.time()
     out.mkdir(parents=True, exist_ok=True)
@@ -327,10 +330,10 @@ def main(argv: list[str] | None = None) -> int:
     a = argparse.ArgumentParser(description="Pre-registered analysis of the browser-task files (Task 8).")
     a.add_argument("data", type=Path)
     a.add_argument("--out", type=Path, default=None)
-    a.add_argument("--B", type=int, default=1000)
-    a.add_argument("--B-max", type=int, default=4000)
-    a.add_argument("--B-ri1", type=int, default=200)
-    a.add_argument("--ci", type=int, default=500)
+    a.add_argument("--B", type=int, default=DEFAULTS["B"])
+    a.add_argument("--B-max", type=int, default=DEFAULTS["B_max"])
+    a.add_argument("--B-ri1", type=int, default=DEFAULTS["B_ri1"])
+    a.add_argument("--ci", type=int, default=DEFAULTS["ci"])
     a.add_argument("--jobs", type=int, default=N_JOBS)
     a.add_argument("--seed", type=int, default=2027)
     a.add_argument("--allow-demo", action="store_true")

@@ -39,3 +39,4 @@ Calibrated power from simulated cohorts (Task 2 engine; truth family T2 unless s
 - People differ in learning rate and RI time constant (Task 2 spreads). Residuals are AR(1) with ρ ≈ 0.42.
 - The sequence duration is 1.5 s. Faster typists produce more sequences per block in the same time, so the session is shorter.
 - Everything is model-based. A model outside this family (for example, gains that depend on sleep or on the time of day) is not covered.
+- **The size of the gain is underestimated.** The design is good for the test, less good for the estimate. In the simulations with N = 160, the median estimated gain was 34 ms when the mean true gain was 46 ms, and 52 ms when it was 89 ms. An upper limit computed from this estimate would be too low as well, so do not read it as a bound without a simulation-based correction.

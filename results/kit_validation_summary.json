@@ -1,0 +1,22 @@
+{
+ "0ms": {
+  "studies": 100,
+  "rejections": 5,
+  "rate": 0.05,
+  "rate_lo": 0.016431879182052155,
+  "rate_hi": 0.11283491110546275,
+  "median_gain_ms": 7.385611686663583,
+  "median_analysed": 128.0
+ },
+ "50ms": {
+  "studies": 100,
+  "rejections": 79,
+  "rate": 0.79,
+  "rate_lo": 0.6970846206494593,
+  "rate_hi": 0.8650563042946708,
+  "median_gain_ms": 31.250663272958796,
+  "median_analysed": 128.0
+ },
+ "false_positive_check_pass": true,
+ "power_below_80": false
+}

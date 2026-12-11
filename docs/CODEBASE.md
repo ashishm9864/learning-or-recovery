@@ -289,7 +289,7 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 **Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs.
 
-**Order in `run_all`.** `paper_numbers` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise`. The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
+**Order in `run_all`.** `paper_numbers` → `kit_build` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise` (and `kit_validate` after Task 3). The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
 
 ## 15. The manuscript (Task 6: `src/manuscript.py`, `src/check_numbers.py`, `paper/`)
 
@@ -302,3 +302,15 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 **References.** `paper/references.bib`: every entry has a `% Cited for: ... Checked: ...` comment saying what it is cited for and how that was checked; DOIs were resolved through the Crossref/DataCite APIs (Holm 1979 has no DOI and was checked against its JSTOR record).
 
 **Audit.** `audit_manuscript` checks: placeholders resolve, no bare numbers, the PDF is newer than its source, references and numbers, the length (abstract ≤ 250 words, main text 5,000–7,000 by a rough count), every bib entry annotated and cited, every citation present. Tests: `tests/test_manuscript.py`.
+
+## 16. The decisive-experiment kit (Task 8: `kit/`, `src/kit_build.py`, `src/kit_analysis.py`, `src/kit_simulate.py`, `src/kit_validate.py`)
+
+**Browser task (`kit/task/`).** Static jsPsych 8.4.0 page (CDN files pinned with SRI hashes). `kit.js` has the online sequence scanner (`SequenceScanner`, the twin of `scan_block`), the CSV writer and two plugins: `jsPsychTapBlock` (a block ends at the planned number of correct sequences or at `max_block_s`) and `jsPsychRest`. `experiment.js` builds the timeline from `schedule.js` and URL parameters (`arm`, `participant`, `demo`, `save`, `bar`). Every keydown is logged with `event.timeStamp` on the `performance.now()` clock; events from before a screen started are ignored (otherwise the space bar that starts block 1 is logged in it). Recruitment IDs are stored only as SHA-256 hashes.
+
+**Generated files.** `python -m src.kit_build` writes `kit/task/schedule.js` from `results/task3_selected.json` (the design named in `task3_summary.json`) and renders `docs/preregistration.md` from `docs/preregistration.src.md` with `manuscript.render(..., tex=False)`; the numbers come from `paper_numbers.json`, the analysis defaults (`kit_analysis.DEFAULTS`) and `results/kit_validation_summary.json` (keys `kit.*`). In smoke mode both go under `smoke/`.
+
+**Loading.** `data_preprocess.events_to_sequences` turns any event table (`EVENT_COLS`: participant, condition, block, event, key, t, rest_scheduled) into the standard sequence rows with `scan_block`; `rest_before` is the measured rest. `read_kit_csv` (browser files, task phase only) and `read_onsets_csv` (phone, guitar or MIDI onset logs) build the event table. `apply_qc` is the QC of `preprocess()`, factored out unchanged (processed data byte-identical).
+
+**Analysis (`src/kit_analysis.py`).** `load_sessions` (first session per participant, drops demo and incomplete sessions, anonymous codes K001…) → `score` → per-person series on the arm grid → group mean per arm → `simulate2.test_pairs` (the Task 3 test). Null: pooled `On_RI2_R1` fit to every person (`null_fit`), then `bootstrap4.simulate_null` per arm and the same test; B = 1,000, raised to 4,000 if the Clopper–Pearson interval of p contains 0.05. Interval for G60 and the gain: participant resampling within arms. Parallel chunks with checkpoints under `OUT/ckpt/<data fingerprint>/`. Never writes to `data/` or `results/`.
+
+**Synthetic data.** `kit_simulate.simulate_sessions` writes files in the browser format from a `design3.truth` (person spread, real linear terms and noise, AR(1), outliers, typing errors). `kit_validate` runs the full pipeline on 100 null and 100 50-ms studies of N = 128 (plan 08) and writes `results/kit_validation.csv` and `_summary.json`. Tests: `tests/test_kit.py` (fixture `tests/fixtures/kit_demo_session.csv` comes from an automated demo run in a browser).

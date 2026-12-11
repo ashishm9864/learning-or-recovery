@@ -1,6 +1,6 @@
 {
  "counts": {
-  "PASS": 72,
+  "PASS": 76,
   "FLAG": 13,
   "FAIL": 0
  },
@@ -8,7 +8,7 @@
   {
    "check": "no NaN or Inf in results/ (outside the listed not-applicable columns)",
    "status": "PASS",
-   "detail": "1095697 CSV cells and all JSON files checked; 856 planned not-applicable cells in 39 listed columns (audit.NOT_APPLICABLE); offending files: none"
+   "detail": "1098097 CSV cells and all JSON files checked; 856 planned not-applicable cells in 39 listed columns (audit.NOT_APPLICABLE); offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -148,6 +148,26 @@
    "check": "figures are newer than the results they show",
    "status": "PASS",
    "detail": "modification times compared"
+  },
+  {
+   "check": "kit: browser schedule equals the recommended Task 3 design",
+   "status": "PASS",
+   "detail": "refined<latin4|menu|L5|P200>, 4 arms x 40 blocks"
+  },
+  {
+   "check": "kit: preregistration rendered, complete and newer than its source and numbers",
+   "status": "PASS",
+   "detail": "missing numbers: 0; older than: none"
+  },
+  {
+   "check": "kit: calibrated test keeps its false-positive rate (95% interval includes or is below 5%)",
+   "status": "PASS",
+   "detail": "5/100 null studies rejected (5.0%, 95% interval 1.6-11.3%)"
+  },
+  {
+   "check": "kit: power of the pre-registered analysis at the target N reaches 80% (interval not wholly below)",
+   "status": "PASS",
+   "detail": "79/100 studies with a 50 ms gain rejected (79.0%, 95% interval 69.7-86.5%)"
   },
   {
    "check": "Task 1 result files exist",
@@ -401,7 +421,7 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "1762 numbers; missing sources: none"
+   "detail": "1766 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
@@ -416,7 +436,7 @@
   {
    "check": "manuscript: no bare numbers outside placeholders, design constants and equations",
    "status": "PASS",
-   "detail": "0 bare; design constants typed by hand: 29 distinct (listed in paper/number_check.md)"
+   "detail": "0 bare; design constants typed by hand: 30 distinct (listed in paper/number_check.md)"
   },
   {
    "check": "manuscript PDF built and newer than its source, references and numbers",
@@ -426,7 +446,7 @@
   {
    "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
    "status": "PASS",
-   "detail": "abstract 245, main text 6220, methods 1594 (rough count, floats and math excluded)"
+   "detail": "abstract 245, main text 6298, methods 1594 (rough count, floats and math excluded)"
   },
   {
    "check": "references: every entry has a 'Cited for ... checked' comment",

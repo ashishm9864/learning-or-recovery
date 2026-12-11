@@ -49,6 +49,7 @@ It needs [tectonic](https://tectonic-typesetting.github.io), a single-binary LaT
 | `src/calibrate.py` | Noise levels for the simulations, estimated from human data |
 | `src/fit_and_eval.py` | Human fits, held-out prediction, bootstraps, control models |
 | `src/plots.py`, `src/audit.py`, `src/summarise.py` | Figures, automated audit, summary |
+| `kit/`, `src/kit_*.py`, `docs/preregistration.md` | Task 8: browser task for the recommended experiment, its analysis, synthetic-data checks and a draft preregistration (see `kit/README.md`) |
 | `results/`, `figures/` | All computed artifacts |
 
 ## Model choices

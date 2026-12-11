@@ -18,8 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_worlds", "src.identifiability",
          "src.fit_and_eval", "src.refit", "src.task1_report", "src.simulate2", "src.task2_report",
          "src.design3", "src.task3_report",                                     # Task 3 (several hours in the full run)
+         "src.kit_validate",                                                    # Task 8 kit check (about 30 min)
          "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
-         "src.paper_numbers", "src.plots", "src.figs", "src.tables", "src.check_numbers", "src.manuscript", "src.audit",
+         "src.paper_numbers", "src.kit_build", "src.plots", "src.figs", "src.tables", "src.check_numbers", "src.manuscript", "src.audit",
          "src.summarise"]
 
 

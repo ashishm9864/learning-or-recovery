@@ -706,3 +706,69 @@ Short answers you can give out loud. The numbers are in `results/paper_numbers.j
 28. **How do you know the numbers in the paper are right?** No number is typed. Each is filled in by code from `results/paper_numbers.json`, a script fails if any other number appears, an audit re-checks the results, and the whole pipeline reruns from a clean copy of the repository.
 29. **What did you do yourself and what did the AI do?** The code and analyses were developed with Claude under my direction. I chose the question, made the reporting decisions (the primary test, no combined bound, the wording on consolidation), checked the results and approved the text. AI is not an author.
 30. **What would change your conclusion?** In the recommended design: a gain that keeps growing with rest length beyond what two-timescale recovery allows would support offline learning. A gain that is the same after 2 s and 120 s would point to restart effects. A gain that tracks the length of the previous block rather than the amount learned would point to recovery.
+
+## 14. The experiment kit (Task 8)
+
+**What it is.** The paper ends by recommending an experiment. The kit makes that experiment ready to run:
+- a typing task that runs in a web browser (`kit/task/`);
+- a script that analyses its files exactly as the preregistration says (`src/kit_analysis.py`);
+- a draft preregistration in the standard OSF format (`docs/preregistration.md`).
+
+No data collected with the kit are in the paper. If you try the task yourself, that is a software check, not data.
+
+**What a participant does.** They type 4-1-3-2-4 again and again. A block ends after 5 correct sequences, or after 60 s if they keep making errors. Between blocks they rest for 2, 10, 30, 60 or 120 s. There are 40 blocks and the session takes about 30 minutes. The same rests come in 4 different orders (the "arms"), and each person gets one order.
+
+**Why the order matters.** With one rest length, learning during the rest and recovering from fatigue during the rest move together, so they cannot be told apart. With mixed rests in rotated orders, long rests come early for some people and late for others. Recovery depends only on how long the rest is and how tired you are; learning depends on how much is still left to learn. Early and late long rests therefore pull the two accounts apart.
+
+**What is recorded.** Every key press, with its time to a fraction of a millisecond, plus the start and end of every block and rest. A correct sequence is found in the key log by the same rule as for the published data (`scan_block`). The task uses that rule only to decide when a block is over; the analysis rescans the raw key log itself. A recruitment ID (for example from Prolific) is stored only as a scrambled code (a SHA-256 hash), and the analysis replaces even that with K001, K002, …
+
+**How the analysis decides.** It is the same test the power numbers were computed for:
+1. Average the sequence times of each arm at each block and position.
+2. Fit the model with offline learning and the model without it.
+3. Compare them with a likelihood ratio (LR).
+4. Find out how big an LR can be by chance: simulate 1,000 experiments from the fitted model *without* offline learning, using realistic people, and analyse each one the same way.
+5. p is the share of simulated experiments whose LR is at least as large as the real one.
+
+If p is too close to 0.05 to call with 1,000 simulations, the script automatically runs 4,000. This rule is written into the preregistration because B = 200 was not precise enough in the paper's own tests.
+
+**Checking the checker.** `src/kit_validate.py` makes 100 synthetic experiments with no offline learning and 100 with a 50 ms gain, each with 128 simulated people in the browser's file format. It then runs the whole analysis on each one (plan: `analysis_plan/08_kit_validation.md`). Results (`results/kit_validation_summary.json`):
+
+| Simulated truth | Studies that rejected "no offline learning" | 95% interval | Median estimated gain |
+|---|---|---|---|
+| No gain | 5 of 100 (the target is 5%) | 1.6–11.3% | 7 ms |
+| 50 ms gain | 79 of 100 (the target is 80%) | 69.7–86.5% | 31 ms |
+
+So the test works as planned: few false alarms, and close to 80% power with 128 people.
+
+**One warning: the estimated size is too low.** Look at the last column. When the true gain is 50 ms, the fit typically says 31 ms. The Task 3 simulations show the same thing with 160 people: a true average of 46 ms comes out as 34 ms, and 89 ms as 52 ms (`results/task3_validation_power.csv`). Adding people does not fix it. This is what *bias* means: an estimate that is wrong in the same direction every time. It differs from *noise*, which averages out. The test survives because the simulated "no learning" experiments go through the same biased fit, so the comparison is fair. The size does not survive, so the preregistration now says that the upper limit of the gain must not be read as a bound. We have not worked out the cause. One guess is that averaging people who learn at different speeds gives a curve that no single set of model parameters describes.
+
+**Before anyone runs it (your decisions):**
+- ethics approval and a consent text;
+- the platform and payment;
+- age range and handedness;
+- the final sample size;
+- a short pilot to check that people really rest during 2 s pauses;
+- registering the preregistration on OSF before collecting any data.
+
+**Likely questions**
+
+**Q: Why does a block end after a number of correct sequences instead of after a fixed time?**
+A: Then everyone has the same block layout (block 7, position 3 means the same thing for everyone), so arm averages are possible. Time-limited blocks give fast typists more sequences, and every person a different layout.
+
+**Q: Why is there a 60 s limit on a block?**
+A: So that someone who keeps making errors cannot get stuck in one block. Blocks that hit the limit just have empty cells for that person, and the averages use the people who have a value.
+
+**Q: Why do you hash the participant ID?**
+A: The project rule is that recruitment IDs are never written to disk. The hash lets the analysis notice if the same person did the task twice (only the first session counts), without storing who they are.
+
+**Q: You tried the task yourself. Why is that not a pilot result?**
+A: One person who knows the hypothesis is not a sample. The task brief says such runs only check that the software works.
+
+**Q: Is 128 people enough?**
+A: The check is consistent with that: 79% power, and the target of 80% lies inside the interval (70–86%). With only 100 simulated experiments we cannot tell 72% from 84%, so a careful author might add some people to be safe.
+
+**Q: If the estimate is biased, why trust the test?**
+A: The test never asks "how big is the gain?". It asks "is this likelihood ratio bigger than the ones we get when there is truly no gain?". Both sides of that comparison go through the same fit. And we checked it directly: with no gain, it rejected 5 times in 100.
+
+**Q: If the experiment finds nothing, what can you say?**
+A: "The data do not show offline learning", together with the estimate. Not "the gain is smaller than X ms", because X would come from the biased estimate.

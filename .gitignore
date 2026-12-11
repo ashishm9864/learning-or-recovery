@@ -18,6 +18,7 @@ results/task2_raw/
 results/task3_ckpt/
 results/task3_raw/
 results/task4_ckpt/
+results/kit_validation_ckpt/
 .tools/
 
 # LaTeX build logs (paper/main.pdf and paper/main.tex are committed)

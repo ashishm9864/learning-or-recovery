@@ -112,6 +112,16 @@ def write_protocol(summary: dict, sel: dict, lib: pd.DataFrame) -> None:
           "- People differ in learning rate and RI time constant (Task 2 spreads). Residuals are AR(1) with ρ ≈ 0.42.",
           "- The sequence duration is 1.5 s. Faster typists produce more sequences per block in the same time, so the session is shorter.",
           "- Everything is model-based. A model outside this family (for example, gains that depend on sleep or on the time of day) is not covered."]
+    f = RESULTS / "task3_validation_power.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        t = t[(t.design == v["recommended"]) & (t.family == "T2")]
+        t = t[t.N == t.N.max()].set_index("effect_ms")
+        if len(t) and 50.0 in t.index and 100.0 in t.index:
+            L += ["- **The size of the gain is underestimated.** The design is good for the test, less good for the estimate. "
+                  f"In the simulations with N = {int(t.N.iloc[0])}, the median estimated gain was {t.ms_hat_RI2_median[50.0]:.0f} ms when the mean true gain was "
+                  f"{t.true_ms[50.0]:.0f} ms, and {t.ms_hat_RI2_median[100.0]:.0f} ms when it was {t.true_ms[100.0]:.0f} ms. An upper limit computed from "
+                  "this estimate would be too low as well, so do not read it as a bound without a simulation-based correction."]
     out = OUT_ROOT / "docs"                      # smoke runs write to smoke/docs, never to the real docs/
     out.mkdir(parents=True, exist_ok=True)
     (out / "recommended_protocol.md").write_text("\n".join(L) + "\n")

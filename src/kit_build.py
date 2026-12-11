@@ -67,10 +67,10 @@ def write_schedule() -> dict:
 def kit_numbers(s: dict) -> dict:
     """Numbers about the kit that the preregistration quotes (all derived from results)."""
     N = json.loads((RESULTS / "paper_numbers.json").read_text())
-    v = lambda k: N[k]["value"]
-    n80 = v("t3.validation.N80_50ms_T2")
+    n80 = N.get("t3.validation.N80_50ms_T2", {}).get("value")
+    n80 = float(n80) if isinstance(n80, (int, float)) else float("nan")        # empty in smoke runs
     K = len(s["arms"])
-    per_arm = math.ceil(n80 / K) if n80 == n80 else float("nan")
+    per_arm = math.ceil(n80 / K) if math.isfinite(n80) else float("nan")
     rests = sorted({r for a in s["arms"].values() for r in a[1:]})
     out = {"kit.n_arms": K, "kit.n_blocks": s["n_blocks"], "kit.seq_per_block": s["seq_per_block"],
            "kit.n_sequences": s["n_blocks"] * s["seq_per_block"], "kit.n_scored_max": s["n_blocks"] * (s["seq_per_block"] - 1),
@@ -79,7 +79,33 @@ def kit_numbers(s: dict) -> dict:
            "kit.pattern": "-".join(map(str, s["pattern"]))}
     for k, a in s["arms"].items():
         out[f"kit.arm{k}"] = ", ".join(f"{r:g}" for r in a[1:])
+    from .kit_analysis import DEFAULTS, MIN_USABLE
+    out.update({"kit.B": DEFAULTS["B"], "kit.B_max": DEFAULTS["B_max"], "kit.B_ri1": DEFAULTS["B_ri1"],
+                "kit.ci_n": DEFAULTS["ci"], "kit.min_usable": MIN_USABLE})
+    out.update(validation_numbers())
     return {k: {"value": x} for k, x in out.items()}
+
+
+def validation_numbers() -> dict:
+    """Results of the exploratory kit validation (src.kit_validate), if it has been run."""
+    f = RESULTS / "kit_validation_summary.json"
+    if not f.exists():
+        return {"kit.validation.sample_size_note": "[The validation has not been run: python -m src.kit_validate.]"}
+    v = json.loads(f.read_text())
+    alt, null = v["50ms"], v["0ms"]
+    if not v["false_positive_check_pass"]:
+        note = ("The false-positive rate is above 5%, so the calibration of this analysis is not yet trustworthy; "
+                "do not register until this is fixed.")
+    elif v["power_below_80"]:
+        note = ("This interval lies below 80%, so the target N is too small for 80% power with this analysis. "
+                "[AUTHOR: choose a larger N; see results/kit_validation.csv.]")
+    else:
+        note = "This is consistent with the 80% target."
+    return {"kit.validation.power_50": alt["rate"], "kit.validation.power_50_lo": alt["rate_lo"],
+            "kit.validation.power_50_hi": alt["rate_hi"], "kit.validation.fp": null["rate"],
+            "kit.validation.fp_lo": null["rate_lo"], "kit.validation.fp_hi": null["rate_hi"],
+            "kit.validation.gain_med_50": alt["median_gain_ms"], "kit.validation.gain_med_0": null["median_gain_ms"],
+            "kit.validation.n_studies": alt["studies"], "kit.validation.sample_size_note": note}
 
 
 def write_prereg(s: dict) -> list[str]:

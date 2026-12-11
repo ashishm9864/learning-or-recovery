@@ -4374,6 +4374,26 @@
   "source": "results/task3_summary.json",
   "note": "validated designs in the rank correlation"
  },
+ "t3.validation.N160_50ms_T2_true_ms": {
+  "value": 46.35295895975155,
+  "source": "results/task3_validation_power.csv",
+  "note": "mean true gain (ms) of the simulated people, nominal 50 ms, N = 160, recommended design"
+ },
+ "t3.validation.N160_50ms_T2_est_ms": {
+  "value": 33.63909976774505,
+  "source": "results/task3_validation_power.csv",
+  "note": "median estimated gain (ms), nominal 50 ms, N = 160, recommended design (biased low)"
+ },
+ "t3.validation.N160_100ms_T2_true_ms": {
+  "value": 89.01492511259686,
+  "source": "results/task3_validation_power.csv",
+  "note": "mean true gain (ms) of the simulated people, nominal 100 ms, N = 160, recommended design"
+ },
+ "t3.validation.N160_100ms_T2_est_ms": {
+  "value": 52.4635485946417,
+  "source": "results/task3_validation_power.csv",
+  "note": "median estimated gain (ms), nominal 100 ms, N = 160, recommended design (biased low)"
+ },
  "t3.validation.fim_n80_recommended": {
   "value": 32.21657023534624,
   "source": "results/task3_summary.json",

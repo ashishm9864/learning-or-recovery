@@ -280,12 +280,9 @@ def render() -> str:
 - Gupta & Rickard (2024) already reported poor recovery of their offline parameter and called for models of this kind. This project extends that point; it does not discover it.
 """)
     P("## 7. Next steps\n")
-    P("""1. **Run a study with varied breaks.** Use D4 or D5, with break order counterbalanced, and pre-register the gain over specific rests (for example 60 s) as the outcome instead of κ.
+    P("""1. **Run a study with varied breaks.** Use the Task 3 design (`docs/recommended_protocol.md`), with break order counterbalanced, and pre-register the gain over a 60 s rest (G60) as the outcome instead of κ. The kit in `kit/` implements it: a browser task, the analysis script `src/kit_analysis.py` and a draft preregistration in OSF format (`docs/preregistration.md`). See `kit/README.md`.
 2. **Analyse groups, not single people.** Power for one person is low under every design tested.
-3. **Guitar-timing pilot (phone or keyboard).** Record a timestamp and an identity (note, string or key) for every onset, plus the real start and end of each rest. Then:
-   - add a loader to `src/data_preprocess.py` that calls `scan_block(keys, times, pattern=<your riff>, start=<block onset>)` for each block;
-   - output the columns listed in that file's docstring, with `rest_before` set to the measured rest in seconds, and add the loader to `preprocess()` and its minimum count to `MIN_TRAIN`;
-   - register the break schedule in `_schedules()` in `src/human.py`, then pass the new data set name to `load()`.
+3. **Guitar-timing pilot (phone or keyboard).** Record a timestamp and an identity (note, string or key) for every onset, plus the real start and end of each block. Write them as a CSV with the columns `participant, block, event, t, id`, then read it with `read_onsets_csv`, score it with `events_to_sequences(…, pattern=<your riff>)` and apply `apply_qc` (all in `src/data_preprocess.py`). `rest_before` is then the measured rest. The analysis never writes new data into the published results.
 
    Use at least three clearly different rest lengths. For timing accuracy instead of speed, put the timing error in `y`; it must be positive and fall with practice. Measure the phone's audio latency jitter first, because it adds directly to the noise.
 """)

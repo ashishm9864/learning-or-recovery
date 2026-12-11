@@ -224,6 +224,16 @@ def task3(N: Numbers) -> None:
             N.add("t3.validation.fim_spearman", v["fim_validation_spearman"], src, "rank correlation, Fisher vs simulated design order")
             if v.get("fim_rank"):
                 N.add("t3.validation.fim_n_designs", len(v["fim_rank"]), src, "validated designs in the rank correlation")
+        fp = RESULTS / "task3_validation_power.csv"
+        if fp.exists():                                      # true and estimated gain, recommended design, N = 160
+            t = pd.read_csv(fp)
+            t = t[(t.design == v["recommended"]) & (t.family == "T2") & (t.N == 160)].set_index("effect_ms")
+            for e in (50, 100):
+                if e in t.index:
+                    N.add(f"t3.validation.N160_{e}ms_T2_true_ms", float(t.true_ms[e]), "results/task3_validation_power.csv",
+                          f"mean true gain (ms) of the simulated people, nominal {e} ms, N = 160, recommended design")
+                    N.add(f"t3.validation.N160_{e}ms_T2_est_ms", float(t.ms_hat_RI2_median[e]), "results/task3_validation_power.csv",
+                          f"median estimated gain (ms), nominal {e} ms, N = 160, recommended design (biased low)")
         if v.get("fim_n80") and v.get("recommended") in v["fim_n80"]:
             N.add("t3.validation.fim_n80_recommended", v["fim_n80"][v["recommended"]], src,
                   "N80 predicted by the Fisher information for the recommended design (too optimistic; not used)")

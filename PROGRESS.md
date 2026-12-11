@@ -406,3 +406,46 @@ Commit `84c5c49` holds the work; this entry is committed separately.
 **Exact next step**
 1. The author reads `paper/main.pdf` and `docs/review.md` end to end, decides on the title (open problem 2) and fills the placeholders.
 2. Then: make the repository public; archive it on Zenodo with the raw-simulation folders; rerun `python -m src.manuscript`; submit to bioRxiv.
+
+## 11 Dec 2026, 08:50 IST: Task 8 (decisive-experiment kit) done
+
+Part 1 is commit `533b384`; part 2 is the commit that adds this entry. No human data were collected, and no kit data are in the paper.
+
+**What was built**
+- **Browser task** (`kit/task/`, jsPsych 8.4.0 from a CDN with integrity hashes): 4 arms × 40 blocks of 5 sequences, read from the Task 3 design by `src/kit_build.py`. It logs every key press. `?demo=1` gives a short run. How to run it: `kit/README.md`.
+- **Analysis** (`src/kit_analysis.py`): reads the task's CSV files, scores them by the project's rules and runs the calibrated test (B = 1,000, rising to 4,000 if p is within Monte Carlo error of 0.05).
+- **Preregistration draft** (`docs/preregistration.md`, OSF template), generated from `docs/preregistration.src.md`.
+- **Pilot-data loader** for guitar or keyboard onsets: `read_onsets_csv` in `src/data_preprocess.py`.
+- **Checks:** `src/kit_simulate.py`, `src/kit_validate.py`, `tests/test_kit.py` (10 tests), and 4 kit checks in the audit.
+
+**Validation** (exploratory, `analysis_plan/08_kit_validation.md`; `results/kit_validation_summary.json`): 100 synthetic studies per truth, N = 128.
+- False positives: 5% (95% interval 1.6–11.3%). Passes.
+- Power for a 50 ms gain: 79% (69.7–86.5%). Consistent with the 80% target, so N = 128 stands.
+- The Mac restarted at about 08:06 on 11 Dec and killed the run after 72 of 200 studies. It resumed from checkpoints. `src/kit_analysis.py` had been edited 2 minutes after the first launch, so one saved study was recomputed with the current code: identical apart from run time.
+
+**New finding: the estimated gain is too low** (exploratory)
+- Kit validation: median estimate 31 ms for a true gain of 50 ms; 7 ms for no gain.
+- Task 3 simulations, recommended design, N = 160 (`results/task3_validation_power.csv`): 46 ms is estimated as 34 ms, and 89 ms as 52 ms. More people do not fix it.
+- The test is not affected (calibrated by simulation). The upper limit of the gain is: it cannot be read as a bound.
+- The cause is not established.
+- Changed as a result:
+  - `docs/preregistration.src.md` no longer claims a bound when H1 is not supported (it did before);
+  - `src/kit_analysis.py` report text, `kit/README.md` and `docs/recommended_protocol.md` carry the warning;
+  - `paper/main.src.tex`: three sentences at the end of the recommended-design paragraph in Results.
+- Not affected: the headline (power and N80), and the human-data G60 values, which come from a different (hierarchical) model. Whether that model has a similar bias was not checked.
+
+**Other changes**
+- `paper/main.src.tex`: Data and code availability mentions the kit.
+- `docs/STUDY_GUIDE.md`: new §14. `docs/CODEBASE.md` §16, `README.md` and `RESULTS_SUMMARY.md` updated.
+
+**Checks.** Audit 76 PASS, 13 FLAG (all explained), 0 FAIL. `check_numbers` PASS (200 placeholders). pytest 227 passed. `paper/main.pdf` rebuilt (main text 6,298 words).
+
+**Open problems**
+1. **Preregistration:** the **[AUTHOR: …]** items (names, platform, ethics approval, age range, pilot size, whether to add a corrected upper limit). Register on OSF before collecting any data.
+2. **Task, online use:** the `KIT_ON_FINISH` upload hook is untested with a real server.
+3. **2 s pauses:** a short pilot should check that people treat them as rests.
+4. All Task 7 open problems still stand (paper placeholders, title, review items, Zenodo archive).
+
+**Exact next step**
+1. The author reads the new sentences in `paper/main.pdf` (end of the recommended-design paragraph) and fills the paper's placeholders.
+2. Then, before 18:00 IST: make the repository public, archive it on Zenodo, rerun `python -m src.manuscript`, submit to bioRxiv.
