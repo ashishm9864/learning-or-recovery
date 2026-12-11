@@ -1063,7 +1063,7 @@ The power law and Offline only have one parameter fewer per person, which matter
 | PASS | manuscript: every placeholder names a number in paper_numbers.json | problems: none |
 | PASS | manuscript: no bare numbers outside placeholders, design constants and equations | 0 bare; design constants typed by hand: 33 distinct (listed in paper/number_check.md) |
 | PASS | manuscript PDF built and newer than its source, references and numbers | paper/main.pdf |
-| PASS | manuscript length: abstract <= 250 words, main text 5,000-7,000 words | abstract 248, main text 6256, methods 1802 (rough count, floats and math excluded) |
+| PASS | manuscript length: abstract <= 250 words, main text 5,000-7,000 words | abstract 248, main text 6256, methods 1809 (rough count, floats and math excluded) |
 | PASS | references: every entry has a 'Cited for ... checked' comment | 38 entries; without comment: none |
 | PASS | references: every citation is in references.bib | 38 cited; missing: none |
 | PASS | references: every bib entry is cited | uncited: none |

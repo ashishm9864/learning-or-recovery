@@ -477,3 +477,46 @@ The constrained hierarchical fits put mean β close to its limit of 0, so they a
 **Affected in the paper:** abstract ("varies about tenfold", 23-244 ms); Results "How large is the remaining effect" and the heterogeneity analysis (I², tau); Table 2 and Fig. 6 sizes and upper bounds; LOO and posterior predictive checks (same model); preregistration and study guide lines quoting 23-244 ms; the Limitations statement that warm-up can only slow (true of the pooled fits, not the hierarchical ones).
 
 **Exact next step:** the author chooses how the paper handles the sizes.
+
+---
+
+## 11 Dec 2026, 10:34 IST: the paper now says the size of the gain cannot be pinned down (author approved)
+
+### Task
+Act on the plan 09 finding: the hierarchical estimates of the offline gain let "fatigue" speed people up. The author approved changing the paper ("Yes, change the paper").
+
+### What changed
+- **New code, all in `run_all`:** `src/gain_sizes.py` (every estimate of the 60 s gain side by side), `src/hier_pos.py` (hierarchical model with mean A, β, ω ≥ 0), `src/pooled_starts.py` (40-start check of the calibrated tests). The last two replace scripts in `analysis_plan/scripts_09/`. `src/hier_check.py` has `--collect` for an unfinished run.
+- **Paper:**
+  - Abstract: "varies about tenfold" is gone. It now says that estimates from three model versions differ 1.5- to 25-fold within a data set (248 words).
+  - Results: a new paragraph on why the size cannot be pinned down; the long-rest section now uses fits without the problem.
+  - Discussion, Limitations, Methods: no upper bound is given, and why; recommendation 4 says to let RI only slow people.
+  - New Fig. 6 (`fig6_sizes`): three estimates per data set. Fig. 5 keeps panels a–c. `table2_human_evidence` shows the three sizes.
+  - Supplement: a section with a warning holds the heterogeneity, leave-one-out and predictive checks, with Figs S7 (the old Fig. 6) and S8 (the old Fig. 5d, e) and Table S4 (including the planned upper bounds). Nothing was deleted.
+- **Documents:** study guide (new section 7.6 and updated questions), plain summary, preregistration, protocol, review, CODEBASE, plan 09 addendum 3.
+
+### Key numbers (`results/gain_sizes.csv`, `results/gain_sizes_summary.json`)
+Gain over a 60 s rest, ms [90% interval]:
+
+| Data set | Pooled fits (behind the tests) | Hierarchical, slowing only | Hierarchical, as planned |
+|---|---|---|---|
+| G&R 2024 | 91 [36, 194] | 49 [38, 63] | 54 [28, 94] |
+| G&R 2022 | 54 [34, 113] | 64 [55, 76] | 84 [54, 122] |
+| Das Exp. 1 | 190 [83, 323] | 288 [199, 402] | 244 [128, 344] |
+| Das Exp. 2 | 279 [222, 313] | 304 [263, 350] | 144 [117, 177] |
+| ds006502 | 582 [138, 1,593] | 90 [18, 322] | 23 [1, 130] |
+
+- The mean RI term is negative in all five planned fits (posterior probability 1.00).
+- The calibrated tests are unaffected: 40 starts give the same likelihood ratios in all five data sets (`results/pooled_starts_check.json`).
+- Long rest, G&R 2024, pooled fits including the test: both models predict the first test block too fast in 4 of 4 groups (by 85 ms On, 90 ms Hyb). Fitted to training only, they predict it too slow.
+
+### Checks
+Audit 76 PASS, 13 FLAG, 0 FAIL. `check_numbers` PASS. Main text 6,256 words. Tests: 227 passed. The changed PDF pages were looked at.
+
+### Open problems
+- The plan 09 simulations stopped at 92 of 600 (all G&R 2024). The paper says so. They describe the planned model only, so finishing them would change no conclusion.
+- The new steps were run in smoke mode one by one; the whole `--smoke` run was not repeated, because the Mac was on 6% battery.
+- The paper has no clean estimate of the size and no upper bound (weakness W7 in CLAUDE.md is therefore not met). A proper fix needs a hierarchical model with person-level sign constraints.
+
+### Exact next step
+Author: read the abstract, the two new Results paragraphs and section 7.6 of the study guide, fill in the title-page placeholders, then submit before 18:00 IST. Optional once the Mac is charging: `python -m src.run_all --smoke`.

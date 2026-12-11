@@ -291,7 +291,7 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 **Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs, S3 the Laplace fallback fits, S4 the planned hierarchical fits.
 
-**Order in `run_all`.** `task4_report` → `hier_check --real` → `hier_pos` → `gain_sizes` → `paper_numbers` → `kit_build` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise` (and `kit_validate` after Task 3). The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
+**Order in `run_all`.** `task4_report` → `hier_check --real` → `hier_pos` → `pooled_starts` → `gain_sizes` → `paper_numbers` → `kit_build` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise` (and `kit_validate` after Task 3). The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
 
 ## 15. The manuscript (Task 6: `src/manuscript.py`, `src/check_numbers.py`, `paper/`)
 

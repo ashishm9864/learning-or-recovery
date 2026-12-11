@@ -20,7 +20,7 @@ STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_wo
          "src.design3", "src.task3_report",                                     # Task 3 (several hours in the full run)
          "src.kit_validate",                                                    # Task 8 kit check (about 30 min)
          "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
-         ("src.hier_check", "--real"), "src.hier_pos", "src.gain_sizes",        # size of the gain (plan 09)
+         ("src.hier_check", "--real"), "src.hier_pos", "src.pooled_starts", "src.gain_sizes",    # size of the gain (plan 09)
          "src.paper_numbers", "src.kit_build", "src.plots", "src.figs", "src.tables", "src.check_numbers", "src.manuscript", "src.audit",
          "src.summarise"]
 
