@@ -14,6 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from ..config import FIGURES, RESULTS
+from ..labels import mlabel  # noqa: F401  (used by the figure modules)
 
 INK, MUTED, GRID, LIGHT = "#222222", "#6b6b6b", "#e4e4e4", "#bdbdbd"
 BLUE, VERM, GREEN, ORANGE, PINK, SKY = "#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"

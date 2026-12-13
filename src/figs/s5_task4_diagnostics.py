@@ -127,16 +127,16 @@ def main() -> None:
     n_svi = int(Dg.used.str.startswith("SVI").sum())
     n_out = int(Pp.outside_95.sum())
     caption("figS5_task4_diagnostics",
-            "Diagnostics of the hierarchical fits (Task 4). (a) Largest R-hat over all parameters in the first NUTS run (open) "
-            "and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1% (plan 04 §4). "
-            "Right-hand column: the fit used for inference (red: Laplace fallback or failed); SVI fits have no R-hat or ESS. "
+            "Diagnostics of the planned hierarchical fits. (a) Largest R-hat over all parameters in the first NUTS run (open) "
+            "and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1%. "
+            "Right-hand column: the fit used for inference (orange-red text: Laplace fallback); SVI fits have no R-hat or ESS. "
             f"{n_pass} fits passed NUTS (first run or retry), {n_lap} use the Laplace fallback and {n_svi} the planned SVI "
             "fallback for the secondary pair. (b) Smallest bulk ESS (dashed: 400). (c) Posterior predictive checks of the two pre-specified "
             "statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the "
             "observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: "
             f"inside); filled: outside the 95% interval ({n_out} of {len(Pp)} checks). (d) Participants whose Pareto-k in the "
             "leave-one-participant-out comparison exceeds 0.7; up to 5 per fit (dashed) were refitted without that participant, "
-            "and the rest make the comparison less reliable (flagged in the report). Laplace fits have no exact refits.",
+            "and the rest make the comparison less reliable. Laplace fits have no exact refits.",
             dict(n_nuts_passed=n_pass, n_laplace=n_lap, n_svi=n_svi, n_ppc_outside=n_out, n_ppc=int(len(Pp))))
 
 

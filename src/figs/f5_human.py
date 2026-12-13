@@ -131,11 +131,12 @@ def main() -> None:
             "group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests "
             "of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and "
             "τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed "
-            "LR (diamond), from the pre-planned run of B = 200 null data sets per data set. Holm-adjusted p over the five "
+            "LR (diamond), from the planned run of B = 200 null data sets per data set. Holm-adjusted p over the five "
             f"data sets: p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}); in brackets, the Holm p at the upper end of the "
             "Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. "
-            "Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which "
-            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}).",
+            "Grey column: the exploratory extension to B = 1,000 in all five data sets, in which "
+            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}). Table S6 shows how the result "
+            "changes with the modelling choices.",
             dict(lr={DSL[k]: v for k, v in lr.items()}, n_sig=len(sig)))
 
 

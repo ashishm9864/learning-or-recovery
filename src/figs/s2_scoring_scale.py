@@ -9,7 +9,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 from ..config import RESULTS
-from .style import BLUE, GREEN, INK, LIGHT, MUTED, VERM, W2, caption, panel, save
+from .style import BLUE, GREEN, INK, LIGHT, MUTED, VERM, W2, caption, mlabel, panel, save
 
 NAME = {"gupta_rickard_2024": "G&R 2024", "gupta_rickard_2022": "G&R 2022", "das_2025_exp1": "Das Exp. 1",
         "das_2025_exp2": "Das Exp. 2", "das_2025_exp3_repeating": "Das Exp. 3, repeating",
@@ -20,9 +20,7 @@ SMK = {"time": "o", "logtime": "s", "rate": "^"}
 SLAB = {"time": "time (s)", "logtime": "log time", "rate": "rate (keys/s)"}
 
 
-def short(m: str) -> str:
-    return (m.replace("_R0", "").replace("_R1", "+R").replace("_RI2lin", "·RI2lin").replace("_RI2", "·RI2")
-            .replace("_RI1", "·RI1").replace("M_OfflineOnly", "Off (old)").replace("_none", ""))
+short = mlabel
 
 
 def main() -> None:
@@ -75,13 +73,14 @@ def main() -> None:
     n_off = int((T.primary_dbic > 10).sum())
     n_on = int((T.primary_dbic < -10).sum())
     caption("figS2_scoring_scale",
-            "Scoring and scale checks (Task 1). (a) ΔBIC between the online and hybrid models with two-timescale RI and restart "
+            "Scoring and scale checks. (a) ΔBIC between the online and hybrid models with two-timescale RI and restart "
             "terms, for each data set (group: joint fit to the 2024 group means; pooled: one curve for all people), each "
             "response scale and each scoring rule for the first sequence of a block. Axis: sign(x)·log10(1 + |x|); dashed "
             f"lines: ±10. ΔBIC > 10 in {n_off} of {len(T)} versions and < −10 in {n_on}. (b) The model with the lowest BIC "
-            "among all models fitted in Task 1 in each version (+R: with restart terms; RI2lin: two-timescale RI with a linear "
-            "slow component; Off (old): the earlier offline-only model). These BIC values come from fits that treat residuals "
-            "as independent, so they overstate the evidence (Task 4 calibrates it).",
+            "among all fitted models in each version (On, Off, Hyb: online, offline or both kinds of learning; RI1, RI2: one or two "
+            "timescales of RI; RI2lin: RI that builds up linearly instead of saturating; +R: with restart terms; Exp, Pow: learning "
+            "curves that ignore rests). These BIC values come from fits that treat residuals as independent, so they overstate "
+            "the evidence; the calibrated tests are in Fig. 5c.",
             dict(n_versions=len(T), n_offline_favoured=n_off, n_online_favoured=n_on))
 
 

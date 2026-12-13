@@ -222,8 +222,8 @@ def main() -> None:
             et = E.copy()
             et["dataset"] = et.dataset.map(DSL)
             L += ["**Monte Carlo precision extension (addendum 8; exploratory, decided after seeing the B = 200 p-values).** "
-                  "Primary pair; B = 1,000 for the three data sets whose Holm-adjusted p was near 0.05 (the first 200 draws are "
-                  "the confirmatory ones above); the others keep B = 200. Same Holm rule.", "",
+                  "Primary pair; B = 1,000 in all five data sets (addendum 8 extended the three with Holm-adjusted p near 0.05, plan 10 the "
+                  "other two). The first 200 draws are the confirmatory ones above. Same Holm rule.", "",
                   md(et[["dataset", "B", "lr_obs", "lr_null_median", "lr_null_q95", "lr_null_max", "n_exceed", "p_boot",
                          "p_mc_lo", "p_mc_hi", "p_holm", "p_holm_mc_hi"]], 3), "",
                   f"With the extended draws, Holm-adjusted p < 0.05 in {len(sig_e)} of 5 data sets"
@@ -640,7 +640,7 @@ def main() -> None:
                  + (f" ({', '.join(DSL[s] for s in summary['bootstrap']['significant_primary'])})." if summary['bootstrap']['significant_primary'] else "."))
     if "extension" in summary.get("bootstrap", {}):
         e = summary["bootstrap"]["extension"]
-        v.append(f"- Monte Carlo extension (B = 1,000 where p was near 0.05; exploratory): p < 0.05 after Holm in {len(e['significant'])} of 5"
+        v.append(f"- Monte Carlo extension (B = 1,000 in all five data sets; exploratory): p < 0.05 after Holm in {len(e['significant'])} of 5"
                  + (f" ({', '.join(DSL[s] for s in e['significant'])})" if e["significant"] else "") + ".")
     v.append(f"- LOO (two-timescale RI): decisive = {dec.get('RI2', {}).get('decisive', 'n/a')}.")
     if "primary_bound_ms" in summary:

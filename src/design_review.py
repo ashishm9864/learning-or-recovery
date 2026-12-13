@@ -456,6 +456,10 @@ def summarise() -> dict:
                              cutoff_95=float(np.quantile(x, 0.95)), bounded_above=float((g.ci_hi < 0.95).mean()),
                              median_upper=float(g.ci_hi.median())))
         out["profiles"] = prof
+        cols = [c for c in F.columns if c.startswith("plr_") and c != "plr_true"]
+        pd.DataFrame([dict(design=dn, true_G60=float(g.G60_true.iloc[0]), G60=float(c[4:]), median=float(g[c].median()),
+                           q25=float(g[c].quantile(0.25)), q75=float(g[c].quantile(0.75)))
+                      for (dn, k), g in F.groupby(["design", "effect_ms"]) for c in cols]).to_csv(RESULTS / "review_profiles.csv", index=False)
     save_json("review_design.json", out)
     return out
 

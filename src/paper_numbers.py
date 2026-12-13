@@ -384,6 +384,8 @@ def task4(N: Numbers) -> None:
         for c in ("n_nuts", "n_nuts_passed_first", "n_nuts_retry", "n_laplace", "n_svi"):
             if c in s["diagnostics"]:
                 N.add(f"t4.fits.{c}", s["diagnostics"][c], src, "fit outcomes (plan 04 addenda 6 and 10)")
+        if "n_svi" in s["diagnostics"]:
+            N.add("t4.fits.n_sampler_tried", s["diagnostics"]["n_fits"] - s["diagnostics"]["n_svi"], src, "planned hierarchical fits tried with NUTS")
     for ds, v in s.get("scale_ms", {}).items():
         N.add(f"t4.scale_ms.{ds}", v, src, "ms per unit G: posterior median of mu_A x U1 x 1000 (Hyb_RI2_R1)")
     h = s.get("heterogeneity")
@@ -469,6 +471,78 @@ def gain_sizes(N: Numbers) -> None:
                               "plan 09: simulate from the planned hierarchical model and refit it")
 
 
+def review(N: Numbers) -> None:
+    """Plan 10 (exploratory): analyses added after the review of the draft."""
+    from .tables import DATASETS4, VARIANTS, stability, variants
+    f = RESULTS / "review_bootstrap.csv"
+    if f.exists():
+        src, d = "results/review_bootstrap.csv", pd.read_csv(f)
+        for r in d.itertuples():
+            k = f"t10.boot.{r.variant}.{SHORT.get(r.dataset, r.dataset.replace('das_2025_exp', 'das').replace('-Repeating', 'rep').replace('-Nonrepeating', 'nonrep'))}"
+            for c in ("n", "B", "lr_obs", "lr_null_median", "lr_null_q95", "n_exceed", "p", "p_holm", "p_holm_mc_hi", "G60_obs", "G10_obs"):
+                N.add(f"{k}.{c}", getattr(r, c), src, f"calibrated test, variant {r.variant} (plan 10, A or D)")
+        st = stability()
+        for ds in DATASETS4:
+            if ds in st:
+                for c in ("n", "rejected", "beyond_mc"):
+                    N.add(f"t10.stable.{SHORT[ds]}.{c}", st[ds][c], src, "analyses run on this data set / rejecting / beyond Monte Carlo error")
+        if st:
+            N.add("t10.stable.n", sum(v["stable"] for v in st.values()), src, "data sets rejected in the extended test and in every variant")
+            v = variants()
+            N.add("t10.n_variants", int(v.variant.nunique()) - 1, src, "variants of the calibrated test")
+            N.add("t10.B_min", int(v.B.min()), src, "smallest number of null data sets in a variant")
+    f = RESULTS / "review_power.csv"
+    if f.exists():
+        src = "results/review_power.csv"
+        for r in pd.read_csv(f).itertuples():
+            k = f"t10.power.{r.part}.{r.design}.{r.family}.{r.kind}.x{r.spread:g}.{r.effect_ms:g}ms.{r.analysis.replace(' ', '_')}.N{r.N}"
+            for c in ("power", "se", "true_ms", "est_ms_median", "cover_bias"):
+                N.add(f"{k}.{c}", getattr(r, c), src, "recommended design, further simulations (plan 10, B)")
+        for r in pd.read_csv(RESULTS / "review_n80.csv").itertuples():
+            k = f"t10.n80.{r.part}.{r.design}.{r.family}.{r.kind}.x{r.spread:g}.{r.effect_ms:g}ms.{r.analysis.replace(' ', '_')}"
+            for c in ("n80", "lo", "hi", "n_max"):
+                N.add(f"{k}.{c}", getattr(r, c), "results/review_n80.csv", "participants for 80% power, 95% interval, largest N run")
+    f = RESULTS / "review_design.json"
+    if f.exists():
+        s, src = json.loads(f.read_text()), "results/review_design.json"
+        N.add("t10.equivalence_s", s["equivalence_max_difference_s"], src, "additive consolidation of recent practice against RI recovery plus practice-only learning")
+        for r in s["fisher"]:
+            k = f"t10.fisher.{r['design'].replace(' ', '')}"
+            N.add(f"{k}.rank", r["rank"], src, "rank of the Fisher information at the prior centre")
+            N.add(f"{k}.n_par", r["n_par"], src, "parameters (8 dynamic, 4 linear per arm)")
+        for r in s.get("profiles", []):
+            k = f"t10.profile.{r['design']}.{'gain' if r['true_G60'] > 0 else 'none'}"
+            for c in ("coverage_at_3_84", "cutoff_95", "bounded_above", "true_G60"):
+                N.add(f"{k}.{c}", r[c], src, "profile likelihood of G60, N = 40, 200 studies")
+        for r in s["practice_tcriterion"]:
+            k = f"t10.tcrit.{r['truth']}.{r['blocks'].split(' (')[0].replace(' ', '_').replace(',', '')}"
+            N.add(f"{k}.n80_fisher", r["n80_fisher"], src, "asymptotic N for 80% power from the T-criterion")
+    f = RESULTS / "review_design_5s.json"
+    if f.exists():
+        s, src = json.loads(f.read_text()), "results/review_design_5s.json"
+        for c in ("blocks", "session_min", "n80_fim_worst"):
+            N.add(f"t10.design5s.{c}", s[c], src, "recommended design with no rest shorter than 5 s")
+    f = RESULTS / "review_hier.csv"
+    if f.exists():
+        src = "results/review_hier.csv"
+        for r in pd.read_csv(f).itertuples():
+            k = f"t10.hier.{SHORT[r.dataset]}.{'Hyb' if r.model.startswith('Hyb') else 'On'}"
+            for c in ("max_rhat", "min_ess_bulk", "ms", "ms_lo", "ms_hi", "G60", "G60_lo", "G60_hi", "ri_ms", "ri_lo", "ri_hi", "warm_ms", "high_k"):
+                N.add(f"{k}.{c}", getattr(r, c), src, "hierarchical model, RI and warm-up can only slow each person (plan 10, C)")
+            N.add(f"{k}.passed", bool(str(r.fit).startswith("NUTS")), src, "NUTS passed its diagnostics")
+        s, src = json.loads((RESULTS / "review_hier.json").read_text()), "results/review_hier.json"
+        for ds, r in s.items():
+            for c in ("d_elpd", "d_elpd_se", "upper_covers", "n_check", "usable", "favours"):
+                N.add(f"t10.hier.{SHORT[ds]}.{c}", r[c], src, "leave-one-participant-out comparison; recovery check")
+        N.add("t10.hier.n_usable", sum(r["usable"] for r in s.values()), src, "data sets whose size estimate is usable (plan 10, C)")
+        N.add("t10.hier.n_passed", sum(r["passed"] for r in s.values()), src, "hybrid fits that passed the NUTS diagnostics")
+        for r in pd.read_csv(RESULTS / "review_hier_check.csv").itertuples():
+            k = f"t10.check.{SHORT[r.dataset]}.{r.world.replace(', ', '_').replace(' ', '_')}"
+            for c in ("n", "true_ms", "est_ms_mean", "est_ms_median", "bias_ms", "cover90", "upper_covers", "median_upper"):
+                N.add(f"{k}.{c}", getattr(r, c), "results/review_hier_check.csv", "recovery check of the constrained hierarchical model")
+    _ = VARIANTS
+
+
 def main() -> None:
     N = Numbers()
     task1(N)
@@ -481,6 +555,7 @@ def main() -> None:
     benchmark3_cv(N)
     task4(N)
     gain_sizes(N)
+    review(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")
 

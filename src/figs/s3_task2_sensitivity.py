@@ -110,14 +110,14 @@ def main() -> None:
                loc="upper center", bbox_to_anchor=(0.5, 1.01), ncol=9, fontsize=6, columnspacing=1.0, handletextpad=0.3)
     save(fig, "figS3_task2_sensitivity", supp=True)
     caption("figS3_task2_sensitivity",
-            "Task 2 sensitivity analyses (group-mean analysis, realistic cohorts with between-person spread and AR(1) noise). "
+            "Sensitivity of the realistic simulations to the assumed truth (group-mean analysis, realistic cohorts with between-person spread and AR(1) noise). "
             "(a, b) Calibrated power of the primary test against the true G60 for every offline-learning cell (κ ∈ {0.05, 0.10, "
             "0.15, 0.25, 0.40}, τc ∈ {5, 30, 120} s; τr = 50 s, restart terms on, N = 40). At the same G60, a short τc gives "
             "more power because more of the gain happens within short rests. (c) Calibrated power at κ = 0.15, τc = 30 s over "
             "the nuisance values. (d) False-positive rate of the uncalibrated test (LR > 2.71) when there is no offline "
             "learning, averaged over τr and restart; the nominal rate is 5%. A one-timescale analysis of data with slow "
-            "fatigue (lower rows) is the case of Q4. (e, f) Correlation between the estimated and true G60 across simulated "
-            "studies with κ > 0. Two-timescale truths: only the cells that ran (plan 02, addendum 2).",
+            "fatigue (lower rows) is the case in which slow fatigue is mistaken for offline learning. (e, f) Correlation between the estimated and true G60 across simulated "
+            "studies with κ > 0. For two-timescale truths only a planned subset of the cells was run, to limit computing time.",
             out)
 
 

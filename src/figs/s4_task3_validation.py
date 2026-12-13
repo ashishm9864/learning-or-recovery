@@ -1,4 +1,4 @@
-"""Supplementary Figure S4: Task 3 validation of the selected designs. (a, b) Calibrated power against N for a 50 ms gain
+"""Supplementary Figure S4: validation of the selected designs. (a, b) Calibrated power against N for a 50 ms gain
 under the two truth families; (c) the Fisher-information prediction of N80 against the validated N80.
 Reads results/task3_validation_power.csv, task3_selected.json, task3_library.csv, task3_refined.json."""
 from __future__ import annotations
@@ -18,16 +18,23 @@ COL = {"D1": "#7a7a7a", "D1L": BLUE, "D4": ORANGE}
 MK = {"D1": "o", "D1L": "s", "D4": "D"}
 CAND = [VERM, GREEN, SKY, PINK]
 CMK = ["*", "^", "v", "P"]
-FAM = {"T2": "truth T2 (Task 2 two-timescale world)", "W": "truth W (fitted 2024 world)"}
+FAM = {"T2": "Reference dynamics", "W": "Dynamics fitted to G&R 2024"}
+
+
+NAMES = {"refined<latin4|menu|L5|P200>": "1: four arms, 40 blocks of 5 (recommended)",
+         "refined<crossover|menu|L5|P300>": "2: two arms in reversed order, 40 blocks of 5",
+         "refined<latin4|menu|L5|P200|probes>": "3: four arms, 31 blocks of 5, long rests at the end",
+         "latin4|menu|L5|P300|probes": "4: as 3, not refined", "D4": "5: D4, optimised for 1-timescale RI",
+         "D1L": "6: D1L, 21 blocks of 10, 10 s rests", "D1": "7: D1, 12 blocks of 10, 10 s rests"}
 
 
 def short(name: str) -> str:
-    n = name.replace("refined<", "refined ").replace(">", "").replace("|", ", ")
-    return n.replace("latin4", "Latin square").replace("crossover", "crossover").replace("menu", "menu of rests")
+    return NAMES.get(name, name)
 
 
 def main() -> None:
-    V = pd.read_csv(RESULTS / "task3_validation_power.csv")
+    V = pd.read_csv(RESULTS / "power_full_error.csv").query("source == 'validation'")
+    V = V.rename(columns={"power": "power_RI2", "se": "power_RI2_se"})           # SE with the error of the threshold
     sel = json.loads((RESULTS / "task3_selected.json").read_text())
     rec = json.loads((RESULTS / "task3_summary.json").read_text())["validation"]["recommended"]
     lib = pd.read_csv(RESULTS / "task3_library.csv").set_index("name")
@@ -59,7 +66,7 @@ def main() -> None:
         ax.set_ylim(0, 100)
         ax.set_xlabel("Participants (N)")
         ax.set_ylabel("Calibrated power (%), 50 ms" if fam == "T2" else "")
-        panel(ax, letter, FAM[fam].split(" (")[0])
+        panel(ax, letter, FAM[fam])
     ax = axes[2]
     fim = {}
     for n in names:
@@ -91,24 +98,27 @@ def main() -> None:
     ax.set_ylim(len(order) - 0.5, -0.8)
     ax.set_yticks(range(len(order)), [str(k + 1) for k in range(len(order))])
     ax.tick_params(axis="y", length=0)
-    ax.set_ylabel("rank by Fisher prediction")
-    ax.set_xlabel("N for 80% power (50 ms, truth T2)")
+    ax.set_ylabel("design (numbers as in the legend)")
+    ax.set_xlabel("N for 80% power (50 ms, reference dynamics)")
     ax.legend(handles=[Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=4, label="Fisher prediction (worst draw)"),
                        Line2D([], [], ls="none", marker="o", color=INK, ms=4, label="simulation (validation)")],
               loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.6, handletextpad=0.3, columnspacing=0.8)
     panel(ax, "c", "Prediction vs simulation")
-    fig.legend(handles=[Line2D([], [], color=col[n], marker=mk[n], ms=4, lw=1.0, label=short(n) + (" (recommended)" if n == rec else ""))
-                        for n in names], loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=3, fontsize=5.8, columnspacing=1.0)
+    fig.legend(handles=[Line2D([], [], color=col[n], marker=mk[n], ms=4, lw=1.0, label=short(n))
+                        for n in sorted(names, key=short)], loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=3, fontsize=5.8, columnspacing=1.0)
     save(fig, "figS4_task3_validation", supp=True)
     f_rec, v_rec = fim.get(rec, np.nan), n80.get((rec, "T2"), np.nan)
     caption("figS4_task3_validation",
-            "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated "
-            "thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. "
-            "Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). "
-            "(c) Designs in the order of their Fisher-information prediction of N80 (open; worst of 32 prior draws; values above "
-            "10⁴ are drawn at the edge) and the N80 found by simulation (filled; arrows: 80% not reached at the largest N run). "
-            f"The two orders agree, but the prediction is optimistic: {f_rec:.0f} against {v_rec:.0f} for the recommended design. "
-            "The Fisher criterion is therefore used only to rank designs, and every N in the protocol comes from simulation.",
+            "First validation of the selected designs with realistic simulated people and calibrated thresholds (400 studies without "
+            "and 300 with a gain per point; the larger simulations in Table 3 supersede it for the recommended design, D4 and D1L). "
+            "Designs 1 to 4 came out of the search: all have blocks of 5 sequences and a varied set of rests; 1 and 2 have 200 "
+            "sequences, 3 and 4 have 155 and end with rests of 30, 120 and 300 s. (a) Calibrated power to detect a 50 ms gain when the "
+            "true recovery times are 50 s and 180 s and the offline time constant is 30 s. (b) The same when the true learning and "
+            "recovery parameters are those fitted to G&R 2024. Bands: ± 2 standard errors, including the error of the threshold. Designs "
+            "2 to 4 were run up to N = 80 only. (c) Number of participants for 80% power (N80) predicted from the Fisher information "
+            "(open; worst of 32 draws of the parameters; values above 10⁴ are drawn at the edge) and found by these simulations "
+            "(filled; arrows: 80% not reached at the largest N run). The two orders agree, but the prediction is optimistic: "
+            f"{f_rec:.0f} against {v_rec:.0f} for the recommended design. It is therefore used only to rank designs.",
             dict(fim_n80={n: v for n, v in fim.items()}, validated_n80_T2={n: (None if not np.isfinite(v) else v) for (n, f), v in n80.items() if f == "T2"},
                  validated_n80_W={n: (None if not np.isfinite(v) else v) for (n, f), v in n80.items() if f == "W"}))
 

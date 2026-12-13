@@ -56,7 +56,7 @@ def main() -> None:
     save(fig, "figS6_bootstrap", supp=True)
     p = B[(B.pair == "RI2") & B.spread].set_index("dataset")
     caption("figS6_bootstrap",
-            "Calibrated likelihood-ratio tests of G60 = 0 (Task 4). (a–e) Null distributions of the LR (Hyb vs On) from "
+            "Calibrated likelihood-ratio tests of G60 = 0. (a–e) Null distributions of the LR (Hyb vs On) from "
             "parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and "
             "(except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 "
             "is the textbook threshold, which the null LR exceeds in "

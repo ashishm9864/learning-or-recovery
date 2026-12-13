@@ -128,8 +128,8 @@ def main() -> None:
             "last sequence before a rest to the first after it, produced by each process on its own, for 10 s and 60 s "
             "rests (the first rest of each length). Offline learning and RI recovery both grow with rest length; restart terms do not. (c) Offline gain "
             f"G(D) for three (κ, τc) pairs chosen to give the same gain over a 10 s rest (G10 = {g10}). A design with "
-            "only 10 s rests measures G10 alone, so κ and τc cannot be separated (the Fisher rank deficiency of "
-            "Benchmark 2). Parameter values are illustrative: "
+            "only 10 s rests measures G10 alone, so κ and τc cannot be separated (the rank deficiency "
+            "described in the text). Parameter values are illustrative: "
             f"η = {TH['eta']}, κ = {KAPPA}, τc = {TAU_C:g} s, a = {TH['a']}, τr = {TH['tau_r']:g} s, λ = {TH['lam']:g}; "
             f"A = {LIN['A']} s, β = {LIN['beta']} s, π = {LIN['pi']} s, ω = {LIN['omega']} s.",
             dict(g10=g10, kappa=KAPPA, tau_c=TAU_C))

@@ -1,9 +1,10 @@
-"""Paper tables, generated from results files (Task 5). Do not edit the output by hand.
+"""Paper tables, generated from results files. Do not edit the output by hand.
 
 python -m src.tables   ->  paper/tables/<name>.md (pandoc pipe table) and <name>.tex (booktabs), plus captions.json
 
 Main:          table1_datasets, table2_human_evidence, table3_designs
-Supplementary: tableS1_task2_verdicts, tableS2_published_designs, tableS3_fallback_fits, tableS4_hierarchical
+Supplementary: tableS1_task2_verdicts, tableS2_published_designs, tableS3_fallback_fits, tableS4_hierarchical (the planned
+               hierarchical fits), tableS5_parameters, tableS6_variants, tableS7_das34, tableS8_hier_constrained
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from .config import OUT_ROOT, RESULTS
+from .labels import clean, mlabel, plabel
 
 OUT = OUT_ROOT / "paper" / "tables"
 
@@ -27,16 +29,16 @@ DS = {  # id: (short name used in the results tables, source)
 }
 # Schedules as coded in human.SCHEDULES and data_preprocess._gr_blocks (text, not numbers from results).
 DESIGN = {
-    "gupta_rickard_2024": "M groups 12, S groups 36 training blocks; 10 or 30 s rests; then a 300 s rest and a test",
-    "gupta_rickard_2022": "as G&R 2024, with one extra warm-up block before the test",
+    "gupta_rickard_2024": "M groups: 12 training and 2 test blocks; S groups: 36 and 6; 10 or 30 s rests, 300 s before the test",
+    "gupta_rickard_2022": "as G&R 2024, with one unscored warm-up block between the long rest and the test",
     "das_2025_exp1": "Breaks: practice in short blocks with 10 s rests; No-Breaks: the same practice without them; "
-                     "both have two 303 s rests",
+                     "3 s countdown before each test, two rests of 303 s",
     "das_2025_exp2": "as Exp. 1 (online)",
     "das_2025_exp3": "10 blocks with 10 s rests; repeating or non-repeating sequence",
     "das_2025_exp4": "as Exp. 3",
     "openneuro_ds006502": "36 blocks of 10 s practice and 10 s rest",
 }
-USE = {"das_2025_exp3": "Task 1 only", "das_2025_exp4": "Task 1 only"}
+USE = {"das_2025_exp3": "separate tests", "das_2025_exp4": "separate tests"}
 DATASETS4 = ("gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "das_2025_exp2", "openneuro_ds006502")
 GROUP_LABEL = {"NoBreaks": "No-Breaks", "Nonrepeating": "non-repeating", "Repeating": "repeating"}
 
@@ -55,7 +57,8 @@ def _p(x) -> str:
 
 def _tex_escape(s: str) -> str:
     rep = {"&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "–": "--", "−": "$-$", "±": r"$\pm$", "≥": r"$\geq$",
-           "≤": r"$\leq$", "<": r"$<$", ">": r"$>$", "κ": r"$\kappa$", "τ": r"$\tau$", "·": r"$\cdot$", "×": r"$\times$",
+           "≤": r"$\leq$", "φ": r"$\phi$", "η": r"$\eta$", "λ": r"$\lambda$", "σ": r"$\sigma$", "β": r"$\beta$", "ω": r"$\omega$", "π": r"$\pi$",
+           "∞": r"$_\infty$", "→": r"$\rightarrow$", "²": r"$^2$", "<": r"$<$", ">": r"$>$", "κ": r"$\kappa$", "τ": r"$\tau$", "·": r"$\cdot$", "×": r"$\times$",
            "Δ": r"$\Delta$", "†": r"$^{\dagger}$", "ρ": r"$\rho$"}
     return "".join(rep.get(ch, ch) for ch in str(s))
 
@@ -91,74 +94,73 @@ def table1_datasets() -> None:
     for ds, x in d.groupby("dataset", sort=False):
         groups = ", ".join(f"{GROUP_LABEL.get(r.group, r.group)} {r.analysed}" for r in x.itertuples())
         rows.append({"Data set": DS[ds][1], "Design": DESIGN[ds], "Sessions in files": int(x.sessions.sum()),
-                     "Analysed": int(x.analysed.sum()), "Analysed per group": groups, "Used in": USE.get(ds, "Tasks 1 and 4")})
+                     "Analysed": int(x.analysed.sum()), "Analysed per group": groups, "Used in": USE.get(ds, "main tests")})
     t = pd.DataFrame(rows)
     write("table1_datasets", t,
           f"Public data sets re-analysed. {int(t['Analysed'].sum())} of {int(t['Sessions in files'].sum())} sessions were "
           "analysed after the pre-specified exclusion rule (fewer than 40 usable training sequences for Gupta & Rickard and "
           "ds006502, fewer than 5 for Das et al.).",
           dict(sessions=int(t["Sessions in files"].sum()), analysed=int(t["Analysed"].sum())),
-          "Counts from results/data_summary.csv. Each Gupta & Rickard session is treated as one participant; the published "
-          "counts differ from the files (see Methods).", align="p{3.2cm}p{4.6cm}rrp{3.2cm}l")
+          "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). "
+          "Main tests: the five data sets of Table 2. Separate tests: one rest length and few participants, so these two "
+          "experiments are tested group by group (Table S7).", align="p{3.2cm}p{4.6cm}rrp{3.2cm}l")
+
+
+def stability() -> dict[str, dict]:
+    """For each data set: in how many of the analyses run on it (extended test + variants) the model without offline learning is
+    rejected (Holm p < 0.05), and beyond Monte Carlo error. Plan 10: 'stable' = rejected in all of them."""
+    v = variants()
+    if v is None:
+        return {}
+    return {ds: dict(n=len(x), rejected=int((x.p_holm < 0.05).sum()), beyond_mc=int((x.p_holm_mc_hi < 0.05).sum()),
+                     stable=bool((x.p_holm < 0.05).all()), fails=list(x.variant[x.p_holm >= 0.05])) for ds, x in v.groupby("dataset")}
 
 
 def table2_human_evidence() -> None:
     s = json.loads((RESULTS / "task4_summary.json").read_text())
     boot = {r["dataset"]: r for r in s["bootstrap"]["rows"] if r["pair"] == "RI2" and r["spread"]}
-    ext = {r["dataset"]: r for r in s["bootstrap"].get("extension", {}).get("rows", [])}
-    gf = RESULTS / "gain_sizes.csv"
-    size = {(r.dataset, r.estimator): r for r in pd.read_csv(gf).itertuples()} if gf.exists() else {}
+    f = RESULTS / "task4_bootstrap_ext.csv"
+    ext = {r["dataset"]: r for r in pd.read_csv(f).query("pair == 'RI2'").to_dict("records")} if f.exists() else {}
+    gf, hf = RESULTS / "gain_sizes.csv", RESULTS / "review_hier.csv"
+    size = {r.dataset: r for r in pd.read_csv(gf).itertuples() if r.estimator == "pooled"} if gf.exists() else {}
+    hier = {r.dataset: r for r in pd.read_csv(hf).itertuples() if r.model == "Hyb_RI2_R1"} if hf.exists() else {}
+    stab = stability()
     n = pd.read_csv(RESULTS / "data_summary.csv").groupby("dataset").analysed.sum()
     rows, nums, B, Be = [], {}, None, None
-    EST = {"pooled": "Gain, ms: pooled fits", "hier_pos": "Gain, ms: hierarchical, slowing only",
-           "hier_planned": "Gain, ms: hierarchical, as planned"}
+    ms = lambda r: f"{_num(r.ms)} [{_num(r.ms_lo)}, {_num(r.ms_hi)}]" if r is not None else "–"
     for ds in DATASETS4:
-        short = DS[ds][0]
         b, e = boot.get(ds), ext.get(ds)
         if b is None:                              # smoke runs may skip a data set
             continue
-        B = b["B"]
-        extended = e is not None and e["B"] > b["B"]
-        if extended:
-            Be = e["B"]
-        e_txt = f"{_p(e['p_holm'])} ({_p(e['p_holm_mc_hi'])})" if extended else "not extended"
-        g = {k: size.get((ds, k)) for k in EST}
-        rows.append({"Data set": short, "N": int(n.get(ds, 0)), "LR": _num(b["lr_obs"], 1), "Null 95%": _num(b["lr_null_q95"], 1),
-                     "Holm p, planned (MC upper)": f"{_p(b['p_holm'])} ({_p(b['p_holm_mc_hi'])})",
-                     "Holm p, extended (MC upper)": e_txt,
-                     **{lab: f"{_num(g[k].ms)} [{_num(g[k].ms_lo)}, {_num(g[k].ms_hi)}]" if g[k] is not None else "–"
-                        for k, lab in EST.items()}})
-        nums[short] = dict(lr=b["lr_obs"], p_holm=b["p_holm"], p_holm_mc_hi=b["p_holm_mc_hi"],
-                           p_holm_ext=e["p_holm"] if extended else None, p_holm_ext_mc_hi=e["p_holm_mc_hi"] if extended else None,
-                           **{f"ms_{k}": g[k].ms if g[k] is not None else None for k in EST})
-    if B is not None:
-        rows = [{(f"Holm p, B = {B} (MC upper)" if k == "Holm p, planned (MC upper)" else
-                  f"Holm p, B = {Be:,} (MC upper)" if (k == "Holm p, extended (MC upper)" and Be) else k): v
-                 for k, v in r.items()} for r in rows]
-    t = pd.DataFrame(rows)
+        B, Be = b["B"], e["B"] if e else Be
+        rows.append({"Data set": DS[ds][0], "N": int(n.get(ds, 0)), "LR": _num(b["lr_obs"], 1),
+                     "Null 95%": _num((e or b)["lr_null_q95"], 1),
+                     "planned": f"{_p(b['p_holm'])} ({_p(b['p_holm_mc_hi'])})",
+                     "extended": f"{_p(e['p_holm'])} ({_p(e['p_holm_mc_hi'])})" if e else "–",
+                     "Analyses that reject": f"{stab[ds]['rejected']} of {stab[ds]['n']}" if ds in stab else "–",
+                     "Gain, ms: pooled fits": ms(size.get(ds)), "Gain, ms: hierarchical model": ms(hier.get(ds))})
+        nums[DS[ds][0]] = dict(lr=b["lr_obs"], p_holm=b["p_holm"], p_holm_mc_hi=b["p_holm_mc_hi"], p_holm_ext=e["p_holm"] if e else None,
+                               p_holm_ext_mc_hi=e["p_holm_mc_hi"] if e else None, rejected=stab.get(ds, {}).get("rejected"),
+                               ms_pooled=size[ds].ms if ds in size else None, ms_hier=hier[ds].ms if ds in hier else None)
+    t = pd.DataFrame(rows).rename(columns={"planned": f"Holm p, B = {B} (MC upper)", "extended": f"Holm p, B = {Be or 0:,} (MC upper)"})
     nsig = s["bootstrap"]["n_significant"]
-    ext_all = s["bootstrap"].get("extension", {})
+    rob = [DS[d][0] for d in DATASETS4 if d in ext and ext[d]["p_holm_mc_hi"] < 0.05]
     write("table2_human_evidence", t,
-          "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart "
-          f"terms in both). Pre-planned calibrated likelihood-ratio test: Holm p < 0.05 in {nsig} of 5 data sets at B = {B}"
-          + (f"; in the exploratory extension to B = {Be:,}, {len(ext_all.get('robust_to_mc_error', []))} stay below 0.05 even at "
-             "the Monte Carlo upper limit" if Be else "")
-          + ". Last three columns (exploratory): the gain over a 60 s rest in three versions of the model with offline "
-          "learning, with 90% intervals. They disagree, so the size of the gain is not established.",
-          nums,
-          "LR: observed likelihood ratio; Null 95%: 95th percentile of the LR in data simulated without offline learning. "
-          "MC upper: Holm multiplier applied to the upper end of the Clopper–Pearson 95% interval of p, i.e. the Holm p "
-          "allowing for Monte Carlo error from the finite number of simulated data sets. The extension (more simulations where "
-          "p was near 0.05) was decided after the planned run and is exploratory. Pooled fits: the fits behind the tests, in "
-          "which RI and warm-up can only slow each person (interval from resampling participants). Hierarchical, slowing only: "
-          "the average RI and warm-up terms are constrained to slow people. Hierarchical, as planned: they may also speed "
-          "people up, and did (Table S4 gives these fits in full). A rejected model shows that something is missing from it, "
-          "not what is missing.",
+          "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart terms in "
+          f"both). Planned calibrated test: Holm p < 0.05 in {nsig} of 5 data sets at B = {B} simulated data sets; with B = {Be or 0:,} "
+          f"(exploratory), {len(rob)} stay below 0.05 at the Monte Carlo upper limit. A rejection shows that something is missing from "
+          "the model, not what is missing.", nums,
+          "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC "
+          "upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the "
+          "extended test and the variants that change one modelling choice at a time (Table S6), the number with Holm p < 0.05. Gains: "
+          "time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning; in "
+          "both, RI and warm-up can only slow people. Pooled fits: people differ in speed and fatigue, and the interval comes from "
+          "resampling participants. Hierarchical model: Table S8.",
           align="lrrrrrrrr")
 
 
 def tableS4_hierarchical() -> None:
-    """The planned hierarchical fits: size of the gain, upper bound and leave-one-participant-out comparison (Task 4)."""
+    """The planned hierarchical fits: size of the gain, upper bound and leave-one-participant-out comparison."""
     s = json.loads((RESULTS / "task4_summary.json").read_text())
     if not (RESULTS / "task4_posteriors.csv").exists() or not (RESULTS / "gain_sizes.csv").exists():
         return
@@ -200,71 +202,97 @@ def tableS4_hierarchical() -> None:
           "approximation is used (Table S3).", align="llrrrrrr")
 
 
-def table3_designs() -> None:
-    s = json.loads((RESULTS / "task3_summary.json").read_text())
-    v = s["validation"]
-    rec = v["recommended"]
-    pw = pd.read_csv(RESULTS / "task3_validation_power.csv")
-    n80 = pd.read_csv(RESULTS / "task2_n80.csv") if (RESULTS / "task2_n80.csv").exists() else None
-    names = {rec: "Recommended (Task 3)", "D1": "D1: 10 s rests", "D1L": "D1L: 10 s rests, long session", "D4": "D4: optimised (Task 2)"}
-    rows, nums = [], {}
-    for dname in (rec, "D4", "D1L", "D1"):
-        x = pw[(pw.design == dname) & (pw.family == "T2")]
-        if x.empty:                                 # smoke runs validate fewer designs
-            continue
-        p40 = x[(x.N == 40) & (x.effect_ms == 50.0)]
-        nmax = int(x.N.max())
+def _pw(x) -> str:
+    return f"{100 * x.power:.0f}% ± {100 * x.se:.0f}"
 
-        def n80_of(eff):
-            y = x[x.effect_ms == eff].sort_values("N")
-            hit = y[y.power_RI2 >= 0.8]
-            if hit.empty:
-                return f"> {nmax}"
-            i = y.index.get_loc(hit.index[0])
-            if i == 0:
-                return f"≤ {int(y.N.iloc[0])}"
-            a, b = y.iloc[i - 1], y.iloc[i]
-            t = (0.8 - a.power_RI2) / (b.power_RI2 - a.power_RI2)
-            return f"{np.exp(np.log(a.N) + t * (np.log(b.N) - np.log(a.N))):.0f}"
-        fim = v["fim_n80"].get(dname)
-        rows.append({"Design": names[dname],
-                     "Power, N = 40, 50 ms": f"{100 * p40.power_RI2.iloc[0]:.0f}% ± {100 * p40.power_RI2_se.iloc[0]:.0f}" if len(p40) else "–",
-                     "N80, 50 ms": n80_of(50.0), "N80, 100 ms": n80_of(100.0),
-                     "N80, Fisher shortcut": _num(fim) if fim is not None and fim < 1e4 else "> 10,000"})
-        nums[names[dname]] = dict(power40=float(p40.power_RI2.iloc[0]) if len(p40) else None, fim_n80=fim)
-    t = pd.DataFrame(rows)
-    note2 = ""
-    if n80 is not None:
-        ss = pd.read_csv(RESULTS / "task2_sample_size.csv")
-        y = ss[(ss.design == "D4") & (ss.effect_ms == 50.0) & (ss.ri_true == "RI2")].set_index("N")
-        if {40, 160} <= set(y.index):
-            note2 = (f" Task 2's independent simulation of D4 under the same truth gives {100 * y.power_RI2[40]:.0f}% ± "
-                     f"{100 * y.power_RI2_se[40]:.0f} at N = 40 and {100 * y.power_RI2[160]:.0f}% ± {100 * y.power_RI2_se[160]:.0f} "
-                     "at N = 160; differences of this size come from Monte Carlo error, including that of the calibrated threshold.")
-            nums["D4_task2"] = dict(p40=float(y.power_RI2[40]), p160=float(y.power_RI2[160]))
-    write("table3_designs", t,
-          "Calibrated power of the recommended design and of reference designs (simulated cohorts with between-person "
-          "spread and AR(1) noise; truth: two-timescale RI, restart terms, offline gain over 60 s of the stated size). "
-          + (f"The recommended design needs about {v['N80_50ms_T2']:.0f} participants for 80% power at 50 ms."
-           if v.get("N80_50ms_T2") is not None else "80% power was not reached by the recommended design at the sample sizes simulated."),
+
+def _n80(r) -> str:
+    """N80 with its bootstrap interval; '> N' when 80% was not reached at the largest N run."""
+    if r is None:
+        return "–"
+    f = lambda v: f"{v:.0f}" if np.isfinite(v) else f"> {r.n_max}"
+    return f(r.n80) if not np.isfinite(r.n80) and not np.isfinite(r.lo) else f"{f(r.n80)} [{f(r.lo)}, {f(r.hi)}]"
+
+
+def table3_designs() -> None:
+    """Power and N80 of the recommended and reference designs (src/design_review.py)."""
+    if not (RESULTS / "review_power.csv").exists():
+        return
+    v = json.loads((RESULTS / "task3_summary.json").read_text())["validation"]
+    P, T = pd.read_csv(RESULTS / "review_power.csv"), pd.read_csv(RESULTS / "review_n80.csv")
+    five = json.loads((RESULTS / "review_design_5s.json").read_text()) if (RESULTS / "review_design_5s.json").exists() else {}
+    fim = {"REC": v["fim_n80"].get(v["recommended"]), "D4": v["fim_n80"].get("D4"), "D1L": v["fim_n80"].get("D1L"),
+           "REC5": five.get("n80_fim_worst")}
+    ROWS = [("Recommended", "prec", "REC", "T2", 1.0), ("Recommended, other dynamics", "prec", "REC", "W", 1.0),
+            ("Recommended, shortest rest 5 s", "rest5", "REC5", "T2", 1.0), ("D4: optimised for one-timescale RI", "prec", "D4", "T2", 1.0),
+            ("D1L: only 10 s rests, long session", "prec", "D1L", "T2", 1.0)]
+    Ns = (80, 120, 160) if (P.N >= 80).any() else tuple(sorted(P.N.unique()))[:3]
+    rows, nums = [], {}
+    for lab, part, dn, fam, sp in ROWS:
+        g = P[(P.part == part) & (P.design == dn) & (P.family == fam) & (P.kind == "std") & (P.spread == sp) & (P.analysis == "standard")]
+        t = T[(T.part == part) & (T.design == dn) & (T.family == fam) & (T.kind == "std") & (T.spread == sp) & (T.analysis == "standard")]
+        if not len(g):
+            continue
+        e = g[g.effect_ms == 50].set_index("N")
+        pick = lambda ms: next(iter(t[t.effect_ms == ms].itertuples()), None)
+        rows.append({"Design": lab, **{f"Power, N = {n}": _pw(e.loc[n]) if n in e.index else "–" for n in Ns},
+                     "N80, 50 ms [95% interval]": _n80(pick(50.0)), "N80, 100 ms [95% interval]": _n80(pick(100.0)),
+                     "N80, Fisher shortcut": "–" if fim.get(dn) is None or fam == "W" else _num(fim[dn]) if fim[dn] < 1e4 else "> 10,000"})
+        nums[lab] = dict(n80=pick(50.0).n80 if pick(50.0) else None, power={int(n): float(x) for n, x in e.power.items()})
+    r = next(iter(T[(T.part == "prec") & (T.design == "REC") & (T.family == "T2") & (T.effect_ms == 50) & (T.analysis == "standard")].itertuples()), None)
+    head = (f" The recommended design needs about {r.n80:.0f} participants for 80% power at 50 ms." if r is not None and np.isfinite(r.n80) else "")
+    write("table3_designs", pd.DataFrame(rows),
+          "Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power "
+          "(simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms)." + head,
           nums,
-          "N80: participants for 80% power, interpolated in log N between simulated sample sizes; '>' = not reached at the "
-          "largest N simulated. The Fisher shortcut ranks the designs in the same order as the simulation (Spearman "
-          f"ρ = {v['fim_validation_spearman']:.2f}) but is far too optimistic about N, so sample sizes come from simulation only."
-          + note2,
-          align="lrrrr")
+          "Power ± standard error, which includes the error of the simulated threshold (2,000 null and 1,000 alternative studies per "
+          "cell; 1,000 and 500 for the 5 s version). N80: interpolated in log N, with a bootstrap 95% interval; '>' = not reached at "
+          "the largest N simulated. Other dynamics: the learning and recovery parameters fitted to G&R 2024. The Fisher shortcut ranks "
+          "the designs correctly but is far too optimistic about N, so sample sizes come from simulation only.",
+          align="p{4.6cm}" + "r" * (len(rows[0]) - 1) if rows else None)
+
+
+def _pn(key: str) -> float:
+    d = json.loads((RESULTS / "paper_numbers.json").read_text()) if (RESULTS / "paper_numbers.json").exists() else {}
+    return d.get("numbers", d).get(key, {}).get("value", float("nan"))
+
+
+S1 = {  # readable versions of the questions and criteria written in the plan of the realistic simulations
+    "Q1": ("BIC favours offline learning when there is none (idealised benchmark: {bic:.0f}% chose the offline-only model)",
+           "Truth On·RI1 with restart terms, D1, N = 40: share of studies choosing any model with offline learning. Held: ≥ 50%; "
+           "weakened: 20–50%; failed: < 20%"),
+    "Q2": ("The 60 s gain is recovered well (idealised benchmark: r = {k60:.2f} under D4)",
+           "Correlation between estimated and true G60 under D4, N = 40, with two-timescale RI in truth and analysis. Held: within 0.15"),
+    "Q3": ("Design ranking D4, D5 > D3 > D2 > D1 (idealised benchmark)",
+           "Calibrated power in the reference case, N = 40, two-timescale truth; each step larger than 2 Monte Carlo SE"),
+    "Q4": ("Slow fatigue is mistaken for offline learning by an analysis with one-timescale RI",
+           "No offline learning, two-timescale RI, N = 40, D2 or D3: the uncalibrated test (LR > 2.71) of the one-timescale models "
+           "rejects in more than 10% of studies"),
+    "Conclusion check": ("A design with one rest length cannot detect offline learning",
+                         "Calibrated power ≥ 80% for D1 or D1b at N = 40 in the reference case would overturn the claim")}
 
 
 def tableS1_task2_verdicts() -> None:
     d = pd.read_csv(RESULTS / "task2_verdicts.csv")
-    d.columns = ["Earlier finding", "Criterion (set before the runs)", "Result", "Verdict"]
-    write("tableS1_task2_verdicts", d,
-          "Earlier findings re-tested with realistic simulated cohorts (Task 2, analysis plan 02).", {},
-          "Criteria were written in the analysis plan before any simulation ran.", align="p{4cm}p{5.5cm}p{3.5cm}l")
+    rows = []
+    for r in d.itertuples():
+        k = r.question.split(":")[0]
+        q, c = S1.get(k, (clean(r.question), clean(r.criterion)))
+        q = q.format(bic=100 * _pn("b2.bic.D1.OnlineRI_to_OfflineOnly"), k60=_pn("b2.recovery.D4.K60"))
+        rows.append({"Finding of the idealised benchmark": q, "Criterion, set before the runs": c, "Result": clean(r.result), "Verdict": r.verdict})
+    write("tableS1_task2_verdicts", pd.DataFrame(rows),
+          "Findings of the idealised benchmark re-tested with realistic simulated people.", {},
+          "Designs (12 blocks of 10 sequences): D1, rests of 10 s; D1b, 10 s rests with the same total rest as D4; D2, 10 and 30 s rests "
+          "and a 300 s rest before a test; D3, rests of 5 to 90 s and a 300 s rest; D4 and D5, schedules optimised for one-timescale RI. "
+          "Reference case: G60 = 0.13, time constant of offline learning 30 s.", align="p{4.4cm}p{6cm}p{3.6cm}p{2.2cm}")
 
 
 def tableS2_published_designs() -> None:
     d = pd.read_csv(RESULTS / "task3_audit.csv")
+    f = RESULTS / "power_full_error.csv"
+    if f.exists():                                  # standard errors that include the error of the simulated threshold
+        full = pd.read_csv(f).query("source == 'audit' and effect_ms == 50").set_index("design")
+        d["power_50ms_se"] = full.se.reindex(d.study).to_numpy()
     t = pd.DataFrame({"Study": d.study, "N": d.N, "Rests (s)": d.rest_values,
                       "Power, 50 ms": [f"{100 * p:.0f}% ± {100 * e:.0f}" for p, e in zip(d.power_50ms, d.power_50ms_se)],
                       "LR > 2.71, no offline": [f"{100 * x:.0f}%" for x in d.fp_uncalibrated],
@@ -274,12 +302,12 @@ def tableS2_published_designs() -> None:
           "What published designs could detect, simulated at each study's own sample size (calibrated test, offline gain "
           f"of 50 ms over 60 s). Highest power: {100 * d.power_50ms.max():.0f}%.",
           dict(max_power=float(d.power_50ms.max())),
-          "Designs rebuilt from the Methods of each study. 'LR > 2.71': false-positive rate of the uncalibrated test when "
+          "Designs rebuilt from the Methods of each study. Power ± standard error, including the error of the threshold. 'LR > 2.71': false-positive rate of the uncalibrated test when "
           "there is no offline learning (nominal 5%).", align="lrlrrrp{5cm}")
 
 
 def tableS3_fallback_fits() -> None:
-    """The hierarchical fits that used the planned Laplace fallback (plan 04 addenda 9-10)."""
+    """The planned hierarchical fits that used the Laplace fallback (plan 04 addenda 9-10)."""
     f = RESULTS / "task4_diagnostics.csv"
     if not f.exists():
         return
@@ -295,11 +323,11 @@ def tableS3_fallback_fits() -> None:
         c = cmp_[(cmp_.dataset == r.dataset) & (cmp_.model == r.model) & (cmp_.gain == "G60")]
         c = c.iloc[0] if len(c) else None
         lr = loo[(loo.dataset == r.dataset) & (loo.ri == "RI2")] if len(loo) else loo
-        rows.append({"Data set": r.dataset, "Model": r.model, "N": int(r.n),
+        rows.append({"Data set": r.dataset, "Model": mlabel(r.model).replace("+R", ""), "N": int(r.n),
                      "First run: max R-hat, min ESS": f"{r.max_rhat:.3f}, {r.min_ess_bulk:.0f}",
                      "Retry: max R-hat, min ESS": f"{r.retry_rhat:.3f}, {r.retry_ess:.0f}",
-                     "Worst-mixing parameters": (c.worst_mixing if c is not None else
-                                                 r.worst_mixing if isinstance(getattr(r, "worst_mixing", None), str) else "–"),
+                     "Worst-mixing parameters": plabel(c.worst_mixing if c is not None else
+                                                       r.worst_mixing if isinstance(getattr(r, "worst_mixing", None), str) else "–"),
                      "G60 ms, Laplace: median [95% bound]": (f"{c.laplace_median_ms:.0f} [{c.laplace_upper95_ms:.0f}]"
                                                              if c is not None else "online model (G60 = 0)"),
                      "G60 ms, unconverged NUTS": (f"{c.nuts_median_ms:.0f} [{c.nuts_upper95_ms:.0f}]" if c is not None else "–"),
@@ -320,7 +348,7 @@ def tableS3_fallback_fits() -> None:
               "NUTS runs in this table had reached them.") if bt else ""
     nums["better_solutions"] = {DS[r.dataset][0]: r.log_units_better for r in bt}
     write("tableS3_fallback_fits", t,
-          f"The {len(t)} hierarchical fits that used the pre-planned Laplace fallback. NUTS failed the convergence rule "
+          f"The {len(t)} planned hierarchical fits that used the Laplace fallback. NUTS failed the convergence rule "
           "(max R-hat < 1.01 and min bulk ESS > 400) at the first run and again at the retry, so inference uses a Laplace "
           "approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation "
           "with the one from the NUTS draws that failed the rule (exploratory; not used for inference).",
@@ -334,9 +362,145 @@ def tableS3_fallback_fits() -> None:
           align="llrrrp{2.6cm}rrl")
 
 
+def tableS5_parameters() -> None:
+    """Every parameter with its bounds in the fits and its prior in the hierarchical model, read from the code."""
+    from . import hier as H
+    from . import models as M
+    g = lambda v: f"{v:g}" if v >= 1e-3 else f"{v:.0e}".replace("e-0", "e-")
+    LAB = {"eta": ("η", "share of the gap closed per sequence (online learning)"),
+           "G60": ("G60", "share of the gap closed by a 60 s rest (offline learning)"),
+           "s": ("s", "shape of the offline gain over time (0: immediate, 1: slowest)"),
+           "a": ("a", "build-up of RI per sequence"), "tau_r": ("τr", "recovery time constant of RI, fast part (s)"),
+           "rho": ("ρ", "ratio of the slow to the fast recovery time constant"), "phi": ("φ", "weight of the slow part of RI"),
+           "lam": ("λ", "decay of the warm-up decrement (sequences)")}
+    rows = []
+    for q, (sym, what) in LAB.items():
+        lo, hi = M.GBOUNDS[q]
+        if f"log_{q}" in H.LOG_PRIORS:
+            m, sd, l, h = H.LOG_PRIORS[f"log_{q}"]
+            pr = f"log-normal: median {g(np.exp(m))}, log SD {sd:g}; {g(np.exp(l))} to {g(np.exp(h))}"
+        else:
+            pr = f"uniform, {g(lo)} to {g(hi)}" if lo > 0 else f"uniform, 0 to {g(hi)}"
+        rows.append({"Parameter": sym, "Meaning": what, "Bounds in the fits": f"{g(lo) if lo else '0'} to {g(hi)}", "Prior in the hierarchical model": pr})
+    mu, sd = H.MU_PRIOR
+    for k, (sym, what) in enumerate((("y∞", "floor (s)"), ("A", "skill gap at the start (s)"), ("β", "slowing at full RI (s)"),
+                                     ("ω", "warm-up decrement at the first sequence (s)"))):
+        rows.append({"Parameter": sym, "Meaning": what, "Bounds in the fits": "free" if k == 0 else "≥ 0, per person",
+                     "Prior in the hierarchical model": f"population mean: normal({mu[k]:g}, {sd[k]:g}); SD: half-normal({H.TAU_PRIOR[k]:g})"
+                     + ("" if k == 0 else "; each person ≥ 0")})
+    rows += [{"Parameter": "π", "Meaning": "preplanning: change of the first sequence (s)", "Bounds in the fits": "free",
+              "Prior in the hierarchical model": "not used (first sequences not scored)"},
+             {"Parameter": "σ", "Meaning": "noise SD of one person (s)", "Bounds in the fits": "from the weights",
+              "Prior in the hierarchical model": "ln σ: normal(m, s) over people, m: normal(ln 0.3, 1), s: half-normal(1)"},
+             {"Parameter": "AR(1)", "Meaning": "correlation of successive residuals in a block", "Bounds in the fits": "working independence",
+              "Prior in the hierarchical model": "uniform, -0.5 to 0.95"}]
+    write("tableS5_parameters", pd.DataFrame(rows),
+          "Parameters of the models, their bounds in the pooled fits and their priors in the hierarchical model.", {},
+          "Dynamic parameters (top eight) are shared within a data set; the linear ones belong to a person. The correlations between "
+          "the linear parameters have an LKJ(2) prior. The population means of y∞, A, β and ω are those before truncation to "
+          "non-negative values.", align="lp{5.6cm}p{3cm}p{6.4cm}")
+
+
+VARIANTS = (("primary", "None: the planned test"), ("train", "Training blocks only (no test after the long rest)"),
+            ("first_scored", "First sequence of each block scored, preplanning term active"),
+            ("free_start", "Start-of-block term may be a cost or a benefit"),
+            ("first_free", "Both of the above"), ("spread05", "Person spread in η and τr halved"),
+            ("spread15", "Person spread in η and τr multiplied by 1.5"), ("logtime", "Response: log time"),
+            ("rate", "Response: speed (keys per second)"), ("gls", "Likelihood whitened for AR(1) noise"))
+
+
+def variants() -> pd.DataFrame | None:
+    """All calibrated tests of the five main data sets: the extended primary test and its variants (plan 10, A)."""
+    a, b = RESULTS / "task4_bootstrap_ext.csv", RESULTS / "review_bootstrap.csv"
+    if not (a.exists() and b.exists()):
+        return None
+    p = pd.read_csv(a).query("pair == 'RI2'").assign(variant="primary")
+    p = p.rename(columns={"p_boot": "p"})
+    keep = ["variant", "dataset", "B", "lr_obs", "lr_null_q95", "p", "p_holm", "p_holm_mc_hi"]
+    r = pd.read_csv(b)
+    return pd.concat([p[keep], r[~r.variant.str.startswith("das34")][keep]], ignore_index=True)
+
+
+def tableS6_variants() -> None:
+    v = variants()
+    if v is None:
+        return
+    rows, nums = [], {}
+    for k, lab in VARIANTS:
+        x = v[v.variant == k].set_index("dataset")
+        if not len(x):
+            continue
+        cell = lambda d: (f"{_p(x.p_holm[d])}{' **' if x.p_holm_mc_hi[d] < 0.05 else ' *' if x.p_holm[d] < 0.05 else ''}" if d in x.index else "–")
+        rows.append({"What changes": lab, "B": f"{int(x.B.max()):,}", **{DS[d][0]: cell(d) for d in DATASETS4}})
+        nums[k] = {d: float(x.p_holm[d]) for d in x.index}
+    write("tableS6_variants", pd.DataFrame(rows),
+          "Do the rejections depend on choices in the analysis? Holm-adjusted p of the calibrated test of a model without offline "
+          "learning, with one thing changed at a time (exploratory).", nums,
+          "Each row is calibrated with its own simulated data sets (B per data set), which are analysed in the same way as the real data; "
+          "Holm correction over the data sets of the row. * p < 0.05; ** also below 0.05 at the upper end of the 95% interval for the "
+          "Monte Carlo error. A dash: not applicable.", align="p{6.4cm}rrrrrr")
+
+
+def tableS7_das34() -> None:
+    f = RESULTS / "review_bootstrap.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f)
+    a, b = (d[d.variant == k].set_index("dataset") for k in ("das34_notfirst", "das34_first"))
+    if not len(a) and not len(b):
+        return
+    rows, nums = [], {}
+    for ds in dict.fromkeys([*a.index, *b.index]):
+        e, c = ds.replace("das_2025_exp", "").split("-")
+        r = {"Group": f"Exp. {e}, {GROUP_LABEL.get(c, c)}"}
+        for lab, x in (("first sequences not scored", a), ("first sequences scored", b)):
+            if ds in x.index:
+                y = x.loc[ds]
+                r["N"] = int(y.n)
+                r[f"G10, {lab}"] = f"{y.G10_obs:.2f}"
+                r[f"LR (null 95%), {lab}"] = f"{y.lr_obs:.1f} ({y.lr_null_q95:.1f})"
+                r[f"Holm p (MC upper), {lab}"] = f"{_p(y.p_holm)} ({_p(y.p_holm_mc_hi)})"
+                nums[f"{ds} {lab}"] = dict(p_holm=float(y.p_holm), G10=float(y.G10_obs))
+        rows.append(r)
+    B = int(max(a.B.max() if len(a) else 0, b.B.max() if len(b) else 0))
+    write("tableS7_das34", pd.DataFrame(rows),
+          f"Das et al. (2025), Experiments 3 and 4: calibrated tests in each group (B = {B:,}; exploratory).", nums,
+          "Ten blocks separated by 10 s rests. With one rest length only G10, the share of the skill gap closed by a 10 s rest, is "
+          "identified. Non-repeating: every sequence is new, so there is no sequence to consolidate. Holm correction over the four groups.",
+          align="l" + "r" * 7)
+
+
+def tableS8_hier_constrained() -> None:
+    f = RESULTS / "review_hier.csv"
+    if not f.exists():
+        return
+    d, s = pd.read_csv(f), json.loads((RESULTS / "review_hier.json").read_text())
+    rows, nums = [], {}
+    for ds in DATASETS4:
+        h = d[(d.dataset == ds) & (d.model == "Hyb_RI2_R1")]
+        if not len(h):
+            continue
+        h, j = h.iloc[0], s[ds]
+        rows.append({"Data set": DS[ds][0], "Fit": h.fit, "Max R-hat, min ESS": f"{h.max_rhat:.3f}, {h.min_ess_bulk:.0f}" if np.isfinite(h.max_rhat) else "–",
+                     "G60 [90% CrI]": f"{h.G60:.2f} [{h.G60_lo:.2f}, {h.G60_hi:.2f}]", "Gain, ms [90% CrI]": f"{_num(h.ms)} [{_num(h.ms_lo)}, {_num(h.ms_hi)}]",
+                     "Slowing by RI, ms": f"{_num(h.ri_ms)} [{_num(h.ri_lo)}, {_num(h.ri_hi)}]",
+                     "Warm-up cost, ms": f"{_num(h.warm_ms)} [{_num(h.warm_lo)}, {_num(h.warm_hi)}]",
+                     "ΔLOO ± SE": f"{_num(j['d_elpd'], 1)} ± {_num(j['d_elpd_se'], 1)}{' †' if j['high_k_left'] else ''}",
+                     "Bound covers truth": f"{j['upper_covers']} of {j['n_check']}", "Usable": "yes" if j["usable"] else "no"})
+        nums[DS[ds][0]] = dict(ms=float(h.ms), G60=float(h.G60), usable=bool(j["usable"]))
+    write("tableS8_hier_constrained", pd.DataFrame(rows),
+          "The hierarchical model in which RI and warm-up can only slow each person, with offline learning (exploratory).", nums,
+          "CrI: credible interval. Slowing by RI: average over the scored sequences. Warm-up cost: at the second sequence of a block. "
+          "ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline "
+          "learning; † some participants with Pareto-k > 0.7 could not be refitted. Bound covers truth: simulated data sets, with people "
+          "who differ in learning and recovery, in which the 95% upper bound was above the true gain. Usable: the fit passed its "
+          "diagnostics and the bound covered the truth in at least 18 of 20 simulated data sets.", align="llrrrrrrrl")
+
+
 def main() -> None:
     for f in (table1_datasets, table2_human_evidence, table3_designs, tableS1_task2_verdicts, tableS2_published_designs,
-              tableS3_fallback_fits, tableS4_hierarchical):
+              tableS3_fallback_fits, tableS4_hierarchical, tableS5_parameters, tableS6_variants, tableS7_das34,
+              tableS8_hier_constrained):
         f()
 
 

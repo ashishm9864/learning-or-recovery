@@ -14,6 +14,7 @@ where key is a paper_numbers.json key and format is one of
     p           p-value: 3 decimals, or "< 0.001"
     int         rounded integer with thousands separator
     str         the value as text (LaTeX special characters escaped)
+    model       a model name from the code, written as in the paper (Hyb_RI2_R1 -> Hyb·RI2+R)
 Design constants (rest lengths, planned simulation counts, thresholds) are written as \\dc{...}; src/check_numbers.py
 checks that no other bare number appears in the text.
 
@@ -31,6 +32,7 @@ import subprocess
 import sys
 
 from .config import OUT_ROOT, RESULTS, ROOT, SMOKE
+from .labels import mlabel
 
 SRC = ROOT / "paper" / "main.src.tex"
 OUT = OUT_ROOT / "paper"
@@ -93,6 +95,8 @@ def fmt(v, spec: str | None, tex: bool = True) -> str:
         return (s.replace(r"$<$\,", "< ").replace(MINUS, "-").replace("{,}", ",").replace("\\_", "_")
                 .replace("\\%", "%").replace("\\&", "&"))
     spec = (spec or ".2f").strip()
+    if spec == "model":
+        return mlabel(str(v)).replace("·", r"$\cdot$")
     if spec == "str" or isinstance(v, str):
         return _tex_escape(str(v))
     if isinstance(v, bool):

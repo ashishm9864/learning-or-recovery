@@ -1,4 +1,4 @@
-"""Figure 4: audit of published designs (Task 3, plan §6). Reads results/task3_audit.csv and task3_summary.json."""
+"""Figure 3 of the paper: audit of published designs. Reads results/task3_audit.csv, power_full_error.csv and review_power.csv."""
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
@@ -17,8 +17,15 @@ def main() -> None:
     y = np.arange(len(A))
     fig, axes = plt.subplots(1, 2, figsize=(W2, 2.7), gridspec_kw=dict(width_ratios=[1, 1], wspace=0.08))
     fim = pd.read_csv(RESULTS / "task3_audit_fim.csv").set_index("name")
+    full = pd.read_csv(RESULTS / "power_full_error.csv").query("source == 'audit' and effect_ms == 50").set_index("design")
+    A["power_50ms_se"] = full.se.reindex(A.study).to_numpy()             # includes the error of the simulated threshold
+    if (RESULTS / "review_power.csv").exists():
+        r = pd.read_csv(RESULTS / "review_power.csv")
+        r = r[(r.part == "prec") & (r.design == "REC") & (r.family == "T2") & (r.effect_ms == 50) & (r.N == 40) & (r.analysis == "standard")]
+        if len(r):
+            val = {**val, "power_N40_50ms_T2": float(r.power.iloc[0])}
     A["g60_identified"] = [bool(np.isfinite(fim.loc[s_, "sd_centre"])) for s_ in A.study]
-    labels = [f"{r.study}, N = {r.N}\nrests {r.rest_values} s · rank {r.fisher_rank} · G60 "
+    labels = [f"{r.study}, N = {r.N}\nrests {r.rest_values} s · rank {r.fisher_rank.replace('/', ' of ')} · G60 "
               + ("identified" if r.g60_identified else "NOT identified") for _, r in A.iterrows()]
 
     # a: calibrated power at the study's own N, 50 ms gain over 60 s
@@ -27,7 +34,7 @@ def main() -> None:
     ax.barh(y, p, height=0.55, color=BLUE, edgecolor="white", lw=0.8)
     ax.errorbar(p, y, xerr=2 * se, fmt="none", ecolor=INK, elinewidth=0.7, capsize=1.8)
     for yi, v in zip(y, p):
-        ax.text(v + 2 * se.max() + 2, yi, f"{v:.0f}%", va="center", fontsize=6.2, color=INK)
+        ax.text(v + 2 * se[yi] + 1.5, yi, f"{v:.0f}%", va="center", fontsize=6.2, color=INK)
     ax.axvline(80, color=MUTED, ls=(0, (1.5, 1.5)), lw=0.8)
     ax.text(81, len(A) - 0.6, "80%", fontsize=6, color=MUTED, ha="left", va="bottom")
     if "power_N40_50ms_T2" in val:
@@ -41,7 +48,7 @@ def main() -> None:
     ax.set_xlabel("Calibrated power, 50 ms gain (%)")
     panel(ax, "a", "Power at the study's own N")
 
-    # b: model recovery by BIC among the 8 Task 2 models
+    # b: model recovery by BIC among eight models
     ax = axes[1]
     series = [("recovery_On_RI2", "No offline truth: On·RI2 chosen", BLUE, "o"),
               ("offline_picked_when_absent", "No offline truth: an offline model chosen", VERM, "s"),
@@ -64,14 +71,13 @@ def main() -> None:
     worst = A.loc[A.power_50ms.idxmax()]
     caption("fig4_audit",
             "Audit of published designs. Each design was rebuilt from its Methods (median sequences per block in the data) "
-            "and simulated at the study's actual N with the Task 2 person model, AR(1) noise and quality control. "
-            "Row labels give the rest lengths, the rank of the Fisher information matrix at the prior centre (dynamic plus "
-            "per-arm linear parameters), and whether G60 is identified (no weight in the null space). With a single rest "
-            "length (10 s) G60 is not identified. The G&R designs lose one rank to another parameter but identify G60. (a) Calibrated power to detect a 50 ms offline gain "
-            "over a 60 s rest (two-timescale RI truth T2; threshold from matched null studies; whiskers ±2 Monte Carlo SE). "
+            "and simulated at the study's actual N with realistic people, AR(1) noise and the quality control of the real data. "
+            "Row labels give the rest lengths, the rank of the Fisher information matrix (dynamic plus per-arm linear "
+            "parameters; the text says which parameters are missing), and whether G60 is identified. (a) Calibrated power to detect a 50 ms offline gain "
+            "over a 60 s rest (truth: two-timescale RI and restart terms; threshold from matched null studies; whiskers: ± 2 standard errors, including the error of the threshold). "
             f"No published design reaches 80%; the highest is {worst.study} at {100 * worst.power_50ms:.0f}%."
             + (f" Dashed line: the recommended design at N = 40 ({100 * val['power_N40_50ms_T2']:.0f}%)." if "power_N40_50ms_T2" in val else "")
-            + f" (b) Model selection by BIC among the 8 Task 2 models ({n_rec} studies per cell), in the 2024 world without "
+            + f" (b) Model selection by BIC among eight models ({n_rec} studies per cell), in a world fitted to G&R 2024 without "
             "offline learning (circles: the true model chosen; squares: a model with offline learning chosen) and with a "
             "50 ms offline gain (diamonds: the true model chosen).",
             dict(max_power=float(A.power_50ms.max()), study_max=str(worst.study),
