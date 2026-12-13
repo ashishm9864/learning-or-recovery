@@ -524,15 +524,16 @@ def ar1_layout(n: int, block: np.ndarray, sigma: np.ndarray, rho: float, rng: np
     return e * np.asarray(sigma, float)[:, None]
 
 
-def simulate_arm(t: S2.Truth, n: int, arm: dict, rng: np.random.Generator, spread: bool = True) -> dict:
-    """As src.simulate2.simulate, for any block layout."""
+def simulate_arm(t: S2.Truth, n: int, arm: dict, rng: np.random.Generator, spread: float = 1.0, mean=None) -> dict:
+    """As src.simulate2.simulate, for any block layout. ``spread``: factor on the SD of the person factors (0 = identical
+    dynamics). ``mean(m, th, lin, brk, pos, z)``: another mean curve, returning (mu, true gain in ms); see src.design_review."""
     cal = S2.calibration()
     W = cal["worlds"][t.world]
     L = layout(arm)
     brk, block, pos = L["brk"], L["block"], L["pos"]
     T = len(brk)
     m, th = M.gmodel(t.model), t.th
-    sp = cal["spread"]["between_sd_log"] if spread else {"eta": 0.0, "tau_r": 0.0}
+    sp = {k: float(spread) * v for k, v in cal["spread"]["between_sd_log"].items()}
     idx = rng.integers(0, len(W["linear"]), n)
     lin = np.array(W["linear"], float)[idx]
     if not t.restart:
@@ -546,6 +547,9 @@ def simulate_arm(t: S2.Truth, n: int, arm: dict, rng: np.random.Generator, sprea
             thi["eta"] = float(np.clip(thi["eta"] * np.exp(sp["eta"] * z[i, 0]), 1e-9, 0.5))
         if "tau_r" in thi:
             thi["tau_r"] = float(np.clip(thi["tau_r"] * np.exp(sp["tau_r"] * z[i, 1]), 0.5, 1000.0))
+        if mean is not None:
+            mu[i], ms[i] = mean(m, thi, lin[i], brk, pos, np.exp(sp["eta"] * z[i, 2] - sp["eta"] ** 2 / 2))
+            continue
         if thi.get("G60", 0) > 0:
             thi["G60"] = float(min(thi["G60"] * np.exp(sp["eta"] * z[i, 2] - sp["eta"] ** 2 / 2), 0.9))
             g60[i] = thi["G60"]

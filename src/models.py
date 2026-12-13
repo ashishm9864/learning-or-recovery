@@ -1024,6 +1024,9 @@ class GObjective:
             self.prev, gap = np.concatenate([p for p, _ in pg]).astype(np.int64), np.concatenate([g for _, g in pg])
             self.r = np.where(self.prev >= 0, np.sign(self.ar) ** gap * abs(self.ar) ** gap, 0.0)
             self.c = np.sqrt(1 - self.r**2)
+            # unequal weights within a series: the standardised residuals sqrt(w) e are the AR(1) process
+            pw = np.concatenate([np.where(p >= 0, d.w[p], 1.0) for (p, _), d in zip(pg, data)])
+            self.r = self.r * np.sqrt(pw / np.where(self.w > 0, self.w, 1.0))
             self.yw = self.y.copy()[:, None]
             for a, b in zip(self.off[:-1], self.off[1:]):
                 _whiten(self.yw[a:b], self.prev[a:b], self.r[a:b], self.c[a:b])
