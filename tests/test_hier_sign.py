@@ -68,7 +68,7 @@ def test_far_from_the_boundary_it_is_the_planned_model():
 
 
 def test_population_mean_and_sampler():
-    """E[b] from the gradient identity equals the mean of simulated people, who all have A, beta, omega >= 0."""
+    """E[b] by quadrature equals the mean of simulated people, who all have A, beta, omega >= 0."""
     H._jax()
     th = _th()
     L_S = th["tau"][:, None] * th["L_corr"]
@@ -87,3 +87,22 @@ def test_gradient_is_finite_and_correct():
     g = np.asarray(jax.grad(f)(jax.numpy.asarray(th["mu"])))
     num = [(float(f(th["mu"] + e)) - float(f(th["mu"] - e))) / 2e-5 for e in 1e-5 * np.eye(4)]
     assert np.allclose(g, num, rtol=1e-4, atol=1e-4)
+
+
+def test_population_mean_stays_positive_far_below_zero():
+    """A location parameter many SDs below zero: the mean over people is small and positive (exponential-like tail)."""
+    H._jax()
+    e = np.asarray(P.population_mean(np.array([1.0, 0.5, 0.2, -40.0]), np.diag([0.3, 0.3, 0.2, 1.0])))
+    assert np.isclose(e[3], 1 / 40, rtol=0.05) and (e[1:] > 0).all()
+
+
+def test_simulated_people_and_refit_recover_a_large_gain():
+    """Simulate, then fit: true G60 = 0.3 in 30 people with little noise is recovered within its 90% interval +- 0.1."""
+    jax = H._jax()
+    data = _toy(30)
+    data["cond"] = np.zeros(30)
+    th = {**_th(), "G60": 0.3, "mu": np.array([0.7, 1.5, 1.0, 0.1]), "tau": np.array([0.1, 0.1, 0.1, 0.05]), "m_sig": np.log(0.02), "s_sig": 0.1}
+    y, ms, g = P.simulate(data, th, "gain", np.random.default_rng(2))
+    f = lambda G: float(P.person_ll({**data, "y": y}, {**th, "G60": G}, "Hyb_RI2_R1").sum())
+    grid = np.arange(0.2, 0.41, 0.02)
+    assert abs(grid[np.argmax([f(v) for v in grid])] - g) <= 0.021 and ms > 0

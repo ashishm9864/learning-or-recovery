@@ -81,8 +81,9 @@ def _grid():
     return np.log(u), np.log(w)
 
 
-def log_orthant(m, L):
-    """log P(x > 0) for x = m + L z, z ~ N(0, I_3), L lower triangular. m: (..., 3); L: 3 x 3 nested list of (...)."""
+def log_orthant(m, L, mean: bool = False):
+    """log P(x > 0) for x = m + L z, z ~ N(0, I_3), L lower triangular. m: (..., 3); L: 3 x 3 nested list of (...).
+    ``mean``: also E[x | x > 0], from the same nodes (every term of the sum is positive)."""
     import jax.numpy as jnp
     from jax.scipy.special import log_ndtr, logsumexp
     inv = _ndtri_exp()
@@ -92,8 +93,17 @@ def log_orthant(m, L):
     e2 = log_ndtr((m[1][..., None] + L[1][0][..., None] * z1) / L[1][1][..., None])
     z2 = -inv(lu + e2[..., None])                                                       # (..., g, g)
     up = lambda a: a[..., None, None]
-    e3 = log_ndtr((up(m[2]) + up(L[2][0]) * z1[..., None] + up(L[2][1]) * z2) / up(L[2][2]))
-    return e1 + logsumexp(lw + e2 + logsumexp(lw + e3, axis=-1), axis=-1)
+    c3 = (up(m[2]) + up(L[2][0]) * z1[..., None] + up(L[2][1]) * z2) / up(L[2][2])
+    e3 = log_ndtr(c3)
+    total = e1 + logsumexp(lw + e2 + logsumexp(lw + e3, axis=-1), axis=-1)
+    if not mean:
+        return total
+    W = jnp.exp((e1[..., None] + lw + e2)[..., None] + lw + e3 - up(total))
+    x1 = m[0][..., None] + L[0][0][..., None] * z1
+    x2 = up(m[1]) + up(L[1][0]) * z1[..., None] + up(L[1][1]) * z2
+    mills = jnp.exp(-0.5 * c3**2 - 0.5 * np.log(2 * np.pi) - e3)                          # E[z3 | z3 > -c3]
+    x3 = up(L[2][2]) * jnp.maximum(c3 + mills, 0.0)
+    return total, jnp.stack([(W * jnp.maximum(a, 0.0)).sum((-1, -2)) for a in (x1[..., None], x2, x3)], -1)
 
 
 def log_prior_mass(mu, L_Sigma):
@@ -166,9 +176,15 @@ def person_ll(data, th: dict, model: str):
 
 
 def population_mean(mu, L_Sigma):
-    """E[b] over people: for a truncated normal, mu + Sigma d log P(R) / d mu."""
-    import jax
-    return mu + (L_Sigma @ L_Sigma.T) @ jax.grad(log_prior_mass)(mu, L_Sigma)
+    """E[b] over people (truncated normal): omega, beta and A by quadrature, y_inf by regression on them."""
+    import jax.numpy as jnp
+    o = jnp.asarray(ORD)
+    S = L_Sigma @ L_Sigma.T
+    Soo = S[o][:, o]
+    L = jnp.linalg.cholesky(Soo)
+    _, e = log_orthant([mu[k] for k in ORD], [[L[i, j] for j in range(3)] for i in range(3)], mean=True)
+    y = mu[0] + S[0, o] @ jnp.linalg.solve(Soo, e - mu[o])
+    return jnp.stack([y, e[2], e[1], e[0]])
 
 
 # ---------------------------------------------------------------------------------- compiled posterior
