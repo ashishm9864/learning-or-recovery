@@ -31,3 +31,5 @@ paper/main.bbl
 # local app config
 .claude/
 results/hier_check_ckpt/
+results/review_ckpt/
+results/review_raw/

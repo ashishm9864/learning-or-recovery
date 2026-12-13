@@ -574,14 +574,16 @@ RI_CODE = {"none": 0, "RI1": 1, "RI2": 1, "RI1lin": 2, "RI2lin": 2}
 @dataclass(frozen=True)
 class GModel:
     """learn: online | offline | hybrid | power; ri: none | RI1 | RI2 | RI1lin | RI2lin;
-    kp: 0 = no restart terms, otherwise preplanning on the first kp sequences + warm-up."""
+    kp: 0 = no restart terms, otherwise preplanning on the first kp sequences + warm-up.
+    free_start: the start-of-block term omega may have either sign (a cost or a benefit; plan 10, A3)."""
     learn: str
     ri: str
     kp: int = 0
+    free_start: bool = False
 
     @property
     def name(self) -> str:
-        r = f"R{self.kp}"
+        r = f"R{self.kp}" + ("f" if self.free_start else "")
         if self.learn == "power":
             return f"Pow_{r}"
         if self.learn == "online" and self.ri == "none":
@@ -866,6 +868,73 @@ def _grss(brk, y, w, pos, off, p, power, ri, kp, inc, nonneg, sign):
     return total, g, coef
 
 
+@njit(cache=True)
+def _whiten(M, prev, r, c):
+    """Row k <- (row k - r_k * row prev_k) / c_k, in place, last row first (prev_k < k, so it is still unwhitened)."""
+    for k in range(M.shape[0] - 1, -1, -1):
+        if prev[k] >= 0:
+            for q in range(M.shape[1]):
+                M[k, q] = (M[k, q] - r[k] * M[prev[k], q]) / c[k]
+
+
+@njit(cache=True)
+def _grss_ar(brk, y, w, pos, off, p, power, ri, kp, inc, nonneg, sign, prev, r, c):
+    """As _grss for AR(1) residuals within blocks with known correlation: the rows of the design and of its derivatives
+    are whitened (``y`` must be whitened already). ``prev`` is the index within the series of the previous scored
+    sequence of the same block, or -1."""
+    ns = off.shape[0] - 1
+    g, coef, total = np.zeros(9), np.zeros((ns, 5)), 0.0
+    for s in range(ns):
+        a, b = off[s], off[s + 1]
+        X, D = _gstates(brk[a:b], pos[a:b], p, power, ri, kp)
+        for k in range(b - a):
+            X[k, 1] *= sign
+            X[k, 2] *= sign
+            X[k, 4] *= sign
+        _whiten(X, prev[a:b], r[a:b], c[a:b])
+        _whiten(D, prev[a:b], r[a:b], c[a:b])
+        cf = _glinear(X, y[a:b], w[a:b], inc, nonneg)
+        coef[s] = cf
+        for k in range(b - a):
+            wk = w[a + k]
+            if wk > 0:
+                e = y[a + k]
+                for q in range(5):
+                    e -= X[k, q] * cf[q]
+                total += wk * e * e
+                f = -2.0 * wk * e * sign
+                g[0] += f * cf[1] * D[k, 0]
+                g[1] += f * cf[1] * D[k, 1]
+                g[2] += f * cf[1] * D[k, 2]
+                g[8] += f * cf[1] * D[k, 8]
+                for q in range(3, 7):
+                    g[q] += f * cf[2] * D[k, q]
+                g[7] += f * cf[4] * D[k, 7]
+    return total, g, coef
+
+
+def prev_scored(d: "Data") -> tuple[np.ndarray, np.ndarray]:
+    """Index of the previous scored sequence in the same block (-1 if none) and the distance to it, for every scored one."""
+    prev, gap = np.full(len(d.y), -1), np.zeros(len(d.y))
+    last = -1
+    for k in np.flatnonzero(d.w > 0):
+        if last >= 0 and d.block[last] == d.block[k]:
+            prev[k], gap[k] = last, k - last
+        last = k
+    return prev, gap
+
+
+def lag1(res: Sequence[np.ndarray], data: Sequence["Data"]) -> float:
+    """Lag-1 correlation of standardised residuals (NaN = not scored) of neighbouring sequences within blocks."""
+    xs, ys = [], []
+    for e, d in zip(res, data):
+        z = e / np.sqrt(np.nanmean(e**2))
+        ok = np.isfinite(z[1:]) & np.isfinite(z[:-1]) & (d.block[1:] == d.block[:-1])
+        xs.append(z[:-1][ok])
+        ys.append(z[1:][ok])
+    return float(np.corrcoef(np.concatenate(xs), np.concatenate(ys))[0, 1])
+
+
 def gpredict(model: GModel, th: dict[str, float], lin: Sequence[float], brk, pos=None,
              scale: str = "time") -> np.ndarray:
     """Noise-free prediction for one series; ``lin`` = (y_inf, A, beta, pi, omega)."""
@@ -919,9 +988,10 @@ class GObjective:
     """Concentrated Gaussian NLL of a GModel over its free (searched) parameters.
 
     Several series share the dynamics and sigma and have their own linear coefficients.
-    Weights are precision multipliers (Var = sigma^2 / w)."""
+    Weights are precision multipliers (Var = sigma^2 / w).
+    ``ar``: known AR(1) correlation of the residuals within blocks (0 = working independence, the default)."""
 
-    def __init__(self, model: GModel, data, scale: str = "time", fixed: dict | None = None) -> None:
+    def __init__(self, model: GModel, data, scale: str = "time", fixed: dict | None = None, ar: float = 0.0) -> None:
         data = [data] if isinstance(data, Data) else list(data)
         self.model, self.scale, self.data = model, scale, data
         self.brk = np.concatenate([d.brk for d in data])
@@ -932,7 +1002,7 @@ class GObjective:
         self.sign = -1.0 if scale == "rate" else 1.0
         free_int = scale == "logtime"
         self.inc = np.array([True, True, model.has_ri, model.kp > 0, model.kp > 0])
-        self.nonneg = np.array([not free_int, True, True, False, True])
+        self.nonneg = np.array([not free_int, True, True, False, not model.free_start])
         self.fixed = {k: v for k, v in (fixed or {}).items() if k in model.free}
         self.names = [q for q in model.free if q not in self.fixed]
         self.n = int((self.w > 0).sum())
@@ -948,6 +1018,17 @@ class GObjective:
         self.n_lin = n_lin
         self.k = len(self.names) + 1 + n_lin - self.redundant
         self.args = (model.learn == "power", RI_CODE[model.ri], model.kp)
+        self.ar = float(ar)
+        if self.ar:
+            pg = [prev_scored(d) for d in data]
+            self.prev, gap = np.concatenate([p for p, _ in pg]).astype(np.int64), np.concatenate([g for _, g in pg])
+            self.r = np.where(self.prev >= 0, np.sign(self.ar) ** gap * abs(self.ar) ** gap, 0.0)
+            self.c = np.sqrt(1 - self.r**2)
+            self.yw = self.y.copy()[:, None]
+            for a, b in zip(self.off[:-1], self.off[1:]):
+                _whiten(self.yw[a:b], self.prev[a:b], self.r[a:b], self.c[a:b])
+            self.yw = np.ascontiguousarray(self.yw[:, 0])
+            self.logw -= 2 * float(np.log(self.c[self.w > 0]).sum())       # log-determinant of the whitening
         self._idx = [model.free.index(q) for q in self.names]
         self._logmask = np.array([q in GLOG for q in self.names])
 
@@ -957,7 +1038,11 @@ class GObjective:
     def rss(self, x):
         th = self.theta(x)
         p, J = natural(self.model, {**GDEFAULT, **th})
-        r, g, coef = _grss(self.brk, self.y, self.w, self.pos, self.off, p, *self.args, self.inc, self.nonneg, self.sign)
+        if self.ar:
+            r, g, coef = _grss_ar(self.brk, self.yw, self.w, self.pos, self.off, p, *self.args, self.inc, self.nonneg, self.sign,
+                                  self.prev, self.r, self.c)
+        else:
+            r, g, coef = _grss(self.brk, self.y, self.w, self.pos, self.off, p, *self.args, self.inc, self.nonneg, self.sign)
         gfree = J.T @ g
         gx = np.array([gfree[i] * (th[q] if q in GLOG else 1.0) for i, q in zip(self._idx, self.names)])
         return max(r, self.floor), gx, coef
@@ -974,11 +1059,11 @@ class GObjective:
 
 
 def gfit(model: GModel, data, scale: str = "time", n_starts: int = 12, seed: int = 0,
-         fixed: dict | None = None, seeds=(), n_screen: int = 200) -> GFit:
+         fixed: dict | None = None, seeds=(), n_screen: int = 200, ar: float = 0.0) -> GFit:
     """Multi-start maximum likelihood (as ``fit``): half the starts random, half the best
     of ``n_screen`` screened points, plus ``seeds``; L-BFGS-B with exact gradients."""
     _REGISTRY.setdefault(model.name, model)
-    obj = GObjective(model, data, scale, fixed)
+    obj = GObjective(model, data, scale, fixed, ar)
     n_starts, n_screen = min(n_starts, COUNTS["max_starts"]), min(n_screen, COUNTS["max_screen"])
     if obj.n <= obj.k:
         raise ValueError(f"{model.name}: {obj.n} observations for {obj.k} parameters")
@@ -1011,7 +1096,8 @@ def nested_in(small: GModel, big: GModel) -> bool:
         return False
     learn = small.learn == big.learn or (big.learn == "hybrid" and small.learn in ("online", "offline"))
     ri = small.ri in (big.ri, "none") or (small.ri, big.ri) in (("RI1", "RI2"), ("RI1lin", "RI2lin"))
-    return learn and ri and small.kp in (0, big.kp) and (small.learn == "power") == (big.learn == "power")
+    return (learn and ri and small.kp in (0, big.kp) and (small.learn == "power") == (big.learn == "power")
+            and (big.free_start or not small.free_start))
 
 
 def gfit_all(models, data, scale: str = "time", n_starts: int = 12, seed: int = 0, retry: bool = True,

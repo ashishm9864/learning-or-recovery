@@ -208,12 +208,14 @@ def summarise(df: pd.DataFrame | None = None, write: bool = True) -> pd.DataFram
     return out
 
 
-EXT_DS = ("das_2025_exp2", "gupta_rickard_2024", "gupta_rickard_2022")   # addendum 8: p near 0.05 after Holm at B = 200
+#: Addendum 8 extended the three data sets with Holm p near 0.05 at B = 200; plan 10 (A1) extended the other two as well,
+#: so that every data set has the same B.
+EXT_DS = ("das_2025_exp2", "gupta_rickard_2024", "gupta_rickard_2022", "das_2025_exp1", "openneuro_ds006502")
 EXT_B = 1000 if not SMOKE else 4
 
 
 def run_ext(jobs: int) -> pd.DataFrame:
-    """Monte Carlo precision extension (plan 04 addendum 8): primary pair, b = 200..EXT_B-1, same seeds scheme, so the
+    """Monte Carlo precision extension (plan 04 addendum 8; plan 10 A1): primary pair, b = 200..EXT_B-1, same seeds scheme, so the
     first 200 draws are the confirmatory ones. Writes task4_bootstrap_ext_draws.csv and task4_bootstrap_ext.csv."""
     b_start = BS[("RI2", True)]
     todo = [(ds, "RI2", True, b0) for ds in EXT_DS for b0 in range(b_start, EXT_B, CHUNK)]
@@ -232,7 +234,7 @@ def run_ext(jobs: int) -> pd.DataFrame:
 
 
 def summarise_ext() -> pd.DataFrame:
-    """Primary pair with the extended draws pooled with the first 200 (other data sets keep B = 200); same p, MC interval
+    """Primary pair with the extended draws pooled with the first 200; same p, MC interval
     and Holm rule as summarise()."""
     base = pd.read_csv(RESULTS / "task4_bootstrap_draws.csv")
     base = base[(base.pair == "RI2") & base.spread]
@@ -298,7 +300,7 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--jobs", type=int, default=int(os.environ.get("BOOT_JOBS", 4)))
     ap.add_argument("--summarise", action="store_true")
     ap.add_argument("--check", action="store_true", help="optimizer-effort check (after the bootstrap)")
-    ap.add_argument("--extend", action="store_true", help="Monte Carlo precision extension (plan 04 addendum 8)")
+    ap.add_argument("--extend", action="store_true", help="Monte Carlo precision extension (plan 04 addendum 8; plan 10 A1)")
     a = ap.parse_args(argv)
     if a.extend:
         print(run_ext(a.jobs).to_string())

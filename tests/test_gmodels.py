@@ -186,3 +186,70 @@ def test_simulate_then_fit_recovers_truth(m):
         assert f.theta["alpha"] == pytest.approx(TRUE["alpha"], rel=0.1)
     if m.kp:
         assert f.theta["lam"] == pytest.approx(TRUE["lam"], rel=0.25)
+
+
+# ---- plan 10: free-sign start term and AR(1)-whitened likelihood
+def _ar_data(m, rho, seed=3, sigma=0.05, n_series=2):
+    """Data with AR(1) residuals within blocks and some sequences not scored."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for d in data_for(m, seed, sigma=1e-9, n_series=n_series, first_scored=False):
+        e = np.empty(len(d.y))
+        for k in range(len(e)):
+            x = rng.standard_normal()
+            e[k] = x if k == 0 or d.block[k] != d.block[k - 1] else rho * e[k - 1] + np.sqrt(1 - rho**2) * x
+        out.append(M.Data(d.brk, np.where(d.w > 0, d.y + sigma * e, np.nan), None, d.block, pos=d.pos).masked(
+            (d.w > 0) & (rng.random(len(e)) > 0.1)))
+    return out
+
+
+@pytest.mark.parametrize("name", ["On_RI2_R1", "Hyb_RI2_R1"])
+def test_ar_likelihood_is_the_exact_gaussian_likelihood(name):
+    """The whitened NLL equals -log N(y; X b, Sigma) with the full AR(1) covariance, at the fitted sigma and b."""
+    from scipy.stats import multivariate_normal
+    m, rho = M.gmodel(name), 0.45
+    data = _ar_data(m, rho)
+    obj = M.GObjective(m, data, ar=rho)
+    th = {q: TRUE[q] for q in m.free}
+    x = obj.to_x(th)
+    nll, _ = obj(x)
+    r, _, coef = obj.rss(x)
+    s2, tot = r / obj.n, 0.0
+    for d, c in zip(data, coef):
+        i = np.flatnonzero(d.w > 0)
+        mu = M.gpredict(m, th, c, d.brk, d.pos)[i]
+        S = s2 * np.where(d.block[i][:, None] == d.block[i][None], rho ** np.abs(i[:, None] - i[None]), 0.0)
+        tot -= multivariate_normal(mu, S).logpdf(d.y[i])
+    assert np.isclose(nll, tot, rtol=1e-9)
+
+
+def test_ar_gradient_matches_finite_differences():
+    m = M.gmodel("Hyb_RI2_R1")
+    obj = M.GObjective(m, _ar_data(m, 0.4), ar=0.4)
+    x = obj.to_x({q: v for q, v in {**TRUE, "eta": 0.03, "phi": 0.3}.items() if q in m.free})
+    f, g = obj(x)
+    num = np.array([(obj(x + h)[0] - obj(x - h)[0]) / 2e-6 for h in 1e-6 * np.eye(len(x))])
+    assert np.allclose(g, num, rtol=1e-3, atol=1e-3)
+
+
+def test_ar_estimate_and_zero_correlation():
+    m = M.gmodel("On_RI2_R1")
+    data = _ar_data(m, 0.5, n_series=6)
+    f = M.gfit(m, data, n_starts=2, seeds=[{q: TRUE[q] for q in m.free}], n_screen=10)
+    rho = M.lag1([np.where(d.w > 0, d.y - f.predict(d, j), np.nan) for j, d in enumerate(data)], data)
+    assert 0.35 < rho < 0.6
+    x = M.GObjective(m, data).to_x(f.theta)
+    assert np.isclose(M.GObjective(m, data)(x)[0], M.GObjective(m, data, ar=1e-12)(x)[0], rtol=1e-9)
+
+
+def test_free_start_term_takes_either_sign():
+    """A start-of-block benefit (omega < 0) is fitted exactly with the free-sign term and set to zero without it."""
+    th = {q: TRUE[q] for q in M.gmodel("On_RI1_R1").free}
+    brk, block = design()
+    y = M.gpredict(M.gmodel("On_RI1_R1"), th, (1.0, 1.0, 0.4, 0.0, -0.1), brk)
+    d = M.Data(brk, y, block=block)
+    d = d.masked(d.pos > 1)
+    f = M.gfit(M.GModel("online", "RI1", 1, True), d, n_starts=2, seeds=[th], n_screen=10)
+    g = M.gfit(M.gmodel("On_RI1_R1"), d, n_starts=2, seeds=[th], n_screen=10)
+    assert f.model == "On_RI1_R1f" and np.isclose(f.linear[0][4], -0.1, atol=1e-3) and g.linear[0][4] >= 0
+    assert f.nll < g.nll - 10
