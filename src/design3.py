@@ -221,8 +221,8 @@ class Problem:
                 best, bx = v, r.x
         return best, bx
 
-    def fisher(self, h: float = 1e-5) -> tuple[float, int, int]:
-        """SD(G60) at N = 1, the Fisher rank and the number of parameters."""
+    def jacobian(self, h: float = 1e-5) -> np.ndarray:
+        """Whitened derivatives of the mean by the 8 dynamic parameters (H1_PARS) and the 4 linear terms of every arm."""
         th = self.draw["th"]
         x0 = _enc(th, H1_PARS)
         lin = self.draw["lin"]
@@ -243,7 +243,11 @@ class Problem:
         for k, B in enumerate(blocks):
             Jl[r0:r0 + len(B), 4 * k:4 * k + 4] = B
             r0 += len(B)
-        J = np.hstack([Jn, Jl])
+        return np.hstack([Jn, Jl])
+
+    def fisher(self, h: float = 1e-5) -> tuple[float, int, int]:
+        """SD(G60) at N = 1, the Fisher rank and the number of parameters."""
+        J = self.jacobian(h)
         nrm = np.linalg.norm(J, axis=0)
         nrm = np.where(nrm > 0, nrm, 1.0)
         _, sv, Vt = np.linalg.svd(J / nrm, full_matrices=False)

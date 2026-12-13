@@ -364,6 +364,26 @@ def equivalence_check(n: int = 50) -> float:
     return worst
 
 
+def fisher_nulls() -> list[dict]:
+    """Which parameters make each design's Fisher information singular (prior centre). ``share``: squared length of the
+    parameter's axis inside the null space, 0 = identified, 1 = the data say nothing about it."""
+    rho, sigma = D._noise()
+    draw = D.prior_centre()
+    audit = json.loads((RESULTS / "task3_audit_designs.json").read_text())
+    rows = []
+    for name, d in [*audit.items(), ("Recommended", design(REC))]:
+        J = D.Problem(d.get("design", d), draw, rho, sigma).jacobian()
+        nrm = np.linalg.norm(J, axis=0)
+        _, sv, Vt = np.linalg.svd(J / np.where(nrm > 0, nrm, 1.0), full_matrices=True)
+        sv = np.r_[sv, np.zeros(Vt.shape[0] - len(sv))]
+        null = Vt[sv**2 <= D.M_RANK_TOL * sv[0] ** 2]
+        lab = list(D.H1_PARS) + [f"{q}_{k + 1}" for k in range(len(d.get("design", d)["arms"])) for q in ("y_inf", "A", "beta", "omega")]
+        share = {q: float(v) for q, v in zip(lab, (null**2).sum(0)) if v > 1e-6}
+        rows.append(dict(design=name, rank=int(len(lab) - len(null)), n_par=len(lab), n_null=len(null), share=share,
+                         zero_columns=[q for q, v in zip(lab, nrm) if v < 1e-9 * nrm.max()]))
+    return rows
+
+
 # ---------------------------------------------------------------------------------- summaries
 def n80(N: np.ndarray, p: np.ndarray, target: float = 0.8) -> float:
     """Interpolation in log N at the first crossing of ``target``. inf: not reached; the smallest N run if already above it."""
@@ -425,7 +445,7 @@ def summarise() -> dict:
                          n_min=int(N.min()), n_max=int(N.max())))
     T = pd.DataFrame(rows)
     T.to_csv(RESULTS / "review_n80.csv", index=False)
-    out = dict(equivalence_max_difference_s=equivalence_check(), practice_tcriterion=practice_tcriterion())
+    out = dict(equivalence_max_difference_s=equivalence_check(), practice_tcriterion=practice_tcriterion(), fisher=fisher_nulls())
     F = R[R.part == "profile"]
     if len(F):
         prof = []
