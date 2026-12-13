@@ -1,6 +1,6 @@
 """Reproduce everything with one command.
 
-    python -m src.run_all                  full run (about 20 min on 10 cores, plus the Task 1 refit)
+    python -m src.run_all                  full run (about a day on 10 cores; the long steps save checkpoints and resume)
     python -m src.run_all --smoke          every step with small counts, written to smoke/ (< 10 min)
     python -m src.run_all --skip-download  reuse data/raw/ (checksums are still verified by the audit)
 
@@ -19,8 +19,10 @@ STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_wo
          "src.fit_and_eval", "src.refit", "src.task1_report", "src.simulate2", "src.task2_report",
          "src.design3", "src.task3_report",                                     # Task 3 (several hours in the full run)
          "src.kit_validate",                                                    # Task 8 kit check (about 30 min)
-         "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
+         "src.bootstrap4", ("src.bootstrap4", "--check"), ("src.bootstrap4", "--extend"), ("src.hier", "--prior-check", "--all", "--loo"), "src.task4_report",
          ("src.hier_check", "--real"), "src.hier_pos", "src.pooled_starts", "src.gain_sizes",    # size of the gain (plan 09)
+         "src.boot_variants", "src.design_review", "src.power_errors", "src.neural_predictors",     # after the review (plan 10, A, B, D)
+         ("src.hier_sign", "--modes", "--nuts", "--loo", "--check", "--summarise"),                # plan 10, C
          "src.paper_numbers", "src.kit_build", "src.plots", "src.figs", "src.tables", "src.check_numbers", "src.manuscript", "src.audit",
          "src.summarise"]
 

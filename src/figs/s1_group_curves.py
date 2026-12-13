@@ -10,7 +10,7 @@ from matplotlib.lines import Line2D
 
 from ..config import RESULTS
 from .f5_human import PAIR, curve_panel
-from .style import INK, MCOL, MNAME, MSTY, W2, caption, panel, save
+from .style import DSL, INK, MCOL, MNAME, MSTY, W2, caption, panel, save
 
 
 def main() -> None:
@@ -54,9 +54,9 @@ def main() -> None:
             "Group fits for the other data sets: block means of the time per sequence (± SE across people; first sequences "
             "not scored) and the pooled fits of On·RI2 (no offline learning) and Hyb·RI2 (offline learning). (a) Gupta & "
             "Rickard 2022: the last blocks are the test, after a 300 s break (an addition task) and an unscored 10 s warm-up "
-            "block (grey band). (b) Das et al. 2025, Exp. 1, with the 300 s retention tests (grey bands). "
+            "block (grey band). (b) Das et al. 2025, Exp. 1, with the 303 s rests before the tests (grey bands). "
             "(c) OpenNeuro ds006502. RMS difference between block means and predictions: "
-            + "; ".join(f"{ds}: On·RI2 {v[PAIR[0]]:.0f} ms, Hyb·RI2 {v[PAIR[1]]:.0f} ms" for ds, v in rms.items()) + ".",
+            + "; ".join(f"{DSL.get(ds, ds)}: On·RI2 {v[PAIR[0]]:.0f} ms, Hyb·RI2 {v[PAIR[1]]:.0f} ms" for ds, v in rms.items()) + ".",
             dict(rms_ms=rms))
 
 

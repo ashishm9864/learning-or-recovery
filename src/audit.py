@@ -127,6 +127,7 @@ NOT_APPLICABLE = {
     **{("gain_sizes.csv", c): "reported only for the estimates that have it (plan 09)" for c in
        ("G60_lo", "G60_hi", "B", "beta", "beta_lo", "beta_hi", "p_beta_neg", "p_omega_neg", "fit", "log_units_better")},
     ("hier_check_real.csv", "log_units_better"): "only for the fits that used the Laplace approximation",
+    **{("review_n80.csv", c): "Inf = 80% power not reached at the largest N run" for c in ("n80", "lo", "hi")},
 }
 NA_KEYS = {c for _, c in NOT_APPLICABLE}      # the same names inside the JSON summaries
 
@@ -273,7 +274,8 @@ def audit_tables() -> None:
     """Paper tables (src/tables.py): each in Markdown and LaTeX, with a caption, newer than the results."""
     from .tables import OUT as TAB
     names = ("table1_datasets", "table2_human_evidence", "table3_designs", "tableS1_task2_verdicts", "tableS2_published_designs",
-             "tableS3_fallback_fits", "tableS4_hierarchical")
+             "tableS3_fallback_fits", "tableS4_hierarchical", "tableS5_parameters", "tableS6_variants", "tableS7_das34",
+             "tableS8_hier_constrained")
     miss = [t for t in names if not ((TAB / f"{t}.md").exists() and (TAB / f"{t}.tex").exists())]
     cap = json.loads((TAB / "captions.json").read_text()) if (TAB / "captions.json").exists() else {}
     miss += [f"{t} (caption)" for t in names if not cap.get(t, {}).get("text")]
@@ -542,9 +544,39 @@ def audit_task4() -> None:
        f"triggered {pc['rule_triggered_at_planned']}; sd used {pc['mu_prior_used']['sd']}")
 
 
+def audit_review() -> None:
+    """Plan 10 (analyses added after the review of the draft): every planned run exists, and the fixed checks hold."""
+    from . import boot_variants as V
+    from . import design_review as R
+    from . import hier_sign as P
+    need = ("review_bootstrap.csv", "review_power.csv", "review_n80.csv", "review_design.json", "review_design_5s.json", "review_hier.csv",
+            "review_hier_check.csv", "review_neural.json", "power_full_error.csv")
+    miss = [f for f in need if not (RESULTS / f).exists()]
+    ok("plan 10: every results file exists", not miss, f"missing: {miss or 'none'}", "FLAG" if SMOKE else "FAIL")
+    if miss:
+        return
+    b = pd.read_csv(RESULTS / "review_bootstrap.csv").set_index(["variant", "dataset"])
+    short = [f"{v}/{ds}" for v, (sets, B, _) in V.V.items() for ds in sets if (v, ds) not in b.index or int(b.loc[(v, ds), "B"]) != B]
+    ok("plan 10: every variant of the calibrated test has its planned number of null data sets", not short,
+       f"{len(b)} tests; incomplete: {short or 'none'}")
+    d = pd.read_csv(RESULTS / "review_bootstrap_draws.csv")
+    ok("plan 10: no repeated bootstrap draw", not d.duplicated(["variant", "dataset", "b"]).any(), f"{len(d)} draws")
+    todo = [R.key(u) for u in R.units(list(R.PARTS)) if not (R.CK / f"{R.key(u)}.pkl").exists()]
+    ok("plan 10: every simulated design study exists", not todo or not R.CK.exists(), f"missing units: {len(todo)}")
+    p = pd.read_csv(RESULTS / "review_power.csv")
+    ok("plan 10: power has an interval that contains it", bool(((p.lo <= p.power + 1e-12) & (p.hi >= p.power - 1e-12)).all()), f"{len(p)} powers")
+    s = json.loads((RESULTS / "review_design.json").read_text())
+    ok("plan 10: additive consolidation of recent practice equals RI recovery plus practice-only learning",
+       s["equivalence_max_difference_s"] < 1e-9, f"largest difference {s['equivalence_max_difference_s']:.1e} s")
+    h = pd.read_csv(RESULTS / "review_hier.csv")
+    ok("plan 10: every constrained hierarchical fit exists", len(h) == 2 * len(P.DATASETS), f"{len(h)} of {2 * len(P.DATASETS)}")
+    bad = [f"{r.dataset}/{r.model}: {r.fit}" for r in h.itertuples() if not str(r.fit).startswith("NUTS")]
+    ok("plan 10: every constrained hierarchical fit passes the NUTS diagnostics", not bad, "; ".join(bad) or "all pass", "FLAG")
+
+
 def run() -> int:
     for f in (audit_finite, audit_checksums, audit_fits, audit_intervals, audit_holdout, audit_figures, audit_kit, audit_task1, audit_task2,
-              audit_task3, audit_task4, audit_paper_figures, audit_tables, audit_paper_numbers, audit_manuscript):
+              audit_task3, audit_task4, audit_review, audit_paper_figures, audit_tables, audit_paper_numbers, audit_manuscript):
         f()
     explain_flags()
     n = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FLAG", "FAIL")}

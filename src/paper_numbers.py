@@ -9,6 +9,7 @@ Keys are dotted: <task>.<topic>.<detail>. Later tasks append their own sections.
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -473,7 +474,7 @@ def gain_sizes(N: Numbers) -> None:
 
 def review(N: Numbers) -> None:
     """Plan 10 (exploratory): analyses added after the review of the draft."""
-    from .tables import DATASETS4, VARIANTS, stability, variants
+    from .tables import DATASETS4, stability, variants
     f = RESULTS / "review_bootstrap.csv"
     if f.exists():
         src, d = "results/review_bootstrap.csv", pd.read_csv(f)
@@ -501,13 +502,14 @@ def review(N: Numbers) -> None:
         for r in pd.read_csv(RESULTS / "review_n80.csv").itertuples():
             k = f"t10.n80.{r.part}.{r.design}.{r.family}.{r.kind}.x{r.spread:g}.{r.effect_ms:g}ms.{r.analysis.replace(' ', '_')}"
             for c in ("n80", "lo", "hi", "n_max"):
-                N.add(f"{k}.{c}", getattr(r, c), "results/review_n80.csv", "participants for 80% power, 95% interval, largest N run")
+                if np.isfinite(getattr(r, c)):                        # not finite: 80% not reached at the largest N run
+                    N.add(f"{k}.{c}", getattr(r, c), "results/review_n80.csv", "participants for 80% power, 95% interval, largest N run")
     f = RESULTS / "review_design.json"
     if f.exists():
         s, src = json.loads(f.read_text()), "results/review_design.json"
         N.add("t10.equivalence_s", s["equivalence_max_difference_s"], src, "additive consolidation of recent practice against RI recovery plus practice-only learning")
         for r in s["fisher"]:
-            k = f"t10.fisher.{r['design'].replace(' ', '')}"
+            k = "t10.fisher." + re.sub(r"[^\w]", "", r["design"])
             N.add(f"{k}.rank", r["rank"], src, "rank of the Fisher information at the prior centre")
             N.add(f"{k}.n_par", r["n_par"], src, "parameters (8 dynamic, 4 linear per arm)")
         for r in s.get("profiles", []):
@@ -540,7 +542,11 @@ def review(N: Numbers) -> None:
             k = f"t10.check.{SHORT[r.dataset]}.{r.world.replace(', ', '_').replace(' ', '_')}"
             for c in ("n", "true_ms", "est_ms_mean", "est_ms_median", "bias_ms", "cover90", "upper_covers", "median_upper"):
                 N.add(f"{k}.{c}", getattr(r, c), "results/review_hier_check.csv", "recovery check of the constrained hierarchical model")
-    _ = VARIANTS
+    f = RESULTS / "review_neural.json"
+    if f.exists():
+        for d, r in json.loads(f.read_text()).items():
+            for c in ("correlation_min", "correlation_max", "unique_min", "unique_max"):
+                N.add(f"t10.neural.{d}.{c}", r[c], "results/review_neural.json", "per-rest offline gain against released RI, over the arms of the design")
 
 
 def main() -> None:

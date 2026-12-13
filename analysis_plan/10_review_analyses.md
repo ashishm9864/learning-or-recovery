@@ -78,3 +78,12 @@ Plan 01c, part B, fixed three questions for these data before any fit and said t
 ## Compute
 
 Pilot first; ETA printed; checkpoints in `results/review_ckpt/` (git-ignored); logs in `results/logs/`. If the machine cannot finish, B for the 400-draw variants is cut to 200 in this order: A5b, A3c, A4a; any cut is recorded here.
+
+---
+
+## Addendum 1 (13 Dec 2026, about 21:40 IST, while the runs of A to C were in progress)
+
+Two small additions. Neither is a test, and neither changes a rule above.
+
+1. **Two predicted amounts per rest** (`src/neural_predictors.py`). The review asked what the recommended schedule offers to studies that record brain activity during the rests. For every rest the model predicts the time saved by offline learning and the slowing by RI that is released. A neural signal can be attributed to one of the two only if these predictions differ over rests. The module reports their correlation and the share of the variance of the first that the second and the order of the rests do not explain, for D1, D1L and the recommended design, at the reference truth. The numbers were looked at before this addendum was written, so this is descriptive and exploratory.
+2. **Full Monte Carlo error of the older powers** (`src/power_errors.py`). The powers of plans 02 and 03 are unchanged; their standard errors are recomputed from the saved draws so that they include the error of the threshold, as B1 requires for all powers.

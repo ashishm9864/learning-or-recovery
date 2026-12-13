@@ -81,3 +81,48 @@ def test_variant_pipeline_detects_a_large_gain_and_not_its_absence(v):
         seeds = {on.name: [th], hyb.name: [{**th, "G60": max(g, 0.05), "s": 0.5}]}
         lrs.append(V.fit_pair(S, o, 1, seeds)["lr"])
     assert lrs[0] < 12 < 100 < lrs[1]
+
+
+def test_neural_predictors_follow_the_model_states():
+    """The per-rest amounts must add up to the jumps of the model's own states U and I over each rest."""
+    from src import neural_predictors as N
+    t = D.truth("T2", 50.0)
+    arm = dict(lens=[5, 3, 7, 4], rests=[10.0, 120.0, 2.0])
+    brk = M.make_breaks(arm["lens"], arm["rests"])
+    pos = np.concatenate([np.arange(1, n + 1) for n in arm["lens"]]).astype(float)
+    X = S2._states(D.H1, t.th, brk, pos)
+    first = np.flatnonzero(brk > 0)
+    x = N.rest_amounts(arm, t.th, np.array([0.6, 0.8, 4.0, 0.0, 0.3]))
+    assert np.allclose(x[:, 3], X[first, 1], atol=1e-12)
+    assert np.allclose(x[:, 4], X[first, 2], atol=1e-12)
+    before = X[first - 1, 1] * (1 - t.th["eta"])
+    assert np.allclose(x[:, 1], 800.0 * (before - X[first, 1]), atol=1e-9)
+
+
+def test_power_error_includes_the_error_of_the_threshold():
+    """With a null sample as small as the alternative, resampling both must give a larger SE than resampling the alternative."""
+    from src.design_review import power
+    rng = np.random.default_rng(5)
+    null, alt = rng.gamma(1.0, 2.0, 200), rng.gamma(1.0, 2.0, 200) + 3.0
+    r = power(null, alt, np.random.default_rng(1))
+    thr = np.quantile(null, 0.95)
+    naive = np.sqrt(r["power"] * (1 - r["power"]) / len(alt))
+    assert np.isclose(r["power"], (alt > thr).mean())
+    assert r["se"] > 1.3 * naive
+    assert r["lo"] <= r["power"] <= r["hi"]
+
+
+def test_labels_replace_every_code_name():
+    from src.labels import clean, mlabel
+    assert mlabel("Hyb_RI2_R1") == "Hyb·RI2+R" and mlabel("On_RI1_R0") == "On·RI1"
+    assert "_" not in clean("Hyb_RI2_R1 against On_RI2_R1")
+
+
+def test_manuscript_has_no_internal_names():
+    """The text of the paper must not use the working names of the stages, plans or models."""
+    import re
+    from src.config import ROOT
+    text = re.sub(r"<<[^>]*>>", "", (ROOT / "paper" / "main.src.tex").read_text())
+    text = re.sub(r"(?m)^%.*$|\\(?:ref|label|input|includegraphics)(?:\[[^\]]*\])?\{[^}]*\}|\\newcommand\{\\Task\}.*", "", text)
+    bad = re.findall(r"Task~?\s?\d|Benchmark \d|addendum|docs/review\.md|\b(?:Hyb|On|Off)\\?_RI\d\\?_R\d", text)
+    assert not bad, bad
