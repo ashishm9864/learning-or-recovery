@@ -317,8 +317,9 @@ def person_ll(data, th: dict, model: str):
 
 
 # ---------------------------------------------------------------------------------- NumPyro model
-def nmodel(data, model: str, pos: bool = False):
-    """``pos``: population means of A, beta and omega >= 0 (used only by src.hier_check)."""
+def nmodel(data, model: str, pos: bool = False, ll_fn=None):
+    """``pos``: population means of A, beta and omega >= 0 (used only by src.hier_pos).
+    ``ll_fn``: another per-person likelihood with the same parameters (src.hier_sign: person effects >= 0)."""
     import jax.numpy as jnp
     import numpyro
     import numpyro.distributions as dist
@@ -345,7 +346,7 @@ def nmodel(data, model: str, pos: bool = False):
     th["m_sig"] = numpyro.sample("m_sig", dist.Normal(np.log(0.3), 1.0))
     th["s_sig"] = numpyro.sample("s_sig", dist.HalfNormal(1.0))
     th["rho_ar"] = numpyro.sample("rho_ar", dist.Uniform(-0.5, 0.95))
-    numpyro.factor("ll", person_ll(data, th, model).sum())
+    numpyro.factor("ll", (ll_fn or person_ll)(data, th, model).sum())
 
 
 def drop_person(data: dict, i: int) -> dict:
