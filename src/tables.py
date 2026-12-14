@@ -454,22 +454,19 @@ def tableS7_das34() -> None:
     rows, nums = [], {}
     for ds in dict.fromkeys([*a.index, *b.index]):
         e, c = ds.replace("das_2025_exp", "").split("-")
-        r = {"Group": f"Exp. {e}, {GROUP_LABEL.get(c, c)}"}
-        for lab, x in (("first sequences not scored", a), ("first sequences scored", b)):
+        for lab, x in (("not scored", a), ("scored", b)):
             if ds in x.index:
                 y = x.loc[ds]
-                r["N"] = int(y.n)
-                r[f"G10, {lab}"] = f"{y.G10_obs:.2f}"
-                r[f"LR (null 95%), {lab}"] = f"{y.lr_obs:.1f} ({y.lr_null_q95:.1f})"
-                r[f"Holm p (MC upper), {lab}"] = f"{_p(y.p_holm)} ({_p(y.p_holm_mc_hi)})"
-                nums[f"{ds} {lab}"] = dict(p_holm=float(y.p_holm), G10=float(y.G10_obs))
-        rows.append(r)
+                rows.append({"Group": f"Exp. {e}, {GROUP_LABEL.get(c, c)}", "N": int(y.n), "First sequences": lab, "G10": f"{y.G10_obs:.2f}",
+                             "LR": f"{y.lr_obs:.1f}", "LR, null 95%": f"{y.lr_null_q95:.1f}", "Holm p": _p(y.p_holm),
+                             "Holm p, MC upper": _p(y.p_holm_mc_hi)})
+                nums[f"{ds} first sequences {lab}"] = dict(p_holm=float(y.p_holm), G10=float(y.G10_obs))
     B = int(max(a.B.max() if len(a) else 0, b.B.max() if len(b) else 0))
     write("tableS7_das34", pd.DataFrame(rows),
           f"Das et al. (2025), Experiments 3 and 4: calibrated tests in each group (B = {B:,}; exploratory).", nums,
           "Ten blocks separated by 10 s rests. With one rest length only G10, the share of the skill gap closed by a 10 s rest, is "
           "identified. Non-repeating: every sequence is new, so there is no sequence to consolidate. Holm correction over the four groups.",
-          align="l" + "r" * 7)
+          align="lrlrrrrr")
 
 
 def tableS8_hier_constrained() -> None:
