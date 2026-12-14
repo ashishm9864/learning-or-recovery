@@ -108,6 +108,8 @@ def summarise() -> dict:
     R, C = check_table()
     R.to_csv(RESULTS / "review_hier_check_draws.csv", index=False, float_format="%.6g")
     C.to_csv(RESULTS / "review_hier_check.csv", index=False, float_format="%.6g")
+    pd.DataFrame([P.node_check(ds, m) for ds in P.DATASETS for m in (P.ON, P.HYB)]).to_csv(
+        RESULTS / "review_hier_nodes.csv", index=False, float_format="%.6g")       # plan 10, addendum 2: accuracy of the orthant integral
     rows, pp, das, out = [], [], [], {}
     q = lambda x, p: float(np.quantile(np.asarray(x)[np.isfinite(x)], p))
     for ds in P.DATASETS:

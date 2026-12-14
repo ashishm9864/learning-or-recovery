@@ -536,6 +536,9 @@ def review(N: Numbers) -> None:
         for ds, r in s.items():
             for c in ("d_elpd", "d_elpd_se", "upper_covers", "n_check", "usable", "favours"):
                 N.add(f"t10.hier.{SHORT[ds]}.{c}", r[c], src, "leave-one-participant-out comparison; recovery check")
+        nodes = pd.read_csv(RESULTS / "review_hier_nodes.csv")
+        N.add("t10.hier.nodes_worst", float(nodes.total.abs().max()), "results/review_hier_nodes.csv",
+              "largest change of the total log-likelihood at a mode when the orthant integral uses 48 instead of 8 nodes")
         N.add("t10.hier.n_usable", sum(r["usable"] for r in s.values()), src, "data sets whose size estimate is usable (plan 10, C)")
         N.add("t10.hier.n_passed", sum(r["passed"] for r in s.values()), src, "hybrid fits that passed the NUTS diagnostics")
         for r in pd.read_csv(RESULTS / "review_hier_check.csv").itertuples():
