@@ -1,4 +1,4 @@
-# Decisive-experiment kit (Task 8)
+# Experiment kit
 
 This folder holds a browser task that runs the rest schedule recommended by this project, plus the scripts that analyse its output. The kit is for a **future** study. The preprint contains no data collected with it. Runs by the author on their own computer are software checks, not data.
 
@@ -13,7 +13,7 @@ This folder holds a browser task that runs the rest schedule recommended by this
 
 ## The task
 
-- **Design.** The schedule is the recommended design of Task 3 (`docs/recommended_protocol.md`):
+- **Design.** The schedule is the recommended design (`docs/recommended_protocol.md`):
   - 40 blocks of 5 correct sequences of 4-1-3-2-4;
   - rests of 2, 10, 30, 60 and 120 s;
   - 4 arms that place the same rests in rotated orders;

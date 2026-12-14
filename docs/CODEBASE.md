@@ -315,4 +315,21 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 **Analysis (`src/kit_analysis.py`).** `load_sessions` (first session per participant, drops demo and incomplete sessions, anonymous codes K001…) → `score` → per-person series on the arm grid → group mean per arm → `simulate2.test_pairs` (the Task 3 test). Null: pooled `On_RI2_R1` fit to every person (`null_fit`), then `bootstrap4.simulate_null` per arm and the same test; B = 1,000, raised to 4,000 if the Clopper–Pearson interval of p contains 0.05. Interval for G60 and the gain: participant resampling within arms. Parallel chunks with checkpoints under `OUT/ckpt/<data fingerprint>/`. Never writes to `data/` or `results/`.
 
-**Synthetic data.** `kit_simulate.simulate_sessions` writes files in the browser format from a `design3.truth` (person spread, real linear terms and noise, AR(1), outliers, typing errors). `kit_validate` runs the full pipeline on 100 null and 100 50-ms studies of N = 128 (plan 08) and writes `results/kit_validation.csv` and `_summary.json`. Tests: `tests/test_kit.py` (fixture `tests/fixtures/kit_demo_session.csv` comes from an automated demo run in a browser).
+**Synthetic data.** `kit_simulate.simulate_sessions` writes files in the browser format from a `design3.truth` (person spread, real linear terms and noise, AR(1), outliers, typing errors). `kit_validate` runs the full pipeline on 100 null and 100 50-ms studies of N = 128 (plan 08; the target before the sample size was recomputed) and writes `results/kit_validation.csv` and `_summary.json`. Tests: `tests/test_kit.py` (fixture `tests/fixtures/kit_demo_session.csv` comes from an automated demo run in a browser).
+
+## 17. Analyses added after the second review (plan 10, all exploratory)
+
+| Step | Code | Output |
+|---|---|---|
+| Bootstrap variants (A, D) | `src/boot_variants.py` | `results/review_bootstrap.csv` (one row per variant and data set), `review_bootstrap_draws.csv` |
+| Design simulations (B) | `src/design_review.py` | `review_power.csv`, `review_n80.csv`, `review_profiles.csv`, `review_design.json`, `review_design_5s.json` |
+| Full standard errors for the older power values | `src/power_errors.py` | `power_full_error.csv` |
+| Hierarchical model with person effects that can only slow (C) | `src/hier_sign.py`, `src/hier_sign_report.py` | `review_hier.csv`, `review_hier.json`, `review_hier_check.csv` |
+| Predicted signals for recordings | `src/neural_predictors.py` | `review_neural.json` |
+| Plain names for the paper | `src/labels.py` | used by `src/figs/` and `src/tables.py` |
+
+- **Checkpoints** are in `results/review_ckpt/` (git-ignored). Every step resumes from them.
+- **Names in the results files.** `REC` is the recommended design and `REC5` the version with no rest shorter than 5 s. Family `pgap` means that a rest consolidates recent practice. Kind `benefit` is the world with a restart benefit and no offline learning.
+- **Sample sizes** in the paper, the protocol, the preregistration and the kit come from `review_n80.csv` (keys `t10.n80.*`), not from the first validation (`t3.validation.*`).
+- **Tests:** `tests/test_review.py` (variants, simulators, orthant probabilities against simulation, no internal names in the manuscript).
+- **Paper tables:** S5 parameters and priors, S6 variants, S7 Das Exps 3 and 4, S8 the constrained hierarchical model. Figure S9 shows the design checks.
