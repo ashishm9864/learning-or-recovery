@@ -97,3 +97,11 @@ Two small additions. Neither is a test, and neither changes a rule above.
 **Extra check.** The probability integral is recomputed with many more nodes at the mode of every fit. If the log-likelihood changes by more than 1 unit in total, the number of nodes is raised until it does not, before sampling.
 
 Everything else in part C stays as planned.
+
+## Addendum 3 (14 Dec 2026, about 12:00 IST), before any size estimate from part C was seen
+
+**Part C was stopped early to finish the paper.** The computer overheated and slept, and the whole of part C would have taken many more hours. 17 of the 40 chains had finished: all four chains of both models in Gupta and Rickard 2022 and 2024, and one chain in ds006502. This is a decision about time, taken without looking at any estimate of the gain.
+
+**Not done:** the fits of Das Exp. 1, Das Exp. 2 and ds006502 (only the search for the mode and the accuracy check exist), the longer retry of fits that fail the diagnostics, the exact leave-one-out refits, and the whole recovery check.
+
+**What follows from the rule of part C.** A size or bound is usable only if the recovery check was passed. It was not run, so no size or bound is usable for any data set, and the paper keeps saying that the size is not established. The constrained fits therefore do not replace the fits of plan 09 in the main table or figure. The finished fits of the two data sets are reported in the Supplement with their diagnostics, whatever they show, and are not used for any conclusion.
