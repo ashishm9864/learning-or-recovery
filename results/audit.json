@@ -1,14 +1,14 @@
 {
  "counts": {
-  "PASS": 79,
+  "PASS": 82,
   "FLAG": 15,
-  "FAIL": 3
+  "FAIL": 0
  },
  "checks": [
   {
    "check": "no NaN or Inf in results/ (outside the listed not-applicable columns)",
-   "status": "FAIL",
-   "detail": "1272821 CSV cells and all JSON files checked; 1003 planned not-applicable cells in 53 listed columns (audit.NOT_APPLICABLE); offending files: {'review_hier.csv': 12, 'paper_numbers.json': 12, 'review_hier.json': 2}"
+   "status": "PASS",
+   "detail": "1272821 CSV cells and all JSON files checked; 1015 planned not-applicable cells in 59 listed columns (audit.NOT_APPLICABLE); offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -463,12 +463,12 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "3037 numbers; missing sources: none"
+   "detail": "3024 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
-   "status": "FAIL",
-   "detail": "empty: ['t10.hier.gr2024.On.ms', 't10.hier.gr2024.On.ms_lo', 't10.hier.gr2024.On.ms_hi', 't10.hier.gr2024.On.G60', 't10.hier.gr2024.On.G60_lo', 't10.hier.gr2024.On.G60_hi', 't10.hier.gr2022.On.ms', 't10.hier.gr2022.On.ms_lo', 't10.hier.gr2022.On.ms_hi', 't10.hier.gr2022.On.G60']"
+   "status": "PASS",
+   "detail": "empty: none"
   },
   {
    "check": "manuscript: every placeholder names a number in paper_numbers.json",
@@ -487,8 +487,8 @@
   },
   {
    "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
-   "status": "FAIL",
-   "detail": "abstract 248, main text 7003, methods 2912 (rough count, floats and math excluded)"
+   "status": "PASS",
+   "detail": "abstract 248, main text 6996, methods 2912 (rough count, floats and math excluded)"
   },
   {
    "check": "references: every entry has a 'Cited for ... checked' comment",

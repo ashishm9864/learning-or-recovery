@@ -117,7 +117,7 @@ def js(name: str) -> dict:
 _T4_NA_G = ("G10_median", "G10_ms_median", "G10_ms_q05", "G10_ms_q95", "G60_median", "G60_ms_median", "G60_ms_q05",
             "G60_ms_q95", "tau_c_median", "G10_prior_dominated", "G60_prior_dominated")
 NOT_APPLICABLE = {
-    "review_hier.csv": ("G60", "G60_lo", "G60_hi", "ms", "ms_lo", "ms_hi"),      # the model without offline learning has no gain
+    **{("review_hier.csv", c): "the model without offline learning has no gain" for c in ("G60", "G60_lo", "G60_hi", "ms", "ms_lo", "ms_hi")},
     **{("task3_audit_fim.csv", c): "Inf = G60 not identified by the design (singular Fisher information)" for c in ("sd_mean", "sd_worst", "sd_centre")},
     **{("task3_library.csv", c): "Inf = G60 not identified by the design (singular Fisher information)" for c in ("sd_mean", "sd_worst", "sd_centre")},
     **{("task4_bootstrap.csv", c): "Holm correction is over the primary pair only" for c in ("p_holm", "p_holm_mc_hi")},
