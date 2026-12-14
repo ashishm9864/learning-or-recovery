@@ -1,0 +1,13 @@
+part,design,family,kind,spread,effect_ms,analysis,n80,lo,hi,n_min,n_max
+practice,REC,T2,pgap,1.0,50.0,standard,inf,inf,inf,80,160
+prec,D1L,T2,std,1.0,50.0,standard,inf,inf,inf,40,160
+prec,D4,T2,std,1.0,50.0,standard,inf,inf,inf,40,160
+prec,REC,T2,std,1.0,50.0,free start,143.09889949526,119.99999999999997,inf,40,160
+prec,REC,T2,std,1.0,50.0,standard,143.09889949526,119.99999999999997,inf,40,160
+prec,REC,T2,std,1.0,50.0,whitened,145.65441742449218,124.05013867893847,inf,40,160
+prec,REC,T2,std,1.0,100.0,standard,50.70833693605095,47.21688415592283,53.79992520902878,40,80
+prec,REC,W,std,1.0,50.0,standard,112.40339534511321,102.9878949039163,125.2469543348488,40,160
+rest5,REC5,T2,std,1.0,50.0,standard,219.20460131091605,204.87676197088967,inf,80,240
+spread,REC,T2,std,0.0,50.0,standard,80.0,80.0,80.0,80,240
+spread,REC,T2,std,0.5,50.0,standard,80.0,80.0,80.0,80,240
+spread,REC,T2,std,1.5,50.0,standard,inf,inf,inf,80,240
