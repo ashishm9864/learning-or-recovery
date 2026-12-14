@@ -575,15 +575,17 @@ RI_CODE = {"none": 0, "RI1": 1, "RI2": 1, "RI1lin": 2, "RI2lin": 2}
 class GModel:
     """learn: online | offline | hybrid | power; ri: none | RI1 | RI2 | RI1lin | RI2lin;
     kp: 0 = no restart terms, otherwise preplanning on the first kp sequences + warm-up.
-    free_start: the start-of-block term omega may have either sign (a cost or a benefit; plan 10, A3)."""
+    free_start: the start-of-block term omega may have either sign (a cost or a benefit; plan 10, A3).
+    free_ri: the RI term beta may have either sign (a slowing or a speeding-up within blocks; plan 11, A)."""
     learn: str
     ri: str
     kp: int = 0
     free_start: bool = False
+    free_ri: bool = False
 
     @property
     def name(self) -> str:
-        r = f"R{self.kp}" + ("f" if self.free_start else "")
+        r = f"R{self.kp}" + ("f" if self.free_start else "") + ("s" if self.free_ri else "")
         if self.learn == "power":
             return f"Pow_{r}"
         if self.learn == "online" and self.ri == "none":
@@ -1002,7 +1004,7 @@ class GObjective:
         self.sign = -1.0 if scale == "rate" else 1.0
         free_int = scale == "logtime"
         self.inc = np.array([True, True, model.has_ri, model.kp > 0, model.kp > 0])
-        self.nonneg = np.array([not free_int, True, True, False, not model.free_start])
+        self.nonneg = np.array([not free_int, True, not model.free_ri, False, not model.free_start])
         self.fixed = {k: v for k, v in (fixed or {}).items() if k in model.free}
         self.names = [q for q in model.free if q not in self.fixed]
         self.n = int((self.w > 0).sum())
@@ -1100,7 +1102,7 @@ def nested_in(small: GModel, big: GModel) -> bool:
     learn = small.learn == big.learn or (big.learn == "hybrid" and small.learn in ("online", "offline"))
     ri = small.ri in (big.ri, "none") or (small.ri, big.ri) in (("RI1", "RI2"), ("RI1lin", "RI2lin"))
     return (learn and ri and small.kp in (0, big.kp) and (small.learn == "power") == (big.learn == "power")
-            and (big.free_start or not small.free_start))
+            and (big.free_start or not small.free_start) and (big.free_ri or not small.free_ri))
 
 
 def gfit_all(models, data, scale: str = "time", n_starts: int = 12, seed: int = 0, retry: bool = True,
