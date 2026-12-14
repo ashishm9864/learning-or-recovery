@@ -126,3 +126,13 @@ def test_manuscript_has_no_internal_names():
     text = re.sub(r"(?m)^%.*$|\\(?:ref|label|input|includegraphics)(?:\[[^\]]*\])?\{[^}]*\}|\\newcommand\{\\Task\}.*", "", text)
     bad = re.findall(r"Task~?\s?\d|Benchmark \d|addendum|docs/review\.md|\b(?:Hyb|On|Off)\\?_RI\d\\?_R\d", text)
     assert not bad, bad
+
+
+def test_captions_and_tables_have_no_internal_names():
+    import json
+    import re
+    from src.config import ROOT
+    text = {k: v["text"] for k, v in json.loads((ROOT / "figures" / "captions.json").read_text()).items()}
+    text |= {f.name: re.sub(r"\\label\{[^}]*\}", "", f.read_text()) for f in (ROOT / "paper" / "tables").glob("*.tex")}
+    bad = {k: re.findall(r"Task~?\s?\d|Benchmark \d|addendum|[Pp]lan \d\d|\b(?:Hyb|On|Off)\\?_RI\d\\?_R\d", t) for k, t in text.items()}
+    assert not any(bad.values()), {k: v for k, v in bad.items() if v}
