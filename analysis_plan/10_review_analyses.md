@@ -87,3 +87,13 @@ Two small additions. Neither is a test, and neither changes a rule above.
 
 1. **Two predicted amounts per rest** (`src/neural_predictors.py`). The review asked what the recommended schedule offers to studies that record brain activity during the rests. For every rest the model predicts the time saved by offline learning and the slowing by RI that is released. A neural signal can be attributed to one of the two only if these predictions differ over rests. The module reports their correlation and the share of the variance of the first that the second and the order of the rests do not explain, for D1, D1L and the recommended design, at the reference truth. The numbers were looked at before this addendum was written, so this is descriptive and exploratory.
 2. **Full Monte Carlo error of the older powers** (`src/power_errors.py`). The powers of plans 02 and 03 are unchanged; their standard errors are recomputed from the saved draws so that they include the error of the threshold, as B1 requires for all powers.
+
+## Addendum 2 (14 Dec 2026, 08:57 IST), before any size estimate from part C was seen
+
+**What happened.** In 3 of the 10 fits of part C (G&R 2022 hybrid, Das Exp. 2 both models) the search for the posterior mode ended at log posteriors of +10^5 to +10^14. These are not real. The population is a normal distribution cut off at zero. The search had moved the *location* μ of that normal far below zero in units of its spread, where almost no probability is left above zero. There the numerical integral for that probability is wrong by a large factor, and the likelihood divides by it. The sampler was stopped within a minute of starting, and its starting points were discarded. Only the log posterior values had been looked at, not the gains.
+
+**Change.** The locations μ_A, μ_β and μ_ω of the population distribution must be ≥ 0, in addition to each person's values. A population in which hardly anyone slows down is still possible (μ = 0 with a small spread). This applies to all five data sets and to the recovery check.
+
+**Extra check.** The probability integral is recomputed with many more nodes at the mode of every fit. If the log-likelihood changes by more than 1 unit in total, the number of nodes is raised until it does not, before sampling.
+
+Everything else in part C stays as planned.
