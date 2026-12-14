@@ -27,9 +27,9 @@ These are properties of the experiments or of the planned analysis, not results.
 | 30 | 6 |
 | 300 | 6 |
 | 4 | 4 |
-| 303 | 4 |
 | 120 | 4 |
 | 160 | 4 |
+| 303 | 3 |
 | 0.5 | 3 |
 | 12 | 2 |
 | 0.13 | 2 |
