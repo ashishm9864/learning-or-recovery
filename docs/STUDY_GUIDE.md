@@ -576,7 +576,7 @@ A: Every power value carries its Monte Carlo standard error, and the false-alarm
 1. *Read the paper once from start to end.* The AI statement says that you checked the results and approved the text. That must be true before you post.
 2. *Decide:* the title (above); a licence for the paper (CC BY 4.0 is the usual choice for preprints) and one for the code (MIT is common); whether to thank anyone.
 3. *Start a new upload on Zenodo and reserve a DOI* before publishing. This gives you the DOI while the upload is still a draft. If you are under 18, read the terms with a parent or teacher first.
-4. *Fill in the five lines* near the top of `paper/main.src.tex`: `\AuthorName`, `\AuthorAffiliation`, `\AuthorEmail`, `\RepoURL`, `\ZenodoDOI`. They appear nowhere else in the paper. If you do not want to make a code repository public yet, change the sentence in "Data and code availability", because it promises that the code is available.
+4. *Check the four lines* near the top of `paper/main.src.tex`: `\AuthorName`, `\AuthorAffiliation`, `\AuthorEmail`, `\RepoURL`. The GitHub repository must exist at that address before you post. The paper no longer prints a Zenodo DOI. They appear nowhere else in the paper. If you do not want to make a code repository public yet, change the sentence in "Data and code availability", because it promises that the code is available.
 5. *Rebuild* with `python -m src.manuscript` and look at the first page and at "Data and code availability".
 6. *Upload* `paper/main.pdf`, choose the type "Preprint", copy the abstract, and publish. A published Zenodo record cannot simply be deleted; later changes are posted as a new version.
 

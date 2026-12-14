@@ -561,3 +561,8 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 - Name and affiliation added; the "Use of AI tools" section replaced with the author's own wording. Audit 82 PASS, 15 FLAG, 0 FAIL.
 - **Open.** E-mail, repository link, Zenodo DOI, licence.
 - **Next step.** Fill these in near the top of `paper/main.src.tex`, then run `python -m src.manuscript`.
+
+## 14 Dec 2026: e-mail and repository link
+
+- E-mail added; Zenodo DOI removed from the text; repository link set to https://github.com/ashishm9864/learning-or-recovery (**does not exist yet**, the author will create it). Audit 82 PASS, 15 FLAG, 0 FAIL.
+- **Next step.** Author creates the public repository with exactly that name and pushes the code before posting; choose a licence.
