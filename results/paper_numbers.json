@@ -9670,12 +9670,12 @@
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das3nonrep.gain10": {
-  "value": 0.21159288313830266,
+  "value": 0.21644037482001668,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das3nonrep.gain60": {
-  "value": 0.2853048346419663,
+  "value": 0.2918410318531729,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
@@ -9735,12 +9735,12 @@
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das3rep.gain10": {
-  "value": 0.18021117276088922,
+  "value": 0.18584909277820189,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das3rep.gain60": {
-  "value": 0.3969035857870302,
+  "value": 0.4093207441516836,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
@@ -9865,12 +9865,12 @@
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das4rep.gain10": {
-  "value": 0.14944136046638462,
+  "value": 0.16183205188702326,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
  "t10.boot.das34_first.das4rep.gain60": {
-  "value": 0.1494413607744062,
+  "value": 0.161832052220584,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_first (plan 10, A or D)"
  },
@@ -9930,12 +9930,12 @@
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das3nonrep.gain10": {
-  "value": 0.18492745538640526,
+  "value": 0.1901679867685964,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das3nonrep.gain60": {
-  "value": 0.443864367198928,
+  "value": 0.45644273281198444,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
@@ -9995,12 +9995,12 @@
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das3rep.gain10": {
-  "value": 0.15564374654185273,
+  "value": 0.1615431473574753,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das3rep.gain60": {
-  "value": 0.15830844219264423,
+  "value": 0.16430884358198042,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
@@ -10125,12 +10125,12 @@
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das4rep.gain10": {
-  "value": 0.1327980594777936,
+  "value": 0.1453255730165706,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
  "t10.boot.das34_notfirst.das4rep.gain60": {
-  "value": 0.13279805975151082,
+  "value": 0.14532557331610893,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant das34_notfirst (plan 10, A or D)"
  },
@@ -10190,12 +10190,12 @@
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.das1.gain10": {
-  "value": 0.15679006749275232,
+  "value": 0.17016196983261136,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.das1.gain60": {
-  "value": 0.2413623285632522,
+  "value": 0.2619470093257499,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
@@ -10255,12 +10255,12 @@
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.das2.gain10": {
-  "value": 0.2415704892534794,
+  "value": 0.2477592456926568,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.das2.gain60": {
-  "value": 0.2508801537955343,
+  "value": 0.25730741306905736,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
@@ -10320,12 +10320,12 @@
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.gr2022.gain10": {
-  "value": 0.051329139255734936,
+  "value": 0.051609412965805845,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.gr2022.gain60": {
-  "value": 0.07189125242564022,
+  "value": 0.07228380192736847,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
@@ -10385,12 +10385,12 @@
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.gr2024.gain10": {
-  "value": 0.01864573716719688,
+  "value": 0.018969052382149982,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.gr2024.gain60": {
-  "value": 0.060110344765195355,
+  "value": 0.06115265212287146,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
@@ -10450,12 +10450,12 @@
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.ds006502.gain10": {
-  "value": 0.37361227676790215,
+  "value": 0.3898301640744257,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
  "t10.boot.first_free.ds006502.gain60": {
-  "value": 1.0301507675209618,
+  "value": 1.0748678983414848,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_free (plan 10, A or D)"
  },
@@ -10515,12 +10515,12 @@
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.das1.gain10": {
-  "value": 0.19684504733287805,
+  "value": 0.20903356501619216,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.das1.gain60": {
-  "value": 0.1968744700456819,
+  "value": 0.20906480956429316,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
@@ -10580,12 +10580,12 @@
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.das2.gain10": {
-  "value": 0.2666207099792437,
+  "value": 0.2747182227234029,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.das2.gain60": {
-  "value": 0.2725022640153978,
+  "value": 0.28077840488925826,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
@@ -10645,12 +10645,12 @@
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.gr2022.gain10": {
-  "value": 0.04654644192114097,
+  "value": 0.04685531144456402,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.gr2022.gain60": {
-  "value": 0.06237464586177841,
+  "value": 0.06278854703973846,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
@@ -10710,12 +10710,12 @@
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.gr2024.gain10": {
-  "value": 0.02644143975549716,
+  "value": 0.02677660982132426,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.gr2024.gain60": {
-  "value": 0.09523800075313087,
+  "value": 0.09644523179942939,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
@@ -10775,12 +10775,12 @@
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.ds006502.gain10": {
-  "value": 0.4228748333355297,
+  "value": 0.43927682465750634,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
  "t10.boot.first_scored.ds006502.gain60": {
-  "value": 1.4517614194611876,
+  "value": 1.5080707013727206,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant first_scored (plan 10, A or D)"
  },
@@ -10840,12 +10840,12 @@
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.das1.gain10": {
-  "value": 0.13893309123364359,
+  "value": 0.15136335345582994,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.das1.gain60": {
-  "value": 0.2019410414347674,
+  "value": 0.2200085880226008,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
@@ -10905,12 +10905,12 @@
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.das2.gain10": {
-  "value": 0.24196762986744125,
+  "value": 0.24774353051047898,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.das2.gain60": {
-  "value": 0.24916495422164417,
+  "value": 0.25511265896256213,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
@@ -10970,12 +10970,12 @@
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.gr2022.gain10": {
-  "value": 0.04452920267431901,
+  "value": 0.04479668015968923,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.gr2022.gain60": {
-  "value": 0.06369507767605302,
+  "value": 0.06407768051158678,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
@@ -11035,12 +11035,12 @@
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.gr2024.gain10": {
-  "value": 0.017957084831446493,
+  "value": 0.018259466165985453,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.gr2024.gain60": {
-  "value": 0.058266096050233314,
+  "value": 0.05924724527614726,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
@@ -11100,12 +11100,12 @@
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.ds006502.gain10": {
-  "value": 0.4386876441892391,
+  "value": 0.4552500912258921,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
  "t10.boot.free_start.ds006502.gain60": {
-  "value": 1.5220583272840005,
+  "value": 1.579522928273454,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant free_start (plan 10, A or D)"
  },
@@ -11165,12 +11165,12 @@
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.das1.gain10": {
-  "value": 0.17777650848431567,
+  "value": 0.18992754876808904,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.das1.gain60": {
-  "value": 0.17777650885074034,
+  "value": 0.18992754915955887,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
@@ -11230,12 +11230,12 @@
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.das2.gain10": {
-  "value": 0.27622471498132645,
+  "value": 0.2844550407294777,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.das2.gain60": {
-  "value": 0.2812132870474173,
+  "value": 0.2895922510994395,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
@@ -11295,12 +11295,12 @@
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.gr2022.gain10": {
-  "value": 0.05241543323450969,
+  "value": 0.05273972294866016,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.gr2022.gain60": {
-  "value": 0.06683103027016009,
+  "value": 0.0672445080259525,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
@@ -11360,12 +11360,12 @@
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.gr2024.gain10": {
-  "value": 0.02606157945596859,
+  "value": 0.026356938438969097,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.gr2024.gain60": {
-  "value": 0.08675119861938634,
+  "value": 0.08773436028238481,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
@@ -11425,12 +11425,12 @@
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.ds006502.gain10": {
-  "value": 0.4759674177926054,
+  "value": 0.4942437185109106,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
  "t10.boot.gls.ds006502.gain60": {
-  "value": 0.797336240797009,
+  "value": 0.8279525316725304,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant gls (plan 10, A or D)"
  },
@@ -11490,12 +11490,12 @@
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.das1.gain10": {
-  "value": 0.13128374843875545,
+  "value": 0.13378692780467916,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.das1.gain60": {
-  "value": 0.13628095941881924,
+  "value": 0.13887942030710362,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
@@ -11555,12 +11555,12 @@
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.das2.gain10": {
-  "value": 0.14328283795860913,
+  "value": 0.1465509264602939,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.das2.gain60": {
-  "value": 0.14353126360577437,
+  "value": 0.14680501836178933,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
@@ -11620,12 +11620,12 @@
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.gr2022.gain10": {
-  "value": 0.05488989522271897,
+  "value": 0.055079571669401445,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.gr2022.gain60": {
-  "value": 0.05488989535398252,
+  "value": 0.05507957180111858,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
@@ -11685,12 +11685,12 @@
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.gr2024.gain10": {
-  "value": 0.010034184458223521,
+  "value": 0.010199635130587283,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.gr2024.gain60": {
-  "value": 0.01373357543087785,
+  "value": 0.013960024256734841,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
@@ -11750,12 +11750,12 @@
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.ds006502.gain10": {
-  "value": 0.07173351631445306,
+  "value": 0.0747685033733653,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
  "t10.boot.logtime.ds006502.gain60": {
-  "value": 0.07189864892636542,
+  "value": 0.07494062261253237,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant logtime (plan 10, A or D)"
  },
@@ -11815,12 +11815,12 @@
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.das1.gain10": {
-  "value": 0.07402126615843428,
+  "value": 0.07695787640196636,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.das1.gain60": {
-  "value": 0.07402126631100349,
+  "value": 0.07695787656058836,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
@@ -11880,12 +11880,12 @@
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.das2.gain10": {
-  "value": 0.3442889681554945,
+  "value": 0.34571228378232,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.das2.gain60": {
-  "value": 0.36061865959221223,
+  "value": 0.36210948335073206,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
@@ -11945,12 +11945,12 @@
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.gr2022.gain10": {
-  "value": 0.017528443247909285,
+  "value": 0.01764567740332071,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.gr2022.gain60": {
-  "value": 0.10082623739657462,
+  "value": 0.10150058586080056,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
@@ -12010,12 +12010,12 @@
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.gr2024.gain10": {
-  "value": 0.02684084377241757,
+  "value": 0.02714097756809643,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.gr2024.gain60": {
-  "value": 0.05551992839431066,
+  "value": 0.0561407511592763,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
@@ -12075,12 +12075,12 @@
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.ds006502.gain10": {
-  "value": 0.10197181598797696,
+  "value": 0.1049272696787712,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
  "t10.boot.rate.ds006502.gain60": {
-  "value": 0.3252835333001457,
+  "value": 0.33471124045365813,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant rate (plan 10, A or D)"
  },
@@ -12140,12 +12140,12 @@
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.das1.gain10": {
-  "value": 0.17816222106488427,
+  "value": 0.19009662065243926,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.das1.gain60": {
-  "value": 0.17816222143210397,
+  "value": 0.1900966210442576,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
@@ -12205,12 +12205,12 @@
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.das2.gain10": {
-  "value": 0.26870763091182015,
+  "value": 0.27635725167061437,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.das2.gain60": {
-  "value": 0.2716083336073701,
+  "value": 0.2793405321309999,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
@@ -12270,12 +12270,12 @@
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.gr2022.gain10": {
-  "value": 0.03762393051650204,
+  "value": 0.03790907831815292,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.gr2022.gain60": {
-  "value": 0.05313708265829176,
+  "value": 0.0535398030040437,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
@@ -12335,12 +12335,12 @@
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.gr2024.gain10": {
-  "value": 0.025328011409265657,
+  "value": 0.02564226021444304,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.gr2024.gain60": {
-  "value": 0.09013564598680575,
+  "value": 0.09125397377802283,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
@@ -12400,12 +12400,12 @@
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.ds006502.gain10": {
-  "value": 0.512920959870998,
+  "value": 0.5289610042006916,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
  "t10.boot.spread05.ds006502.gain60": {
-  "value": 0.5640872903904132,
+  "value": 0.5817274062202569,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread05 (plan 10, A or D)"
  },
@@ -12465,12 +12465,12 @@
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.das1.gain10": {
-  "value": 0.17816222106488427,
+  "value": 0.19009662065243926,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.das1.gain60": {
-  "value": 0.17816222143210397,
+  "value": 0.1900966210442576,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
@@ -12530,12 +12530,12 @@
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.das2.gain10": {
-  "value": 0.26870763091182015,
+  "value": 0.27635725167061437,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.das2.gain60": {
-  "value": 0.2716083336073701,
+  "value": 0.2793405321309999,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
@@ -12595,12 +12595,12 @@
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.gr2022.gain10": {
-  "value": 0.03762393051650204,
+  "value": 0.03790907831815292,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.gr2022.gain60": {
-  "value": 0.05313708265829176,
+  "value": 0.0535398030040437,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
@@ -12660,12 +12660,12 @@
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.gr2024.gain10": {
-  "value": 0.025328011409265657,
+  "value": 0.02564226021444304,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.gr2024.gain60": {
-  "value": 0.09013564598680575,
+  "value": 0.09125397377802283,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
@@ -12725,12 +12725,12 @@
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.ds006502.gain10": {
-  "value": 0.512920959870998,
+  "value": 0.5289610042006916,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
  "t10.boot.spread15.ds006502.gain60": {
-  "value": 0.5640872903904132,
+  "value": 0.5817274062202569,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant spread15 (plan 10, A or D)"
  },
@@ -12790,12 +12790,12 @@
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
  "t10.boot.train.gr2022.gain10": {
-  "value": 0.07397190838979804,
+  "value": 0.07450547694272551,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
  "t10.boot.train.gr2022.gain60": {
-  "value": 0.07397190854226551,
+  "value": 0.07450547709629274,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
@@ -12855,12 +12855,12 @@
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
  "t10.boot.train.gr2024.gain10": {
-  "value": 0.009391878345860359,
+  "value": 0.009517613442211222,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
  "t10.boot.train.gr2024.gain60": {
-  "value": 0.05468200598373699,
+  "value": 0.05541406905332031,
   "source": "results/review_bootstrap.csv",
   "note": "calibrated test, variant train (plan 10, A or D)"
  },

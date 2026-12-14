@@ -11,9 +11,9 @@ Table: Parameters of the models, their bounds in the pooled fits and their prior
 | φ | weight of the slow part of RI | 0 to 1 | uniform, 0 to 1 |
 | λ | decay of the warm-up decrement (sequences) | 0.2 to 30 | log-normal: median 2, log SD 1.5; 0.2 to 30 |
 | y∞ | floor (s) | free | population mean: normal(1, 1); SD: half-normal(1) |
-| A | skill gap at the start (s) | ≥ 0, per person | population mean: normal(1, 1); SD: half-normal(1); each person ≥ 0 |
-| β | slowing at full RI (s) | ≥ 0, per person | population mean: normal(0, 2.5); SD: half-normal(5); each person ≥ 0 |
-| ω | warm-up decrement at the first sequence (s) | ≥ 0, per person | population mean: normal(0, 1); SD: half-normal(1); each person ≥ 0 |
+| A | skill gap at the start (s) | ≥ 0, per person | population mean: normal(1, 1), ≥ 0; SD: half-normal(1); each person ≥ 0 |
+| β | slowing at full RI (s) | ≥ 0, per person | population mean: normal(0, 2.5), ≥ 0; SD: half-normal(5); each person ≥ 0 |
+| ω | warm-up decrement at the first sequence (s) | ≥ 0, per person | population mean: normal(0, 1), ≥ 0; SD: half-normal(1); each person ≥ 0 |
 | π | preplanning: change of the first sequence (s) | free | not used (first sequences not scored) |
 | σ | noise SD of one person (s) | from the weights | ln σ: normal(m, s) over people, m: normal(ln 0.3, 1), s: half-normal(1) |
 | AR(1) | correlation of successive residuals in a block | working independence | uniform, -0.5 to 0.95 |

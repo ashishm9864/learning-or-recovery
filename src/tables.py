@@ -388,8 +388,8 @@ def tableS5_parameters() -> None:
     for k, (sym, what) in enumerate((("y∞", "floor (s)"), ("A", "skill gap at the start (s)"), ("β", "slowing at full RI (s)"),
                                      ("ω", "warm-up decrement at the first sequence (s)"))):
         rows.append({"Parameter": sym, "Meaning": what, "Bounds in the fits": "free" if k == 0 else "≥ 0, per person",
-                     "Prior in the hierarchical model": f"population mean: normal({mu[k]:g}, {sd[k]:g}); SD: half-normal({H.TAU_PRIOR[k]:g})"
-                     + ("" if k == 0 else "; each person ≥ 0")})
+                     "Prior in the hierarchical model": f"population mean: normal({mu[k]:g}, {sd[k]:g})" + ("" if k == 0 else ", ≥ 0")
+                     + f"; SD: half-normal({H.TAU_PRIOR[k]:g})" + ("" if k == 0 else "; each person ≥ 0")})
     rows += [{"Parameter": "π", "Meaning": "preplanning: change of the first sequence (s)", "Bounds in the fits": "free",
               "Prior in the hierarchical model": "not used (first sequences not scored)"},
              {"Parameter": "σ", "Meaning": "noise SD of one person (s)", "Bounds in the fits": "from the weights",

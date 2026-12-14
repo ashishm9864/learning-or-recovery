@@ -52,7 +52,7 @@ The author asked an AI system (Gemini) to review the finished draft of 11 Decemb
 ### 3.4 The preplanning term does nothing, because the first sequence is not scored
 **Right.** We repeated the test with the first sequences scored, with a start-of-block term that may be a benefit, and with both.
 - Das Exp. 2 is rejected every time.
-- G&R 2024 is rejected with the first sequences scored (0.013), but not when the start of a block may be a benefit (0.17).
+- G&R 2024 is rejected with the first sequences scored (0.012), but not when the start of a block may be a benefit (0.17).
 - A restart benefit does not mislead the recommended design: with no offline learning, the test rejects in 5 to 6% of simulated studies.
 
 ### 3.5 Rests may consolidate recent practice, not the whole remaining gap
@@ -68,7 +68,7 @@ The author asked an AI system (Gemini) to review the finished draft of 11 Decemb
 - The paper now tells readers to measure the spread in a pilot.
 
 ### 3.7 Test on log time and on speed as well
-**Right, and it weakens the result for G&R 2024.** On both scales neither G&R data set is rejected. Das Exp. 2 still is (0.013). The paper says that only the Das Exp. 2 rejection holds in every analysis (Table S6).
+**Right, and it weakens the result for G&R 2024.** On both scales neither G&R data set is rejected. Das Exp. 2 still is (0.012). The paper says that only the Das Exp. 2 rejection holds in every analysis (Table S6).
 
 ### 3.8 Das Experiments 3 and 4 were fitted but not tested
 **Right.** The calibrated test was run in all four groups (Table S7). None is rejected, but the groups are small (17 to 24 people), so this is not evidence against offline learning.

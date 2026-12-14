@@ -604,6 +604,45 @@ Before posting, the paper was read as two critical reviewers would read it: a mo
 
 ---
 
+### 11b. The second review (Gemini, 13 Dec 2026)
+
+You asked Gemini to criticise the finished draft. Every remark was checked before anything was changed. The full list, with what was right and what was wrong, is in `docs/review_response.md`. The plan for the new analyses is `analysis_plan/10_review_analyses.md`. All of these analyses are **exploratory**, because they were chosen after the main results were known.
+
+**Three conclusions changed.**
+
+**1. The new design needs about 143 people, not 127, and it tests only one form of consolidation.**
+- *Why 143.* The old number came from a few hundred simulated studies. The new one comes from 3,000 per sample size, and it includes the error of the simulated threshold. The 95% interval runs from 120 to more than 160.
+- *The spread between people matters most.* If people differ half as much in how fast they learn and recover, 80 people are enough. If they differ 1.5 times as much, 240 are not. So a real study must measure the spread in a pilot first.
+- *Which consolidation?* Our model says a rest closes part of the **whole** gap that is left to learn. Another idea is that a rest strengthens only what was **just practised**. If a rest closes the gap in proportion to recent practice, power at 160 people falls from 83% to 55%. If it turns recent practice into a fixed gain, no rest schedule can help:
+
+> Fatigue goes up with each sequence and fades during a rest. "Material waiting to be consolidated" also goes up with each sequence and is used up during a rest. Both follow the same equation. Getting rid of fatigue and gaining from waiting material give the same curve, except for a part that looks like ordinary learning during practice.
+
+To separate those two, you must interfere with the rest itself, for example by disturbing the brain's replay. `tests/test_review.py` checks this equality with numbers.
+
+**2. Only Das Exp. 2 is rejected whatever we change.** "Rejected" means that the model without offline learning does not fit. We repeated the test while changing one choice at a time (Table S6):
+
+| Data set | Analyses that reject |
+|---|---|
+| Das Exp. 2 | 9 of 9 |
+| G&R 2024 | 6 of 10 |
+| G&R 2022 | 5 of 10 |
+| Das Exp. 1 | 1 of 9 |
+| ds006502 | 0 of 9 |
+
+G&R 2024 is no longer rejected when the response is log time or speed, or when the start of a block is allowed to be *faster* than the rest. Why would the scale matter? If someone goes from 2.0 s to 1.5 s, and later from 1.0 s to 0.75 s, the gain in seconds halves but the gain in log time is the same. So "the gain shrinks as you learn" can be true on one scale and false on the other.
+
+**3. The evidence in G&R 2024 does not come from the long rest.** The first draft said it probably did. We tested the training blocks alone, and both G&R data sets still reject (p = 0.002 and 0.013). That sentence of the draft was wrong and is gone.
+
+**Other things you may be asked about.**
+- *Das Exps 3 and 4* have groups who typed a new sequence every time, so there is nothing to consolidate. The test rejects in none of the four groups. The groups have only 17 to 24 people, so this says little.
+- *Intervals.* The textbook rule for a 95% interval (cut-off 3.84) contains the truth in only 86% of simulated studies. The cut-off that works is about 5.7, so the paper uses that.
+- *Rests of 2 s* may not feel like rests. A version with no rest under 5 s needs about 219 people.
+- *Brain recordings.* With 10 s rests only, the predicted learning signal and recovery signal rise and fall together (correlation −0.99). With our design the correlation is 0.14 to 0.60, so a recording could tell them apart.
+
+**Where Gemini was wrong.** It said that figure legends and table cells were cut off. They are not: it read the text taken out of the PDF, not the pages.
+
+---
+
 ## 12. Five derivations to do by hand
 
 Do each one on paper, without looking, until you can explain it at a whiteboard in two minutes.
