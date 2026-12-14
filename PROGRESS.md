@@ -555,3 +555,9 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 - **Fixed.** `src.run_all` (full) no longer starts the stopped hierarchical fits; the smoke run failed in `src.design_review` (design D1L missing) and now every step runs. The Methods name both stopped analyses as the exception to "one command reproduces everything".
 - **Open, only the author can do it.** Name, affiliation, e-mail, code link, Zenodo DOI (the five lines near the top of `paper/main.src.tex`), licence, confirm the AI statement and the title.
 - **Next step.** Fill these in, run `python -m src.manuscript`, upload `paper/main.pdf` to Zenodo (study guide, section 10).
+
+## 14 Dec 2026: author details and AI statement
+
+- Name and affiliation added; the "Use of AI tools" section replaced with the author's own wording. Audit 82 PASS, 15 FLAG, 0 FAIL.
+- **Open.** E-mail, repository link, Zenodo DOI, licence.
+- **Next step.** Fill these in near the top of `paper/main.src.tex`, then run `python -m src.manuscript`.
