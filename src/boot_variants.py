@@ -213,11 +213,11 @@ def holm(p: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def gains(ob: dict) -> dict:
-    """The fitted gains over 10 and 60 s in units of the response (s, log s or keys/s), after the first 10 sequences: G x mean(A) x U.
+    """The fitted gains over 10 and 60 s in units of the response (s, log s or keys/s), after the first block of 10 sequences: G x mean(A) x U (as simulate2.gain_ms_hat).
     Needed because the fraction G means little when the fitted gap A is very large (learning without a visible floor)."""
     if "hyb_linear" not in ob:
         return {}
-    size = float(np.atleast_2d(np.asarray(ob["hyb_linear"], float))[:, 1].mean()) * (1 - ob["hyb_theta"]["eta"]) ** 10
+    size = float(np.atleast_2d(np.asarray(ob["hyb_linear"], float))[:, 1].mean()) * (1 - ob["hyb_theta"]["eta"]) ** 9
     return dict(gain10=ob["G10"] * size, gain60=ob["G60"] * size)
 
 

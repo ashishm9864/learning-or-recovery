@@ -96,6 +96,18 @@ def test_population_mean_stays_positive_far_below_zero():
     assert np.isclose(e[3], 1 / 40, rtol=0.05) and (e[1:] > 0).all()
 
 
+def test_likelihood_stays_bounded_when_almost_nobody_is_slowed():
+    """Locations at zero and a spread that shrinks to nothing: the likelihood approaches the model without RI and warm-up.
+    (With locations far below zero the orthant integral fails; plan 10, addendum 2 therefore forbids them.)"""
+    H._jax()
+    data, th = _toy(), _th()
+    data["y"] = np.einsum("ntd,d->nt", np.asarray(H.states_fast(data, H.natural_params(th, "Hyb_RI2_R1"))), [0.7, 0.4, 0.0, 0.0])
+    data["y"] = data["y"] + 0.1 * np.random.default_rng(1).standard_normal(data["y"].shape)
+    v = [float(P.person_ll(data, {**th, "mu": np.array([0.7, 0.4, 0.0, 0.0]), "tau": np.array([0.3, 0.2, t, t])}, "Hyb_RI2_R1").sum())
+         for t in (1e-2, 1e-3, 1e-5, 1e-7)]
+    assert np.isfinite(v).all() and abs(v[3] - v[2]) < 1e-3 and abs(v[2] - v[1]) < 1
+
+
 def test_simulated_people_and_refit_recover_a_large_gain():
     """Simulate, then fit: true G60 = 0.3 in 30 people with little noise is recovered within its 90% interval +- 0.1."""
     jax = H._jax()

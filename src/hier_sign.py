@@ -39,7 +39,8 @@ CK = RESULTS / "review_ckpt" / "hier"
 ON, HYB = "On_RI2_R1", "Hyb_RI2_R1"
 DATASETS = H.DATASETS if not SMOKE else ("openneuro_ds006502",)
 ARRAYS = ("brk", "pos", "y", "m", "prev", "gap", "bidx", "jin", "bd", "bl")
-D, NG = H.D, 8                                  # Gauss-Legendre nodes per dimension of the orthant integral
+D = H.D
+NG = 8                                          # Gauss-Legendre nodes per dimension of the orthant integral (checked by node_check)
 ORD = (3, 2, 1)                                 # omega, beta, A: the order of the sequential transformation
 N_STARTS = 24 if not SMOKE else 3
 CHAINS = 4 if not SMOKE else 2
@@ -75,8 +76,8 @@ def _ndtri_exp():
 
 
 @lru_cache(maxsize=None)
-def _grid():
-    x, w = np.polynomial.legendre.leggauss(NG)
+def _grid(n: int):
+    x, w = np.polynomial.legendre.leggauss(n)
     u, w = (x + 1) / 2, w / 2
     return np.log(u), np.log(w)
 
@@ -87,7 +88,7 @@ def log_orthant(m, L, mean: bool = False):
     import jax.numpy as jnp
     from jax.scipy.special import log_ndtr, logsumexp
     inv = _ndtri_exp()
-    lu, lw = (jnp.asarray(a) for a in _grid())
+    lu, lw = (jnp.asarray(a) for a in _grid(NG))
     e1 = log_ndtr(m[0] / L[0][0])
     z1 = -inv(lu + e1[..., None])                                                       # (..., g)
     e2 = log_ndtr((m[1][..., None] + L[1][0][..., None] * z1) / L[1][1][..., None])
@@ -199,7 +200,7 @@ def setup(ds: str, model: str, drop: int | None = None):
     if drop is not None:
         data = H.drop_person(data, drop)
     arr = {k: jnp.asarray(data[k]) for k in ARRAYS}
-    args = (arr, model, False, person_ll)
+    args = (arr, model, True, person_ll)           # locations of A, beta, omega >= 0 (plan 10, addendum 2)
     info = initialize_model(jax.random.PRNGKey(0), H.nmodel, model_args=args, dynamic_args=True)
     z0, unravel = ravel_pytree(info.param_info.z)
 
@@ -207,7 +208,11 @@ def setup(ds: str, model: str, drop: int | None = None):
         return info.potential_fn({**arr, "y": y}, *args[1:])(unravel(v))
 
     vg = jax.jit(jax.value_and_grad(nlp))
-    post = jax.jit(jax.vmap(lambda v: info.postprocess_fn(*args)(unravel(v))))
+
+    def natural(v):
+        P = info.postprocess_fn(*args)(unravel(v))
+        return {**P, "mu": jnp.concatenate([P["mu_y"][None], P["mu_pos"]])}
+    post = jax.jit(jax.vmap(natural))
     return dict(data=data, arr=arr, args=args, k=len(z0), nlp=nlp, vg=vg, post=post)
 
 
@@ -215,7 +220,8 @@ def to_z(ds: str, model: str, th: dict) -> np.ndarray:
     import jax.numpy as jnp
     from jax.flatten_util import ravel_pytree
     from numpyro.infer.util import unconstrain_fn
-    names = H._site_names(model)
+    th = {**th, "mu_y": th["mu"][0], "mu_pos": np.maximum(np.asarray(th["mu"], float)[1:], 1e-6)}
+    names = [k for k in H._site_names(model) if k != "mu"] + ["mu_y", "mu_pos"]
     z = unconstrain_fn(H.nmodel, setup(ds, model)["args"], {}, {k: jnp.asarray(th[k]) for k in names})
     return np.asarray(ravel_pytree(z)[0])
 
@@ -275,6 +281,21 @@ def mode_job(a: tuple) -> tuple:
                min_eig=float(w[0]), secs=time.time() - t0)
     f.write_bytes(pickle.dumps(out))
     return ds, model, out
+
+
+def node_check(ds: str, model: str, fine: int = 48) -> dict:
+    """The total log-likelihood at the mode with NG nodes and with many more (plan 10, addendum 2: must agree within 1 unit)."""
+    global NG
+    th, data, keep = mode_params(ds, model), setup(ds, model)["data"], NG
+    out = {}
+    try:
+        for n in (keep, fine):
+            NG = n
+            out[n] = np.asarray(person_ll(data, th, model))
+    finally:
+        NG = keep
+    d = out[keep] - out[fine]
+    return dict(dataset=ds, model=model, nodes=keep, total=float(d.sum()), worst=float(np.abs(d).max()), n_over_01=int((np.abs(d) > 0.1).sum()))
 
 
 def inv_hessian(M: np.ndarray, floor: float = 1e-2) -> np.ndarray:
