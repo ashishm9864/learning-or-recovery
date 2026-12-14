@@ -110,7 +110,7 @@ def main() -> None:
     f_rec, v_rec = fim.get(rec, np.nan), n80.get((rec, "T2"), np.nan)
     caption("figS4_task3_validation",
             "First validation of the selected designs with realistic simulated people and calibrated thresholds (400 studies without "
-            "and 300 with a gain per point; the larger simulations in Table 3 supersede it for the recommended design, D4 and D1L). "
+            "and 300 with a gain per point; the larger simulations in the main text supersede it for the recommended design, D4 and D1L). "
             "Designs 1 to 4 came out of the search: all have blocks of 5 sequences and a varied set of rests; 1 and 2 have 200 "
             "sequences, 3 and 4 have 155 and end with rests of 30, 120 and 300 s. (a) Calibrated power to detect a 50 ms gain when the "
             "true recovery times are 50 s and 180 s and the offline time constant is 30 s. (b) The same when the true learning and "

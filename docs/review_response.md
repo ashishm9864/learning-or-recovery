@@ -83,7 +83,7 @@ The author asked an AI system (Gemini) to review the finished draft of 11 Decemb
 | The power of design D4 at 40 people is 18% in one place and 10% in another; is 127 reliable? | Yes | Both were noisy estimates from a few hundred simulated studies. With 2,000 + 1,000 studies it is 15% ± 1%. The sample size was recomputed in the same way: **143** (95% interval: 120 to more than 160). Every standard error now includes the error of the simulated threshold. |
 | The ranks 7 of 8, 9 of 12 and 23 of 24 are not explained | Yes | The text now names the combinations of parameters that cannot be estimated. |
 | Design D1L is missing from Figure 4a, and the recommended design from Figure 4d | Yes | Both added, with the calibrated cut-off. The textbook interval contains the truth in only 86% of simulated studies. |
-| The number of training and test blocks is unclear | Yes | Stated in Table 1 and in the Methods. |
+| The number of training and test blocks is unclear | Yes | Stated in the table of data sets (Table 2) and in the Methods. |
 | Priors, starting values and fixed settings are missing | Yes | Added to the Methods and Table S5. |
 | The estimated gain is too low even with 160 people | Yes | The cause is the spread between people. Without it the estimate is right (51 ms for a true gain of 50 ms); with it the estimate is 33 ms for 46 ms. |
 | Pauses of 2 s may not feel like rests | Yes | We designed a version with no rest shorter than 5 s. It needs about 219 people. |

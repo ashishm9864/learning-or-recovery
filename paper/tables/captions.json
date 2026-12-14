@@ -1,7 +1,7 @@
 {
  "table1_datasets": {
   "text": "Public data sets re-analysed. 846 of 881 sessions were analysed after the pre-specified exclusion rule (fewer than 40 usable training sequences for Gupta & Rickard and ds006502, fewer than 5 for Das et al.).",
-  "notes": "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of Table 2. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S7).",
+  "notes": "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S7).",
   "numbers": {
    "sessions": 881,
    "analysed": 846

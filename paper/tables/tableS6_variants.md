@@ -2,7 +2,7 @@ Table: Do the rejections depend on choices in the analysis? Holm-adjusted p of t
 
 | What changes | B | G&R 2024 | G&R 2022 | Das Exp. 1 | Das Exp. 2 | ds006502 |
 |---|---|---|---|---|---|---|
-| None: the planned test | 1,000 | 0.008 ** | 0.099 | 0.128 | 0.005 ** | 0.395 |
+| None: the planned analysis, with B = 1,000 | 1,000 | 0.008 ** | 0.099 | 0.128 | 0.005 ** | 0.395 |
 | Training blocks only (no test after the long rest) | 1,000 | 0.002 ** | 0.013 ** | – | – | – |
 | First sequence of each block scored, preplanning term active | 400 | 0.012 ** | 0.037 * | 0.045 * | 0.012 ** | 0.446 |
 | Start-of-block term may be a cost or a benefit | 400 | 0.165 | 0.165 | 0.070 | 0.012 ** | 0.384 |

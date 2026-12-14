@@ -9,6 +9,7 @@ Supplementary: tableS1_task2_verdicts, tableS2_published_designs, tableS3_fallba
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -72,6 +73,7 @@ def write(name: str, d: pd.DataFrame, caption: str, numbers: dict, notes: str = 
         md += ["", notes]
     (OUT / f"{name}.md").write_text("\n".join(md) + "\n")
     align = align or "l" + "r" * (len(cols) - 1)
+    align = re.sub(r"p(?=\{)", r">{\\raggedright\\arraybackslash}p", align)        # text columns: ragged right, not stretched
     tex = [r"\begin{table}[htbp]", r"\centering", r"\small", rf"\caption{{{_tex_escape(caption)}}}", rf"\label{{tab:{name}}}",
            r"\begin{adjustbox}{max width=\linewidth}",          # shrink wide tables to the text width (needs adjustbox)
            rf"\begin{{tabular}}{{{align}}}", r"\toprule", " & ".join(_tex_escape(c) for c in cols) + r" \\", r"\midrule"]
@@ -102,7 +104,7 @@ def table1_datasets() -> None:
           "ds006502, fewer than 5 for Das et al.).",
           dict(sessions=int(t["Sessions in files"].sum()), analysed=int(t["Analysed"].sum())),
           "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). "
-          "Main tests: the five data sets of Table 2. Separate tests: one rest length and few participants, so these two "
+          "Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two "
           "experiments are tested group by group (Table S7).", align="p{3.2cm}p{4.6cm}rrp{3.2cm}l")
 
 
@@ -249,7 +251,7 @@ def table3_designs() -> None:
           "cell; 1,000 and 500 for the 5 s version). N80: interpolated in log N, with a bootstrap 95% interval; '>' = not reached at "
           "the largest N simulated. Other dynamics: the learning and recovery parameters fitted to G&R 2024. The Fisher shortcut ranks "
           "the designs correctly but is far too optimistic about N, so sample sizes come from simulation only.",
-          align="p{4.6cm}" + "r" * (len(rows[0]) - 1) if rows else None)
+          align="l" + "r" * (len(rows[0]) - 1) if rows else None)
 
 
 def _pn(key: str) -> float:

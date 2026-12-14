@@ -4,7 +4,7 @@
 \caption{The 3 planned hierarchical fits that used the Laplace fallback. NUTS failed the convergence rule (max R-hat $<$ 1.01 and min bulk ESS $>$ 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).}
 \label{tab:tableS3_fallback_fits}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrp{2.6cm}rrl}
+\begin{tabular}{llrrr>{\raggedright\arraybackslash}p{2.6cm}rrl}
 \toprule
 Data set & Model & N & First run: max R-hat, min ESS & Retry: max R-hat, min ESS & Worst-mixing parameters & G60 ms, Laplace: median [95\% bound] & G60 ms, unconverged NUTS & LOO comparison \\
 \midrule
