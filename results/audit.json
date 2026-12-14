@@ -1,6 +1,6 @@
 {
  "counts": {
-  "PASS": 82,
+  "PASS": 87,
   "FLAG": 15,
   "FAIL": 0
  },
@@ -8,7 +8,7 @@
   {
    "check": "no NaN or Inf in results/ (outside the listed not-applicable columns)",
    "status": "PASS",
-   "detail": "1272821 CSV cells and all JSON files checked; 1015 planned not-applicable cells in 59 listed columns (audit.NOT_APPLICABLE); offending files: none"
+   "detail": "1629082 CSV cells and all JSON files checked; 17025 planned not-applicable cells in 65 listed columns (audit.NOT_APPLICABLE); offending files: none"
   },
   {
    "check": "raw files match manifest SHA-256",
@@ -427,18 +427,43 @@
    "check": "plan 10: every constrained hierarchical fit exists",
    "status": "FLAG",
    "detail": "4 of 10",
-   "explanation": "The sampling was stopped early to finish the paper (plan 10, addendum 3, written before any size was seen). The two Gupta and Rickard data sets are complete; the other three data sets and the recovery check were not run. The Methods and Table S8 say so, and no conclusion uses these fits."
+   "explanation": "The sampling was stopped early to finish the paper (plan 10, addendum 3, written before any size was seen). The two Gupta and Rickard data sets are complete; the other three data sets and the recovery check were not run. The hierarchical size estimates are no longer part of the paper (plan 11), which says only that the size is not identified."
   },
   {
    "check": "plan 10: every constrained hierarchical fit passes the NUTS diagnostics",
    "status": "FLAG",
    "detail": "gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed)",
-   "explanation": "The hybrid fit of Gupta and Rickard 2024 narrowly missed the limits and was not rerun with longer chains (plan 10, addendum 3). It is shown in Table S8 as a Laplace approximation, marked as failed, and no conclusion uses it."
+   "explanation": "The hybrid fit of Gupta and Rickard 2024 narrowly missed the limits and was not rerun with longer chains (plan 10, addendum 3). The fit is kept in the repository, marked as failed, and is not part of the paper."
+  },
+  {
+   "check": "plan 11: every results file exists",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "check": "plan 11: every test has its planned number of null data sets",
+   "status": "PASS",
+   "detail": "19 tests; incomplete: none"
+  },
+  {
+   "check": "plan 11: every simulated study of the pooled analysis exists",
+   "status": "PASS",
+   "detail": "incomplete cells: none"
+  },
+  {
+   "check": "plan 11: single-rest designs have about 5% false alarms on fresh null studies",
+   "status": "PASS",
+   "detail": "5.2%, 5.5%, 6.4%"
+  },
+  {
+   "check": "plan 11: planned number of single-rest studies",
+   "status": "PASS",
+   "detail": "30000 studies used"
   },
   {
    "check": "paper figures exist as 300 DPI PNG and vector PDF",
    "status": "PASS",
-   "detail": "15/15 (6 main); missing or wrong: none"
+   "detail": "12/12 (6 main); missing or wrong: none"
   },
   {
    "check": "every paper figure has a caption generated from results (figures/captions.json)",
@@ -463,7 +488,7 @@
   {
    "check": "paper numbers come from existing results files",
    "status": "PASS",
-   "detail": "3024 numbers; missing sources: none"
+   "detail": "3583 numbers; missing sources: none"
   },
   {
    "check": "paper numbers have values",
@@ -478,7 +503,7 @@
   {
    "check": "manuscript: no bare numbers outside placeholders, design constants and equations",
    "status": "PASS",
-   "detail": "0 bare; design constants typed by hand: 50 distinct (listed in paper/number_check.md)"
+   "detail": "0 bare; design constants typed by hand: 53 distinct (listed in paper/number_check.md)"
   },
   {
    "check": "manuscript PDF built and newer than its source, references and numbers",
@@ -488,17 +513,17 @@
   {
    "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
    "status": "PASS",
-   "detail": "abstract 248, main text 6996, methods 2914 (rough count, floats and math excluded)"
+   "detail": "abstract 249, main text 6989, methods 2698 (rough count, floats and math excluded)"
   },
   {
    "check": "references: every entry has a 'Cited for ... checked' comment",
    "status": "PASS",
-   "detail": "42 entries; without comment: none"
+   "detail": "35 entries; without comment: none"
   },
   {
    "check": "references: every citation is in references.bib",
    "status": "PASS",
-   "detail": "42 cited; missing: none"
+   "detail": "35 cited; missing: none"
   },
   {
    "check": "references: every bib entry is cited",

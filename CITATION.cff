@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or the results, please cite it as below."
+title: "Single rest-length designs cannot reliably separate micro-offline consolidation from recovery in behaviour: identifiability, design, and reanalysis of five datasets"
+type: software
+authors:
+  - family-names: "Murarka"
+    given-names: "Ashish"
+    affiliation: "Jayshree Periwal International School, Jaipur, India"
+version: "1"
+doi: "10.5281/zenodo.25192144"
+repository-code: "https://github.com/ashishm9864/learning-or-recovery"
+date-released: "2026-12-14"
+license:
+  - CC-BY-4.0
+  - MIT

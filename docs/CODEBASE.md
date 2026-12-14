@@ -287,9 +287,9 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 ## 14. Figures and tables (Task 5: `src/figs/`, `src/tables.py`)
 
-**Figures.** One script per figure in `src/figs/` (`f1_…f6_` main, `s1_…s8_` supplementary); `python -m src.figs [names]` draws all or some. `style.py` holds the Okabe–Ito palette, fonts and `save()` (300-dpi PNG plus a PDF without timestamps). `curves.py` computes the fitted group curves once and caches them in `results/figdata_group_curves.csv`; it runs first. Each script stores its caption with the numbers it quotes in `figures/captions.json`. In smoke mode a figure whose inputs were skipped is reported as "skipped in smoke mode" instead of failing.
+**Figures.** One script per figure in `src/figs/` (`f1_…f6_` main, `s1_…s6_` supplementary; `not_in_paper/` holds the figures of the size estimates that were cut); `python -m src.figs [names]` draws all or some. `style.py` holds the Okabe–Ito palette, fonts and `save()` (300-dpi PNG plus a PDF without timestamps). `curves.py` computes the fitted group curves once and caches them in `results/figdata_group_curves.csv`; it runs first. Each script stores its caption with the numbers it quotes in `figures/captions.json`. In smoke mode a figure whose inputs were skipped is reported as "skipped in smoke mode" instead of failing.
 
-**Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs, S3 the Laplace fallback fits, S4 the planned hierarchical fits.
+**Tables.** `python -m src.tables` writes `paper/tables/<name>.md` (pandoc pipe table) and `<name>.tex` (booktabs), with captions in `paper/tables/captions.json`: Table 1 data sets (from `results/data_summary.csv`, written by `paper_numbers` from the QC summary, counts only), Table 2 human evidence (Task 4), Table 3 designs (Task 3 validation), S1 Task 2 verdicts, S2 published designs, S3 parameters, S4 variants of the calibrated test, S5 Das Exps 3 and 4, S6 the model with offline learning as the null, S7 spread between people, S8 the analysis plans with their commits (read from git).
 
 **Order in `run_all`.** `task4_report` → `hier_check --real` → `hier_pos` → `pooled_starts` → `gain_sizes` → `paper_numbers` → `kit_build` → `plots` → `figs` → `tables` → `check_numbers` → `manuscript` → `audit` → `summarise` (and `kit_validate` after Task 3). The audit fails if a figure or table is older than any results table, so rerun `figs` and `tables` after changing results.
 
@@ -317,7 +317,7 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 
 **Synthetic data.** `kit_simulate.simulate_sessions` writes files in the browser format from a `design3.truth` (person spread, real linear terms and noise, AR(1), outliers, typing errors). `kit_validate` runs the full pipeline on 100 null and 100 50-ms studies of N = 128 (plan 08; the target before the sample size was recomputed) and writes `results/kit_validation.csv` and `_summary.json`. Tests: `tests/test_kit.py` (fixture `tests/fixtures/kit_demo_session.csv` comes from an automated demo run in a browser).
 
-## 17. Analyses added after the second review (plan 10, all exploratory)
+## 17. Analyses added after the first critical review (plan 10, all exploratory)
 
 | Step | Code | Output |
 |---|---|---|
@@ -332,4 +332,18 @@ The plan is `analysis_plan/04_inference.md`; addendum items 1–7 record every c
 - **Names in the results files.** `REC` is the recommended design and `REC5` the version with no rest shorter than 5 s. Family `pgap` means that a rest consolidates recent practice. Kind `benefit` is the world with a restart benefit and no offline learning.
 - **Sample sizes** in the paper, the protocol, the preregistration and the kit come from `review_n80.csv` (keys `t10.n80.*`), not from the first validation (`t3.validation.*`).
 - **Tests:** `tests/test_review.py` (variants, simulators, orthant probabilities against simulation, no internal names in the manuscript).
-- **Paper tables:** S5 parameters and priors, S6 variants, S7 Das Exps 3 and 4, S8 the constrained hierarchical model. Figure S9 shows the design checks.
+- **Not in the paper:** the hierarchical fits (C).
+
+## 18. Analyses added after the second critical review (plan 11, all exploratory)
+
+| Step | Code | Output |
+|---|---|---|
+| Hybrid model as the null model; signs free; data choices; own spread (A, B, D) | `src/boot_variants.py --plan 11` | `review2_bootstrap.csv`, `review2_lof.csv` (three lack-of-fit tests), `review2_lof_offsets.csv` (mean residuals), `review2_bootstrap_draws.csv` |
+| Spread between people in each data set (D) | `src/spread_own.py` | `review2_spread.json` |
+| Power with the analysis used on real data (C) | `src/pooled_power.py` | `review2_pooled_power.csv` |
+| Single-rest designs again, response scales, why 50 ms, ranks (E to H) | `src/review2_checks.py` | `review2_checks.json`, `review2_single.csv`, `review2_scales.csv` |
+| Who was excluded from Das Exp. 1 | `src/exclusions.py` | `review2_exclusions.json` |
+
+- `spread_own` must run before `boot_variants --plan 11`. Checkpoints: `results/review_ckpt/`.
+- Model names with the suffix `s` let the RI weight β take either sign, `f` the start-of-block term ω, `fs` both.
+- Tests: `tests/test_review2.py`. Numbers for the paper: keys `t11.*`.

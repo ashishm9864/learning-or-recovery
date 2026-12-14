@@ -1,4 +1,4 @@
-Table: Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms). The recommended design needs about 143 participants for 80% power at 50 ms.
+Table: Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms). The recommended design needs about 143 participants for 80% power at 50 ms in this simplified analysis (see text for the full one).
 
 | Design | N = 80 | N = 120 | N = 160 | N80, 50 ms | N80, 100 ms | N80, Fisher |
 |---|---|---|---|---|---|---|

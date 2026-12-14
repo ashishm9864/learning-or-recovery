@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameters of the models and their bounds in the pooled fits.}
+\label{tab:tableS3_parameters}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{8cm}ll}
+\toprule
+Parameter & Meaning & Shared or per person & Bounds in the fits \\
+\midrule
+$\eta$ & share of the gap closed per sequence (online learning) & shared & 1e-9 to 0.5 \\
+G60 & share of the gap closed by a 60 s rest (offline learning) & shared & 0 to 0.998 \\
+s & shape of the offline gain over time (0: immediate, 1: slowest) & shared & 0 to 1 \\
+a & build-up of RI per sequence & shared & 0.001 to 0.95 \\
+$\tau$r & recovery time constant of RI, fast part (s) & shared & 0.5 to 1000 \\
+$\rho$ & ratio of the slow to the fast recovery time constant & shared & 1.5 to 1000 \\
+$\phi$ & weight of the slow part of RI & shared & 0 to 1 \\
+$\lambda$ & decay of the warm-up decrement (sequences) & shared & 0.2 to 30 \\
+y$_\infty$ & floor (s) & per person & free \\
+A & skill gap at the start (s) & per person & $\geq$ 0 \\
+$\beta$ & slowing at full RI (s) & per person & $\geq$ 0 \\
+$\omega$ & warm-up decrement at the first sequence (s) & per person & $\geq$ 0 \\
+$\pi$ & preplanning: change of the first sequence (s) & per person & free \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Dynamic parameters (top eight) are shared by the people of a data set; the linear ones belong to a person. Bounds marked $\geq$ 0 were removed for $\beta$ and $\omega$ in the checks that allow either sign.}
+\end{table}

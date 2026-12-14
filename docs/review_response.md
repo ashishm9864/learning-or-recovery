@@ -1,4 +1,6 @@
-# Response to the second review (Gemini, 13 Dec 2026)
+# Response to the first critical review (Gemini, 13 Dec 2026)
+
+> Table and figure numbers below are those of the draft of 14 Dec. The hierarchical size estimates (3.1, 3.9) were later removed from the paper: see `review2_response.md`.
 
 The author asked an AI system (Gemini) to review the finished draft of 11 December critically. Every remark was checked against the paper, the code and the data before anything was changed. This file lists each remark, whether it was right, and what was done.
 

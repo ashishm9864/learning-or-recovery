@@ -1,7 +1,7 @@
 {
  "table1_datasets": {
   "text": "Public data sets re-analysed. 846 of 881 sessions were analysed after the pre-specified exclusion rule (fewer than 40 usable training sequences for Gupta & Rickard and ds006502, fewer than 5 for Das et al.).",
-  "notes": "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S7).",
+  "notes": "Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S5).",
   "numbers": {
    "sessions": 881,
    "analysed": 846
@@ -9,7 +9,7 @@
  },
  "table2_human_evidence": {
   "text": "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart terms in both). Planned calibrated test: Holm p < 0.05 in 3 of 5 data sets at B = 200 simulated data sets; with B = 1,000 (exploratory), 2 stay below 0.05 at the Monte Carlo upper limit. A rejection shows that something is missing from the model, not what is missing.",
-  "notes": "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the extended test and the variants that change one modelling choice at a time (Table S6), the number with Holm p < 0.05. Gains: time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning. Pooled fits: RI and warm-up can only slow each person, and the interval comes from resampling participants. Hierarchical model: RI and warm-up slow people on average (Laplace approximation). The planned version is in Table S4.",
+  "notes": "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the extended test and the variants that change one modelling choice at a time (Table S4), the number with Holm p < 0.05. Fitted gain: time saved over a 60 s rest after the first block in the pooled fit of the model with offline learning, with the 5th to 95th percentile over resampled participants. It describes the fit and is not an estimate of offline learning: the size depends on the version of the model (see text).",
   "numbers": {
    "G&R 2024": {
     "lr": 156.53333132399484,
@@ -17,9 +17,8 @@
     "p_holm_mc_hi": 0.11016759382882248,
     "p_holm_ext": 0.007992007992007992,
     "p_holm_ext_mc_hi": 0.022235697119306688,
-    "rejected": 6,
-    "ms_pooled": 91.254,
-    "ms_hier": 49.0
+    "rejected": 8,
+    "ms_pooled": 91.254
    },
    "G&R 2022": {
     "lr": 263.0679034383247,
@@ -27,9 +26,8 @@
     "p_holm_mc_hi": 0.10696400519171934,
     "p_holm_ext": 0.09890109890109891,
     "p_holm_ext_mc_hi": 0.13462770850502784,
-    "rejected": 5,
-    "ms_pooled": 53.54,
-    "ms_hier": 64.0
+    "rejected": 7,
+    "ms_pooled": 53.54
    },
    "Das Exp. 1": {
     "lr": 94.95850105235559,
@@ -37,9 +35,8 @@
     "p_holm_mc_hi": 0.21717447300763038,
     "p_holm_ext": 0.12787212787212787,
     "p_holm_ext_mc_hi": 0.15977608374670904,
-    "rejected": 1,
-    "ms_pooled": 190.1,
-    "ms_hier": 288.0
+    "rejected": 3,
+    "ms_pooled": 190.1
    },
    "Das Exp. 2": {
     "lr": 1227.9024047347207,
@@ -47,9 +44,8 @@
     "p_holm_mc_hi": 0.0913767017756812,
     "p_holm_ext": 0.004995004995004995,
     "p_holm_ext_mc_hi": 0.018410419484328353,
-    "rejected": 9,
-    "ms_pooled": 279.34,
-    "ms_hier": 304.0
+    "rejected": 12,
+    "ms_pooled": 279.34
    },
    "ds006502": {
     "lr": 166.55616534566798,
@@ -57,14 +53,13 @@
     "p_holm_mc_hi": 0.4255861669265797,
     "p_holm_ext": 0.3946053946053946,
     "p_holm_ext_mc_hi": 0.42506119827106303,
-    "rejected": 0,
-    "ms_pooled": 581.73,
-    "ms_hier": 90.0
+    "rejected": 1,
+    "ms_pooled": 581.73
    }
   }
  },
  "table3_designs": {
-  "text": "Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms). The recommended design needs about 143 participants for 80% power at 50 ms.",
+  "text": "Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms). The recommended design needs about 143 participants for 80% power at 50 ms in this simplified analysis (see text for the full one).",
   "notes": "First columns: power ± standard error with N people; the error includes that of the simulated threshold (2,000 null and 1,000 alternative studies per cell; 1,000 and 500 for the 5 s version). N80: interpolated in log N, with a bootstrap 95% interval; '>' = not reached at the largest N simulated. Other dynamics: the learning and recovery parameters fitted to G&R 2024. The Fisher shortcut ranks the designs correctly but is far too optimistic about N, so sample sizes come from simulation only.",
   "numbers": {
    "Recommended": {
@@ -126,97 +121,56 @@
    "max_power": 0.26
   }
  },
- "tableS3_fallback_fits": {
-  "text": "The 3 planned hierarchical fits that used the Laplace fallback. NUTS failed the convergence rule (max R-hat < 1.01 and min bulk ESS > 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).",
-  "notes": "ESS: effective sample size (bulk). In all fallback fits the worst-mixing parameters are the slow-fatigue terms of two-timescale RI, not G60. † In these data sets the LOO comparison is unreliable for other reasons as well (many participants with Pareto-k > 0.7). The Laplace and unconverged NUTS estimates differ by up to 15 ms in the median and 42 ms in the 95% bound, so the G60 estimates of these data sets carry extra approximation error. A later search from more starting points (exploratory) found better solutions for both hybrid fits: log posterior higher by 37 (G&R 2024) and 184 (G&R 2022), with gains of 42 and 62 ms. Neither the Laplace fits nor the NUTS runs in this table had reached them.",
+ "tableS8_plans": {
+  "text": "The analysis plans and the commits that first recorded them.",
+  "notes": "Later changes: commits that added dated addenda. A git history can be rewritten, so these dates are not proof; no third party recorded them before the analyses were run.",
   "numbers": {
-   "G&R 2024 Hyb_RI2_R1": {
-    "rhat": 1.0242333845821665,
-    "ess": 117.07532418875236,
-    "retry_rhat": 1.062618212196176,
-    "retry_ess": 67.94593116403465,
-    "laplace_median_ms": 53.921664489602605,
-    "nuts_median_ms": 57.69022451988445
-   },
-   "G&R 2022 On_RI2_R1": {
-    "rhat": 1.0285765724263036,
-    "ess": 61.08339943987368,
-    "retry_rhat": 1.1202847768465447,
-    "retry_ess": 16.94802238509525,
-    "laplace_median_ms": null,
-    "nuts_median_ms": null
-   },
-   "G&R 2022 Hyb_RI2_R1": {
-    "rhat": 1.8295940805852715,
-    "ess": 2.906531514201629,
-    "retry_rhat": 1.011049509758899,
-    "retry_ess": 198.70104581249151,
-    "laplace_median_ms": 83.96326209654862,
-    "nuts_median_ms": 69.41053004859143
-   },
-   "better_solutions": {
-    "G&R 2024": 37.378,
-    "G&R 2022": 184.24
-   }
+   "01_models.md": "2b0fa5478d",
+   "01b_first_sequence_outliers.md": "59dfb74ec2",
+   "01c_new_das_data.md": "16e3f56508",
+   "02_simulations.md": "c59472fd5b",
+   "03_design.md": "8b2565e0e6",
+   "04_inference.md": "14329461bc",
+   "08_kit_validation.md": "533b384ed6",
+   "09_hier_bias.md": "79c36f5c03",
+   "10_review_analyses.md": "53b4b7f7d9",
+   "11_second_external_review.md": "a830ca364f"
   }
  },
- "tableS4_hierarchical": {
-  "text": "The planned hierarchical fits of the model with offline learning. Read with caution: RI and warm-up could speed people up in these fits, and on average they did, so the gain is not what is left after recovery. Between-data-set SD of G60 (random effects, exploratory): τ = 0.15 [0.09, 0.25]; I² = 88% (normal approximation).",
-  "notes": "G60 as a fraction of the remaining skill gap, and as a gain over a 60 s rest in ms at each data set's own speed scale. CrI: credible interval; its upper end is the one-sided 95% upper bound. P(mean < 0): posterior probability that the average term speeds people up. ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline learning. † LOO unreliable (more than 5 participants with Pareto-k > 0.7, or not all refitted). Laplace: NUTS failed its diagnostics twice and the planned Laplace approximation is used (Table S3).",
-  "numbers": {
-   "G&R 2024": {
-    "g60": 0.27767064197247016,
-    "g60_ms": 53.921664489602605,
-    "p_beta_neg": 1.0,
-    "loo": 19.41160796622131,
-    "loo_se": 77.67156808441821
-   },
-   "G&R 2022": {
-    "g60": 0.34710793661424366,
-    "g60_ms": 83.96326209654862,
-    "p_beta_neg": 1.0,
-    "loo": -50.093385253955745,
-    "loo_se": 120.10234631101697
-   },
-   "Das Exp. 1": {
-    "g60": 0.2541811996434352,
-    "g60_ms": 243.85285786856724,
-    "p_beta_neg": 1.0,
-    "loo": 9.207151992519155,
-    "loo_se": 9.227675124830665
-   },
-   "Das Exp. 2": {
-    "g60": 0.6212904674773998,
-    "g60_ms": 144.3844338387545,
-    "p_beta_neg": 1.0,
-    "loo": 75.04450481094221,
-    "loo_se": 31.818278807860196
-   },
-   "ds006502": {
-    "g60": 0.13610599759557937,
-    "g60_ms": 22.87250882327634,
-    "p_beta_neg": 1.0,
-    "loo": -17.518193697362708,
-    "loo_se": 12.4658217680421
-   },
-   "heterogeneity": {
-    "tau_median": 0.15017201266395816,
-    "tau_q05": 0.08665940850516198,
-    "tau_q95": 0.24984245099447847,
-    "I2": 0.8828710731158778,
-    "Q": 34.15040252146486,
-    "ms_fold": 10.661395291294367
-   }
-  }
- },
- "tableS5_parameters": {
-  "text": "Parameters of the models, their bounds in the pooled fits and their priors in the hierarchical model.",
-  "notes": "Dynamic parameters (top eight) are shared within a data set; the linear ones belong to a person. The correlations between the linear parameters have an LKJ(2) prior. The population means of y∞, A, β and ω are those before truncation to non-negative values.",
+ "tableS3_parameters": {
+  "text": "Parameters of the models and their bounds in the pooled fits.",
+  "notes": "Dynamic parameters (top eight) are shared by the people of a data set; the linear ones belong to a person. Bounds marked ≥ 0 were removed for β and ω in the checks that allow either sign.",
   "numbers": {}
  },
- "tableS6_variants": {
+ "tableS7_spread": {
+  "text": "Differences between people in learning rate and recovery time, estimated in each data set (exploratory).",
+  "notes": "From fits of the model with online learning, one-timescale RI and restart terms to each person. Observed: robust SD of the log estimates that are not at a bound. Error: the same SD for simulated people who do not differ. Last two columns: square root of the difference of the squares (zero if negative). The main analyses use the values first estimated from G&R 2024 (1.12 and 0.82).",
+  "numbers": {
+   "G&R 2024": {
+    "eta": 1.1647003241802738,
+    "tau_r": 0.8440955381153232
+   },
+   "G&R 2022": {
+    "eta": 0.6899849929781058,
+    "tau_r": 0.9652260264806852
+   },
+   "Das Exp. 1": {
+    "eta": 0.5330077367646513,
+    "tau_r": 0.0
+   },
+   "Das Exp. 2": {
+    "eta": 0.7793511209439374,
+    "tau_r": 0.5166446986530315
+   },
+   "ds006502": {
+    "eta": 0.4347885078610089,
+    "tau_r": 0.0
+   }
+  }
+ },
+ "tableS4_variants": {
   "text": "Do the rejections depend on choices in the analysis? Holm-adjusted p of the calibrated test of a model without offline learning, with one thing changed at a time (exploratory).",
-  "notes": "Each row is calibrated with its own simulated data sets (B per data set), which are analysed in the same way as the real data; Holm correction over the data sets of the row. * p < 0.05; ** also below 0.05 at the upper end of the 95% interval for the Monte Carlo error. A dash: not applicable.",
+  "notes": "Each row is calibrated with its own simulated data sets (B per data set), which are analysed in the same way as the real data; Holm correction over the five data sets (in the first row and in rows that change only one or two data sets, the others enter with the p of the first row; training blocks only: over the two data sets). * p < 0.05; ** also below 0.05 at the upper end of the 95% interval for the Monte Carlo error. A dash: not applicable.",
   "numbers": {
    "primary": {
     "das_2025_exp1": 0.12787212787212787,
@@ -284,10 +238,34 @@
     "gupta_rickard_2022": 0.029925187032418952,
     "gupta_rickard_2024": 0.0199501246882793,
     "openneuro_ds006502": 0.3740648379052369
+   },
+   "both_free": {
+    "das_2025_exp1": 0.012468827930174564,
+    "das_2025_exp2": 0.012468827930174564,
+    "gupta_rickard_2022": 0.012468827930174564,
+    "gupta_rickard_2024": 0.012468827930174564,
+    "openneuro_ds006502": 0.3316708229426434
+   },
+   "spread_own": {
+    "das_2025_exp1": 0.0399002493765586,
+    "das_2025_exp2": 0.012468827930174564,
+    "gupta_rickard_2022": 0.0399002493765586,
+    "gupta_rickard_2024": 0.029925187032418952,
+    "openneuro_ds006502": 0.03740648379052369
+   },
+   "countdown0": {
+    "das_2025_exp1": 0.07192807192807193,
+    "das_2025_exp2": 0.004995004995004995
+   },
+   "das1_all": {
+    "das_2025_exp1": 0.11988011988011989
+   },
+   "gr22_single": {
+    "gupta_rickard_2022": 0.1078921078921079
    }
   }
  },
- "tableS7_das34": {
+ "tableS5_das34": {
   "text": "Das et al. (2025), Experiments 3 and 4: calibrated tests in each group (B = 1,000; exploratory).",
   "notes": "Ten blocks separated by 10 s rests. With one rest length only G10, the share of the skill gap closed by a 10 s rest, is identified. Non-repeating: every sequence is new, so there is no sequence to consolidate. Holm correction over the four groups.",
   "numbers": {
@@ -325,20 +303,25 @@
    }
   }
  },
- "tableS8_hier_constrained": {
-  "text": "The unfinished hierarchical fits in which RI and warm-up can only slow each person, with offline learning (exploratory).",
-  "notes": "CrI: credible interval. Slowing by RI: average over the scored sequences. Warm-up cost: at the second sequence of a block. ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline learning; † some participants have Pareto-k > 0.7 and were not refitted. A fit that failed its diagnostics uses a Laplace approximation and is not compared. The run was stopped early to save time, so there are no fits for the other three data sets and no recovery check. By the rule of the plan, no size in this table is usable.",
+ "tableS6_lack_of_fit": {
+  "text": "The model with offline learning tested as the null model (B = 400; exploratory).",
+  "notes": "Null data sets were simulated from the fitted Hyb·RI2. First statistic: likelihood ratio. Other two: fall in chi-square when each cell gets its own offset and the other parameters are held. Holm correction over the five data sets within each statistic. RMS offset: root mean square of the mean residuals of the cells.",
   "numbers": {
-   "G&R 2024": {
-    "ms": 54.88652777765408,
-    "G60": 0.07421697636044955,
-    "usable": false
-   },
-   "G&R 2022": {
-    "ms": 49.5136834630152,
-    "G60": 0.05842651362103481,
-    "usable": false
-   }
+   "either sign das_2025_exp1": 0.14962593516209477,
+   "either sign das_2025_exp2": 0.2194513715710723,
+   "either sign gupta_rickard_2022": 0.012468827930174564,
+   "either sign gupta_rickard_2024": 0.012468827930174564,
+   "either sign openneuro_ds006502": 0.2718204488778055,
+   "block offsets das_2025_exp1": 0.04488778054862843,
+   "block offsets das_2025_exp2": 0.012468827930174564,
+   "block offsets gupta_rickard_2022": 0.012468827930174564,
+   "block offsets gupta_rickard_2024": 0.012468827930174564,
+   "block offsets openneuro_ds006502": 0.12219451371571072,
+   "position offsets das_2025_exp1": 0.5361596009975063,
+   "position offsets das_2025_exp2": 0.05486284289276808,
+   "position offsets gupta_rickard_2022": 0.012468827930174564,
+   "position offsets gupta_rickard_2024": 0.029925187032418952,
+   "position offsets openneuro_ds006502": 0.03740648379052369
   }
  }
 }

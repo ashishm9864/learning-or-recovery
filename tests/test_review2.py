@@ -107,3 +107,14 @@ def test_published_gain_conversion():
 def test_rank_agreement_uses_all_designs(k):
     r = R.ranks()[k]
     assert r["designs"] == 7 and -1 <= r["rho"] <= 1
+
+
+def test_family_holm_keeps_the_family_of_five_for_p_and_its_upper_limit():
+    """A variant run on one data set is corrected with the other four primary p values; the upper limit uses the same multiplier."""
+    from src import boot_variants as V
+    f = V.RESULTS / "task4_bootstrap_ext.csv"
+    if V.SMOKE or not f.exists():
+        pytest.skip("needs the extended primary test")
+    t = pd.DataFrame([dict(variant="countdown0", dataset="das_2025_exp1", p=0.024, p_mc_hi=0.034, p_holm=0.024, p_holm_mc_hi=0.034)])
+    r = V.family_holm(t.copy()).iloc[0]
+    assert r.p_holm == pytest.approx(3 * 0.024) and r.p_holm_mc_hi == pytest.approx(3 * 0.034)      # third smallest of five

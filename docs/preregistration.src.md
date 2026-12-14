@@ -73,6 +73,7 @@ Not applicable.
   - <<t10.n80.prec.REC.T2.std.x1.100ms.standard.n80|.0f>> people for a 100 ms gain;
   - <<t10.n80.rest5.REC5.T2.std.x1.50ms.standard.n80|.0f>> people if no rest may be shorter than 5 s (a different schedule).
 - **The spread between people decides the number.** The simulations use one estimate of how much people differ in learning rate and recovery time. With half that spread, power is <<t10.power.spread.REC.T2.std.x0.5.50ms.standard.N80.power|pct>>% with 80 people. With 1.5 times the spread, it is only <<t10.power.spread.REC.T2.std.x1.5.50ms.standard.N240.power|pct>>% with 240 people. **[AUTHOR: measure the spread in a pilot, or choose a larger N.]**
+- **The number is a lower bound.** It belongs to the likelihood ratio on group means, with a threshold from the true null model. When each simulated study was analysed with person-specific fits and a threshold from its own fitted null model, power for 50 ms was <<t11.pooled.N80.50ms.x1.share|pct>>% (95% interval <<t11.pooled.N80.50ms.x1.lo|pct>>–<<t11.pooled.N80.50ms.x1.hi|pct>>%) with 80 people and <<t11.pooled.N160.50ms.x1.share|pct>>% (<<t11.pooled.N160.50ms.x1.lo|pct>>–<<t11.pooled.N160.50ms.x1.hi|pct>>%) with 160.
 - **Fisher information.** A Fisher-information calculation gave <<t3.validation.fim_n80_recommended|.0f>> people, which is far too optimistic. It is not used.
 - **Check of the analysis itself.** The simulation used to choose N took its threshold from the true null model. The analysis below instead calibrates on the data. A separate check of the full kit pipeline on synthetic studies of <<kit.validation.n_people|int>> people, the target before the sample size was recomputed (exploratory; `analysis_plan/08_kit_validation.md`) gave:
   - power for a 50 ms gain: <<kit.validation.power_50|pct>>% (95% interval <<kit.validation.power_50_lo|pct>>–<<kit.validation.power_50_hi|pct>>%);
@@ -144,7 +145,7 @@ Unscored sequences and blocks that ended at the <<kit.max_block_s|.0f>> s limit 
 
 ### Exploratory analysis
 These will be labelled exploratory:
-- the hierarchical model in which RI and warm-up can only slow each person (`src/hier_sign.py`), because the version without this constraint let RI speed people up in earlier data;
+- the same test of the model with offline learning against more flexible models (RI and start-of-block terms of either sign; free offsets per block and per position): if that model is rejected too, a supported H1 is not read as evidence for offline learning;
 - a start-of-block term that can be a benefit as well as a cost (`free_start`);
 - the speed scale (keys per second);
 - scoring first sequences as well;

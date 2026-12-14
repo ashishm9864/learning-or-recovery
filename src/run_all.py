@@ -23,6 +23,7 @@ STEPS = ["src.data_fetch", "src.data_preprocess", "src.calibrate", "src.rival_wo
          ("src.hier_check", "--real"), "src.hier_pos", "src.pooled_starts", "src.gain_sizes",    # size of the gain (plan 09)
          "src.boot_variants", "src.design_review", "src.power_errors", "src.neural_predictors",     # after the review (plan 10, A, B, D)
          ("src.hier_sign", "--modes", "--nuts", "--loo", "--check", "--summarise"),                # plan 10, C: smoke only, see main()
+         "src.exclusions", "src.spread_own", ("src.boot_variants", "--plan", "11"), "src.pooled_power", "src.review2_checks", "src.task3_report",   # second review (plan 11)
          "src.paper_numbers", "src.kit_build", "src.plots", "src.figs", "src.tables", "src.check_numbers", "src.manuscript", "src.audit",
          "src.summarise"]
 
@@ -41,7 +42,7 @@ def main(argv: list[str]) -> int:
     steps = [s for s in steps if not ("--skip-download" in argv and s[0] == "src.data_fetch")]
     steps = [s for s in steps if (ROOT / (s[0].replace(".", "/") + ".py")).exists()
              or (ROOT / s[0].replace(".", "/") / "__main__.py").exists()]
-    if not smoke:                  # stopped early (plan 10, addendum 3): the paper uses the saved results/review_hier*; run src.hier_sign by hand to finish it
+    if not smoke:                  # stopped early (plan 10, addendum 3): its results/review_hier* are saved but not part of the paper; run src.hier_sign by hand to finish it
         steps = [s for s in steps if s[0] != "src.hier_sign"]
     t0 = time.time()
     for cmd in [["-m", *s] for s in steps] + [["-m", "pytest", "-q"]]:

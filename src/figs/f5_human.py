@@ -1,5 +1,5 @@
 """Figure 5: human data. Group fits of the primary pair (with the 300 s retention tests) and the calibrated likelihood-ratio
-tests (Task 4 bootstrap). The checks that use the hierarchical fits are in Figure S8.
+tests (Task 4 bootstrap). The checks that use the hierarchical fits are in not part of the paper (src/figs/not_in_paper).
 
 Reads results/figdata_group_curves.csv (src/figs/curves.py) and task4_bootstrap*.csv.
 """
@@ -136,7 +136,7 @@ def main() -> None:
             f"data sets: p < 0.05 in {len(sig)} of 5 ({', '.join(sig)}); in brackets, the Holm p at the upper end of the "
             "Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. "
             "Grey column: the exploratory extension to B = 1,000 in all five data sets, in which "
-            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}). Table S6 shows how the result "
+            f"{len(rob)} stay below 0.05 even at the Monte Carlo upper limit ({', '.join(rob)}). Table S4 shows how the result "
             "changes with the modelling choices.",
             dict(lr={DSL[k]: v for k, v in lr.items()}, n_sig=len(sig)))
 

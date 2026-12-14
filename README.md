@@ -6,7 +6,7 @@ People practising a finger sequence are often faster just after a short rest tha
 - **One page without jargon:** [docs/PLAIN_SUMMARY.md](docs/PLAIN_SUMMARY.md)
 - **All results in tables:** [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md)
 - **What the code does, file by file:** [docs/CODEBASE.md](docs/CODEBASE.md)
-- **Reviews of the draft and what was done about each point:** [docs/review.md](docs/review.md), [docs/review_response.md](docs/review_response.md)
+- **Reviews of the draft and what was done about each point:** [docs/review.md](docs/review.md), [docs/review_response.md](docs/review_response.md), [docs/review2_response.md](docs/review2_response.md)
 
 ## Reproduce
 
@@ -22,7 +22,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m src.run_all
 ```
 
-The full run takes about a day on 10 cores. Nearly all of it is simulations, bootstrap tests and hierarchical fits; these steps save checkpoints, so a stopped run continues where it was. Step timings are in `results/logs/`.
+The full run takes about a day on 10 cores. Nearly all of it is simulations, bootstrap tests and model fits; these steps save checkpoints, so a stopped run continues where it was. Step timings are in `results/logs/`.
 
 - `--smoke` runs every step with small counts and writes to `smoke/`, never to the real results. Use it to check that the pipeline works.
 - `--skip-download` reuses the files in `data/raw/`.
@@ -53,14 +53,19 @@ It needs [tectonic](https://tectonic-typesetting.github.io), a single-binary LaT
 | `src/refit.py`, `src/fit_and_eval.py` | Fits to the human data |
 | `src/bootstrap4.py`, `src/boot_variants.py` | The calibrated tests, and their repetition under other modelling choices |
 | `src/design_review.py`, `src/power_errors.py`, `src/neural_predictors.py` | Further checks of the recommended design |
-| `src/hier_sign.py`, `src/hier.py` | The hierarchical model in which fatigue can only slow people, and the version that was planned first |
+| `src/spread_own.py`, `src/pooled_power.py`, `src/review2_checks.py`, `src/exclusions.py` | Checks added after the second external review |
+| `src/hier_sign.py`, `src/hier.py` | Hierarchical models for the size of the gain. Run, partly unfinished, and not part of the paper: the size is not identified |
 | `src/figs/`, `src/tables.py`, `src/paper_numbers.py`, `src/manuscript.py` | Figures, tables, numbers and the PDF |
 | `src/audit.py`, `tests/` | Automated checks of the results, and the test suite |
 | `kit/`, `src/kit_*.py`, `docs/preregistration.md` | A browser version of the recommended experiment, its analysis and a draft preregistration (see `kit/README.md`) |
 | `results/`, `figures/` | All computed results |
 
-File names such as `task2_report.md` use the working names of the stages: Task 1 is the model comparison on human data, Task 2 the realistic simulations, Task 3 the design search and audit, Task 4 the calibrated tests and hierarchical models, and Task 8 the experiment kit.
+File names such as `task2_report.md` use the working names of the stages: Task 1 is the model comparison on human data, Task 2 the realistic simulations, Task 3 the design search and audit, Task 4 the calibrated tests (and hierarchical models that are no longer in the paper), and Task 8 the experiment kit.
 
 ## Use of AI
 
 Claude (Anthropic) wrote the code, ran the analyses and drafted the text under the author's direction. The paper states this in full.
+
+## Licence
+
+Text, figures and results: CC BY 4.0. Code: MIT. See [LICENSE](LICENSE). To cite this work, see [CITATION.cff](CITATION.cff).

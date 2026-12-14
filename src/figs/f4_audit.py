@@ -35,6 +35,8 @@ def main() -> None:
     ax.errorbar(p, y, xerr=2 * se, fmt="none", ecolor=INK, elinewidth=0.7, capsize=1.8)
     for yi, v in zip(y, p):
         ax.text(v + 2 * se[yi] + 1.5, yi, f"{v:.0f}%", va="center", fontsize=6.2, color=INK)
+    ax.axvline(5, color="white", ls=(0, (1.5, 1.5)), lw=0.9, zorder=5)
+    ax.axvline(5, color=MUTED, ls=(0, (1.5, 1.5)), lw=0.8, zorder=1)
     ax.axvline(80, color=MUTED, ls=(0, (1.5, 1.5)), lw=0.8)
     ax.text(81, len(A) - 0.6, "80%", fontsize=6, color=MUTED, ha="left", va="bottom")
     if "power_N40_50ms_T2" in val:
@@ -77,6 +79,8 @@ def main() -> None:
             "over a 60 s rest (truth: two-timescale RI and restart terms; threshold from matched null studies; whiskers: ± 2 standard errors, including the error of the threshold). "
             f"No published design reaches 80%; the highest is {worst.study} at {100 * worst.power_50ms:.0f}%."
             + (f" Dashed line: the recommended design at N = 40 ({100 * val['power_N40_50ms_T2']:.0f}%)." if "power_N40_50ms_T2" in val else "")
+            + " Dotted line at 5%: the false-alarm rate, which is the power of a test that cannot detect anything; the two values below it are "
+            "simulation error (see text)."
             + f" (b) Model selection by BIC among eight models ({n_rec} studies per cell), in a world fitted to G&R 2024 without "
             "offline learning (circles: the true model chosen; squares: a model with offline learning chosen) and with a "
             "50 ms offline gain (diamonds: the true model chosen).",

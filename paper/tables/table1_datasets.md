@@ -10,4 +10,4 @@ Table: Public data sets re-analysed. 846 of 881 sessions were analysed after the
 | Das et al. (2025), Exp. 4 | as Exp. 3 | 35 | 35 | non-repeating 17, repeating 18 | separate tests |
 | Dash et al. (2025), OpenNeuro ds006502 | 36 blocks of 10 s practice and 10 s rest | 31 | 30 | Training 30 | main tests |
 
-Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S7).
+Each Gupta & Rickard session is treated as one participant; the published counts differ from the files (see Methods). Main tests: the five data sets of the planned calibrated test. Separate tests: one rest length and few participants, so these two experiments are tested group by group (Table S5).

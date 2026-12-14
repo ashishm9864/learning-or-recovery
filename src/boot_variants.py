@@ -340,8 +340,9 @@ def family_holm(t: pd.DataFrame) -> pd.DataFrame:
     for v, i in t.groupby("variant", sort=False).groups.items():
         if len(i) < len(FIVE):
             p = {**prim.to_dict(), **t.loc[i].set_index("dataset").p.to_dict()}
-            adj = dict(zip(p, holm(np.array(list(p.values())))[0]))
+            adj, mult = (dict(zip(p, x)) for x in holm(np.array(list(p.values()))))
             t.loc[i, "p_holm"] = [adj[ds] for ds in t.loc[i, "dataset"]]
+            t.loc[i, "p_holm_mc_hi"] = [max(adj[ds], min(1.0, mult[ds] * hi)) for ds, hi in zip(t.loc[i, "dataset"], t.loc[i, "p_mc_hi"])]
     return t
 
 
@@ -358,6 +359,9 @@ def summarise(plan: int = 10) -> pd.DataFrame:
         d.to_csv(RESULTS / "review2_bootstrap_draws.csv", index=False)
         if "lof" in set(d.variant):
             lof_table(d, obs).to_csv(RESULTS / "review2_lof.csv", index=False)
+            b = {ds: np.array([c[2] for c in obs[("lof", ds)]["hyb_linear"]]) for ds in V["lof"][0] if ("lof", ds) in obs}     # RI weights, signs free
+            pd.DataFrame([dict(dataset=ds, n=len(x), share_negative=float((x < 0).mean()), median_beta=float(np.median(x))) for ds, x in b.items()]
+                         ).to_csv(RESULTS / "review2_signs.csv", index=False)
             pd.concat([pd.DataFrame(obs[("lof", ds)][f"prof_{q}"]).assign(dataset=ds, kind=q) for ds in V["lof"][0] for q in ("block", "pos")
                        if ("lof", ds) in obs]).to_csv(RESULTS / "review2_lof_offsets.csv", index=False)
         out = family_holm(table(d[d.variant != "lof"], obs))

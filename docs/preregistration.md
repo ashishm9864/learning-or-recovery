@@ -74,6 +74,7 @@ Not applicable.
   - 51 people for a 100 ms gain;
   - 219 people if no rest may be shorter than 5 s (a different schedule).
 - **The spread between people decides the number.** The simulations use one estimate of how much people differ in learning rate and recovery time. With half that spread, power is 95% with 80 people. With 1.5 times the spread, it is only 60% with 240 people. **[AUTHOR: measure the spread in a pilot, or choose a larger N.]**
+- **The number is a lower bound.** It belongs to the likelihood ratio on group means, with a threshold from the true null model. When each simulated study was analysed with person-specific fits and a threshold from its own fitted null model, power for 50 ms was 29% (95% interval 21–38%) with 80 people and 46% (37–55%) with 160.
 - **Fisher information.** A Fisher-information calculation gave 32 people, which is far too optimistic. It is not used.
 - **Check of the analysis itself.** The simulation used to choose N took its threshold from the true null model. The analysis below instead calibrates on the data. A separate check of the full kit pipeline on synthetic studies of 128 people, the target before the sample size was recomputed (exploratory; `analysis_plan/08_kit_validation.md`) gave:
   - power for a 50 ms gain: 79% (95% interval 70–87%);
@@ -145,7 +146,7 @@ Unscored sequences and blocks that ended at the 60 s limit leave cells empty for
 
 ### Exploratory analysis
 These will be labelled exploratory:
-- the hierarchical model in which RI and warm-up can only slow each person (`src/hier_sign.py`), because the version without this constraint let RI speed people up in earlier data;
+- the same test of the model with offline learning against more flexible models (RI and start-of-block terms of either sign; free offsets per block and per position): if that model is rejected too, a supported H1 is not read as evidence for offline learning;
 - a start-of-block term that can be a benefit as well as a cost (`free_start`);
 - the speed scale (keys per second);
 - scoring first sequences as well;

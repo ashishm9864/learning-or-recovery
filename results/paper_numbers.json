@@ -12865,72 +12865,72 @@
   "note": "calibrated test, variant train (plan 10, A or D)"
  },
  "t10.stable.gr2024.n": {
-  "value": 10,
+  "value": 12,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.gr2024.rejected": {
-  "value": 6,
+  "value": 8,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.gr2024.beyond_mc": {
-  "value": 4,
-  "source": "results/review_bootstrap.csv",
-  "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
- },
- "t10.stable.gr2022.n": {
-  "value": 10,
-  "source": "results/review_bootstrap.csv",
-  "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
- },
- "t10.stable.gr2022.rejected": {
   "value": 5,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
+ "t10.stable.gr2022.n": {
+  "value": 13,
+  "source": "results/review_bootstrap.csv",
+  "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
+ },
+ "t10.stable.gr2022.rejected": {
+  "value": 7,
+  "source": "results/review_bootstrap.csv",
+  "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
+ },
  "t10.stable.gr2022.beyond_mc": {
-  "value": 2,
+  "value": 3,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das1.n": {
-  "value": 9,
+  "value": 13,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das1.rejected": {
-  "value": 1,
+  "value": 3,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das1.beyond_mc": {
-  "value": 0,
+  "value": 2,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das2.n": {
-  "value": 9,
+  "value": 12,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das2.rejected": {
-  "value": 9,
+  "value": 12,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.das2.beyond_mc": {
-  "value": 9,
+  "value": 12,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.ds006502.n": {
-  "value": 9,
+  "value": 11,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
  "t10.stable.ds006502.rejected": {
-  "value": 0,
+  "value": 1,
   "source": "results/review_bootstrap.csv",
   "note": "analyses run on this data set / rejecting / beyond Monte Carlo error"
  },
@@ -12945,7 +12945,7 @@
   "note": "data sets rejected in the extended test and in every variant"
  },
  "t10.n_variants": {
-  "value": 9,
+  "value": 14,
   "source": "results/review_bootstrap.csv",
   "note": "variants of the calibrated test"
  },
@@ -15118,5 +15118,2800 @@
   "value": 0.5766325160558665,
   "source": "results/review_neural.json",
   "note": "per-rest offline gain against released RI, over the arms of the design"
+ },
+ "t11.ppc.n": {
+  "value": 36,
+  "source": "results/task4_ppc.csv",
+  "note": "posterior predictive checks of the hierarchical models"
+ },
+ "t11.ppc.n_fail": {
+  "value": 15,
+  "source": "results/task4_ppc.csv",
+  "note": "of these, observed value outside the 95% predictive interval"
+ },
+ "t11.boot.both_free.das1.n": {
+  "value": 70,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.lr_obs": {
+  "value": 74.35589270488981,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.lr_null_q95": {
+  "value": 12.675539732992503,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.p_holm_mc_hi": {
+  "value": 0.0458990229183263,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.G60_obs": {
+  "value": 0.329381061379668,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.G10_obs": {
+  "value": 0.09673236451624241,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.gain10": {
+  "value": 0.08941771747505586,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das1.gain60": {
+  "value": 0.304474131645317,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.n": {
+  "value": 346,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.lr_obs": {
+  "value": 307.52108085031796,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.lr_null_q95": {
+  "value": 20.509954231139083,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.p_holm_mc_hi": {
+  "value": 0.03671921833466104,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.G60_obs": {
+  "value": 0.6464991305284469,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.G10_obs": {
+  "value": 0.6464991291959129,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.gain10": {
+  "value": 0.2687609388721769,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.das2.gain60": {
+  "value": 0.26876093942613444,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.n": {
+  "value": 157,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.lr_obs": {
+  "value": 1080.340468967992,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.lr_null_q95": {
+  "value": 59.680162471758706,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.p_holm_mc_hi": {
+  "value": 0.027539413750995778,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.G60_obs": {
+  "value": 0.08742565657410914,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.G10_obs": {
+  "value": 0.015218823660973014,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.gain10": {
+  "value": 0.010409878492157118,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2022.gain60": {
+  "value": 0.059800315865894384,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.n": {
+  "value": 166,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.lr_obs": {
+  "value": 281.39501882282275,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.lr_null_q95": {
+  "value": 15.478188720837437,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.p_holm_mc_hi": {
+  "value": 0.01835960916733052,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.G60_obs": {
+  "value": 0.04816207809890631,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.G10_obs": {
+  "value": 0.008193175602689715,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.gain10": {
+  "value": 0.006789421561224337,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.gr2024.gain60": {
+  "value": 0.039910367766405185,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.n": {
+  "value": 30,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.lr_obs": {
+  "value": 8.106608114583196,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.lr_null_q95": {
+  "value": 55.16532974333972,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.p": {
+  "value": 0.3316708229426434,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.p_holm": {
+  "value": 0.3316708229426434,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.p_holm_mc_hi": {
+  "value": 0.3784605892298538,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.G60_obs": {
+  "value": 0.24900974065134612,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.G10_obs": {
+  "value": 0.2489187844769221,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.gain10": {
+  "value": 0.08489744398375111,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.both_free.ds006502.gain60": {
+  "value": 0.08492846593631033,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant both_free (plan 11)"
+ },
+ "t11.boot.countdown0.das1.n": {
+  "value": 70,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.B": {
+  "value": 1000,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.lr_obs": {
+  "value": 76.53594879681168,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.lr_null_q95": {
+  "value": 61.91430472395148,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.p": {
+  "value": 0.023976023976023976,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.p_holm": {
+  "value": 0.07192807192807193,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.p_holm_mc_hi": {
+  "value": 0.1029370128385631,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.G60_obs": {
+  "value": 0.16784352301285296,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.G10_obs": {
+  "value": 0.148527859986804,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.gain10": {
+  "value": 0.17090824222843118,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das1.gain60": {
+  "value": 0.19313441592777636,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.n": {
+  "value": 346,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.B": {
+  "value": 1000,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.lr_obs": {
+  "value": 1170.494025892563,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.lr_null_q95": {
+  "value": 170.60659371627608,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.p": {
+  "value": 0.000999000999000999,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.p_holm": {
+  "value": 0.004995004995004995,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.p_holm_mc_hi": {
+  "value": 0.018410419484328353,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.G60_obs": {
+  "value": 0.2619497213049629,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.G10_obs": {
+  "value": 0.2619497207650443,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.gain10": {
+  "value": 0.2395036662956667,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.countdown0.das2.gain60": {
+  "value": 0.23950366678932053,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant countdown0 (plan 11)"
+ },
+ "t11.boot.das1_all.das1.n": {
+  "value": 85,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.B": {
+  "value": 1000,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.lr_obs": {
+  "value": 105.29504845410224,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.lr_null_q95": {
+  "value": 114.45130795908301,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.p": {
+  "value": 0.059940059940059943,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.p_holm": {
+  "value": 0.11988011988011989,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.p_holm_mc_hi": {
+  "value": 0.15089814616848155,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.G60_obs": {
+  "value": 0.16734697065375187,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.G10_obs": {
+  "value": 0.16734697030882406,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.gain10": {
+  "value": 0.21325147904980665,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.das1_all.das1.gain60": {
+  "value": 0.2132514794893507,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant das1_all (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.n": {
+  "value": 156,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.B": {
+  "value": 1000,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.lr_obs": {
+  "value": 269.10683509164846,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.lr_null_q95": {
+  "value": 224.72131770319874,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.p": {
+  "value": 0.03596403596403597,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.p_holm": {
+  "value": 0.1078921078921079,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.p_holm_mc_hi": {
+  "value": 0.14502714484266513,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.G60_obs": {
+  "value": 0.06022480178609351,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.G10_obs": {
+  "value": 0.045342042462802996,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.gain10": {
+  "value": 0.04172392148533226,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.gr22_single.gr2022.gain60": {
+  "value": 0.05541909373081479,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant gr22_single (plan 11)"
+ },
+ "t11.boot.spread_own.das1.n": {
+  "value": 70,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.lr_obs": {
+  "value": 94.95850105235559,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.lr_null_q95": {
+  "value": 77.89307481537224,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.p": {
+  "value": 0.02743142144638404,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.p_holm": {
+  "value": 0.0399002493765586,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.p_holm_mc_hi": {
+  "value": 0.045494279298780006,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.G60_obs": {
+  "value": 0.1639343560452393,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.G10_obs": {
+  "value": 0.1639343557073454,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.gain10": {
+  "value": 0.19009662065243926,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das1.gain60": {
+  "value": 0.1900966210442576,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.n": {
+  "value": 346,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.lr_obs": {
+  "value": 1227.9024047347207,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.lr_null_q95": {
+  "value": 154.6287952204544,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.p_holm_mc_hi": {
+  "value": 0.0458990229183263,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.G60_obs": {
+  "value": 0.2575429683230652,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.G10_obs": {
+  "value": 0.2547924798807092,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.gain10": {
+  "value": 0.27635725167061437,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.das2.gain60": {
+  "value": 0.2793405321309999,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.n": {
+  "value": 157,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.lr_obs": {
+  "value": 263.06790343971807,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.lr_null_q95": {
+  "value": 212.7986811448666,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.p": {
+  "value": 0.0199501246882793,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.p_holm": {
+  "value": 0.0399002493765586,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.p_holm_mc_hi": {
+  "value": 0.07144574718723845,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.G60_obs": {
+  "value": 0.05942801555953157,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.G10_obs": {
+  "value": 0.04207825150138376,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.gain10": {
+  "value": 0.03790907831815292,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2022.gain60": {
+  "value": 0.0535398030040437,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.n": {
+  "value": 166,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.lr_obs": {
+  "value": 156.53333132399484,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.lr_null_q95": {
+  "value": 62.503624294284705,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.p": {
+  "value": 0.007481296758104738,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.p_holm": {
+  "value": 0.029925187032418952,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.p_holm_mc_hi": {
+  "value": 0.07177657842234171,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.G60_obs": {
+  "value": 0.1214319106296265,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.G10_obs": {
+  "value": 0.0341222252772929,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.gain10": {
+  "value": 0.02564226021444304,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.gr2024.gain60": {
+  "value": 0.09125397377802283,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.n": {
+  "value": 30,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.B": {
+  "value": 400,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.lr_obs": {
+  "value": 166.55616534567525,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.lr_null_q95": {
+  "value": 96.15364597676009,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.p": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.p_holm": {
+  "value": 0.03740648379052369,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.p_holm_mc_hi": {
+  "value": 0.07621440272200874,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.G60_obs": {
+  "value": 0.2788937100678962,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.G10_obs": {
+  "value": 0.253596264101256,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.gain10": {
+  "value": 0.5289610042006916,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.boot.spread_own.ds006502.gain60": {
+  "value": 0.5817274062202569,
+  "source": "results/review2_bootstrap.csv",
+  "note": "calibrated test, variant spread_own (plan 11)"
+ },
+ "t11.n_rejected.both_free": {
+  "value": 4,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant both_free"
+ },
+ "t11.max_p_holm.both_free": {
+  "value": 0.3316708229426434,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant both_free"
+ },
+ "t11.n_rejected.countdown0": {
+  "value": 1,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 2 in variant countdown0"
+ },
+ "t11.max_p_holm.countdown0": {
+  "value": 0.07192807192807193,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant countdown0"
+ },
+ "t11.n_rejected.das1_all": {
+  "value": 0,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 1 in variant das1_all"
+ },
+ "t11.max_p_holm.das1_all": {
+  "value": 0.11988011988011989,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant das1_all"
+ },
+ "t11.n_rejected.first_free": {
+  "value": 2,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant first_free"
+ },
+ "t11.max_p_holm.first_free": {
+  "value": 0.40648379052369077,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant first_free"
+ },
+ "t11.n_rejected.first_scored": {
+  "value": 4,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant first_scored"
+ },
+ "t11.max_p_holm.first_scored": {
+  "value": 0.4463840399002494,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant first_scored"
+ },
+ "t11.n_rejected.free_start": {
+  "value": 1,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant free_start"
+ },
+ "t11.max_p_holm.free_start": {
+  "value": 0.38403990024937656,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant free_start"
+ },
+ "t11.n_rejected.gls": {
+  "value": 3,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant gls"
+ },
+ "t11.max_p_holm.gls": {
+  "value": 0.3740648379052369,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant gls"
+ },
+ "t11.n_rejected.gr22_single": {
+  "value": 0,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 1 in variant gr22_single"
+ },
+ "t11.max_p_holm.gr22_single": {
+  "value": 0.1078921078921079,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant gr22_single"
+ },
+ "t11.n_rejected.logtime": {
+  "value": 1,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant logtime"
+ },
+ "t11.max_p_holm.logtime": {
+  "value": 0.8453865336658354,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant logtime"
+ },
+ "t11.n_rejected.primary": {
+  "value": 2,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant primary"
+ },
+ "t11.max_p_holm.primary": {
+  "value": 0.3946053946053946,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant primary"
+ },
+ "t11.n_rejected.rate": {
+  "value": 1,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant rate"
+ },
+ "t11.max_p_holm.rate": {
+  "value": 1.0,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant rate"
+ },
+ "t11.n_rejected.spread05": {
+  "value": 3,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant spread05"
+ },
+ "t11.max_p_holm.spread05": {
+  "value": 0.05486284289276808,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant spread05"
+ },
+ "t11.n_rejected.spread15": {
+  "value": 2,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant spread15"
+ },
+ "t11.max_p_holm.spread15": {
+  "value": 0.43640897755610975,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant spread15"
+ },
+ "t11.n_rejected.spread_own": {
+  "value": 5,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 5 in variant spread_own"
+ },
+ "t11.max_p_holm.spread_own": {
+  "value": 0.0399002493765586,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant spread_own"
+ },
+ "t11.n_rejected.train": {
+  "value": 2,
+  "source": "results/review2_bootstrap.csv",
+  "note": "data sets with Holm p < 0.05, of the 2 in variant train"
+ },
+ "t11.max_p_holm.train": {
+  "value": 0.012987012987012988,
+  "source": "results/review2_bootstrap.csv",
+  "note": "largest Holm p of variant train"
+ },
+ "t11.lof.either_sign.das1.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das1.stat_obs": {
+  "value": 454.06880167830593,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das1.null_median": {
+  "value": 281.5484508009924,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das1.null_q95": {
+  "value": 452.06017035954517,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das1.p": {
+  "value": 0.04987531172069826,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das1.p_holm": {
+  "value": 0.14962593516209477,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.stat_obs": {
+  "value": 2010.3704966524233,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.null_median": {
+  "value": 1627.400231354649,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.null_q95": {
+  "value": 2136.104357705794,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.p": {
+  "value": 0.10972568578553615,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.das2.p_holm": {
+  "value": 0.2194513715710723,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.stat_obs": {
+  "value": 1897.7131527967867,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.null_median": {
+  "value": 200.7421117483118,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.null_q95": {
+  "value": 671.0755288960435,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2022.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.stat_obs": {
+  "value": 1336.5108200425925,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.null_median": {
+  "value": 149.8643706182752,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.null_q95": {
+  "value": 258.3479817827155,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.gr2024.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.stat_obs": {
+  "value": 806.6248125479624,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.null_median": {
+  "value": 634.038902386066,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.null_q95": {
+  "value": 1077.4921976017424,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.p": {
+  "value": 0.2718204488778055,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.either_sign.ds006502.p_holm": {
+  "value": 0.2718204488778055,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.stat_obs": {
+  "value": 107.87199647942138,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.null_median": {
+  "value": 42.67346795463333,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.null_q95": {
+  "value": 93.46705681546462,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.p": {
+  "value": 0.022443890274314215,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.p_holm": {
+  "value": 0.04488778054862843,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.rms_offset_ms": {
+  "value": 43.47515663242273,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das1.max_offset_ms": {
+  "value": 85.59804197463835,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.stat_obs": {
+  "value": 728.376664343754,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.null_median": {
+  "value": 301.0836459847237,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.null_q95": {
+  "value": 436.9242563460443,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.rms_offset_ms": {
+  "value": 37.124543543015086,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.das2.max_offset_ms": {
+  "value": 84.70030405150925,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.stat_obs": {
+  "value": 1241.6915544978476,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.null_median": {
+  "value": 350.73605162284866,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.null_q95": {
+  "value": 507.4696558663161,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.rms_offset_ms": {
+  "value": 33.56521877237514,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2022.max_offset_ms": {
+  "value": 130.2419459382491,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.stat_obs": {
+  "value": 757.5357345879696,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.null_median": {
+  "value": 276.64109468298096,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.null_q95": {
+  "value": 365.81449622517476,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.rms_offset_ms": {
+  "value": 32.71127264896382,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.gr2024.max_offset_ms": {
+  "value": 120.43726605377844,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.stat_obs": {
+  "value": 311.7330680686313,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.null_median": {
+  "value": 192.95751078090598,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.null_q95": {
+  "value": 366.1068843479177,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.p": {
+  "value": 0.12219451371571072,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.p_holm": {
+  "value": 0.12219451371571072,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.rms_offset_ms": {
+  "value": 59.93963462988845,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.ds006502.max_offset_ms": {
+  "value": 239.46644123991834,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.stat_obs": {
+  "value": 17.3878393006071,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.null_median": {
+  "value": 17.99584111314863,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.null_q95": {
+  "value": 34.917956707675515,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.p": {
+  "value": 0.5361596009975063,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.p_holm": {
+  "value": 0.5361596009975063,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.rms_offset_ms": {
+  "value": 19.791179198887917,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das1.max_offset_ms": {
+  "value": 43.760764065508624,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.stat_obs": {
+  "value": 49.02775802136488,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.null_median": {
+  "value": 30.39617316692758,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.null_q95": {
+  "value": 45.07152643615115,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.p": {
+  "value": 0.02743142144638404,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.p_holm": {
+  "value": 0.05486284289276808,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.rms_offset_ms": {
+  "value": 10.569605931362872,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.das2.max_offset_ms": {
+  "value": 23.925128871062427,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.stat_obs": {
+  "value": 123.59503889783538,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.null_median": {
+  "value": 32.61071487213899,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.null_q95": {
+  "value": 52.383844255388084,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.p": {
+  "value": 0.0024937655860349127,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.p_holm": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.rms_offset_ms": {
+  "value": 12.644107186997493,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2022.max_offset_ms": {
+  "value": 40.333203964447634,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.stat_obs": {
+  "value": 47.3380905698814,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.null_median": {
+  "value": 22.20764892703086,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.null_q95": {
+  "value": 34.903563629076004,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.p": {
+  "value": 0.007481296758104738,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.p_holm": {
+  "value": 0.029925187032418952,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.rms_offset_ms": {
+  "value": 9.909937496180032,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.gr2024.max_offset_ms": {
+  "value": 23.175888262325785,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.B": {
+  "value": 400,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.stat_obs": {
+  "value": 28.555018898049195,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.null_median": {
+  "value": 8.621931364577513,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.null_q95": {
+  "value": 19.66336719688693,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.p": {
+  "value": 0.012468827930174564,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.p_holm": {
+  "value": 0.03740648379052369,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.rms_offset_ms": {
+  "value": 12.846315756687924,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.position_offsets.ds006502.max_offset_ms": {
+  "value": 19.42834229381225,
+  "source": "results/review2_lof.csv",
+  "note": "lack of fit of the model with offline learning (plan 11, A)"
+ },
+ "t11.lof.block_offsets.n_rejected": {
+  "value": 4,
+  "source": "results/review2_lof.csv",
+  "note": "data sets in which the hybrid model is rejected"
+ },
+ "t11.lof.either_sign.n_rejected": {
+  "value": 2,
+  "source": "results/review2_lof.csv",
+  "note": "data sets in which the hybrid model is rejected"
+ },
+ "t11.lof.position_offsets.n_rejected": {
+  "value": 3,
+  "source": "results/review2_lof.csv",
+  "note": "data sets in which the hybrid model is rejected"
+ },
+ "t11.lof.n_any": {
+  "value": 5,
+  "source": "results/review2_lof.csv",
+  "note": "data sets in which the hybrid model is rejected by at least one statistic"
+ },
+ "t11.lof.n_any_all15": {
+  "value": 3,
+  "source": "results/review2_lof.csv",
+  "note": "same, with Holm over all 15 tests together"
+ },
+ "t11.lof.block_rms_min": {
+  "value": 32.71127264896382,
+  "source": "results/review2_lof.csv",
+  "note": "root mean square of the mean residuals of the blocks (ms), smallest over the data sets"
+ },
+ "t11.lof.block_rms_max": {
+  "value": 59.93963462988845,
+  "source": "results/review2_lof.csv",
+  "note": "largest over the data sets"
+ },
+ "t11.lof.das1.n_rejected": {
+  "value": 1,
+  "source": "results/review2_lof.csv",
+  "note": "statistics (of 3) that reject the hybrid model"
+ },
+ "t11.lof.das2.n_rejected": {
+  "value": 1,
+  "source": "results/review2_lof.csv",
+  "note": "statistics (of 3) that reject the hybrid model"
+ },
+ "t11.lof.gr2022.n_rejected": {
+  "value": 3,
+  "source": "results/review2_lof.csv",
+  "note": "statistics (of 3) that reject the hybrid model"
+ },
+ "t11.lof.gr2024.n_rejected": {
+  "value": 3,
+  "source": "results/review2_lof.csv",
+  "note": "statistics (of 3) that reject the hybrid model"
+ },
+ "t11.lof.ds006502.n_rejected": {
+  "value": 1,
+  "source": "results/review2_lof.csv",
+  "note": "statistics (of 3) that reject the hybrid model"
+ },
+ "t11.sign.gr2024.share_negative": {
+  "value": 0.6807228915662651,
+  "source": "results/review2_signs.csv",
+  "note": "share of people whose RI weight is negative when either sign is allowed"
+ },
+ "t11.sign.gr2024.median_beta": {
+  "value": -0.20587930501346624,
+  "source": "results/review2_signs.csv",
+  "note": "median RI weight (s) when either sign is allowed"
+ },
+ "t11.sign.gr2022.share_negative": {
+  "value": 0.7898089171974523,
+  "source": "results/review2_signs.csv",
+  "note": "share of people whose RI weight is negative when either sign is allowed"
+ },
+ "t11.sign.gr2022.median_beta": {
+  "value": -1.0742982045144254,
+  "source": "results/review2_signs.csv",
+  "note": "median RI weight (s) when either sign is allowed"
+ },
+ "t11.sign.das1.share_negative": {
+  "value": 0.7714285714285715,
+  "source": "results/review2_signs.csv",
+  "note": "share of people whose RI weight is negative when either sign is allowed"
+ },
+ "t11.sign.das1.median_beta": {
+  "value": -1.252096731192898,
+  "source": "results/review2_signs.csv",
+  "note": "median RI weight (s) when either sign is allowed"
+ },
+ "t11.sign.das2.share_negative": {
+  "value": 0.8583815028901735,
+  "source": "results/review2_signs.csv",
+  "note": "share of people whose RI weight is negative when either sign is allowed"
+ },
+ "t11.sign.das2.median_beta": {
+  "value": -0.5747055970325803,
+  "source": "results/review2_signs.csv",
+  "note": "median RI weight (s) when either sign is allowed"
+ },
+ "t11.sign.ds006502.share_negative": {
+  "value": 1.0,
+  "source": "results/review2_signs.csv",
+  "note": "share of people whose RI weight is negative when either sign is allowed"
+ },
+ "t11.sign.ds006502.median_beta": {
+  "value": -5.301968040478389,
+  "source": "results/review2_signs.csv",
+  "note": "median RI weight (s) when either sign is allowed"
+ },
+ "t11.spread.gr2024.eta": {
+  "value": 1.1647003241802738,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.gr2024.inside_eta": {
+  "value": 0.9879518072289156,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.gr2024.tau_r": {
+  "value": 0.8440955381153232,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.gr2024.inside_tau_r": {
+  "value": 0.7409638554216867,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.gr2022.eta": {
+  "value": 0.6899849929781058,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.gr2022.inside_eta": {
+  "value": 1.0,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.gr2022.tau_r": {
+  "value": 0.9652260264806852,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.gr2022.inside_tau_r": {
+  "value": 0.8152866242038217,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.das1.eta": {
+  "value": 0.5330077367646513,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.das1.inside_eta": {
+  "value": 1.0,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.das1.tau_r": {
+  "value": 0.0,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.das1.inside_tau_r": {
+  "value": 0.6811594202898551,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.das2.eta": {
+  "value": 0.7793511209439374,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.das2.inside_eta": {
+  "value": 0.9797101449275363,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.das2.tau_r": {
+  "value": 0.5166446986530315,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.das2.inside_tau_r": {
+  "value": 0.672463768115942,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.ds006502.eta": {
+  "value": 0.4347885078610089,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.ds006502.inside_eta": {
+  "value": 0.9666666666666667,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.ds006502.tau_r": {
+  "value": 0.0,
+  "source": "results/review2_spread.json",
+  "note": "SD between people of the log parameter, from this data set alone"
+ },
+ "t11.spread.ds006502.inside_tau_r": {
+  "value": 0.43333333333333335,
+  "source": "results/review2_spread.json",
+  "note": "share of individual estimates not at a bound"
+ },
+ "t11.spread.min_eta": {
+  "value": 0.4347885078610089,
+  "source": "results/review2_spread.json",
+  "note": "smallest over data sets"
+ },
+ "t11.spread.max_eta": {
+  "value": 1.1647003241802738,
+  "source": "results/review2_spread.json",
+  "note": "largest over data sets"
+ },
+ "t11.spread.min_inside_eta": {
+  "value": 0.9666666666666667,
+  "source": "results/review2_spread.json",
+  "note": "smallest over data sets"
+ },
+ "t11.spread.min_tau_r": {
+  "value": 0.0,
+  "source": "results/review2_spread.json",
+  "note": "smallest over data sets"
+ },
+ "t11.spread.max_tau_r": {
+  "value": 0.9652260264806852,
+  "source": "results/review2_spread.json",
+  "note": "largest over data sets"
+ },
+ "t11.spread.min_inside_tau_r": {
+  "value": 0.43333333333333335,
+  "source": "results/review2_spread.json",
+  "note": "smallest over data sets"
+ },
+ "t11.pooled.N80.0ms.x1.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.share": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.lo": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.hi": {
+  "value": 0.03027297257742007,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.ms_hat_median": {
+  "value": 12.545000241128161,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.ms_hat_group_median": {
+  "value": 8.422954577916009,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.true_ms": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.share": {
+  "value": 0.025,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.lo": {
+  "value": 0.00518557495832136,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.hi": {
+  "value": 0.07132319415690504,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.ms_hat_median": {
+  "value": 12.511460311330922,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.ms_hat_group_median": {
+  "value": 11.26041434567534,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.0ms.x1.5.true_ms": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.share": {
+  "value": 0.2916666666666667,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.lo": {
+  "value": 0.21228974821166216,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.hi": {
+  "value": 0.38162428172887686,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.ms_hat_median": {
+  "value": 45.983302465012805,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.ms_hat_group_median": {
+  "value": 33.586505293149344,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.true_ms": {
+  "value": 46.86411032954137,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.share": {
+  "value": 0.11666666666666667,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.lo": {
+  "value": 0.06527215050994278,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.hi": {
+  "value": 0.18799509038680826,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.ms_hat_median": {
+  "value": 33.139189957593786,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.ms_hat_group_median": {
+  "value": 24.119205623871522,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N80.50ms.x1.5.true_ms": {
+  "value": 37.52918333857047,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.share": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.lo": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.hi": {
+  "value": 0.03027297257742007,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.ms_hat_median": {
+  "value": 14.524612954954492,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.ms_hat_group_median": {
+  "value": 9.361054355636824,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.0ms.x1.true_ms": {
+  "value": 0.0,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.studies": {
+  "value": 120,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.share": {
+  "value": 0.4583333333333333,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.lo": {
+  "value": 0.3670599277953184,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.hi": {
+  "value": 0.5517119105053541,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.ms_hat_median": {
+  "value": 49.47077312853844,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.ms_hat_group_median": {
+  "value": 36.05651996121409,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.pooled.N160.50ms.x1.true_ms": {
+  "value": 47.168312659635454,
+  "source": "results/review2_pooled_power.csv",
+  "note": "simulated studies analysed like the real data (plan 11, C)"
+ },
+ "t11.das1.all": {
+  "value": 85,
+  "source": "results/review2_exclusions.json",
+  "note": "sessions in the files of Das Exp. 1"
+ },
+ "t11.das1.excluded": {
+  "value": 15,
+  "source": "results/review2_exclusions.json",
+  "note": "people with fewer than 5 usable training sequences"
+ },
+ "t11.das1.excluded_usable_median": {
+  "value": 3.0,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.excluded_correct_median": {
+  "value": 8.0,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.excluded_seconds_median": {
+  "value": 4.497309950000044,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.excluded_share_after_error": {
+  "value": 0.4774193548387097,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.kept_usable_median": {
+  "value": 14.0,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.kept_correct_median": {
+  "value": 18.0,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.kept_seconds_median": {
+  "value": 2.7160112249998747,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.das1.kept_share_after_error": {
+  "value": 0.0957372466806429,
+  "source": "results/review2_exclusions.json",
+  "note": "training blocks of Das Exp. 1, median over people (share: pooled)"
+ },
+ "t11.size.early_s_per_sequence": {
+  "value": 1.611718333333333,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.early_keys_per_s": {
+  "value": 3.102279037590316,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.gain_keys_per_s_per_rest": {
+  "value": 0.269,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.gain_ms_per_rest": {
+  "value": 128.60170482255796,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.planned_60s_ms": {
+  "value": 50.0,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.planned_10s_ms": {
+  "value": 16.39182702442692,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.size.planned_share_of_published": {
+  "value": 0.12746197297340678,
+  "source": "results/review2_checks.json",
+  "note": "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)"
+ },
+ "t11.rank.N20_T2": {
+  "value": 0.9285714285714288,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N20_T2_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N20_W": {
+  "value": 0.8571428571428573,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N20_W_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N20_mean": {
+  "value": 0.9285714285714288,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N20_mean_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N40_T2": {
+  "value": 1.0,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N40_T2_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N40_W": {
+  "value": 0.8928571428571429,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N40_W_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N40_mean": {
+  "value": 0.9642857142857145,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N40_mean_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N80_T2": {
+  "value": 0.9910312089651149,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N80_T2_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N80_W": {
+  "value": 0.8928571428571429,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N80_W_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N80_mean": {
+  "value": 0.8928571428571429,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N80_mean_n": {
+  "value": 7,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N160_T2": {
+  "value": 1.0,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N160_T2_n": {
+  "value": 4,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N160_W": {
+  "value": 1.0,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N160_W_n": {
+  "value": 4,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.rank.N160_mean": {
+  "value": 1.0,
+  "source": "results/review2_checks.json",
+  "note": "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)"
+ },
+ "t11.rank.N160_mean_n": {
+  "value": 4,
+  "source": "results/review2_checks.json",
+  "note": "designs compared"
+ },
+ "t11.scale.gr2024.time.loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.time.skewness": {
+  "value": 1.2651626685392727,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.time.sd_ratio_high_low": {
+  "value": 1.4370876028518043,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.logtime.loglik_minus_time": {
+  "value": 3379.0630602446367,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.logtime.skewness": {
+  "value": 0.7768669433077209,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.logtime.sd_ratio_high_low": {
+  "value": 1.1583687707780241,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.rate.loglik_minus_time": {
+  "value": 4805.5156621124315,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.rate.skewness": {
+  "value": -0.3937303557704796,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2024.rate.sd_ratio_high_low": {
+  "value": 1.051761699575173,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.time.loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.time.skewness": {
+  "value": 1.3040956886772828,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.time.sd_ratio_high_low": {
+  "value": 1.5391987708633539,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.logtime.loglik_minus_time": {
+  "value": 4075.176334786618,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.logtime.skewness": {
+  "value": 0.7480313717358379,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.logtime.sd_ratio_high_low": {
+  "value": 1.2417279703563713,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.rate.loglik_minus_time": {
+  "value": 6033.651540673607,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.rate.skewness": {
+  "value": -0.37191171240289533,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.gr2022.rate.sd_ratio_high_low": {
+  "value": 0.9793914142099251,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.time.loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.time.skewness": {
+  "value": 0.8791236042702022,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.time.sd_ratio_high_low": {
+  "value": 1.9467220728608765,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.logtime.loglik_minus_time": {
+  "value": 595.3433146598319,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.logtime.skewness": {
+  "value": 0.5366420974004559,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.logtime.sd_ratio_high_low": {
+  "value": 1.3257761447148568,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.rate.loglik_minus_time": {
+  "value": 777.999739908136,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.rate.skewness": {
+  "value": -0.2644587848396794,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das1.rate.sd_ratio_high_low": {
+  "value": 0.9847458690122769,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.time.loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.time.skewness": {
+  "value": 0.982621404774051,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.time.sd_ratio_high_low": {
+  "value": 1.5786740740110716,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.logtime.loglik_minus_time": {
+  "value": 2920.756947585635,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.logtime.skewness": {
+  "value": 0.5656920449406337,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.logtime.sd_ratio_high_low": {
+  "value": 1.2256085777376546,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.rate.loglik_minus_time": {
+  "value": 3902.4261772490804,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.rate.skewness": {
+  "value": -0.2519578649242861,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.das2.rate.sd_ratio_high_low": {
+  "value": 1.0180131264901817,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.time.loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.time.skewness": {
+  "value": 1.110500438777032,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.time.sd_ratio_high_low": {
+  "value": 1.2871312343706232,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.logtime.loglik_minus_time": {
+  "value": 591.1562199713633,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.logtime.skewness": {
+  "value": 0.7013558868047673,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.logtime.sd_ratio_high_low": {
+  "value": 1.0887956722936152,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.rate.loglik_minus_time": {
+  "value": 754.2562835667527,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.rate.skewness": {
+  "value": -0.33674447892054094,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.ds006502.rate.sd_ratio_high_low": {
+  "value": 1.063677998571936,
+  "source": "results/review2_checks.json",
+  "note": "response scales compared on the observed times (plan 11, F)"
+ },
+ "t11.scale.time.min_loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.time.max_loglik_minus_time": {
+  "value": 0.0,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.time.min_skewness": {
+  "value": 0.8791236042702022,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.time.max_skewness": {
+  "value": 1.3040956886772828,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.time.min_sd_ratio_high_low": {
+  "value": 1.2871312343706232,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.time.max_sd_ratio_high_low": {
+  "value": 1.9467220728608765,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.logtime.min_loglik_minus_time": {
+  "value": 591.1562199713633,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.logtime.max_loglik_minus_time": {
+  "value": 4075.176334786618,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.logtime.min_skewness": {
+  "value": 0.5366420974004559,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.logtime.max_skewness": {
+  "value": 0.7768669433077209,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.logtime.min_sd_ratio_high_low": {
+  "value": 1.0887956722936152,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.logtime.max_sd_ratio_high_low": {
+  "value": 1.3257761447148568,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.rate.min_loglik_minus_time": {
+  "value": 754.2562835667527,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.rate.max_loglik_minus_time": {
+  "value": 6033.651540673607,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.rate.min_skewness": {
+  "value": -0.3937303557704796,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.rate.max_skewness": {
+  "value": -0.2519578649242861,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.scale.rate.min_sd_ratio_high_low": {
+  "value": 0.9793914142099251,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the five data sets"
+ },
+ "t11.scale.rate.max_sd_ratio_high_low": {
+  "value": 1.063677998571936,
+  "source": "results/review2_checks.json",
+  "note": "largest over the five data sets"
+ },
+ "t11.single.Bönstrup.0ms.share": {
+  "value": 0.0525,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.se": {
+  "value": 0.006916011205890285,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.lo": {
+  "value": 0.04313761808461887,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.hi": {
+  "value": 0.06319990248328705,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.share_thr400_q025": {
+  "value": 0.0335,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.share_thr400_q975": {
+  "value": 0.0745,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.0ms.studies": {
+  "value": 2000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.share": {
+  "value": 0.0475,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.se": {
+  "value": 0.005081344900712803,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.lo": {
+  "value": 0.04111599658584548,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.hi": {
+  "value": 0.05455489540464413,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.share_thr400_q025": {
+  "value": 0.032,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.share_thr400_q975": {
+  "value": 0.07575,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.50ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.share": {
+  "value": 0.04225,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.se": {
+  "value": 0.005343172840176518,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.lo": {
+  "value": 0.036227683010699625,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.hi": {
+  "value": 0.04895192637351464,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.share_thr400_q025": {
+  "value": 0.02575,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.share_thr400_q975": {
+  "value": 0.07000624999999998,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Bönstrup.100ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.share": {
+  "value": 0.0555,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.se": {
+  "value": 0.0069079284159580005,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.lo": {
+  "value": 0.045873766493933016,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.hi": {
+  "value": 0.06645369553133039,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.share_thr400_q025": {
+  "value": 0.0355,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.share_thr400_q975": {
+  "value": 0.075,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.0ms.studies": {
+  "value": 2000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.share": {
+  "value": 0.061,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.se": {
+  "value": 0.00771004700050525,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.lo": {
+  "value": 0.053781071019947044,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.hi": {
+  "value": 0.06886806636003223,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.share_thr400_q025": {
+  "value": 0.0365,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.share_thr400_q975": {
+  "value": 0.08775,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.50ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.share": {
+  "value": 0.046,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.se": {
+  "value": 0.007075714999206794,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.lo": {
+  "value": 0.039716904298103095,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.hi": {
+  "value": 0.052956459780094965,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.share_thr400_q025": {
+  "value": 0.02175,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.share_thr400_q975": {
+  "value": 0.06925,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.Buch.100ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.share": {
+  "value": 0.064,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.se": {
+  "value": 0.00785395212615916,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.lo": {
+  "value": 0.0536689876668072,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.hi": {
+  "value": 0.07563048087688594,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.share_thr400_q025": {
+  "value": 0.0355,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.share_thr400_q975": {
+  "value": 0.086,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.0ms.studies": {
+  "value": 2000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.share": {
+  "value": 0.0635,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.se": {
+  "value": 0.007111580274453773,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.lo": {
+  "value": 0.056138879773311764,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.hi": {
+  "value": 0.07150630389120162,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.share_thr400_q025": {
+  "value": 0.03524375,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.share_thr400_q975": {
+  "value": 0.08400624999999998,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.50ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.share": {
+  "value": 0.06325,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.se": {
+  "value": 0.007541402571803205,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.lo": {
+  "value": 0.05590294545481832,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.hi": {
+  "value": 0.07124263274603956,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.share_thr400_q025": {
+  "value": 0.03475,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.share_thr400_q975": {
+  "value": 0.0835,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.ds006502.100ms.studies": {
+  "value": 4000,
+  "source": "results/review2_checks.json",
+  "note": "designs with one rest length, 4,000 studies (plan 11, E)"
+ },
+ "t11.single.0ms.min": {
+  "value": 0.0525,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the three designs"
+ },
+ "t11.single.0ms.max": {
+  "value": 0.064,
+  "source": "results/review2_checks.json",
+  "note": "largest over the three designs"
+ },
+ "t11.single.50ms.min": {
+  "value": 0.0475,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the three designs"
+ },
+ "t11.single.50ms.max": {
+  "value": 0.0635,
+  "source": "results/review2_checks.json",
+  "note": "largest over the three designs"
+ },
+ "t11.single.100ms.min": {
+  "value": 0.04225,
+  "source": "results/review2_checks.json",
+  "note": "smallest over the three designs"
+ },
+ "t11.single.100ms.max": {
+  "value": 0.06325,
+  "source": "results/review2_checks.json",
+  "note": "largest over the three designs"
  }
 }

@@ -566,3 +566,11 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 
 - E-mail added; Zenodo DOI removed from the text; repository link set to https://github.com/ashishm9864/learning-or-recovery (**does not exist yet**, the author will create it). Audit 82 PASS, 15 FLAG, 0 FAIL.
 - **Next step.** Author creates the public repository with exactly that name and pushes the code before posting; choose a licence.
+
+## 14 Dec 2026, evening: second critical review (plan 11)
+
+- **Done.** New title and abstract; hierarchical size estimates cut from the paper; new Fig. 6 and Tables S4, S6 to S8; participant counts; licence, version, Zenodo DOI, funding and competing-interest statements. Reply: `docs/review2_response.md`. Study guide section 11c.
+- **Key numbers.** The model with offline learning is rejected by at least one of three tests in 5 of 5 data sets, 3 of 5 after correction for all 15 (`results/review2_lof.csv`). The model without it: 2 of 5, or 5 of 5 with each data set's own spread (`results/review2_bootstrap.csv`). Power with the full analysis, 50 ms: 29% at N = 80, 46% at N = 160, no false alarm in 120 (`results/review2_pooled_power.csv`). Residuals favour speed over seconds (`results/review2_scales.csv`).
+- **Checks.** Audit 87 PASS, 15 FLAG, 0 FAIL; pytest 272 passed; smoke run passes; all 40 pages looked at. Main text 6,989 words, abstract 249.
+- **Open, only the author.** Create the public repository, publish the Zenodo record (the DOI gave 404 on 14 Dec), OSF preregistration, ORCID, confirm funding and competing interests.
+- **Next step.** Post the PDF on PsyArXiv or bioRxiv once the two links work.

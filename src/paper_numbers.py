@@ -472,6 +472,97 @@ def gain_sizes(N: Numbers) -> None:
                               "plan 09: simulate from the planned hierarchical model and refit it")
 
 
+def review2(N: Numbers) -> None:
+    """Plan 11 (exploratory): analyses added after the second external review."""
+    ppc = [bool(N.d[k]["value"]) for k in N.d if k.startswith("t4.ppc.") and k.endswith(".outside_95")]
+    if ppc:
+        N.add("t11.ppc.n", len(ppc), "results/task4_ppc.csv", "posterior predictive checks of the hierarchical models")
+        N.add("t11.ppc.n_fail", sum(ppc), "results/task4_ppc.csv", "of these, observed value outside the 95% predictive interval")
+    f = RESULTS / "review2_bootstrap.csv"
+    if f.exists():
+        for r in pd.read_csv(f).itertuples():
+            for c in ("n", "B", "lr_obs", "lr_null_q95", "p", "p_holm", "p_holm_mc_hi", "G60_obs", "G10_obs", "gain10", "gain60"):
+                N.add(f"t11.boot.{r.variant}.{SHORT[r.dataset]}.{c}", getattr(r, c), "results/review2_bootstrap.csv", f"calibrated test, variant {r.variant} (plan 11)")
+    from .tables import variants
+    v = variants()
+    if v is not None:
+        for k, g in v.groupby("variant"):
+            N.add(f"t11.n_rejected.{k}", int((g.p_holm < 0.05).sum()), "results/review2_bootstrap.csv", f"data sets with Holm p < 0.05, of the {len(g)} in variant {k}")
+            N.add(f"t11.max_p_holm.{k}", float(g.p_holm.max()), "results/review2_bootstrap.csv", f"largest Holm p of variant {k}")
+    f = RESULTS / "review2_lof.csv"
+    if f.exists():
+        d, src = pd.read_csv(f), "results/review2_lof.csv"
+        for r in d.itertuples():
+            k = f"t11.lof.{r.test.replace(' ', '_')}.{SHORT[r.dataset]}"
+            for c in ("B", "stat_obs", "null_median", "null_q95", "p", "p_holm", "rms_offset_ms", "max_offset_ms"):
+                if pd.notna(getattr(r, c)):
+                    N.add(f"{k}.{c}", getattr(r, c), src, "lack of fit of the model with offline learning (plan 11, A)")
+        for t, g in d.groupby("test"):
+            N.add(f"t11.lof.{t.replace(' ', '_')}.n_rejected", int((g.p_holm < 0.05).sum()), src, "data sets in which the hybrid model is rejected")
+        N.add("t11.lof.n_any", int((d[d.p_holm < 0.05].dataset).nunique()), src, "data sets in which the hybrid model is rejected by at least one statistic")
+        from .boot_variants import holm
+        N.add("t11.lof.n_any_all15", int(d[holm(d.p.to_numpy())[0] < 0.05].dataset.nunique()), src, "same, with Holm over all 15 tests together")
+        x = d[d.test == "block offsets"].rms_offset_ms
+        N.add("t11.lof.block_rms_min", float(x.min()), src, "root mean square of the mean residuals of the blocks (ms), smallest over the data sets")
+        N.add("t11.lof.block_rms_max", float(x.max()), src, "largest over the data sets")
+        for ds, g in d.groupby("dataset"):
+            N.add(f"t11.lof.{SHORT[ds]}.n_rejected", int((g.p_holm < 0.05).sum()), src, "statistics (of 3) that reject the hybrid model")
+    f = RESULTS / "review2_signs.csv"
+    if f.exists():
+        for r in pd.read_csv(f).itertuples():
+            N.add(f"t11.sign.{SHORT[r.dataset]}.share_negative", r.share_negative, "results/review2_signs.csv", "share of people whose RI weight is negative when either sign is allowed")
+            N.add(f"t11.sign.{SHORT[r.dataset]}.median_beta", r.median_beta, "results/review2_signs.csv", "median RI weight (s) when either sign is allowed")
+    f = RESULTS / "review2_spread.json"
+    if f.exists():
+        s = json.loads(f.read_text())
+        for ds, r in s.items():
+            for q in ("eta", "tau_r"):
+                N.add(f"t11.spread.{SHORT[ds]}.{q}", r["between_sd_log"][q], "results/review2_spread.json", "SD between people of the log parameter, from this data set alone")
+                N.add(f"t11.spread.{SHORT[ds]}.inside_{q}", r["inside"][q], "results/review2_spread.json", "share of individual estimates not at a bound")
+        for q in ("eta", "tau_r"):
+            v = [r["between_sd_log"][q] for r in s.values()]
+            N.add(f"t11.spread.min_{q}", min(v), "results/review2_spread.json", "smallest over data sets")
+            N.add(f"t11.spread.max_{q}", max(v), "results/review2_spread.json", "largest over data sets")
+            N.add(f"t11.spread.min_inside_{q}", min(r["inside"][q] for r in s.values()), "results/review2_spread.json", "smallest over data sets")
+    f = RESULTS / "review2_pooled_power.csv"
+    if f.exists():
+        for r in pd.read_csv(f).itertuples():
+            for c in ("studies", "share", "lo", "hi", "ms_hat_median", "ms_hat_group_median", "true_ms"):
+                N.add(f"t11.pooled.N{r.N}.{r.effect_ms:g}ms.x{r.spread:g}.{c}", getattr(r, c), "results/review2_pooled_power.csv", "simulated studies analysed like the real data (plan 11, C)")
+    f = RESULTS / "review2_exclusions.json"
+    if f.exists():
+        x, src = json.loads(f.read_text()), "results/review2_exclusions.json"
+        N.add("t11.das1.all", x["n_all"], src, "sessions in the files of Das Exp. 1")
+        N.add("t11.das1.excluded", x["excluded"]["n"], src, "people with fewer than 5 usable training sequences")
+        for g in ("excluded", "kept"):
+            for c in ("usable_median", "correct_median", "seconds_median", "share_after_error"):
+                N.add(f"t11.das1.{g}_{c}", x[g][c], src, "training blocks of Das Exp. 1, median over people (share: pooled)")
+    f = RESULTS / "review2_checks.json"
+    if f.exists():
+        s, src = json.loads(f.read_text()), "results/review2_checks.json"
+        for k, v in s.get("size", {}).items():
+            N.add(f"t11.size.{k}", v, src, "published gain of Bonstrup et al. (2019) in ms; what the planned effect means (plan 11, G)")
+        for k, v in s.get("ranks", {}).items():
+            N.add(f"t11.rank.{k}", v["rho"], src, "Spearman correlation of the Fisher ranking with simulated power at one N (plan 11, H)")
+            N.add(f"t11.rank.{k}_n", v["designs"], src, "designs compared")
+        for r in s.get("scales", []):
+            for c in ("loglik_minus_time", "skewness", "sd_ratio_high_low"):
+                N.add(f"t11.scale.{SHORT[r['dataset']]}.{r['scale']}.{c}", r[c], src, "response scales compared on the observed times (plan 11, F)")
+        for sc in {r["scale"] for r in s.get("scales", [])}:
+            x = [r for r in s["scales"] if r["scale"] == sc]
+            for c in ("loglik_minus_time", "skewness", "sd_ratio_high_low"):
+                N.add(f"t11.scale.{sc}.min_{c}", min(r[c] for r in x), src, "smallest over the five data sets")
+                N.add(f"t11.scale.{sc}.max_{c}", max(r[c] for r in x), src, "largest over the five data sets")
+        for r in s.get("single", []):
+            for c in ("share", "se", "lo", "hi", "share_thr400_q025", "share_thr400_q975", "studies"):
+                N.add(f"t11.single.{r['study'].split()[0]}.{r['effect_ms']:g}ms.{c}", r[c], src, "designs with one rest length, 4,000 studies (plan 11, E)")
+        if "single" in s:
+            for e in (0.0, 50.0, 100.0):
+                v = [r["share"] for r in s["single"] if r["effect_ms"] == e]
+                N.add(f"t11.single.{e:g}ms.min", min(v), src, "smallest over the three designs")
+                N.add(f"t11.single.{e:g}ms.max", max(v), src, "largest over the three designs")
+
+
 def review(N: Numbers) -> None:
     """Plan 10 (exploratory): analyses added after the review of the draft."""
     from .tables import DATASETS4, stability, variants
@@ -573,6 +664,7 @@ def main() -> None:
     task4(N)
     gain_sizes(N)
     review(N)
+    review2(N)
     OUT.write_text(json.dumps(N.d, indent=1, ensure_ascii=False))
     print(f"wrote {len(N.d)} numbers to {OUT.relative_to(RESULTS.parent)}")
 

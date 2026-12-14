@@ -34,6 +34,7 @@ Calibrated power from simulated cohorts (2,000 studies without and 1,000 with th
 - N for 80% power, 100 ms: **51** [47 to 54].
 - N for 80% power, 50 ms, with no rest shorter than 5 s (another schedule, `results/review_design_5s.json`): **219** [205 to more than 240].
 - **The spread between people decides this number.** With half the assumed spread in learning rate and recovery time: at most 80. With 1.5 times the spread: not reached with 240 people. Measure the spread in a pilot before fixing N.
+- **These sample sizes are lower bounds.** They use a likelihood ratio on group means and a threshold from the true null model. With person-specific fits and a threshold from the fitted null model (`results/review2_pooled_power.csv`, 120 studies per cell), power for 50 ms was 29% [21 to 38] with 80 people and 46% [37 to 55] with 160, and the rate of false alarms 0% [0 to 3] and 0% [0 to 3].
 
 ## 4. What these numbers assume
 

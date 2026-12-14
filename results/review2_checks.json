@@ -1,0 +1,356 @@
+{
+ "ranks": {
+  "N20_T2": {
+   "rho": 0.9285714285714288,
+   "designs": 7
+  },
+  "N20_W": {
+   "rho": 0.8571428571428573,
+   "designs": 7
+  },
+  "N20_mean": {
+   "rho": 0.9285714285714288,
+   "designs": 7
+  },
+  "N40_T2": {
+   "rho": 1.0,
+   "designs": 7
+  },
+  "N40_W": {
+   "rho": 0.8928571428571429,
+   "designs": 7
+  },
+  "N40_mean": {
+   "rho": 0.9642857142857145,
+   "designs": 7
+  },
+  "N80_T2": {
+   "rho": 0.9910312089651149,
+   "designs": 7
+  },
+  "N80_W": {
+   "rho": 0.8928571428571429,
+   "designs": 7
+  },
+  "N80_mean": {
+   "rho": 0.8928571428571429,
+   "designs": 7
+  },
+  "N160_T2": {
+   "rho": 1.0,
+   "designs": 4
+  },
+  "N160_W": {
+   "rho": 1.0,
+   "designs": 4
+  },
+  "N160_mean": {
+   "rho": 1.0,
+   "designs": 4
+  }
+ },
+ "size": {
+  "early_s_per_sequence": 1.611718333333333,
+  "early_keys_per_s": 3.102279037590316,
+  "gain_keys_per_s_per_rest": 0.269,
+  "gain_ms_per_rest": 128.60170482255796,
+  "planned_60s_ms": 50.0,
+  "planned_10s_ms": 16.39182702442692,
+  "planned_share_of_published": 0.12746197297340678
+ },
+ "scales": [
+  {
+   "dataset": "gupta_rickard_2024",
+   "scale": "time",
+   "n": 27078,
+   "people": 166,
+   "loglik_times": 2888.239676200273,
+   "skewness": 1.2651626685392727,
+   "sd_ratio_high_low": 1.4370876028518043,
+   "lr": 156.53333132399484,
+   "loglik_minus_time": 0.0
+  },
+  {
+   "dataset": "gupta_rickard_2024",
+   "scale": "logtime",
+   "n": 27078,
+   "people": 166,
+   "loglik_times": 6267.30273644491,
+   "skewness": 0.7768669433077209,
+   "sd_ratio_high_low": 1.1583687707780241,
+   "lr": 13.6320713066998,
+   "loglik_minus_time": 3379.0630602446367
+  },
+  {
+   "dataset": "gupta_rickard_2024",
+   "scale": "rate",
+   "n": 27078,
+   "people": 166,
+   "loglik_times": 7693.755338312705,
+   "skewness": -0.3937303557704796,
+   "sd_ratio_high_low": 1.051761699575173,
+   "lr": 10.631565036957909,
+   "loglik_minus_time": 4805.5156621124315
+  },
+  {
+   "dataset": "gupta_rickard_2022",
+   "scale": "time",
+   "n": 34073,
+   "people": 157,
+   "loglik_times": 9616.51964062217,
+   "skewness": 1.3040956886772828,
+   "sd_ratio_high_low": 1.5391987708633539,
+   "lr": 263.06790343971807,
+   "loglik_minus_time": 0.0
+  },
+  {
+   "dataset": "gupta_rickard_2022",
+   "scale": "logtime",
+   "n": 34073,
+   "people": 157,
+   "loglik_times": 13691.695975408787,
+   "skewness": 0.7480313717358379,
+   "sd_ratio_high_low": 1.2417279703563713,
+   "lr": 119.03227774209518,
+   "loglik_minus_time": 4075.176334786618
+  },
+  {
+   "dataset": "gupta_rickard_2022",
+   "scale": "rate",
+   "n": 34073,
+   "people": 157,
+   "loglik_times": 15650.171181295776,
+   "skewness": -0.37191171240289533,
+   "sd_ratio_high_low": 0.9793914142099251,
+   "lr": 44.64946281722223,
+   "loglik_minus_time": 6033.651540673607
+  },
+  {
+   "dataset": "das_2025_exp1",
+   "scale": "time",
+   "n": 3463,
+   "people": 70,
+   "loglik_times": -369.8906573750588,
+   "skewness": 0.8791236042702022,
+   "sd_ratio_high_low": 1.9467220728608765,
+   "lr": 94.95850105235559,
+   "loglik_minus_time": 0.0
+  },
+  {
+   "dataset": "das_2025_exp1",
+   "scale": "logtime",
+   "n": 3463,
+   "people": 70,
+   "loglik_times": 225.45265728477307,
+   "skewness": 0.5366420974004559,
+   "sd_ratio_high_low": 1.3257761447148568,
+   "lr": 62.98768506789929,
+   "loglik_minus_time": 595.3433146598319
+  },
+  {
+   "dataset": "das_2025_exp1",
+   "scale": "rate",
+   "n": 3463,
+   "people": 70,
+   "loglik_times": 408.10908253307724,
+   "skewness": -0.2644587848396794,
+   "sd_ratio_high_low": 0.9847458690122769,
+   "lr": 15.698160101190297,
+   "loglik_minus_time": 777.999739908136
+  },
+  {
+   "dataset": "das_2025_exp2",
+   "scale": "time",
+   "n": 22914,
+   "people": 346,
+   "loglik_times": 2177.0237851210545,
+   "skewness": 0.982621404774051,
+   "sd_ratio_high_low": 1.5786740740110716,
+   "lr": 1227.9024047347207,
+   "loglik_minus_time": 0.0
+  },
+  {
+   "dataset": "das_2025_exp2",
+   "scale": "logtime",
+   "n": 22914,
+   "people": 346,
+   "loglik_times": 5097.780732706689,
+   "skewness": 0.5656920449406337,
+   "sd_ratio_high_low": 1.2256085777376546,
+   "lr": 876.094335476384,
+   "loglik_minus_time": 2920.756947585635
+  },
+  {
+   "dataset": "das_2025_exp2",
+   "scale": "rate",
+   "n": 22914,
+   "people": 346,
+   "loglik_times": 6079.449962370135,
+   "skewness": -0.2519578649242861,
+   "sd_ratio_high_low": 1.0180131264901817,
+   "lr": 357.4847117586942,
+   "loglik_minus_time": 3902.4261772490804
+  },
+  {
+   "dataset": "openneuro_ds006502",
+   "scale": "time",
+   "n": 4592,
+   "people": 30,
+   "loglik_times": 1303.7322360851217,
+   "skewness": 1.110500438777032,
+   "sd_ratio_high_low": 1.2871312343706232,
+   "lr": 166.55616534567525,
+   "loglik_minus_time": 0.0
+  },
+  {
+   "dataset": "openneuro_ds006502",
+   "scale": "logtime",
+   "n": 4592,
+   "people": 30,
+   "loglik_times": 1894.888456056485,
+   "skewness": 0.7013558868047673,
+   "sd_ratio_high_low": 1.0887956722936152,
+   "lr": 32.8553774205493,
+   "loglik_minus_time": 591.1562199713633
+  },
+  {
+   "dataset": "openneuro_ds006502",
+   "scale": "rate",
+   "n": 4592,
+   "people": 30,
+   "loglik_times": 2057.9885196518744,
+   "skewness": -0.33674447892054094,
+   "sd_ratio_high_low": 1.063677998571936,
+   "lr": 4.263091296377752,
+   "loglik_minus_time": 754.2562835667527
+  }
+ ],
+ "single": [
+  {
+   "study": "B\u00f6nstrup 2019",
+   "N": 27,
+   "effect_ms": 0.0,
+   "studies": 2000,
+   "threshold": 3.7613964339014787,
+   "share": 0.0525,
+   "se": 0.006916011205890285,
+   "lo": 0.04313761808461887,
+   "hi": 0.06319990248328705,
+   "share_thr400_q025": 0.0335,
+   "share_thr400_q975": 0.0745,
+   "lr_median": 0.2086411462060198
+  },
+  {
+   "study": "B\u00f6nstrup 2019",
+   "N": 27,
+   "effect_ms": 50.0,
+   "studies": 4000,
+   "threshold": 3.7613964339014787,
+   "share": 0.0475,
+   "se": 0.005081344900712803,
+   "lo": 0.04111599658584548,
+   "hi": 0.05455489540464413,
+   "share_thr400_q025": 0.032,
+   "share_thr400_q975": 0.07575,
+   "lr_median": 0.2289154635430748
+  },
+  {
+   "study": "B\u00f6nstrup 2019",
+   "N": 27,
+   "effect_ms": 100.0,
+   "studies": 4000,
+   "threshold": 3.7613964339014787,
+   "share": 0.04225,
+   "se": 0.005343172840176518,
+   "lo": 0.036227683010699625,
+   "hi": 0.04895192637351464,
+   "share_thr400_q025": 0.02575,
+   "share_thr400_q975": 0.07000624999999998,
+   "lr_median": 0.2506441623816613
+  },
+  {
+   "study": "Buch 2021",
+   "N": 33,
+   "effect_ms": 0.0,
+   "studies": 2000,
+   "threshold": 3.742250857804671,
+   "share": 0.0555,
+   "se": 0.0069079284159580005,
+   "lo": 0.045873766493933016,
+   "hi": 0.06645369553133039,
+   "share_thr400_q025": 0.0355,
+   "share_thr400_q975": 0.075,
+   "lr_median": 0.20447056220004356
+  },
+  {
+   "study": "Buch 2021",
+   "N": 33,
+   "effect_ms": 50.0,
+   "studies": 4000,
+   "threshold": 3.742250857804671,
+   "share": 0.061,
+   "se": 0.00771004700050525,
+   "lo": 0.053781071019947044,
+   "hi": 0.06886806636003223,
+   "share_thr400_q025": 0.0365,
+   "share_thr400_q975": 0.08775,
+   "lr_median": 0.2723696061133012
+  },
+  {
+   "study": "Buch 2021",
+   "N": 33,
+   "effect_ms": 100.0,
+   "studies": 4000,
+   "threshold": 3.742250857804671,
+   "share": 0.046,
+   "se": 0.007075714999206794,
+   "lo": 0.039716904298103095,
+   "hi": 0.052956459780094965,
+   "share_thr400_q025": 0.02175,
+   "share_thr400_q975": 0.06925,
+   "lr_median": 0.2404529617913056
+  },
+  {
+   "study": "ds006502 (Dash 2025)",
+   "N": 30,
+   "effect_ms": 0.0,
+   "studies": 2000,
+   "threshold": 3.3566791844064876,
+   "share": 0.064,
+   "se": 0.00785395212615916,
+   "lo": 0.0536689876668072,
+   "hi": 0.07563048087688594,
+   "share_thr400_q025": 0.0355,
+   "share_thr400_q975": 0.086,
+   "lr_median": 0.21762697168534828
+  },
+  {
+   "study": "ds006502 (Dash 2025)",
+   "N": 30,
+   "effect_ms": 50.0,
+   "studies": 4000,
+   "threshold": 3.3566791844064876,
+   "share": 0.0635,
+   "se": 0.007111580274453773,
+   "lo": 0.056138879773311764,
+   "hi": 0.07150630389120162,
+   "share_thr400_q025": 0.03524375,
+   "share_thr400_q975": 0.08400624999999998,
+   "lr_median": 0.2503407437244789
+  },
+  {
+   "study": "ds006502 (Dash 2025)",
+   "N": 30,
+   "effect_ms": 100.0,
+   "studies": 4000,
+   "threshold": 3.3566791844064876,
+   "share": 0.06325,
+   "se": 0.007541402571803205,
+   "lo": 0.05590294545481832,
+   "hi": 0.07124263274603956,
+   "share_thr400_q025": 0.03475,
+   "share_thr400_q975": 0.0835,
+   "lr_median": 0.2594488284688623
+  }
+ ]
+}

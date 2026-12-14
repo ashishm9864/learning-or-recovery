@@ -93,7 +93,15 @@ def _sample_size(v: dict) -> list[str]:
          f"- N for 80% power, 100 ms: {n80(rec, effect_ms=100.0)}."]
     L += [f"- N for 80% power, 50 ms, with no rest shorter than 5 s (another schedule, `results/review_design_5s.json`): {n80(r5)}."] if r5 in set(d.design) else []
     L += [f"- **The spread between people decides this number.** With half the assumed spread in learning rate and recovery time: {n80(rec, spread=0.5)}. "
-          f"With 1.5 times the spread: {n80(rec, spread=1.5)}. Measure the spread in a pilot before fixing N.", ""]
+          f"With 1.5 times the spread: {n80(rec, spread=1.5)}. Measure the spread in a pilot before fixing N."]
+    h = RESULTS / "review2_pooled_power.csv"
+    q = pd.read_csv(h) if h.exists() else pd.DataFrame()
+    if len(q) and {(80, 0), (80, 50), (160, 0), (160, 50)} <= set(zip(q.N, q.effect_ms)):        # not in smoke runs
+        one = lambda N, e: next(f"{100 * r.share:.0f}% [{100 * r.lo:.0f} to {100 * r.hi:.0f}]" for r in q[(q.N == N) & (q.effect_ms == e) & (q.spread == 1)].itertuples())
+        L += ["- **These sample sizes are lower bounds.** They use a likelihood ratio on group means and a threshold from the true null model. With person-specific "
+              f"fits and a threshold from the fitted null model (`results/review2_pooled_power.csv`, {int(q.studies.min())} studies per cell), power for 50 ms was "
+              f"{one(80, 50)} with 80 people and {one(160, 50)} with 160, and the rate of false alarms {one(80, 0)} and {one(160, 0)}."]
+    L += [""]
     return L
 
 

@@ -9,7 +9,7 @@ Contents:
 4. Task 1 results (4.10: the new data sets)
 5. Task 2: simulations
 6. Task 3: designing a decisive experiment
-7. Task 4: calibrated tests, hierarchical model and upper bounds
+7. Task 4: calibrated tests, and why the paper gives no size
 8. The figures
 9. Likely questions and answers
 10. The paper (Task 6)
@@ -357,9 +357,9 @@ The results are in `results/task3_report.md`, and the protocol for the decisive 
 
 **The results (finished 10 Dec).**
 - **Recommended design:** `refined<latin4|menu|L5|P200>`. That is 40 blocks of 5 sequences, with rests chosen from a "menu" of 2, 10, 30, 60 and 120 s, in 4 arms that put the long rests in different places (a Latin square). It takes about 30 minutes.
-- **How many people?** With realistic simulated people and the calibrated test, it has 44% power at N = 40 for a 50 ms gain, and needs about **143 people for 80% power** (95% interval: 120 to more than 160; 112 in the "2024 world" truth). For a 100 ms gain, about 51 people. (The first, smaller validation gave 127, 109 and 52. The new numbers use 2,000 + 1,000 simulated studies instead of a few hundred, so they replace the old ones; section 11b.)
+- **How many people?** With realistic simulated people and the calibrated test, it has 44% power at N = 40 for a 50 ms gain, and needs at least **143 people for 80% power** (a lower bound, see 11c) (95% interval: 120 to more than 160; 112 in the "2024 world" truth). For a 100 ms gain, about 51 people. (The first, smaller validation gave 127, 109 and 52. The new numbers use 2,000 + 1,000 simulated studies instead of a few hundred, so they replace the old ones; section 11b.)
 - **The old designs fail.** In the same simulation, D1 (10 s rests) stays at about 5% power even with 160 people. That is the false-alarm rate, so it means "no power at all". D4 reaches only 32%.
-- **Fisher shortcut vs simulation.** The quick Fisher-information score ranked the 7 validated designs in exactly the same order as the slow, realistic simulation (rank correlation 1.00). But its sample sizes were far too optimistic: 32 people predicted against 143 simulated for the recommended design. So we use the shortcut only to *choose* designs, and every sample size comes from simulation. (A bug in the first version of the report made it look as if the two rankings disagreed; it compared names that never matched. Fixed on 10 Dec.)
+- **Fisher shortcut vs simulation.** The quick Fisher-information score ranked the 7 validated designs in almost the same order as the slow, realistic simulation (rank correlation 0.99 with power at N = 80; 0.89 under the other truth). But its sample sizes were far too optimistic: 32 people predicted against 143 simulated for the recommended design. So we use the shortcut only to *choose* designs, and every sample size comes from simulation. (A bug in the first version of the report made it look as if the two rankings disagreed; it compared names that never matched. Fixed on 10 Dec.)
 - **Several arms help.** The best single-schedule design needs N80_FIM ≈ 201 in the worst case; the best counterbalanced one about 101.
 - **Audit of 7 published studies.** None had more than 26% power to detect a 50 ms gain over 60 s at its own sample size. The three studies with only 10 s rests (Bönstrup 2019, Buch 2021, Dash 2025) cannot separate G60 at all, and BIC wrongly picks an offline model about half the time when there is no offline learning.
 - **What was cut.** The three secondary candidates (all except the recommended design and the reference designs D1, D1L, D4) were not run at N = 160, to fit the time limit (plan 03, addendum 2). For them we only know that N80 is above 80.
@@ -367,7 +367,7 @@ The results are in `results/task3_report.md`, and the protocol for the decisive 
 
 ---
 
-## 7. Task 4: calibrated tests, a hierarchical model and upper bounds
+## 7. Task 4: calibrated tests, and why the paper gives no size
 
 The plan is `analysis_plan/04_inference.md`. Its dated addendum records every change made while running it.
 
@@ -383,33 +383,17 @@ So we *simulate* the null hypothesis instead:
 
 The p-value is the share of fake data sets with a likelihood ratio at least as large as the real one. If the real LR is far larger than anything the no-offline world produces, there is structure that the no-offline model cannot explain.
 
-**7.2 The hierarchical model.** Instead of fitting each person separately (where parameters hit their bounds), everyone shares the learning and fatigue dynamics. Each person has their own:
-- start speed, asymptote, fatigue weight and warm-up size, drawn from a population distribution (random effects);
-- noise level.
+**7.2 What was cut from the paper (14 Dec).** We also built a hierarchical model: everyone shares the learning and fatigue dynamics, and each person has their own speed, fatigue weight and noise, drawn from a population. It was meant to give the *size* of the offline gain and an upper bound. It is no longer in the paper, because the size is not identified (7.6) and some of its runs were never finished. The code and results are still in the repository (`src/hier.py`, `src/hier_sign.py`, `results/review_hier.csv`). If asked, say exactly that.
 
-These person-level numbers are "integrated out" with exact algebra (for the linear ones) and numerical integration (for the noise level). The sampler (NUTS, a form of Hamiltonian Monte Carlo) then only has to explore about 25 population numbers.
-- **A bug we found and fixed.** The first version integrated over each person's noise level with 12 fixed points. Each person's data pin their noise level down very tightly, so 12 fixed points missed the peak. That gave errors of up to 4 log-likelihood units per person and fake "modes" that split the sampler's chains. The fix centres the integration points on each person (adaptive Gauss–Hermite quadrature). It is checked against a 4,001-point grid to better than 0.002 units.
-
-**7.3 Leave-one-person-out comparison (LOO).** For each model: how well does it predict a whole new person it has not seen? PSIS-LOO estimates this from one fit. Where the estimate is unreliable (Pareto-k > 0.7), the model is refitted without that person.
-
-**7.4 Upper bounds (planned, now in the Supplement only; see 7.6).** If we cannot prove offline learning exists, we can still say how big it could be. The 95% upper bound is the value that the posterior puts 95% of its weight below. Bounds are given per data set and combined across data sets in two ways:
-- a common effect, the same in every data set;
-- random effects, where each data set has its own effect drawn from a population.
-
-**7.5 The Das control group.** Das Exps 1–2 had a No-Breaks group. Each model predicts how different the two groups should be after the 5-minute rests. A model whose prediction misses the observed difference fails this check.
-
-Results: `results/task4_report.md` (generated by code). Table 2 in `paper/tables/` collects the main numbers, with the Monte Carlo upper limits of the p-values. Table S3 lists the 3 fits that used the Laplace fallback.
+Results: `results/task4_report.md` (generated by code). Table 2 in `paper/tables/` collects the main numbers, with the Monte Carlo upper limits of the p-values.
 
 **The results (finished 10 Dec).**
 - **Calibrated tests: the primary result.** The planned test (200 simulated data sets each) gives Holm p < 0.05 in 3 of 5 data sets: Das Exp. 2 (0.025), G&R 2024 (0.040) and G&R 2022 (0.045); not Das Exp. 1 (0.14) or ds006502 (0.36).
   - *Monte Carlo error.* A p-value from 200 simulations is itself uncertain. For each p we compute a 95% interval (Clopper–Pearson) and apply the Holm correction to its upper end. At 200 simulations, none of the three stays below 0.05 at that upper end (0.091, 0.110 and 0.107, in the same order). So the planned result is "3 of 5 below 0.05, but not securely".
   - *Precision check (exploratory).* Afterwards we ran 1,000 simulations in all five data sets. This was decided after seeing the first results, so it is exploratory. Then Das Exp. 2 (0.005; upper end 0.018) and G&R 2024 (0.008; upper end 0.022) stay below 0.05 even at the upper end, and G&R 2022 rises to 0.099: its planned rejection came from the small number of simulations.
-  - *Does it depend on our choices?* We changed one modelling choice at a time (Table S6). Das Exp. 2 is rejected in all 9 analyses. G&R 2024 is rejected in 6 of 10: not on the log-time or speed scale, and not when the start of a block may be faster as well as slower. So only the Das Exp. 2 rejection is *stable*.
-  - *What it means:* in two data sets the real data are very unusual for a world without offline learning, *as our no-offline model describes that world*. That is evidence that something is missing from the no-offline model. Offline learning is one candidate. A fatigue or restart process that our model gets wrong is another. The test cannot say which.
-- **The hierarchical fits.** Of the 10 NUTS fits of the main pair, 4 passed the checks at once, 3 after a longer retry, and 3 failed twice (G&R 2022 both models, G&R 2024 hybrid). Those 3 use the planned Laplace approximation, which is less trustworthy. A check (exploratory) compares the Laplace answer with the unconverged NUTS answer: for G&R 2022 they disagree a lot on the 10 s gain (25 vs 69 ms). The one-timescale pair used the faster SVI method, as planned.
-- **Predicting new people (LOO).** No decisive result. Adding offline learning clearly helps only in Das Exp. 2 (+75 ± 32). In the G&R data sets and ds006502 the LOO estimate is unreliable (many people with Pareto-k > 0.7, and Laplace fits cannot be refitted), so we do not draw conclusions from them.
-- **How big is the gain over 60 s (G60)? We cannot say.** Three versions of the model give different answers. Section 7.6 explains why; learn that section well, because it is the newest and most likely to be asked about.
-- **Do the data sets agree?** The planned hierarchical fits said no (I² = 88%, τ = 0.15 on the fraction scale, almost all from Das Exp. 2). These fits have the problem described in 7.6, so this comparison is in the Supplement with a warning and is no longer a result of the paper.
+  - *Does it depend on our choices?* We changed one modelling choice at a time (Table S4; more were added later, see 11c). Das Exp. 2 is rejected in every analysis. G&R 2024 is not: not on the log-time or speed scale, and not when the start of a block may be faster as well as slower. So only the Das Exp. 2 rejection is *stable*.
+  - *What it means:* in two data sets the real data are very unusual for a world without offline learning, *as our no-offline model describes that world*. That is evidence that something is missing from the no-offline model. But the model with offline learning is rejected too (section 11c), so this is not evidence for offline learning. Offline learning is one candidate. A fatigue or restart process that our model gets wrong is another. The test cannot say which.
+- **How big is the gain over 60 s (G60)? We cannot say.** Section 7.6 explains why.
 - **Why might the gains differ? (discussion, not tested).** With 5 data sets we cannot test a reason, only list candidates. The answer also depends on the scale:
   - *on the fraction scale* only Das Exp. 2 stands out (0.62 against 0.14–0.35);
   - *in ms* both Das studies are larger than the G&R studies, partly because Das participants are slower.
@@ -417,51 +401,23 @@ Results: `results/task4_report.md` (generated by code). Table 2 in `paper/tables
   Candidates:
   - *block type:* G&R 2024 ended each block after a fixed number of sequences; the others ended blocks after a fixed time. G&R 2022 (fixed time) and G&R 2024 (fixed number) give similar gains, so block type alone does not explain the spread.
   - *lab vs online:* Das Exp. 2 is the only study known to have run online (Das Exp. 1 and ds006502 were in the lab; G&R did not say). It is also the fraction-scale outlier. One online study cannot separate "online" from everything else about it.
-  - *countdown and preplanning:* both Das studies had a 3 s countdown before each test (not before the training blocks), during which people can plan the first movements. In the Task 1 pooled fits of both Das experiments the offline step is instantaneous: the gain after a 3 s countdown equals the gain after a 10 s rest (G10 = G60: 16.4% and 16.4% in Exp. 1, 25.5% and 25.8% in Exp. 2). That is what a restart or preplanning effect predicts. But a consolidation process that is finished within seconds would look the same, and the micro-offline camp says consolidation is *rapid*, so this alone does not separate the two (Task 7 review, point 1.1). It does argue against a gain that builds up slowly. (The pooled fits are the ones behind the tests, so this result does not have the problem of 7.6.)
-- **No upper bound.** The first draft gave a combined 95% bound of 91 ms, then bounds per data set. Because the size depends on the version of the model (7.6), the paper no longer gives any bound in the main text.
-- **Do the models produce realistic fake data (PPC)?** Not fully. (Hierarchical fits again, so now in the Supplement.) In G&R 2024, the online model predicts people too fast after the 300 s rest (1.065 s against the observed 1.124 s) and the hybrid predicts them too slow (1.171 s). So *neither* model gets the long rest right. The main text makes the same point with fits that do not have the problem of 7.6: fitted to training only, every model predicts the test too slow; fitted to everything, both predict the first test block too fast (by 85 and 90 ms, in all 4 groups of G&R 2024). No single setting describes both. In Das Exp. 2 both models predict that people speed up within a block when in fact they do not.
-- **The Das control group** does not separate the models: both predict the Breaks − No-Breaks difference about equally well (both miss Das Exp. 2 test 1).
+  - *countdown and preplanning:* both Das studies had a 3 s countdown before each test (not before the training blocks), during which people can plan the first movements. In the Task 1 pooled fits of both Das experiments the offline step is instantaneous: the gain after a 3 s countdown equals the gain after a 10 s rest (G10 = G60: 16.4% and 16.4% in Exp. 1, 25.5% and 25.8% in Exp. 2). That is what a restart or preplanning effect predicts. But a consolidation process that is finished within seconds would look the same, and the micro-offline camp says consolidation is *rapid*, so this alone does not separate the two (Task 7 review, point 1.1). It does argue against a gain that builds up slowly.
+- **No upper bound.** A bound would depend on which of the wrong models is used (7.6), so the paper gives none.
+- **Does either model get the long rest right? No.** Fitted to training only, every model predicts the test too slow. Fitted to everything, both predict the first test block too fast (by 85 and 90 ms, in all 4 groups of G&R 2024).
 
-**7.6 Why the paper gives no size for the gain (found 11 Dec, exploratory).**
+**7.6 Why the paper gives no size for the gain.**
 
-*The problem in one sentence.* In the planned hierarchical model, "fatigue" was allowed to make people *faster*, and in all five data sets that is what the fit used it for.
+*The problem in one sentence.* In the hierarchical model "fatigue" was allowed to make people *faster*, and in all five data sets that is what the fit used it for.
 
-*How it happened.* Each person has a fatigue weight β. The predicted time is (skill part) + β × (inhibition). Inhibition goes up while you type and down while you rest.
+Each person has a fatigue weight β. The predicted time is (skill part) + β × (inhibition). Inhibition goes up while you type and down while you rest.
 - If β is **positive**, you get slower as a block goes on and faster after a rest. That is what "reactive inhibition" means.
 - If β is **negative**, you get faster as a block goes on and slower after a rest. That is not fatigue at all.
 
-The fits behind the calibrated tests force β ≥ 0 for every person. The hierarchical model let β be anything, because that makes the algebra easy (a normal distribution). Plan 04 said so, but nobody asked what would happen. What happened: the average β came out negative in all five data sets (probability 1.00). Then the offline term has to do two jobs: produce the real gain, *and* cancel the fake slowing after each rest. So G60 from those fits is not "the gain left after recovery".
-
-*A second problem.* For the two G&R data sets the published fit was not even the best fit of that model. Starting the search from more places found better ones (by 37 and 184 log units). Think of hill-climbing in fog: start in the wrong valley and you stop on a small hill.
-
-*What the three versions say (gain over a 60 s rest, ms):*
-
-| Data set | Fits behind the tests | Hierarchical, fatigue can only slow people on average | Hierarchical as planned |
-|---|---|---|---|
-| G&R 2024 | 91 [36, 194] | 49 [38, 63] | 54 [28, 94] |
-| G&R 2022 | 54 [34, 113] | 64 [55, 76] | 84 [54, 122] |
-| Das Exp. 1 | 190 [83, 323] | 288 [199, 402] | 244 [128, 344] |
-| Das Exp. 2 | 279 [222, 313] | 304 [263, 350] | 144 [117, 177] |
-| ds006502 | 582 [138, 1,593] | 90 [18, 322] | 23 [1, 130] |
-
-Numbers: `results/gain_sizes.csv`. Within one data set the three differ by a factor of 1.5 to 25. So we report all three and say that the size cannot be pinned down.
-
-*Why not just pick the middle column?* Because it is not clean either. When the average β is not allowed below zero, it goes almost *to* zero in most data sets. Then the model has hardly any fatigue left, and "learning or fatigue?" is no longer a real comparison.
-
-*What is NOT affected:*
-- the calibrated tests (they use β ≥ 0; a heavier search with 40 starts gave exactly the same likelihood ratios in all five data sets);
-- the design results: the rank-7-of-8 result, the 143 people, the audit of published designs;
-- the 3-second-countdown result in the Das data.
-
-*What moved to the Supplement with a warning:* the comparison of sizes between data sets (τ, I²), the upper bounds, the LOO comparison and the predictive checks.
-
-*What we did not finish.* Plan 09 was to simulate data from the planned hierarchical model and refit them, 600 times. It was stopped after 92, because the result would only describe a model we no longer interpret.
-
-*A fourth version, not finished.* After the second review we built the version that makes most sense: fatigue and warm-up can only slow **each** person (`src/hier_sign.py`). We stopped the run on 14 Dec, before looking at any size, because it needed many more hours. Only the two G&R data sets were done (Table S8): about 50 ms for 2022 and 55 ms for 2024. The 2024 fit narrowly failed its quality check. We also never ran the test that shows whether the method finds a known gain. So we do not use these sizes. If asked, say: "It was not finished, the paper says so, and no conclusion depends on it."
+The average β came out negative in all five data sets. So this term was not measuring fatigue. It stood in for something that our learning and warm-up terms do not capture. **This is a warning about the whole model family, not a detail of one fit.** With β forced to be zero or more, the estimated gain changed by a factor of 1.5 to 25 (`results/gain_sizes.csv`). A number that moves that much is not a measurement.
 
 **In one sentence (the author's wording of 10 Dec, updated 11 Dec).** A model without offline learning is rejected in two data sets, but the missing process is not identified (it could be offline learning, slow fatigue or restart effects), and its size cannot be pinned down. We do not claim offline consolidation.
 
-**The headline stays on design** (author's decision, 10 Dec): short-rest experiments cannot separate offline consolidation from fatigue recovery, and the paper gives a design that can test one form of it. G60, the gain over a 60 s rest, is the better-defined quantity to estimate, but it is *not* well recovered in realistic simulations (r = 0.28 under D4 with 40 people), and detecting a 50 ms gain needs about 143 people under the recommended design. All sample sizes come from simulation; the Fisher-information shortcut predicted 32, which is far too optimistic.
+**The headline stays on design** (author's decision, 10 Dec): experiments with one rest length cannot reliably separate offline consolidation from fatigue recovery, and the paper gives a design that can test one form of it. G60, the gain over a 60 s rest, is the better-defined quantity to estimate, but it is *not* well recovered in realistic simulations (r = 0.28 under D4 with 40 people), and detecting a 50 ms gain needs at least about 143 people under the recommended design. All sample sizes come from simulation; the Fisher-information shortcut predicted 32, which is far too optimistic.
 
 ---
 
@@ -481,9 +437,9 @@ All figures are drawn by code: one script per figure in `src/figs/`, and `python
 
 **Figure 5 (human data).** Panels a and b: group means with the two model fits (online only, and online plus offline). The two lines lie on top of each other, which is the visual version of "the data cannot tell". The grey bands mark the 300 s rests before the retention tests. Panel c: the calibrated test. For each data set, the blue bar is the range of likelihood ratios we get from simulated data with NO offline learning; the diamond is the real data. A diamond far to the right of the bar means the real data are unusual under "no offline learning".
 
-**Figure 6 (the size cannot be pinned down).** One row per data set and three estimates of the gain over a 60 s rest: orange = the fits behind the tests, green = the hierarchical model in which fatigue can only slow people on average, grey = the hierarchical model as planned. Lines are 90% intervals. Panel a is in ms on a log axis (each step is ×10), panel b is the fraction of the skill still to be learned. The thing to notice: within a row, the three marks disagree, sometimes with intervals that do not overlap (Das Exp. 2). Section 7.6 explains why.
+**Figure 6 (neither model describes the data).** Panels a to c repeat the test of Figure 5c, but now the model **with** offline learning is the one on trial. The blue bar shows what we would see if that model were true. The diamond is the real data. A diamond to the right of the bar means that this model is wrong as well. Each panel uses a different, more flexible competitor. Panel d shows what the model misses at each position in a block. Panel e shows the chance of finding a 50 ms gain with the recommended design when each simulated study is analysed exactly like real data, and how often the test cries wolf when there is no gain.
 
-**Supplementary figures.** S1: the group fits for the other data sets. S2: the scoring and scale checks: the model comparison redone with the first sequence scored or not, and on the time, log-time and rate scales. The verdict changes with these choices, which is one reason we do not trust uncalibrated BIC. S3: the Task 2 sensitivity checks. Panels a and b: power against the true G60 for each design, when the truth has one-timescale (a) or two-timescale (b) fatigue. Panel c: how much power changes when we change the nuisance settings (the fatigue recovery time τr and whether restart effects exist); a long line means the design's power depends a lot on things we do not know. Panel d: false alarms of the uncalibrated test (LR > 2.71) when there is no offline learning but there is slow fatigue: a dot far right of the dashed 5% line means the test cries "offline learning" too often. Panels e and f: how well G60 is recovered (correlation between true and estimated). S4: the Task 3 validation. Panels a and b: power against N for the designs picked by the search, under two different "truths". Panel c: each row is a design, ordered by the Fisher-information shortcut. The open marker is the shortcut's N80, the filled marker the simulated N80 (an arrow means 80% was not reached). The order is the same, but the filled markers sit far to the right of the open ones: the shortcut is too optimistic, so we trust it to rank designs, never for the sample size. S5: the Task 4 checks of the hierarchical fits: (a) R-hat (should be below 1.01; it measures whether separate runs of the sampler agree), with which fit was finally used (the SVI fits of the secondary pair have no R-hat and are not drawn in a and b); (b) the effective sample size (should be above 400); (c) posterior predictive checks (does the fitted model make fake data that look like the real data on two chosen summaries?); (d) how many people had an unreliable leave-one-out estimate (Pareto-k > 0.7). S6: the bootstrap null distributions in detail, including the version without differences between people (much narrower, so it would give falsely small p-values), and the optimizer check (a heavier search gives the same likelihood ratios). S7 (the old Figure 6): the sizes from the planned hierarchical fits, with the spread between data sets. S8 (the old panels d and e of Figure 5): panel a, does adding offline learning help predict a new person; panel b, does each model predict the difference between the Breaks and No-Breaks groups in the Das data. Both S7 and S8 carry the warning of section 7.6.
+**Supplementary figures.** S1: the group fits for the other data sets. S2: the scoring and scale checks: the model comparison redone with the first sequence scored or not, and on the time, log-time and rate scales. The verdict changes with these choices, which is one reason we do not trust uncalibrated BIC. S3: the Task 2 sensitivity checks. Panels a and b: power against the true G60 for each design, when the truth has one-timescale (a) or two-timescale (b) fatigue. Panel c: how much power changes when we change the nuisance settings (the fatigue recovery time τr and whether restart effects exist); a long line means the design's power depends a lot on things we do not know. Panel d: false alarms of the uncalibrated test (LR > 2.71) when there is no offline learning but there is slow fatigue: a dot far right of the dashed 5% line means the test cries "offline learning" too often. Panels e and f: how well G60 is recovered (correlation between true and estimated). S4: the Task 3 validation. Panels a and b: power against N for the designs picked by the search, under two different "truths". Panel c: each row is a design, ordered by the Fisher-information shortcut. The open marker is the shortcut's N80, the filled marker the simulated N80 (an arrow means 80% was not reached). The order is the same, but the filled markers sit far to the right of the open ones: the shortcut is too optimistic, so we trust it to rank designs, never for the sample size. S5: the bootstrap null distributions in detail, including the version without differences between people (much narrower, so it would give falsely small p-values), and the optimizer check (a heavier search gives the same likelihood ratios). S6: what the power of the recommended design depends on (section 11b).
 
 **How to talk about a figure.** Say what is on the axes, what one point or line means, and then the one thing to notice. For example, for Figure 5c: "Each row is a data set. The bar shows what the test statistic looks like when there is no offline learning. The diamond is the real data. In Das Exp. 2 the diamond is far outside the bar, so the real data are hard to explain without offline learning, or without something else that our no-offline model misses."
 
@@ -530,7 +486,7 @@ A: Not on their own. BIC is not calibrated here (boundary at G60 = 0, correlated
 A: The planned test (200 simulations per data set) gave Holm p < 0.05 in 3 of 5 data sets, but with 200 simulations none of the three is securely below 0.05 once the simulation error is allowed for. In the exploratory run with 1,000 simulations, two data sets (Das Exp. 2 and G&R 2024) stay below 0.05 even at the upper end of that error (Holm p = 0.005 and 0.008). In these two, the real likelihood ratio is larger than almost all ratios from simulated data without offline learning. This shows that the no-offline model misses something. It does not prove that the missing thing is learning during the rest: a fatigue or restart process that our model describes wrongly would do the same.
 
 **Q: Then why not say offline learning is real?**
-A: Three reasons. (1) The test only rejects our particular no-offline model. (2) Neither model gets the 5-minute rest right: fitted to training only, both predict the test too slow; fitted to everything, both predict it too fast. (3) We cannot even say how big the gain is: three versions of the model disagree (section 7.6). In the Das experiments the "offline" step is as big after a 3 s countdown as after a 10 s rest (Task 1), which is what a restart or preplanning effect predicts (though consolidation finished within seconds would look the same). Also, the G&R 2024 rejection disappears when we analyse log time or speed instead of time, or let the start of a block be faster as well as slower. (An earlier version of this guide said its evidence comes from the 300 s rest. We have now tested that, and it is wrong: the test also rejects on the training blocks alone, p = 0.002.)
+A: Three reasons. (1) The test only rejects our particular no-offline model. (2) Neither model gets the 5-minute rest right: fitted to training only, both predict the test too slow; fitted to everything, both predict it too fast. (3) The size of the gain changes completely with the version of the model (section 7.6). In the Das experiments the "offline" step is as big after a 3 s countdown as after a 10 s rest (Task 1), which is what a restart or preplanning effect predicts (though consolidation finished within seconds would look the same). Also, the G&R 2024 rejection disappears when we analyse log time or speed instead of time, or let the start of a block be faster as well as slower. (An earlier version of this guide said its evidence comes from the 300 s rest. We have now tested that, and it is wrong: the test also rejects on the training blocks alone, p = 0.002.)
 
 **Q: Why do you trust the simulated power but not the Fisher-information numbers?**
 A: The Fisher calculation assumes a large sample, a known noise level and no differences between people. The simulation includes all three, plus correlated noise, missing sequences and the calibrated threshold. On the recommended design the Fisher number was 32 people and the simulation 143. Both agree on which designs are better (same ranking), so we use Fisher to search and simulation to decide the sample size.
@@ -539,7 +495,7 @@ A: The Fisher calculation assumes a large sample, a known noise level and no dif
 A: Our p-value is the fraction of simulated "no offline learning" data sets whose likelihood ratio is at least as big as the real one. With 200 simulations, a true p of 0.01 could easily come out as 0.005 or 0.02 just by chance. We report a 95% interval for each p and apply the Holm correction to its upper end. At 200 simulations that upper end is above 0.05 for all three "significant" data sets, so we also ran 1,000 in every data set. It is the same idea as the error bar on a poll: more people asked (more simulations), smaller error.
 
 **Q: Why don't you give an upper bound, or any size, for offline gains?**
-A: We planned to. But the size depends on a choice inside the model: may "fatigue" make people faster? In the planned hierarchical model it could, and the fit used that freedom in all five data sets, so its gains are not what is left after recovery. Two other versions of the model give other sizes (section 7.6). A bound that changes when you change one assumption is not a bound. So we report all three and say the size cannot be pinned down.
+A: We planned to. But the size depends on a choice inside the model: may "fatigue" make people faster? When we allowed it, the fit used that freedom in all five data sets, so its gains were not what is left after recovery. When we did not, the size was different (section 7.6). A bound that changes when you change one assumption is not a bound. So the paper gives no size and no bound, and says why in one paragraph.
 
 **Q: Did you find that problem before or after writing the paper?**
 A: After the draft, on the last day, while checking something else (whether the sizes were biased). Nothing in the design results or the calibrated tests uses those fits, so the headline did not change. Everything that did use them went into the Supplement with a warning, and the paper says when we found it.
@@ -548,7 +504,7 @@ A: After the draft, on the last day, while checking something else (whether the 
 A: R-hat asks whether two runs of the sampler agree with each other. It cannot tell you that the model is allowed to do something silly, and if both runs start at the same point it cannot tell you that a better answer exists somewhere else. The check that caught it was simple: look at the sign of every fitted number and ask if it makes sense.
 
 **Q: Why might the Das experiments give larger gains?**
-A: In milliseconds both Das studies give larger gains than both G&R studies in all three versions of the model (section 7.6), partly because their participants are slower. We can only list candidates, because 5 data sets are too few to test them. Candidates are the 3 s countdown before each Das test (time to plan the first movements), the online setting of Das Exp. 2, and block type. The countdown fits a striking Task 1 result: in both Das experiments the gain appears instantly, the same after 3 s as after 10 s.
+A: In milliseconds both Das studies give larger gains than both G&R studies in the fits, partly because their participants are slower. We can only list candidates, because 5 data sets are too few to test them. Candidates are the 3 s countdown before each Das test (time to plan the first movements), the online setting of Das Exp. 2, and block type. The countdown fits a striking Task 1 result: in both Das experiments the gain appears instantly, the same after 3 s as after 10 s.
 
 **Q: How do you know the simulation of power is accurate?**
 A: Every power value carries its Monte Carlo standard error, and the false-alarm rate is checked to be 5% in every null cell. Two early runs of the same design (D4, N = 40) gave 10% and 18%. The reviewer asked why. The reason was noise: the threshold itself is estimated from simulated studies, and with a few hundred studies it wobbles. With 2,000 + 1,000 studies the answer is 15% ± 1%. The error bars now include the error of the threshold. Even so, read a sample size like 143 as approximate: its interval runs from 120 to more than 160.
@@ -564,11 +520,11 @@ A: Every power value carries its Monte Carlo standard error, and the false-alarm
 - *Introduction:* micro-offline gains; the two older explanations (reactive inhibition, restart effects); the gap that Gupta & Rickard (2024) already named; our four contributions.
 - *Results 2.1–2.2:* the model family; why one rest length cannot separate the accounts (Fisher rank 7 of 8; rival worlds within 11 ms; the realistic simulations: BIC picks offline wrongly in 22% of studies at N = 40, power at most 16%, G60 recovery r = 0.28).
 - *Results 2.3:* the published designs (none above 26% power; single-rest designs cannot identify G60).
-- *Results 2.4:* the recommended design (143 people for 50 ms; Fisher said 32, far too optimistic), what the sample size depends on, and which kind of consolidation the design can detect.
+- *Results 2.4:* the recommended design (143 people for 50 ms as a lower bound; Fisher said 32), what the sample size depends on, and which kind of consolidation the design can detect.
 - *Results 2.5:* the human data. Primary: B = 200 bootstrap, 3 of 5 reject at Holm p < 0.05, but none robust to Monte Carlo error. Exploratory: B = 1,000, 2 robust (Das Exp. 2, G&R 2024). Then what the rejection means, why the size of the gain cannot be pinned down (three estimates), and the instant step in the Das data.
 - *Results 2.6:* the long-rest improvement that no model explains.
 - *Discussion:* what can and cannot be concluded; relation to earlier conclusions; what would change them; seven recommendations; rehabilitation; limitations.
-- *Methods:* every equation, the fitting, the simulator, the design search, the bootstrap, the hierarchical model, heterogeneity.
+- *Methods:* every equation, the fitting, the simulator, the design search, the bootstrap, and the checks added after the two reviews.
 
 **How every number gets into the paper.** You never type a result. In the source a number is written as a placeholder, for example `<<t9.size.GR2024.pooled.ms|.0f>>`, which means "take this key from `results/paper_numbers.json` and print it with no decimals". `python -m src.check_numbers` then checks that every key exists and that no other number is left in the text, except "design constants" such as "10 s rests", which are written as `\dc{10}` and listed in `paper/number_check.md`. If you change an analysis, rerun it, then `python -m src.paper_numbers` and `python -m src.manuscript`: the paper updates itself.
 
@@ -605,7 +561,6 @@ Before posting, the paper was read as two critical reviewers would read it: a mo
 - **Our "restart terms" were weaker than they sounded.** Preplanning acts only on the first sequence of a block (k_p = 1), and that sequence is never scored. So in the main models the preplanning term does nothing; only warm-up (which can only make the start *slower*) acts. A preplanning *benefit* that lasts two or three sequences can only be absorbed by the offline term. Methods now say this.
 - **Where the G&R 2024 evidence comes from.** This review suspected the test after the 300 s rest, because a hybrid fitted to the *group means* of training alone gives G60 of at most 0.012. *The second review (section 11b) tested this and it is not so:* fitted to everyone's training blocks, the no-offline model is still rejected.
 - **The calibration depends on the assumed spread between people.** The bootstrap gives each fake person their own learning and fatigue rates, with a spread estimated once from G&R 2024. Without that spread, the real likelihood ratio beats every fake one in all 5 data sets (even ds006502, where the main test gives p = 0.36). So the p-values are only as good as that spread estimate.
-- **The hierarchical model shares the dynamics.** In it, only speed, floor, fatigue weight, warm-up and noise vary between people. Learning rate, fatigue recovery and G60 are shared. So its intervals for G60 are probably too narrow. (A bigger problem with this model was found on 11 Dec: section 7.6.)
 - **The sample sizes are probably too small, not too big.** The power simulations set each threshold using the *true* nuisance values. A real analysis has to estimate them, which costs power. So the sample size is approximate and probably a lower bound.
 - **"Whatever its sample size"** is exact for G60 and the time course, but not for "is there any offline gain at 10 s?". That question is only weakly answerable, and only through the assumed shapes.
 - **References.** All 37 DOIs were resolved again, and every citing sentence was checked against the abstract. Six sentences were corrected. The biggest: Gupta & Rickard **2024** did *not* conclude that reactive inhibition is sufficient. Their hybrid model (with offline learning) fitted best, which *agrees* with our G&R 2024 result. Also, Eysenck's 1965 theory of reminiscence *includes* consolidation, so he is no longer cited for "recovery, not learning".
@@ -614,7 +569,7 @@ Before posting, the paper was read as two critical reviewers would read it: a mo
 
 ---
 
-### 11b. The second review (Gemini, 13 Dec 2026)
+### 11b. The first critical review (Gemini, 13 Dec 2026)
 
 You asked Gemini to criticise the finished draft. Every remark was checked before anything was changed. The full list, with what was right and what was wrong, is in `docs/review_response.md`. The plan for the new analyses is `analysis_plan/10_review_analyses.md`. All of these analyses are **exploratory**, because they were chosen after the main results were known.
 
@@ -629,15 +584,15 @@ You asked Gemini to criticise the finished draft. Every remark was checked befor
 
 To separate those two, you must interfere with the rest itself, for example by disturbing the brain's replay. `tests/test_review.py` checks this equality with numbers.
 
-**2. Only Das Exp. 2 is rejected whatever we change.** "Rejected" means that the model without offline learning does not fit. We repeated the test while changing one choice at a time (Table S6):
+**2. Only Das Exp. 2 is rejected whatever we change.** "Rejected" means that the model without offline learning does not fit. We repeated the test while changing one choice at a time (Table S4):
 
-| Data set | Analyses that reject |
+| Data set | Analyses that reject (now, with 11c) |
 |---|---|
-| Das Exp. 2 | 9 of 9 |
-| G&R 2024 | 6 of 10 |
-| G&R 2022 | 5 of 10 |
-| Das Exp. 1 | 1 of 9 |
-| ds006502 | 0 of 9 |
+| Das Exp. 2 | 12 of 12 |
+| G&R 2024 | 8 of 12 |
+| G&R 2022 | 7 of 13 |
+| Das Exp. 1 | 3 of 13 |
+| ds006502 | 1 of 11 |
 
 G&R 2024 is no longer rejected when the response is log time or speed, or when the start of a block is allowed to be *faster* than the rest. Why would the scale matter? If someone goes from 2.0 s to 1.5 s, and later from 1.0 s to 0.75 s, the gain in seconds halves but the gain in log time is the same. So "the gain shrinks as you learn" can be true on one scale and false on the other.
 
@@ -650,6 +605,38 @@ G&R 2024 is no longer rejected when the response is log time or speed, or when t
 - *Brain recordings.* With 10 s rests only, the predicted learning signal and recovery signal rise and fall together (correlation −0.99). With our design the correlation is 0.14 to 0.60, so a recording could tell them apart.
 
 **Where Gemini was wrong.** It said that figure legends and table cells were cut off. They are not: it read the text taken out of the PDF, not the pages.
+
+
+### 11c. The second critical review (14 Dec 2026)
+
+The point-by-point answer is in `docs/review2_response.md`, the plan in `analysis_plan/11_second_external_review.md`. Everything here is **exploratory**. This is the newest part of the paper, so expect questions about it.
+
+**1. The model WITH offline learning is rejected too. This is the most important new result.**
+- *The idea.* We had shown that the model without offline learning does not fit. That sounds like evidence for offline learning. But it is only evidence if the model *with* offline learning fits. So we put that model on trial in the same way.
+- *An analogy.* Two suspects. You prove that suspect A's story is false. That does not make suspect B's story true. Check B's story as well. Here both stories are false.
+- *The result.* At least one of three tests rejects the model with offline learning in all 5 data sets. If we correct for all 15 tests at once, it is rejected in 3: both Gupta & Rickard data sets and Das Exp. 2. Those are the same three that rejected the other model in the planned test.
+- *How wrong is it?* The block averages are off by 33 to 60 ms. The gain we look for is 50 ms. So the error of the model is as big as the thing we want to measure.
+- *A result that goes the other way, so know it.* If fatigue may also speed people up in **both** models, the model without offline learning is rejected in 4 of 5 data sets (not in ds006502). So the rejections do not come from our rule that fatigue only slows people. It is still not proof of learning: when "fatigue" makes people slower after a rest, the offline term has to cancel that slowing, so it no longer measures learning alone.
+- *What it means.* With enough people, a wrong model is always rejected. Das Exp. 2 has the most people (346) and is the only one rejected in every analysis. So we do not say that people learn during rests, and we do not say that they do not.
+
+**2. Seconds is not the best scale.** We planned to model the time per sequence in seconds. But the leftover errors are 1.3 to 2 times as large when a person is slow as when they are fast. On the speed scale (keys per second) they are about equal. In all five data sets speed fits best, then log time, then seconds. On the speed scale only Das Exp. 2 rejects the model without offline learning.
+
+**3. The sample size is a lower bound.** The number 143 came from a simpler analysis than the one we use on real data. We simulated 120 studies per case and analysed each exactly like real data. Power for a 50 ms gain was 29% with 80 people and 46% with 160 (the simpler analysis said 63% and 83%). So **160 people are not enough** with the full analysis, and we do not know the number that is. Why lower? The full test has to estimate the null model from the data, and it is very cautious: it gave 0 false alarms in 120 studies (5% would be allowed). The good news: its estimate of the gain is nearly right (49 ms for a true 47 ms).
+
+**4. How much people differ.** We now estimate this in each data set. The other four data sets have a smaller spread in learning rate than Gupta & Rickard 2024, which we used everywhere. When we repeat the test with each data set's own spread, all five data sets reject the model without offline learning (largest p = 0.040), although only Das Exp. 2 stays below 0.05 when we allow for simulation error. So the number of rejections runs from 2 to 5, depending on a number that the data hardly determine. If someone says "then it is five out of five!", answer: the model *with* offline learning is rejected too (point 1), so the count does not tell us what is missing. The honest message is a range: fewer than 80 people if they differ little, more than 240 if they differ a lot.
+
+**5. Powers of 2% and 4% were not a bug.** A test that cannot detect anything still rejects in 5% of studies, by chance. We ran 4,000 simulated studies for each design: about 5 to 6%, with or without a gain. The old values were simulation error.
+
+**6. Why 50 ms?** The published gain of Bönstrup et al. (2019) is about 129 ms per sequence for each 10 s rest. A gain of 50 ms over 60 s means about 16 ms over 10 s. So our design could find offline learning that explains only about 13% of what was published.
+
+**7. The countdown.** In the Das experiments the only short pause before a test is a 3 s countdown. We had counted it as a rest. So there "offline gain" partly means "effect of starting a test". We repeated the test with the countdown counted as no rest. Das Exp. 2 is still rejected (p = 0.005), and the gain is still complete after 10 s. So the result does not hang on how we counted the countdown.
+
+**8. The people who typed a new sequence every time.** They have no sequence to consolidate, so the offline term should be zero. It was 0.35 in one group (18 people) and 0.00 in the other (17 people). Always give both numbers. The first shows that the term can be large for other reasons. The second shows that this does not always happen.
+
+**9. Why do the participant numbers differ from the papers?**
+- *Gupta & Rickard 2024:* the text says 148, but its groups add up to 168, as in the files. We use 166.
+- *Gupta & Rickard 2022:* 162 recruited, 3 removed, so 159 in the paper. Two of the three are still in the files, so 161. We remove 4 with too few usable sequences, so 157.
+- *Das Exp. 1:* 85 people. 15 had fewer than 5 usable training sequences, because they were slow and made errors. We use 70. With all 85 the result is the same: not rejected (p = 0.12).
 
 ---
 
@@ -733,9 +720,9 @@ The gap, 2kσ²/n per point, is the "optimism" of in-sample fit. A parameter tha
 
 ### 12.5 What an upper bound on an effect means
 
-*The paper ended up giving no upper bound in the main text (section 7.6). This derivation explains what one would mean, and caution 1 is exactly why we dropped it.*
+*The paper ended up giving no upper bound (section 7.6). This derivation explains what one would mean, and caution 1 is exactly why we dropped it.*
 
-**The Bayesian version (planned, now in Table S4).** U is a 95% upper bound for G60 if P(G60 ≤ U | data, model) = 0.95. The upper end of a *central* 90% interval is the 95th percentile, so it is a one-sided 95% upper bound. Example: in the planned hierarchical fit, G&R 2024 has G60 = 54 ms [28, 94]. The data and *that model* leave a 5% probability that the gain is above 94 ms.
+**The Bayesian version (planned, no longer in the paper).** U is a 95% upper bound for G60 if P(G60 ≤ U | data, model) = 0.95. The upper end of a *central* 90% interval is the 95th percentile, so it is a one-sided 95% upper bound. Example: in the planned hierarchical fit, G&R 2024 has G60 = 54 ms [28, 94]. The data and *that model* leave a 5% probability that the gain is above 94 ms.
 
 **The classical version.** If the estimate is x̂ with standard error s, roughly normal, the one-sided 95% upper bound is x̂ + 1.645·s. Equivalently, it is the largest value not rejected by a one-sided test at 5%. On the profile-likelihood scale, that is where the LR curve crosses 2.71.
 
@@ -765,7 +752,7 @@ Short answers you can give out loud. The numbers are in `results/paper_numbers.j
 6. **What is G60?** The fraction of the remaining skill gap that a 60 s rest closes through offline learning (also given in ms).
 7. **Why G60 and not κ and τc?** With one rest length only one number about offline learning is visible, and κ and τc trade off (derivation 12.1).
 8. **What does "Fisher rank 7 of 8" mean?** One combination of parameters (the offline time course) has no effect on the data at all, so no sample size can estimate it (12.2).
-9. **Then why not just use varied rests?** We do. Full rank is necessary but not enough: the information is small, so you still need about 143 people for 80% power at 50 ms.
+9. **Then why not just use varied rests?** We do. Full rank is necessary but not enough: the information is small, so you still need at least about 143 people for 80% power at 50 ms.
 10. **What is reactive inhibition, really?** A temporary slowing that builds with continuous practice and fades with rest. We model it, but we do not claim it is muscle fatigue.
 11. **Why two timescales of RI?** A fast part recovers in seconds and a slow part in minutes. It fitted best. It was added after seeing data, so it is labelled exploratory. One-timescale analyses of slow-fatigue data gave up to 36% false alarms.
 
@@ -774,9 +761,9 @@ Short answers you can give out loud. The numbers are in `results/paper_numbers.j
 12. **Why simulate instead of using formulas?** The textbook formulas assume a large sample, no boundary and independent noise. Here the null sits on a boundary (G60 ≥ 0), the noise is correlated (AR(1), ρ ≈ 0.42), and people differ.
 13. **What did the realistic simulations change?** BIC wrongly picks offline learning in 22% of studies (not 78%), and G60 is recovered poorly (r = 0.28, not 0.87). With fixed rests, power is at most 16%.
 14. **How good are published designs?** None reaches more than 26% power for a 50 ms gain at its own sample size. Single-rest designs cannot identify G60 at all.
-15. **What is your recommended design?** 4 counterbalanced arms of 40 blocks of 5 sequences, with rests of 2, 10, 30, 60 and 120 s, about 30 minutes. Power is 44% with 40 people; 80% needs about 143 (112 under another truth, 51 for a 100 ms gain, 219 if no rest may be shorter than 5 s). It depends strongly on how much people differ.
+15. **What is your recommended design?** 4 counterbalanced arms of 40 blocks of 5 sequences, with rests of 2, 10, 30, 60 and 120 s, about 30 minutes. Power is 44% with 40 people; 80% needs at least about 143 (112 under another truth, 51 for a 100 ms gain, 219 if no rest may be shorter than 5 s). It depends strongly on how much people differ.
 16. **Why does the order of rests matter?** Offline learning closes a fraction of what is left to learn, so it is bigger early. RI recovery depends on the block just practised, not on how much is learned. Long rests early for some people and late for others pull them apart.
-17. **Why didn't you trust the Fisher sample size?** It said 32 people. Simulation says 143. Fisher ranks designs correctly (Spearman 1.00 over 7 designs) but ignores the boundary, person differences and correlated noise.
+17. **Why didn't you trust the Fisher sample size?** It said 32 people. Simulation says 143. Fisher ranks designs correctly (rank correlation 0.99 with power at N = 80, 7 designs) but ignores the boundary, person differences and correlated noise.
 
 **Human data**
 
@@ -786,8 +773,8 @@ Short answers you can give out loud. The numbers are in `results/paper_numbers.j
 21. **Why is the calibrated test needed?** Under the null, the likelihood ratio exceeded the textbook threshold in 54–100% of fake data sets. The textbook test would almost always say "offline learning".
 22. **What is a parametric bootstrap?** Fit the no-offline model, simulate many fake data sets from it (with real schedules, person differences and correlated noise), analyse each like the real data, and see how often the fake likelihood ratio beats the real one.
 23. **What is the weakest point of that test?** It depends on the assumed spread of learning and fatigue rates between people. Without the spread, all 5 data sets look "significant". The spread was estimated once, from G&R 2024.
-24. **How big is the gain, if it exists?** We cannot say. Three versions of the model give, for example, 49, 54 and 91 ms in G&R 2024, and 144, 279 and 304 ms in Das Exp. 2. They differ in whether fatigue is allowed to speed people up (section 7.6).
-25. **What went wrong with the hierarchical model?** It let each person's fatigue weight be negative, so "fatigue" could make people faster. The fit used that in all five data sets. We found it on the last day, moved everything that used those fits to the Supplement with a warning, and checked that the main test does not have the problem.
+24. **How big is the gain, if it exists?** We cannot say. The number depends on the version of the model, above all on whether fatigue is allowed to speed people up (section 7.6).
+25. **What went wrong with the hierarchical model?** It let each person's fatigue weight be negative, so "fatigue" could make people faster. The fit used that in all five data sets. We took those size estimates out of the paper. The negative weight stays in the paper as evidence that the models are wrong. The main test does not allow it.
 26. **What does the 300 s rest show?** Fitted to training only, every model predicts people too slow after it. Fitted to everything, both main models predict the first test block too fast (by 85–90 ms in G&R 2024). No setting describes both, with or without offline learning, so something is missing.
 
 **Integrity and method**

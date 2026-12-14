@@ -1,0 +1,21 @@
+{
+ "minimum": 5,
+ "excluded": {
+  "n": 15,
+  "usable_median": 3.0,
+  "usable_max": 4,
+  "correct_median": 8.0,
+  "seconds_median": 4.497309950000044,
+  "share_after_error": 0.4774193548387097
+ },
+ "kept": {
+  "n": 70,
+  "usable_median": 14.0,
+  "usable_max": 36,
+  "correct_median": 18.0,
+  "seconds_median": 2.7160112249998747,
+  "share_after_error": 0.0957372466806429
+ },
+ "n_all": 85,
+ "n_with_any_scored": 85
+}
