@@ -570,7 +570,15 @@ A: Every power value carries its Monte Carlo standard error, and the false-alarm
 
 **How every number gets into the paper.** You never type a result. In the source a number is written as a placeholder, for example `<<t9.size.GR2024.pooled.ms|.0f>>`, which means "take this key from `results/paper_numbers.json` and print it with no decimals". `python -m src.check_numbers` then checks that every key exists and that no other number is left in the text, except "design constants" such as "10 s rests", which are written as `\dc{10}` and listed in `paper/number_check.md`. If you change an analysis, rerun it, then `python -m src.paper_numbers` and `python -m src.manuscript`: the paper updates itself.
 
-**Things you must fill in before posting:** your name and affiliation (title page), your e-mail, the GitHub URL and the Zenodo DOI (Data and code availability), and any acknowledgements.
+**How to post it on Zenodo.** Only you can do these steps.
+1. *Read the paper once from start to end.* The AI statement says that you checked the results and approved the text. That must be true before you post.
+2. *Decide:* the title (above); a licence for the paper (CC BY 4.0 is the usual choice for preprints) and one for the code (MIT is common); whether to thank anyone.
+3. *Start a new upload on Zenodo and reserve a DOI* before publishing. This gives you the DOI while the upload is still a draft. If you are under 18, read the terms with a parent or teacher first.
+4. *Fill in the five lines* near the top of `paper/main.src.tex`: `\AuthorName`, `\AuthorAffiliation`, `\AuthorEmail`, `\RepoURL`, `\ZenodoDOI`. They appear nowhere else in the paper. If you do not want to make a code repository public yet, change the sentence in "Data and code availability", because it promises that the code is available.
+5. *Rebuild* with `python -m src.manuscript` and look at the first page and at "Data and code availability".
+6. *Upload* `paper/main.pdf`, choose the type "Preprint", copy the abstract, and publish. A published Zenodo record cannot simply be deleted; later changes are posted as a new version.
+
+If you make the repository public, first decide whether `CLAUDE.md`, `PLAN.md`, `TASKS.md` and `PROGRESS.md` should be in it. They are working notes and say that you are in Class 11.
 
 **Q: Your title says short-rest experiments "cannot" separate the accounts. Is that too strong?**
 A: It is a statement about designs with a single rest length. One part is exact: with one rest length the Fisher information has rank 7 of 8, so the offline time course (and the gain over any *other* rest length, such as G60) cannot be estimated however many people are tested. The other part is a matter of degree: whether there is *any* offline gain at the tested rest length can in principle be separated from RI recovery, but only through the assumed shapes of the two processes and only weakly (models fit each other's data to within 11 ms; fixed-rest designs never reached 80% power in our simulations). The Task 7 review made the paper say exactly this. The title was chosen by you; if a judge pushes, say "single rest length" and "from behaviour alone". It does not say that offline learning does not exist.
