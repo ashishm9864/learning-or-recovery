@@ -520,3 +520,23 @@ Audit 76 PASS, 13 FLAG, 0 FAIL. `check_numbers` PASS. Main text 6,256 words. Tes
 
 ### Exact next step
 Author: read the abstract, the two new Results paragraphs and section 7.6 of the study guide, fill in the title-page placeholders, then submit before 18:00 IST. Optional once the Mac is charging: `python -m src.run_all --smoke`.
+
+---
+
+## 14 Dec 2026, 09:01 IST: review fixes, checkpoint (NOT finished)
+
+**Task.** Fix the points of the second review (Gemini, 13 Dec). Point-by-point answers: `docs/review_response.md`.
+
+**Done.** Plan 10 and all its analyses except the constrained hierarchical model; the text, figures and tables that depend on them; study guide section 11b.
+
+**What happened today with the constrained hierarchical model (`src/hier_sign.py`).** The first searches ended in false solutions for 3 of 10 fits, because the probability integral fails when a population location is far below zero. Plan 10, addendum 2 (commit 9d0b27e) keeps the locations at or above zero. The old searches are in `results/review_ckpt/hier_mu_free` and are not used.
+
+**If the Mac was shut down, restart with (from the project folder):**
+`for s in modes nuts loo check summarise; do .venv/bin/python -m src.hier_sign --$s --jobs 9 >> results/logs/review_hier.log 2>&1; done` under `nohup ... &`. After `--modes`, run `hier_sign.node_check` for every fit (must agree within 1 log unit). Finished pieces are reused.
+
+**Open.**
+- `@@HIER@@` in `paper/main.src.tex` (Limitations) and in `docs/review_response.md` (3.1).
+- Rewrite "The size of the remaining effect cannot be pinned down" with the constrained model. Main text must be at most 7,000 words.
+- Table S8 and Fig. 6 need `results/review_hier.csv`.
+- Full rebuild, audit, pytest, then look at every page of the PDF.
+- Only the author can supply: name, affiliation, e-mail, repository link, Zenodo DOI, licence, approval of the new title, confirmation of the AI statement.
