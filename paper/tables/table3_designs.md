@@ -1,10 +1,11 @@
-Table: Calibrated power of the recommended design and of reference designs (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI, restart terms, offline gain over 60 s of the stated size). The recommended design needs about 127 participants for 80% power at 50 ms.
+Table: Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power (simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms). The recommended design needs about 143 participants for 80% power at 50 ms.
 
-| Design | Power, N = 40, 50 ms | N80, 50 ms | N80, 100 ms | N80, Fisher shortcut |
-|---|---|---|---|---|
-| Recommended (Task 3) | 50% ± 3 | 127 | 52 | 32 |
-| D4: optimised (Task 2) | 18% ± 2 | > 160 | > 160 | 270 |
-| D1L: 10 s rests, long session | 6% ± 1 | > 160 | > 160 | > 10,000 |
-| D1: 10 s rests | 5% ± 1 | > 160 | > 160 | > 10,000 |
+| Design | Power, N = 80 | Power, N = 120 | Power, N = 160 | N80, 50 ms [95% interval] | N80, 100 ms [95% interval] | N80, Fisher shortcut |
+|---|---|---|---|---|---|---|
+| Recommended | 63% ± 2 | 76% ± 2 | 83% ± 2 | 143 [120, > 160] | 51 [47, 54] | 32 |
+| Recommended, other dynamics | 70% ± 2 | 82% ± 2 | 91% ± 1 | 112 [103, 125] | – | – |
+| Recommended, shortest rest 5 s | 49% ± 4 | 60% ± 3 | 67% ± 3 | 219 [205, > 240] | – | 66 |
+| D4: optimised for one-timescale RI | 23% ± 2 | 29% ± 2 | 32% ± 2 | > 160 | – | 270 |
+| D1L: only 10 s rests, long session | 6% ± 1 | 7% ± 1 | 7% ± 1 | > 160 | – | > 10,000 |
 
-N80: participants for 80% power, interpolated in log N between simulated sample sizes; '>' = not reached at the largest N simulated. The Fisher shortcut ranks the designs in the same order as the simulation (Spearman ρ = 1.00) but is far too optimistic about N, so sample sizes come from simulation only. Task 2's independent simulation of D4 under the same truth gives 10% ± 1 at N = 40 and 27% ± 2 at N = 160; differences of this size come from Monte Carlo error, including that of the calibrated threshold.
+Power ± standard error, which includes the error of the simulated threshold (2,000 null and 1,000 alternative studies per cell; 1,000 and 500 for the 5 s version). N80: interpolated in log N, with a bootstrap 95% interval; '>' = not reached at the largest N simulated. Other dynamics: the learning and recovery parameters fitted to G&R 2024. The Fisher shortcut ranks the designs correctly but is far too optimistic about N, so sample sizes come from simulation only.

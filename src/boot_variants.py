@@ -212,6 +212,15 @@ def holm(p: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return adj, mult
 
 
+def gains(ob: dict) -> dict:
+    """The fitted gains over 10 and 60 s in units of the response (s, log s or keys/s), after the first 10 sequences: G x mean(A) x U.
+    Needed because the fraction G means little when the fitted gap A is very large (learning without a visible floor)."""
+    if "hyb_linear" not in ob:
+        return {}
+    size = float(np.atleast_2d(np.asarray(ob["hyb_linear"], float))[:, 1].mean()) * (1 - ob["hyb_theta"]["eta"]) ** 10
+    return dict(gain10=ob["G10"] * size, gain60=ob["G60"] * size)
+
+
 def table(draws: pd.DataFrame, obs: dict) -> pd.DataFrame:
     """One row per (variant, data set): observed LR, null quantiles, p, exact Monte Carlo interval, Holm within variant."""
     rows = []
@@ -222,7 +231,7 @@ def table(draws: pd.DataFrame, obs: dict) -> pd.DataFrame:
                          lr_null_q95=float(g.lr.quantile(0.95)), lr_null_max=float(g.lr.max()), n_exceed=x, p=(1 + x) / (B + 1),
                          p_mc_lo=float(beta.ppf(0.025, x, B - x + 1)) if x else 0.0,
                          p_mc_hi=float(beta.ppf(0.975, x + 1, B - x)) if x < B else 1.0,
-                         G60_obs=ob["G60"], G10_obs=ob["G10"], null_rho_ar=ob["rho_ar"]))
+                         G60_obs=ob["G60"], G10_obs=ob["G10"], null_rho_ar=ob["rho_ar"], **gains(ob)))
     out = pd.DataFrame(rows)
     for v, i in out.groupby("variant", sort=False).groups.items():
         adj, mult = holm(out.loc[i, "p"].to_numpy())

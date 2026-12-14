@@ -401,7 +401,7 @@ def tableS5_parameters() -> None:
           "non-negative values.", align="lp{5.6cm}p{3cm}p{6.4cm}")
 
 
-VARIANTS = (("primary", "None: the planned test"), ("train", "Training blocks only (no test after the long rest)"),
+VARIANTS = (("primary", "None: the planned analysis, with B = 1,000"), ("train", "Training blocks only (no test after the long rest)"),
             ("first_scored", "First sequence of each block scored, preplanning term active"),
             ("free_start", "Start-of-block term may be a cost or a benefit"),
             ("first_free", "Both of the above"), ("spread05", "Person spread in η and τr halved"),

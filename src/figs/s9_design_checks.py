@@ -19,7 +19,7 @@ def main() -> None:
     R = P[(P.family == "T2") & P.design.isin(["REC", "REC5"])]
     std = R[(R.part == "prec") & (R.design == "REC") & (R.effect_ms == 50)]
     base = std[std.analysis == "standard"].sort_values("N")
-    fig, axes = plt.subplots(2, 2, figsize=(W2, 5.0), gridspec_kw=dict(wspace=0.3, hspace=0.55))
+    fig, axes = plt.subplots(2, 2, figsize=(W2, 5.4), gridspec_kw=dict(wspace=0.3, hspace=0.85))
 
     def line(ax, g, col, mk, ls="-", lw=1.2):
         ax.fill_between(g.N, 100 * (g.power - 2 * g.se), 100 * (g.power + 2 * g.se), color=col, alpha=0.12, lw=0)
@@ -40,8 +40,8 @@ def main() -> None:
         if len(sp[s]):
             line(ax, sp[s], col, mk, lw=1.8 if s == 1.0 else 1.1)
     axis(ax)
-    ax.legend(handles=[Line2D([], [], color=c, marker=m, ms=4, lw=1.1, label=lab) for c, m, lab in SPREAD.values()], loc="lower right",
-              title="spread between people", title_fontsize=6, fontsize=6)
+    ax.legend(handles=[Line2D([], [], color=c, marker=m, ms=4, lw=1.1, label=lab) for c, m, lab in SPREAD.values()], loc="upper center",
+              bbox_to_anchor=(0.5, -0.24), ncol=4, columnspacing=1.0, title="spread between people", title_fontsize=6, fontsize=5.8)
     panel(ax, "a", "How much people differ")
 
     # b: kind of consolidation, shortest rest, analysis
@@ -56,7 +56,7 @@ def main() -> None:
             line(ax, g, col, mk, ls, 1.8 if mk == "*" else 1.1)
     axis(ax)
     ax.legend(handles=[Line2D([], [], color=c, marker=m, ms=4, ls=ls, lw=1.1, label=lab) for lab, g, c, m, ls in alt if len(g)],
-              loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=5.8, handlelength=2.6, columnspacing=1.0)
+              loc="upper center", bbox_to_anchor=(0.45, -0.24), ncol=2, fontsize=5.8, handlelength=2.6, columnspacing=1.0)
     panel(ax, "b", "One change at a time")
 
     # c: estimated against true gain at N = 160
@@ -79,7 +79,7 @@ def main() -> None:
     ax.set_xlabel("Gain over a 60 s rest (ms), N = 160")
     ax.legend(handles=[Line2D([], [], ls="none", marker="o", color=MUTED, ms=4, label="estimate: median, 5–95% of studies"),
                        Line2D([], [], ls="none", marker="|", color=INK, ms=8, mew=1.4, label="mean true gain")], loc="upper center",
-              bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.8, handletextpad=0.3)
+              bbox_to_anchor=(0.5, -0.24), ncol=2, fontsize=5.8, handletextpad=0.3)
     panel(ax, "c", "Estimated against true gain")
 
     # d: false alarms when the start of a block is faster after every rest
@@ -92,11 +92,11 @@ def main() -> None:
         ax.bar(x, 100 * g.power, width=0.34, color=col, label=lab)
         ax.errorbar(x, 100 * g.power, yerr=200 * g.se, fmt="none", ecolor=INK, elinewidth=0.7, capsize=1.8)
         for xi, v, e in zip(x, g.power, g.se):
-            ax.text(xi, 100 * v + 200 * e + 2, f"{100 * v:.0f}%", ha="center", fontsize=6.2)
+            ax.text(xi, 100 * v + 200 * e + 0.7, f"{100 * v:.0f}%", ha="center", fontsize=6.2)
         fa[ana] = {int(n): float(v) for n, v in zip(g.N, g.power)}
         ax.set_xticks(range(len(g)), [f"N = {int(n)}" for n in g.N])
     ax.axhline(5, color=MUTED, lw=0.8, ls=(0, (2, 2)))
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 25)
     ax.set_ylabel("Studies that reject (%)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, fontsize=5.8)
     panel(ax, "d", "False alarms from a restart benefit")
@@ -107,7 +107,9 @@ def main() -> None:
         if not len(t):
             return "not run"
         r = t.iloc[0]
-        return f"{r.n80:.0f}" if np.isfinite(r.n80) else f"more than {r.n_max}"
+        if not np.isfinite(r.n80):
+            return f"more than {r.n_max}"
+        return f"at most {r.n_min}" if r.n80 <= r.n_min else f"{r.n80:.0f}"
     caption("figS9_design_checks",
             "What the power of the recommended design depends on (exploratory; true gain 50 ms over a 60 s rest; bands and whiskers: ± 2 "
             "standard errors, including the error of the threshold). (a) Spread of learning rates and recovery times between people: none, "

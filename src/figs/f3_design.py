@@ -113,7 +113,7 @@ def main() -> None:
     ax.set_xticks([10, 20, 40, 80, 160, 320], ["10", "20", "40", "80", "160", "320"])
     ax.set_xlim(9, 560)
     ax.axvspan(330, 560, color=LIGHT, alpha=0.25, lw=0)
-    ax.text(440, -0.75, "not\nreached", fontsize=5.6, color=MUTED, ha="center", va="bottom")
+    ax.text(430, -0.95, "not reached", fontsize=5.4, color=MUTED, ha="center", va="top")
     ax.set_yticks(range(len(order)), [d if d != REC else "Recommended" for d in order])
     ax.set_ylim(len(order) - 0.4, -1.0)
     ax.tick_params(axis="y", length=0, pad=4)
@@ -152,32 +152,34 @@ def main() -> None:
     Q = Q[Q.true_G60 > 0]
     J = {r["design"]: r for r in json.loads((RESULTS / "review_design.json").read_text())["profiles"] if r["true_G60"] > 0}
     true_g60 = float(Q.true_G60.iloc[0])
+    g = lambda v: np.log10(1 + np.asarray(v, float))                 # the curves span 0 to 200: log(1 + LR) axis
     for d in ("D1", "D2", "D4", "D5", REC):
         x = Q[Q.design == d].sort_values("G60")
         if not len(x):
             continue
         if d in ("D1", REC):                                       # bands for two designs only, to keep the panel readable
-            ax.fill_between(x.G60, x.q25, x.q75, color=DCOL[d], alpha=0.14, lw=0)
-        ax.plot(x.G60, x["median"], color=DCOL[d], ls=DSTY[d], marker=DMK[d], ms=5 if d == REC else 2.8, mec="white", mew=0.3,
+            ax.fill_between(x.G60, g(x.q25), g(x.q75), color=DCOL[d], alpha=0.14, lw=0)
+        ax.plot(x.G60, g(x["median"]), color=DCOL[d], ls=DSTY[d], marker=DMK[d], ms=5 if d == REC else 2.8, mec="white", mew=0.3,
                 lw=1.8 if d == REC else 1.1, markevery=2)
     cut = J[REC]["cutoff_95"] if REC in J else np.nan
-    ax.axhline(3.84, color=MUTED, lw=0.7, ls=(0, (2, 2)))
-    ax.text(0.96, 3.84, "textbook cut-off", fontsize=5.6, color=MUTED, ha="right", va="bottom")
+    ax.axhline(g(3.84), color=MUTED, lw=0.7, ls=(0, (2, 2)))
+    ax.text(0.985, g(3.84) - 0.01, "3.84", fontsize=5.8, color=MUTED, ha="left", va="top", clip_on=False)
     if np.isfinite(cut):
-        ax.axhline(cut, color=VERM, lw=0.8, ls=(0, (5, 2)))
-        ax.text(0.96, cut, "calibrated cut-off, recommended design", fontsize=5.6, color=INK, ha="right", va="bottom")
+        ax.axhline(g(cut), color=VERM, lw=0.8, ls=(0, (5, 2)))
+        ax.text(0.985, g(cut) + 0.01, f"{cut:.1f}", fontsize=5.8, color=INK, ha="left", va="bottom", clip_on=False)
     ax.axvline(true_g60, color=INK, lw=0.6)
-    top = float(np.nanmax([Q[(Q.design == d) & (Q.G60 < 0.9)]["median"].max() for d in J] + [cut])) * 1.12
     ax.text(true_g60 + 0.01, 0.98, "true G60", transform=ax.get_xaxis_transform(), fontsize=5.8, va="top")
     ax.set_xlim(0, 0.97)
-    ax.set_ylim(0, top)
+    tk = [0, 1, 3, 10, 30, 100, 300]
+    ax.set_yticks([float(g(t)) for t in tk], [str(t) for t in tk])
+    ax.set_ylim(0, float(g(320)))
     ax.set_xlabel("G60 (share of the skill gap closed by a 60 s rest)")
-    ax.set_ylabel("Profile likelihood ratio")
+    ax.set_ylabel("Profile likelihood ratio (log axis)")
     panel(ax, "d", "Which G60 values can be ruled out? (N = 40)")
 
     fig.legend(handles=[Line2D([], [], color=DCOL[d], ls=DSTY[d], marker=DMK[d], ms=5 if d == REC else 3.2,
                                lw=2.0 if d == REC else 1.1, label=lab[d]) for d in order],
-               loc="upper center", bbox_to_anchor=(0.5, 1.03), ncol=4, fontsize=6, columnspacing=1.2)
+               loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4, fontsize=6, columnspacing=1.2)
     save(fig, "fig3_design")
 
     f = lambda v: "not reached" if not np.isfinite(v) else f"{v:.0f}"
@@ -197,7 +199,7 @@ def main() -> None:
             f"{{{', '.join(f'{r:g}' for r in rests)}}} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood "
             f"ratio of G60 in simulated studies (N = 40, true G60 = {true_g60:.2f}, two-timescale truth and analysis; lines: median over "
             "200 studies; bands, for D1 and the recommended design: interquartile range). A value of G60 is ruled out where the curve is "
-            f"above the cut-off. The textbook cut-off of 3.84 does not give 95% intervals here: they contained the truth in {share('coverage_at_3_84')} "
+            f"above the cut-off (dotted line: the textbook value; dashed line: calibrated for the recommended design). The textbook cut-off of 3.84 does not give 95% intervals here: they contained the truth in {share('coverage_at_3_84')} "
             f"of studies. For the recommended design the cut-off that gives 95% is {cut:.1f}.",
             dict(n80={f"{d}_{e:.0f}ms": (None if not np.isfinite(v) else v) for (d, e), v in N80.items()}, recommended=rec_name,
                  coverage={d: r["coverage_at_3_84"] for d, r in J.items()}, cutoff={d: r["cutoff_95"] for d, r in J.items()}, session_min=sess))

@@ -1,16 +1,16 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption{The 3 hierarchical fits that used the pre-planned Laplace fallback. NUTS failed the convergence rule (max R-hat $<$ 1.01 and min bulk ESS $>$ 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).}
+\caption{The 3 planned hierarchical fits that used the Laplace fallback. NUTS failed the convergence rule (max R-hat $<$ 1.01 and min bulk ESS $>$ 400) at the first run and again at the retry, so inference uses a Laplace approximation at the posterior mode. The last two columns compare the G60 estimate from the Laplace approximation with the one from the NUTS draws that failed the rule (exploratory; not used for inference).}
 \label{tab:tableS3_fallback_fits}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrp{2.6cm}rrl}
 \toprule
 Data set & Model & N & First run: max R-hat, min ESS & Retry: max R-hat, min ESS & Worst-mixing parameters & G60 ms, Laplace: median [95\% bound] & G60 ms, unconverged NUTS & LOO comparison \\
 \midrule
-G\&R 2024 & Hyb\_RI2\_R1 & 166 & 1.024, 117 & 1.063, 68 & log\_tau\_r, phi, log\_rho & 54 [94] & 58 [80] & unreliable $^{\dagger}$ \\
-G\&R 2022 & On\_RI2\_R1 & 157 & 1.029, 61 & 1.120, 17 & phi, log\_tau\_r, log\_rho & online model (G60 = 0) & -- & unreliable $^{\dagger}$ \\
-G\&R 2022 & Hyb\_RI2\_R1 & 157 & 1.830, 3 & 1.011, 199 & log\_tau\_r, log\_rho, phi & 84 [122] & 69 [80] & unreliable $^{\dagger}$ \\
+G\&R 2024 & Hyb$\cdot$RI2 & 166 & 1.024, 117 & 1.063, 68 & $\tau$r, $\phi$, $\rho$ & 54 [94] & 58 [80] & unreliable $^{\dagger}$ \\
+G\&R 2022 & On$\cdot$RI2 & 157 & 1.029, 61 & 1.120, 17 & $\phi$, $\tau$r, $\rho$ & online model (G60 = 0) & -- & unreliable $^{\dagger}$ \\
+G\&R 2022 & Hyb$\cdot$RI2 & 157 & 1.830, 3 & 1.011, 199 & $\tau$r, $\rho$, $\phi$ & 84 [122] & 69 [80] & unreliable $^{\dagger}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

@@ -480,7 +480,7 @@ def review(N: Numbers) -> None:
         src, d = "results/review_bootstrap.csv", pd.read_csv(f)
         for r in d.itertuples():
             k = f"t10.boot.{r.variant}.{SHORT.get(r.dataset, r.dataset.replace('das_2025_exp', 'das').replace('-Repeating', 'rep').replace('-Nonrepeating', 'nonrep'))}"
-            for c in ("n", "B", "lr_obs", "lr_null_median", "lr_null_q95", "n_exceed", "p", "p_holm", "p_holm_mc_hi", "G60_obs", "G10_obs"):
+            for c in ("n", "B", "lr_obs", "lr_null_median", "lr_null_q95", "n_exceed", "p", "p_holm", "p_holm_mc_hi", "G60_obs", "G10_obs", "gain10", "gain60"):
                 N.add(f"{k}.{c}", getattr(r, c), src, f"calibrated test, variant {r.variant} (plan 10, A or D)")
         st = stability()
         for ds in DATASETS4:

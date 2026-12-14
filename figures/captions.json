@@ -8,7 +8,7 @@
   }
  },
  "fig4_audit": {
-  "text": "Audit of published designs. Each design was rebuilt from its Methods (median sequences per block in the data) and simulated at the study's actual N with the Task 2 person model, AR(1) noise and quality control. Row labels give the rest lengths, the rank of the Fisher information matrix at the prior centre (dynamic plus per-arm linear parameters), and whether G60 is identified (no weight in the null space). With a single rest length (10 s) G60 is not identified. The G&R designs lose one rank to another parameter but identify G60. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (two-timescale RI truth T2; threshold from matched null studies; whiskers ±2 Monte Carlo SE). No published design reaches 80%; the highest is Das 2025 Exp. 2 at 26%. Dashed line: the recommended design at N = 40 (50%). (b) Model selection by BIC among the 8 Task 2 models (200 studies per cell), in the 2024 world without offline learning (circles: the true model chosen; squares: a model with offline learning chosen) and with a 50 ms offline gain (diamonds: the true model chosen).",
+  "text": "Audit of published designs. Each design was rebuilt from its Methods (median sequences per block in the data) and simulated at the study's actual N with realistic people, AR(1) noise and the quality control of the real data. Row labels give the rest lengths, the rank of the Fisher information matrix (dynamic plus per-arm linear parameters; the text says which parameters are missing), and whether G60 is identified. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (truth: two-timescale RI and restart terms; threshold from matched null studies; whiskers: ± 2 standard errors, including the error of the threshold). No published design reaches 80%; the highest is Das 2025 Exp. 2 at 26%. Dashed line: the recommended design at N = 40 (44%). (b) Model selection by BIC among eight models (200 studies per cell), in a world fitted to G&R 2024 without offline learning (circles: the true model chosen; squares: a model with offline learning chosen) and with a 50 ms offline gain (diamonds: the true model chosen).",
   "numbers": {
    "max_power": 0.26,
    "study_max": "Das 2025 Exp. 2",
@@ -16,7 +16,7 @@
   }
  },
  "fig5_human": {
-  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond), from the pre-planned run of B = 200 null data sets per data set. Holm-adjusted p over the five data sets: p < 0.05 in 3 of 5 (G&R 2024, G&R 2022, Das Exp. 2); in brackets, the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. Grey column: the exploratory extension to B = 1,000 for the three data sets near 0.05, in which 2 stay below 0.05 even at the Monte Carlo upper limit (G&R 2024, Das Exp. 2).",
+  "text": "Human data. (a, b) Block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of the primary pair: online learning with two-timescale RI and restart terms (On·RI2, no offline learning) and the same with offline learning (Hyb·RI2). The two predictions are nearly indistinguishable at the group level. Grey bands mark the 300 s rests before the retention tests. (c) Calibrated likelihood-ratio tests of G60 = 0: the null distribution from parametric bootstrap data sets (resampled people, person spread in η and τr, AR(1) noise; bar: interquartile range to 95th percentile; tick: median; thin line: maximum) and the observed LR (diamond), from the planned run of B = 200 null data sets per data set. Holm-adjusted p over the five data sets: p < 0.05 in 3 of 5 (G&R 2024, G&R 2022, Das Exp. 2); in brackets, the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error, which is above 0.05 for every data set at B = 200. Grey column: the exploratory extension to B = 1,000 in all five data sets, in which 2 stay below 0.05 even at the Monte Carlo upper limit (G&R 2024, Das Exp. 2). Table S6 shows how the result changes with the modelling choices.",
   "numbers": {
    "lr": {
     "G&R 2024": {
@@ -46,8 +46,8 @@
      "B": 200,
      "p_holm": 0.13930348258706468,
      "p_holm_mc_hi": 0.21717447300763038,
-     "p_holm_ext": null,
-     "p_holm_ext_mc_hi": null
+     "p_holm_ext": 0.12787212787212787,
+     "p_holm_ext_mc_hi": 0.15977608374670904
     },
     "Das Exp. 2": {
      "lr_obs": 1227.9024047347207,
@@ -66,8 +66,8 @@
      "B": 200,
      "p_holm": 0.3582089552238806,
      "p_holm_mc_hi": 0.4255861669265797,
-     "p_holm_ext": null,
-     "p_holm_ext_mc_hi": null
+     "p_holm_ext": 0.3946053946053946,
+     "p_holm_ext_mc_hi": 0.42506119827106303
     }
    },
    "n_sig": 3
@@ -97,7 +97,7 @@
   }
  },
  "fig3_design": {
-  "text": "Design. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (likelihood-ratio test of Hyb·RI2 against On·RI2, threshold from matched simulated null studies) against the number of participants, for the fixed and optimised designs of Task 2 and the design recommended in Task 3. Truth: online learning, two-timescale RI (τr = 50 s and 180 s), restart terms, offline learning with τc = 30 s, realistic between-person spread and AR(1) noise. Bands: ± 2 Monte Carlo SE. Session lengths (legend; 1.23 s per sequence, the 2024 median) differ: the Task 2 designs have 120 sequences, the recommended design 200 sequences in about 29 min, so panel a does not compare designs at equal length. (b) N needed for 80% power, interpolated in log N, for gains of 25, 50 and 100 ms; arrows: not reached by the largest N run (320 for Task 2 designs, 160 for the recommended design). Recommended design: N80 = 127 for 50 ms and 52 for 100 ms; D1: 80% not reached by N = 320 for either gain. (c) The recommended schedule: blocks of practice (red) and rests (grey band for rests of 60 s or more; rests {2, 10, 30, 60, 120} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; line: median over 200 studies; band: interquartile range). A G60 value is ruled out where the curve exceeds 3.84. Legend: share of studies whose 95% interval for G60 has an upper end below 0.95.",
+  "text": "Design. (a) Calibrated power to detect a 50 ms offline gain over a 60 s rest (likelihood-ratio test of Hyb·RI2 against On·RI2, threshold from simulated studies without offline learning) against the number of participants. D1 to D5 have 120 sequences per session, D1L and the recommended design about 200, so the fair comparison at equal length is with D1L. Truth: online learning, two-timescale RI (τr = 50 s and 180 s), restart terms, offline learning with τc = 30 s, realistic spread between people and AR(1) noise. Bands: ± 2 standard errors, including the error of the threshold. Session lengths in the legend assume 1.23 s per sequence, the 2024 median. (b) N needed for 80% power, interpolated in log N, for gains of 25, 50 and 100 ms (lines: bootstrap 95% interval); arrows: not reached at the largest N run (320, or 160 for the recommended design). Recommended design: 143 [120, not reached] for 50 ms and 51 [47, 54] for 100 ms. (c) The recommended schedule: blocks of practice (orange-red) and rests (grey band for rests of 60 s or more; rests {2, 10, 30, 60, 120} s) in each of the four counterbalanced arms (a Latin square). (d) Profile likelihood ratio of G60 in simulated studies (N = 40, true G60 = 0.13, two-timescale truth and analysis; lines: median over 200 studies; bands, for D1 and the recommended design: interquartile range). A value of G60 is ruled out where the curve is above the cut-off (dotted line: the textbook value; dashed line: calibrated for the recommended design). The textbook cut-off of 3.84 does not give 95% intervals here: they contained the truth in D1 98%, D2 98%, D4 100%, D5 96%, recommended 86% of studies. For the recommended design the cut-off that gives 95% is 5.7.",
   "numbers": {
    "n80": {
     "D1_25ms": null,
@@ -106,6 +106,9 @@
     "D1b_25ms": null,
     "D1b_50ms": null,
     "D1b_100ms": null,
+    "D1L_25ms": null,
+    "D1L_50ms": null,
+    "D1L_100ms": null,
     "D2_25ms": null,
     "D2_50ms": null,
     "D2_100ms": null,
@@ -119,19 +122,28 @@
     "D5_50ms": null,
     "D5_100ms": 214.69883001414027,
     "REC_25ms": null,
-    "REC_50ms": 126.63906487567354,
-    "REC_100ms": 51.707385902757615
+    "REC_50ms": 143.09889949526,
+    "REC_100ms": 50.70833693605095
    },
    "recommended": "refined<latin4|menu|L5|P200>",
-   "bounded_above": {
-    "D1": 0.025,
-    "D2": 0.885,
-    "D4": 0.72,
-    "D5": 0.825
+   "coverage": {
+    "D1": 0.985,
+    "D2": 0.98,
+    "D4": 1.0,
+    "D5": 0.955,
+    "REC": 0.86
+   },
+   "cutoff": {
+    "D1": 2.2735515047379433,
+    "D2": 2.2980708591585453,
+    "D4": 1.8783982588864034,
+    "D5": 3.585530742931968,
+    "REC": 5.659578947824178
    },
    "session_min": {
     "D1": 4.300333333333333,
     "D1b": 7.467,
+    "D1L": 7.6505833333333335,
     "D2": 10.800333333333333,
     "D3": 12.967,
     "D4": 7.467,
@@ -141,7 +153,7 @@
   }
  },
  "figS1_group_curves": {
-  "text": "Group fits for the other data sets: block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of On·RI2 (no offline learning) and Hyb·RI2 (offline learning). (a) Gupta & Rickard 2022: the last blocks are the test, after a 300 s break (an addition task) and an unscored 10 s warm-up block (grey band). (b) Das et al. 2025, Exp. 1, with the 300 s retention tests (grey bands). (c) OpenNeuro ds006502. RMS difference between block means and predictions: das_2025_exp1: On·RI2 58 ms, Hyb·RI2 54 ms; das_2025_exp2: On·RI2 72 ms, Hyb·RI2 47 ms; gupta_rickard_2022: On·RI2 62 ms, Hyb·RI2 56 ms; gupta_rickard_2024: On·RI2 44 ms, Hyb·RI2 42 ms; openneuro_ds006502: On·RI2 83 ms, Hyb·RI2 85 ms.",
+  "text": "Group fits for the other data sets: block means of the time per sequence (± SE across people; first sequences not scored) and the pooled fits of On·RI2 (no offline learning) and Hyb·RI2 (offline learning). (a) Gupta & Rickard 2022: the last blocks are the test, after a 300 s break (an addition task) and an unscored 10 s warm-up block (grey band). (b) Das et al. 2025, Exp. 1, with the 303 s rests before the tests (grey bands). (c) OpenNeuro ds006502. RMS difference between block means and predictions: Das Exp. 1: On·RI2 58 ms, Hyb·RI2 54 ms; Das Exp. 2: On·RI2 72 ms, Hyb·RI2 47 ms; G&R 2022: On·RI2 62 ms, Hyb·RI2 56 ms; G&R 2024: On·RI2 44 ms, Hyb·RI2 42 ms; ds006502: On·RI2 83 ms, Hyb·RI2 85 ms.",
   "numbers": {
    "rms_ms": {
     "das_2025_exp1": {
@@ -168,7 +180,7 @@
   }
  },
  "figS2_scoring_scale": {
-  "text": "Scoring and scale checks (Task 1). (a) ΔBIC between the online and hybrid models with two-timescale RI and restart terms, for each data set (group: joint fit to the 2024 group means; pooled: one curve for all people), each response scale and each scoring rule for the first sequence of a block. Axis: sign(x)·log10(1 + |x|); dashed lines: ±10. ΔBIC > 10 in 32 of 44 versions and < −10 in 4. (b) The model with the lowest BIC among all models fitted in Task 1 in each version (+R: with restart terms; RI2lin: two-timescale RI with a linear slow component; Off (old): the earlier offline-only model). These BIC values come from fits that treat residuals as independent, so they overstate the evidence (Task 4 calibrates it).",
+  "text": "Scoring and scale checks. (a) ΔBIC between the online and hybrid models with two-timescale RI and restart terms, for each data set (group: joint fit to the 2024 group means; pooled: one curve for all people), each response scale and each scoring rule for the first sequence of a block. Axis: sign(x)·log10(1 + |x|); dashed lines: ±10. ΔBIC > 10 in 32 of 44 versions and < −10 in 4. (b) The model with the lowest BIC among all fitted models in each version (On, Off, Hyb: online, offline or both kinds of learning; RI1, RI2: one or two timescales of RI; RI2lin: RI that builds up linearly instead of saturating; +R: with restart terms; Exp, Pow: learning curves that ignore rests). These BIC values come from fits that treat residuals as independent, so they overstate the evidence; the calibrated tests are in Fig. 5c.",
   "numbers": {
    "n_versions": 44,
    "n_offline_favoured": 32,
@@ -176,7 +188,7 @@
   }
  },
  "figS6_bootstrap": {
-  "text": "Calibrated likelihood-ratio tests of G60 = 0 (Task 4). (a–e) Null distributions of the LR (Hyb vs On) from parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and (except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 is the textbook threshold, which the null LR exceeds in G&R 2024 54%, G&R 2022 78%, Das Exp. 1 69%, Das Exp. 2 100%, ds006502 95% of the primary null data sets. Without person spread the null is much narrower, so the test would be anti-conservative. (f) Optimizer check: LR of null data sets refitted with a heavier multistart search against the light search used for the null distributions.",
+  "text": "Calibrated likelihood-ratio tests of G60 = 0. (a–e) Null distributions of the LR (Hyb vs On) from parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and (except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 is the textbook threshold, which the null LR exceeds in G&R 2024 54%, G&R 2022 78%, Das Exp. 1 69%, Das Exp. 2 100%, ds006502 95% of the primary null data sets. Without person spread the null is much narrower, so the test would be anti-conservative. (f) Optimizer check: LR of null data sets refitted with a heavier multistart search against the light search used for the null distributions.",
   "numbers": {
    "false_pos_271": {
     "Das Exp. 1": 0.69,
@@ -190,7 +202,7 @@
   }
  },
  "figS3_task2_sensitivity": {
-  "text": "Task 2 sensitivity analyses (group-mean analysis, realistic cohorts with between-person spread and AR(1) noise). (a, b) Calibrated power of the primary test against the true G60 for every offline-learning cell (κ ∈ {0.05, 0.10, 0.15, 0.25, 0.40}, τc ∈ {5, 30, 120} s; τr = 50 s, restart terms on, N = 40). At the same G60, a short τc gives more power because more of the gain happens within short rests. (c) Calibrated power at κ = 0.15, τc = 30 s over the nuisance values. (d) False-positive rate of the uncalibrated test (LR > 2.71) when there is no offline learning, averaged over τr and restart; the nominal rate is 5%. A one-timescale analysis of data with slow fatigue (lower rows) is the case of Q4. (e, f) Correlation between the estimated and true G60 across simulated studies with κ > 0. Two-timescale truths: only the cells that ran (plan 02, addendum 2).",
+  "text": "Sensitivity of the realistic simulations to the assumed truth (group-mean analysis, realistic cohorts with between-person spread and AR(1) noise). (a, b) Calibrated power of the primary test against the true G60 for every offline-learning cell (κ ∈ {0.05, 0.10, 0.15, 0.25, 0.40}, τc ∈ {5, 30, 120} s; τr = 50 s, restart terms on, N = 40). At the same G60, a short τc gives more power because more of the gain happens within short rests. (c) Calibrated power at κ = 0.15, τc = 30 s over the nuisance values. (d) False-positive rate of the uncalibrated test (LR > 2.71) when there is no offline learning, averaged over τr and restart; the nominal rate is 5%. A one-timescale analysis of data with slow fatigue (lower rows) is the case in which slow fatigue is mistaken for offline learning. (e, f) Correlation between the estimated and true G60 across simulated studies with κ > 0. For two-timescale truths only a planned subset of the cells was run, to limit computing time.",
   "numbers": {
    "range_D1_RI1": [
     0.056,
@@ -267,7 +279,7 @@
   }
  },
  "figS4_task3_validation": {
-  "text": "Validation of the designs selected in Task 3 with the Task 2 simulation engine (realistic cohorts, calibrated thresholds; plan 03). (a, b) Calibrated power to detect a 50 ms gain against N under the two truth families. Bands: ± 2 Monte Carlo SE. Three secondary candidates were run up to N = 80 only (plan 03, addendum 2). (c) Designs in the order of their Fisher-information prediction of N80 (open; worst of 32 prior draws; values above 10⁴ are drawn at the edge) and the N80 found by simulation (filled; arrows: 80% not reached at the largest N run). The two orders agree, but the prediction is optimistic: 32 against 127 for the recommended design. The Fisher criterion is therefore used only to rank designs, and every N in the protocol comes from simulation.",
+  "text": "First validation of the selected designs with realistic simulated people and calibrated thresholds (400 studies without and 300 with a gain per point; the larger simulations in Table 3 supersede it for the recommended design, D4 and D1L). Designs 1 to 4 came out of the search: all have blocks of 5 sequences and a varied set of rests; 1 and 2 have 200 sequences, 3 and 4 have 155 and end with rests of 30, 120 and 300 s. (a) Calibrated power to detect a 50 ms gain when the true recovery times are 50 s and 180 s and the offline time constant is 30 s. (b) The same when the true learning and recovery parameters are those fitted to G&R 2024. Bands: ± 2 standard errors, including the error of the threshold. Designs 2 to 4 were run up to N = 80 only. (c) Number of participants for 80% power (N80) predicted from the Fisher information (open; worst of 32 draws of the parameters; values above 10⁴ are drawn at the edge) and found by these simulations (filled; arrows: 80% not reached at the largest N run). The two orders agree, but the prediction is optimistic: 32 against 127 for the recommended design. It is therefore used only to rank designs.",
   "numbers": {
    "fim_n80": {
     "refined<latin4|menu|L5|P200>": 32.21657023534624,
@@ -416,7 +428,7 @@
   }
  },
  "figS5_task4_diagnostics": {
-  "text": "Diagnostics of the hierarchical fits (Task 4). (a) Largest R-hat over all parameters in the first NUTS run (open) and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1% (plan 04 §4). Right-hand column: the fit used for inference (red: Laplace fallback or failed); SVI fits have no R-hat or ESS. 7 fits passed NUTS (first run or retry), 3 use the Laplace fallback and 10 the planned SVI fallback for the secondary pair. (b) Smallest bulk ESS (dashed: 400). (c) Posterior predictive checks of the two pre-specified statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: inside); filled: outside the 95% interval (15 of 36 checks). (d) Participants whose Pareto-k in the leave-one-participant-out comparison exceeds 0.7; up to 5 per fit (dashed) were refitted without that participant, and the rest make the comparison less reliable (flagged in the report). Laplace fits have no exact refits.",
+  "text": "Diagnostics of the planned hierarchical fits. (a) Largest R-hat over all parameters in the first NUTS run (open) and the retry (filled); a fit passes if R-hat < 1.01 (dashed), bulk ESS > 400 and divergences < 1%. Right-hand column: the fit used for inference (orange-red text: Laplace fallback); SVI fits have no R-hat or ESS. 7 fits passed NUTS (first run or retry), 3 use the Laplace fallback and 10 the planned SVI fallback for the secondary pair. (b) Smallest bulk ESS (dashed: 400). (c) Posterior predictive checks of the two pre-specified statistics: the mean sequence time after the 300 s rests and the slowing within long blocks. Position of the observed value relative to the replicated distribution, in half-widths of its central 95% interval (grey band: inside); filled: outside the 95% interval (15 of 36 checks). (d) Participants whose Pareto-k in the leave-one-participant-out comparison exceeds 0.7; up to 5 per fit (dashed) were refitted without that participant, and the rest make the comparison less reliable. Laplace fits have no exact refits.",
   "numbers": {
    "n_nuts_passed": 7,
    "n_laplace": 3,
@@ -426,18 +438,13 @@
   }
  },
  "fig6_sizes": {
-  "text": "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to 95th percentile over 100 resamples of the participants). Squares: the hierarchical model with the average RI and warm-up terms constrained to slow people (median and 90% credible interval). Diamonds: the hierarchical model as planned, in which the average RI term came out with the wrong sign in 5 of 5 data sets. (a) In milliseconds, on a log axis. (b) As a fraction of the skill gap still to be learned.",
+  "text": "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to 95th percentile over 100 resamples of the participants). Squares: the hierarchical model in which RI and warm-up can only slow each person (median and 90% credible interval; Table S8). Diamonds: the hierarchical model as planned, in which the average RI term came out with the wrong sign in 5 of 5 data sets. (a) In milliseconds, on a log axis. (b) As a fraction of the skill gap still to be learned.",
   "numbers": {
    "estimates": {
     "G&R 2024 pooled ms": [
      91.254,
      36.079,
      194.15
-    ],
-    "G&R 2024 hier_pos ms": [
-     49.0,
-     38.0,
-     63.0
     ],
     "G&R 2024 hier_planned ms": [
      53.922,
@@ -449,11 +456,6 @@
      34.486,
      113.25
     ],
-    "G&R 2022 hier_pos ms": [
-     64.0,
-     55.0,
-     76.0
-    ],
     "G&R 2022 hier_planned ms": [
      83.963,
      53.554,
@@ -463,11 +465,6 @@
      190.1,
      82.642,
      323.43
-    ],
-    "Das Exp. 1 hier_pos ms": [
-     288.0,
-     199.0,
-     402.0
     ],
     "Das Exp. 1 hier_planned ms": [
      243.85,
@@ -479,11 +476,6 @@
      222.28,
      313.35
     ],
-    "Das Exp. 2 hier_pos ms": [
-     304.0,
-     263.0,
-     350.0
-    ],
     "Das Exp. 2 hier_planned ms": [
      144.38,
      117.48,
@@ -493,11 +485,6 @@
      581.73,
      138.47,
      1593.3
-    ],
-    "ds006502 hier_pos ms": [
-     90.0,
-     18.0,
-     322.0
     ],
     "ds006502 hier_planned ms": [
      22.873,
@@ -509,11 +496,6 @@
      0.048793,
      0.253
     ],
-    "G&R 2024 hier_pos G60": [
-     0.069,
-     0.053,
-     0.091
-    ],
     "G&R 2024 hier_planned G60": [
      0.27767,
      0.15174,
@@ -523,11 +505,6 @@
      0.059428,
      0.045214,
      0.12783
-    ],
-    "G&R 2022 hier_pos G60": [
-     0.107,
-     0.097,
-     0.118
     ],
     "G&R 2022 hier_planned G60": [
      0.34711,
@@ -539,11 +516,6 @@
      0.08679,
      0.25783
     ],
-    "Das Exp. 1 hier_pos G60": [
-     0.25,
-     0.178,
-     0.337
-    ],
     "Das Exp. 1 hier_planned G60": [
      0.25418,
      0.1439,
@@ -554,11 +526,6 @@
      0.2269,
      0.30692
     ],
-    "Das Exp. 2 hier_pos G60": [
-     0.382,
-     0.334,
-     0.432
-    ],
     "Das Exp. 2 hier_planned G60": [
      0.62129,
      0.55315,
@@ -568,11 +535,6 @@
      0.27889,
      0.12142,
      0.55891
-    ],
-    "ds006502 hier_pos G60": [
-     0.285,
-     0.077,
-     0.657
     ],
     "ds006502 hier_planned G60": [
      0.13611,
@@ -702,5 +664,26 @@
  "figS8_prediction_checks": {
   "text": "Prediction checks of the planned hierarchical fits. Read with caution: in these fits RI and warm-up could speed people up (see text). (a) Difference in expected log predictive density for a new participant (PSIS-LOO by participant, exact refits for up to 5 participants with Pareto-k > 0.7), hybrid minus online; > 0 favours offline learning. Open symbols: less reliable, because more than 5 participants have Pareto-k > 0.7 or their refits are missing; this includes every fit that uses the Laplace fallback, whose approximate draws make the PSIS weights unstable. (b) Das control check: the difference between the Breaks and No-Breaks groups in mean time over positions 2–10 of the blocks after the 303 s rests, observed (95% participant-bootstrap CI) and predicted by each model (posterior predictive median and 95% interval). A model fails when the observed value lies outside its interval.",
   "numbers": {}
+ },
+ "figS9_design_checks": {
+  "text": "What the power of the recommended design depends on (exploratory; true gain 50 ms over a 60 s rest; bands and whiskers: ± 2 standard errors, including the error of the threshold). (a) Spread of learning rates and recovery times between people: none, half, as estimated from G&R 2024, and 1.5 times. N for 80% power: at most 80, at most 80, 143 and more than 240. (b) One change at a time: rests consolidate what was practised recently instead of closing part of the whole gap (N for 80% power more than 160); no rest shorter than 5 s (219); likelihood whitened for AR(1) noise (146); a start-of-block term that may be a cost or a benefit (143). (c) The estimated gain against the true one at N = 160, by spread. (d) Simulated studies without offline learning in which the first sequences of every block are up to 100 ms faster, equally after every rest: share in which the test declares offline learning (dashed: the nominal 5%).",
+  "numbers": {
+   "bias_ms": {
+    "0.0": 1.8764769272205335,
+    "0.5": -4.067702609698895,
+    "1.0": -13.064274916889016,
+    "1.5": -13.139576283770621
+   },
+   "false_alarms": {
+    "standard": {
+     "80": 0.058,
+     "160": 0.052
+    },
+    "free start": {
+     "80": 0.054,
+     "160": 0.052
+    }
+   }
+  }
  }
 }
