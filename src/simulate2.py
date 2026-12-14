@@ -73,8 +73,8 @@ EFFECTS_MS = (0.0, 50.0) if SMOKE else (0.0, 25.0, 50.0, 100.0)
 
 # ---------------------------------------------------------------------------------- designs
 @lru_cache(None)
-def designs() -> dict[str, tuple[float, ...]]:
-    """Rest lengths between blocks of N_SEQ sequences (benchmark-2 designs, plus D1L)."""
+def designs(full: bool = not SMOKE) -> dict[str, tuple[float, ...]]:
+    """Rest lengths between blocks of N_SEQ sequences (benchmark-2 designs, plus D1L). Smoke runs use D1 and D4 only, unless ``full``."""
     d = json.loads((RESULTS / "benchmark2_designs.json").read_text())["designs"]
     out = {k: tuple(float(x) for x in (d[k]["rests"] if isinstance(d[k], dict) else d[k]))
            for k in ("D1", "D1b", "D2", "D3", "D4", "D4t", "D5")}
@@ -82,7 +82,7 @@ def designs() -> dict[str, tuple[float, ...]]:
     target = 12 * N_SEQ * ybar + sum(out["D4"])            # session length of D4 (s)
     nb = int(round((target + 10.0) / (N_SEQ * ybar + 10.0)))
     out["D1L"] = (10.0,) * (nb - 1)
-    if SMOKE:
+    if not full:
         out = {k: out[k] for k in ("D1", "D4")}
     return out
 

@@ -548,3 +548,10 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 - **Key numbers.** `results/review_hier.csv`, `results/review_hier.json`; audit counts in `results/audit.json`; word counts in `paper/wordcount.json`.
 - **Open.** Full pytest not rerun since 11 Dec (only the manuscript, kit and review tests). The new PDF pages have not been looked at. The author must supply name, affiliation, e-mail, licence, code link, DOI and approve the title.
 - **Next step.** Run `pytest`, look at the pages with Table 2, Fig. 6 and Table S8, then fill in the author details.
+
+## 14 Dec 2026, about 17:50 IST: final checks
+
+- **Done.** Full pytest: 260 passed. Audit: 82 PASS, 15 FLAG (explained), 0 FAIL. All 45 PDF pages looked at. Main text 6,996 words, abstract 248.
+- **Fixed.** `src.run_all` (full) no longer starts the stopped hierarchical fits; the smoke run failed in `src.design_review` (design D1L missing) and now every step runs. The Methods name both stopped analyses as the exception to "one command reproduces everything".
+- **Open, only the author can do it.** Name, affiliation, e-mail, code link, Zenodo DOI (the five lines near the top of `paper/main.src.tex`), licence, confirm the AI statement and the title.
+- **Next step.** Fill these in, run `python -m src.manuscript`, upload `paper/main.pdf` to Zenodo (study guide, section 10).

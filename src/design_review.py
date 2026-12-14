@@ -59,7 +59,7 @@ def design(name: str) -> dict:
         return json.loads((RESULTS / "review_design_5s.json").read_text())["design"]
     if name in selected():
         return selected()[name]["design"]
-    r = list(S2.designs()[name])
+    r = list(S2.designs(full=True)[name])
     return dict(name=name, family="benchmark2", L=S2.N_SEQ, arms=[dict(lens=[S2.N_SEQ] * (len(r) + 1), rests=r)])
 
 
