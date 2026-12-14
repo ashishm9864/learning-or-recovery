@@ -237,9 +237,9 @@ def table3_designs() -> None:
             continue
         e = g[g.effect_ms == 50].set_index("N")
         pick = lambda ms: next(iter(t[t.effect_ms == ms].itertuples()), None)
-        rows.append({"Design": lab, **{f"Power, N = {n}": _pw(e.loc[n]) if n in e.index else "–" for n in Ns},
-                     "N80, 50 ms [95% interval]": _n80(pick(50.0)), "N80, 100 ms [95% interval]": _n80(pick(100.0)),
-                     "N80, Fisher shortcut": "–" if fim.get(dn) is None or fam == "W" else _num(fim[dn]) if fim[dn] < 1e4 else "> 10,000"})
+        rows.append({"Design": lab, **{f"N = {n}": _pw(e.loc[n]) if n in e.index else "–" for n in Ns},
+                     "N80, 50 ms": _n80(pick(50.0)), "N80, 100 ms": _n80(pick(100.0)),
+                     "N80, Fisher": "–" if fim.get(dn) is None or fam == "W" else _num(fim[dn]) if fim[dn] < 1e4 else "> 10,000"})
         nums[lab] = dict(n80=pick(50.0).n80 if pick(50.0) else None, power={int(n): float(x) for n, x in e.power.items()})
     r = next(iter(T[(T.part == "prec") & (T.design == "REC") & (T.family == "T2") & (T.effect_ms == 50) & (T.analysis == "standard")].itertuples()), None)
     head = (f" The recommended design needs about {r.n80:.0f} participants for 80% power at 50 ms." if r is not None and np.isfinite(r.n80) else "")
@@ -247,7 +247,7 @@ def table3_designs() -> None:
           "Calibrated power to detect an offline gain of 50 ms over a 60 s rest, and the number of participants needed for 80% power "
           "(simulated cohorts with between-person spread and AR(1) noise; truth: two-timescale RI and restart terms)." + head,
           nums,
-          "Power ± standard error, which includes the error of the simulated threshold (2,000 null and 1,000 alternative studies per "
+          "First columns: power ± standard error with N people; the error includes that of the simulated threshold (2,000 null and 1,000 alternative studies per "
           "cell; 1,000 and 500 for the 5 s version). N80: interpolated in log N, with a bootstrap 95% interval; '>' = not reached at "
           "the largest N simulated. Other dynamics: the learning and recovery parameters fitted to G&R 2024. The Fisher shortcut ranks "
           "the designs correctly but is far too optimistic about N, so sample sizes come from simulation only.",

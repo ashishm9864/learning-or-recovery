@@ -12,7 +12,7 @@ These are properties of the experiments or of the planned analysis, not results.
 
 | value | times used |
 |---|---|
-| 10 | 27 |
+| 10 | 28 |
 | 2 | 14 |
 | 60 | 13 |
 | 80 | 9 |
@@ -21,11 +21,11 @@ These are properties of the experiments or of the planned analysis, not results.
 | 5 | 8 |
 | 40 | 7 |
 | 1.5 | 7 |
-| 1000 | 7 |
 | 20 | 7 |
 | 50 | 6 |
 | 30 | 6 |
 | 300 | 6 |
+| 1,000 | 6 |
 | 4 | 4 |
 | 120 | 4 |
 | 160 | 4 |
@@ -35,7 +35,7 @@ These are properties of the experiments or of the planned analysis, not results.
 | 0.13 | 2 |
 | 8 | 2 |
 | 32 | 2 |
-| 2000 | 2 |
+| 2,000 | 2 |
 | 100 | 2 |
 | 240 | 2 |
 | 400 | 2 |
@@ -49,6 +49,8 @@ These are properties of the experiments or of the planned analysis, not results.
 | 6 | 1 |
 | 14 | 1 |
 | 42 | 1 |
+| 1000 | 1 |
+| 9 | 1 |
 | 0.05 | 1 |
 | 0 | 1 |
 | -100 | 1 |

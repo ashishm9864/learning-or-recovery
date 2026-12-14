@@ -52,7 +52,7 @@ The author asked an AI system (Gemini) to review the finished draft of 11 Decemb
 ### 3.4 The preplanning term does nothing, because the first sequence is not scored
 **Right.** We repeated the test with the first sequences scored, with a start-of-block term that may be a benefit, and with both.
 - Das Exp. 2 is rejected every time.
-- G&R 2024 is rejected with the first sequences scored (0.012), but not when the start of a block may be a benefit (0.17).
+- G&R 2024 is rejected with the first sequences scored (0.012), but not when the start of a block may be a benefit (0.16).
 - A restart benefit does not mislead the recommended design: with no offline learning, the test rejects in 5 to 6% of simulated studies.
 
 ### 3.5 Rests may consolidate recent practice, not the whole remaining gap
