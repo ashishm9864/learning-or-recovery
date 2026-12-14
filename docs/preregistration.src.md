@@ -16,7 +16,7 @@ People who practise a short typing sequence are often faster just after a short 
 - recovery from a fatigue-like slowing that builds up during practice (reactive inhibition);
 - effects of restarting after a pause.
 
-Our modelling work (the preprint this kit accompanies) shows that experiments with a single rest length cannot estimate the time course of offline learning, however many people they test. Here we instead use rests of several lengths ({<<kit.rest_menu|str>>} s), placed in different orders in <<kit.n_arms|int>> counterbalanced arms. The design was chosen by simulation (Task 3 of the project: `docs/recommended_protocol.md`) to separate offline learning from recovery with two time scales.
+Our modelling work (the preprint this kit accompanies) shows that experiments with a single rest length cannot estimate the time course of offline learning, however many people they test. Here we instead use rests of several lengths ({<<kit.rest_menu|str>>} s), placed in different orders in <<kit.n_arms|int>> counterbalanced arms. The design was chosen by simulation (`docs/recommended_protocol.md`) to separate offline learning from recovery with two time scales. It tests for offline learning that closes a fraction of the whole remaining skill gap. It has less power for learning that depends on what was practised just before the rest, and one form of that cannot be told from recovery by any schedule (preprint, Results).
 
 ### Hypotheses
 - **H1 (primary).** The model with offline learning (Hyb_RI2_R1: online learning, two-timescale recovery from reactive inhibition, restart terms and offline learning) fits the group performance better than the same model without offline learning (On_RI2_R1), by more than chance allows. The test is one-sided by construction: the offline gain cannot be negative.
@@ -68,15 +68,17 @@ Not applicable.
 - **Upper limit on recruitment.** **[AUTHOR: e.g. 1.5 × the target.]**
 
 ### Sample size rationale
-- **Simulation result.** In simulations with realistic people (Task 2 and Task 3 of the project), <<t3.validation.N80_50ms_T2|.0f>> people give 80% power to detect a 50 ms gain over a 60 s rest, when the truth is two-timescale recovery. Other assumed truths give different numbers:
-  - <<t3.validation.N80_50ms_W|.0f>> people for the dynamics fitted to Gupta & Rickard (2024);
-  - <<t3.validation.N80_100ms_T2|.0f>> people for a 100 ms gain.
+- **Simulation result.** In simulations with realistic people, about <<t10.n80.prec.REC.T2.std.x1.50ms.standard.n80|.0f>> people (95% interval <<t10.n80.prec.REC.T2.std.x1.50ms.standard.lo|.0f>> to more than <<t10.n80.prec.REC.T2.std.x1.50ms.standard.n_max|int>>) give 80% power to detect a 50 ms gain over a 60 s rest, when the truth is two-timescale recovery. Other assumptions give different numbers:
+  - <<t10.n80.prec.REC.W.std.x1.50ms.standard.n80|.0f>> people for the dynamics fitted to Gupta & Rickard (2024);
+  - <<t10.n80.prec.REC.T2.std.x1.100ms.standard.n80|.0f>> people for a 100 ms gain;
+  - <<t10.n80.rest5.REC5.T2.std.x1.50ms.standard.n80|.0f>> people if no rest may be shorter than 5 s (a different schedule).
+- **The spread between people decides the number.** The simulations use one estimate of how much people differ in learning rate and recovery time. With half that spread, power is <<t10.power.spread.REC.T2.std.x0.5.50ms.standard.N80.power|pct>>% with 80 people. With 1.5 times the spread, it is only <<t10.power.spread.REC.T2.std.x1.5.50ms.standard.N240.power|pct>>% with 240 people. **[AUTHOR: measure the spread in a pilot, or choose a larger N.]**
 - **Fisher information.** A Fisher-information calculation gave <<t3.validation.fim_n80_recommended|.0f>> people, which is far too optimistic. It is not used.
-- **Check of the analysis itself.** The simulation used to choose N took its threshold from the true null model. The analysis below instead calibrates on the data. A separate check of the full kit pipeline on synthetic studies of <<kit.n_total|int>> people (exploratory; `analysis_plan/08_kit_validation.md`) gave:
+- **Check of the analysis itself.** The simulation used to choose N took its threshold from the true null model. The analysis below instead calibrates on the data. A separate check of the full kit pipeline on synthetic studies of <<kit.validation.n_people|int>> people, the target before the sample size was recomputed (exploratory; `analysis_plan/08_kit_validation.md`) gave:
   - power for a 50 ms gain: <<kit.validation.power_50|pct>>% (95% interval <<kit.validation.power_50_lo|pct>>–<<kit.validation.power_50_hi|pct>>%);
   - false-positive rate: <<kit.validation.fp|pct>>% (95% interval <<kit.validation.fp_lo|pct>>–<<kit.validation.fp_hi|pct>>%).
   <<kit.validation.sample_size_note|str>>
-- **Bias of the estimate.** In the same check, the median estimated gain was <<kit.validation.gain_med_50|.0f>> ms when the true gain was set to 50 ms, and <<kit.validation.gain_med_0|.0f>> ms when there was none. More participants do not remove this bias: in the Task 3 simulations with 160 people, a mean true gain of <<t3.validation.N160_50ms_T2_true_ms|.0f>> ms was estimated as <<t3.validation.N160_50ms_T2_est_ms|.0f>> ms, and <<t3.validation.N160_100ms_T2_true_ms|.0f>> ms as <<t3.validation.N160_100ms_T2_est_ms|.0f>> ms. The test is not affected, because it is calibrated by simulation.
+- **Bias of the estimate.** In the same check, the median estimated gain was <<kit.validation.gain_med_50|.0f>> ms when the true gain was set to 50 ms, and <<kit.validation.gain_med_0|.0f>> ms when there was none. More participants do not remove this bias: in simulations with 160 people, a mean true gain of <<t10.power.prec.REC.T2.std.x1.50ms.standard.N160.true_ms|.0f>> ms was estimated as <<t10.power.prec.REC.T2.std.x1.50ms.standard.N160.est_ms_median|.0f>> ms. The cause is the spread between people: without it, the bias disappears. The test is not affected, because it is calibrated by simulation.
 - **Earlier estimates.** Five earlier data sets do not tell us how large the gain is: within one data set, three versions of the model gave estimates that differed by a factor of <<t9.fold_min|.1f>> to <<t9.fold_max|.0f>> (exploratory). The sample size is therefore based on the smallest gain we want to detect, not on an expected gain.
 
 ### Stopping rule
@@ -113,7 +115,7 @@ The order of rests (arm 1–4). The rest lengths themselves vary within each per
   - The same routine was used for the power calculation (`src.simulate2.test_pairs`).
 - **Null distribution.** The no-offline model is fitted to every participant's own series (shared dynamics, each person's own linear terms and noise level). New data sets are then simulated from it:
   - each simulated data set resamples participants within each arm;
-  - it adds person spread in learning rate and RI time constant (the Task 2 values);
+  - it adds person spread in learning rate and RI time constant (the values used for the power calculation);
   - it adds within-block AR(1) noise with the estimated correlation;
   - it keeps each person's own pattern of unscored sequences.
 
@@ -142,9 +144,11 @@ Unscored sequences and blocks that ended at the <<kit.max_block_s|.0f>> s limit 
 
 ### Exploratory analysis
 These will be labelled exploratory:
-- the hierarchical model with per-person parameters (`src/hier.py`), with the average RI and warm-up terms constrained to slow people (`pos=True`), because the unconstrained version let RI speed people up in earlier data;
+- the hierarchical model in which RI and warm-up can only slow each person (`src/hier_sign.py`), because the version without this constraint let RI speed people up in earlier data;
+- a start-of-block term that can be a benefit as well as a cost (`free_start`);
+- the speed scale (keys per second);
 - scoring first sequences as well;
-- the log-time scale;
+- the log-time scale: in earlier data some rejections were lost on the log-time and speed scales, so a supported H1 is called robust only if it holds on both;
 - differences between arms;
 - any analysis of error rates;
 - a 24 h retest, if one is added.

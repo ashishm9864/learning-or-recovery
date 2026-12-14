@@ -21,7 +21,7 @@ def _pn(key: str):
 
 def _realistic() -> str:
     """Task 2 and 3 correction of the Benchmark 2 recovery claim (idealised: one truth, identical people, i.i.d. noise)."""
-    r, n80, fim = _pn("t2.Q2.r_G60_D4_N40"), _pn("t3.validation.N80_50ms_T2"), _pn("t3.validation.fim_n80_recommended")
+    r, n80, fim = _pn("t2.Q2.r_G60_D4_N40"), _pn("t10.n80.prec.REC.T2.std.x1.50ms.standard.n80") or _pn("t3.validation.N80_50ms_T2"), _pn("t3.validation.fim_n80_recommended")
     if r is None:
         return "."
     out = (f". With realistic simulated people and slow fatigue in the truth (Task 2) it is not: r = {r:.2f} under D4 with "

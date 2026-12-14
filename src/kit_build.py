@@ -67,7 +67,8 @@ def write_schedule() -> dict:
 def kit_numbers(s: dict) -> dict:
     """Numbers about the kit that the preregistration quotes (all derived from results)."""
     N = json.loads((RESULTS / "paper_numbers.json").read_text())
-    n80 = N.get("t3.validation.N80_50ms_T2", {}).get("value")
+    # the precise simulation of plan 10 (B1); the first, smaller validation only if that is missing
+    n80 = N.get("t10.n80.prec.REC.T2.std.x1.50ms.standard.n80", N.get("t3.validation.N80_50ms_T2", {})).get("value")
     n80 = float(n80) if isinstance(n80, (int, float)) else float("nan")        # empty in smoke runs
     K = len(s["arms"])
     per_arm = math.ceil(n80 / K) if math.isfinite(n80) else float("nan")
@@ -105,7 +106,7 @@ def validation_numbers() -> dict:
             "kit.validation.power_50_hi": alt["rate_hi"], "kit.validation.fp": null["rate"],
             "kit.validation.fp_lo": null["rate_lo"], "kit.validation.fp_hi": null["rate_hi"],
             "kit.validation.gain_med_50": alt["median_gain_ms"], "kit.validation.gain_med_0": null["median_gain_ms"],
-            "kit.validation.n_studies": alt["studies"], "kit.validation.sample_size_note": note}
+            "kit.validation.n_studies": alt["studies"], "kit.validation.n_people": alt["median_analysed"], "kit.validation.sample_size_note": note}
 
 
 def write_prereg(s: dict) -> list[str]:
