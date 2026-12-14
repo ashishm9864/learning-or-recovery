@@ -160,7 +160,7 @@ def summarise() -> dict:
         both = all(P.best(ds, m)[1].startswith("NUTS") for m in E)        # no comparison from a Laplace approximation
         if not both:
             tot = se = float("nan")
-        out[ds] = dict(d_elpd=tot, d_elpd_se=se, favours=("hybrid" if tot > 0 else "online") if abs(tot) > max(4, 2 * se) else "neither" if both else "not compared",
+        out[ds] = dict(d_elpd=tot if both else "not compared", d_elpd_se=se if both else "not compared", favours=("hybrid" if tot > 0 else "online") if abs(tot) > max(4, 2 * se) else "neither" if both else "not compared",
                        high_k_left=int(sum(E[m][1] - E[m][2] for m in E)))
     T = pd.DataFrame(rows)
     T.to_csv(RESULTS / "review_hier.csv", index=False)

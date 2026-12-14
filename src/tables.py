@@ -484,7 +484,7 @@ def tableS8_hier_constrained() -> None:
                      "G60 [90% CrI]": f"{h.G60:.2f} [{h.G60_lo:.2f}, {h.G60_hi:.2f}]", "Gain, ms [90% CrI]": f"{_num(h.ms)} [{_num(h.ms_lo)}, {_num(h.ms_hi)}]",
                      "Slowing by RI, ms": f"{_num(h.ri_ms)} [{_num(h.ri_lo)}, {_num(h.ri_hi)}]",
                      "Warm-up cost, ms": f"{_num(h.warm_ms)} [{_num(h.warm_lo)}, {_num(h.warm_hi)}]",
-                     "ΔLOO ± SE": f"{_num(j['d_elpd'], 1)} ± {_num(j['d_elpd_se'], 1)}{' †' if j['high_k_left'] else ''}" if j["d_elpd"] is not None else "–",
+                     "ΔLOO ± SE": f"{_num(j['d_elpd'], 1)} ± {_num(j['d_elpd_se'], 1)}{' †' if j['high_k_left'] else ''}" if j["d_elpd"] != "not compared" else "–",
                      "Recovery check": f"{j['upper_covers']} of {j['n_check']}" if j["n_check"] else "not run", "Usable": "yes" if j["usable"] else "no"})
         nums[DS[ds][0]] = dict(ms=float(h.ms), G60=float(h.G60), usable=bool(j["usable"]))
     write("tableS8_hier_constrained", pd.DataFrame(rows),

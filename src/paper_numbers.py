@@ -530,12 +530,13 @@ def review(N: Numbers) -> None:
         for r in pd.read_csv(f).itertuples():
             k = f"t10.hier.{SHORT[r.dataset]}.{'Hyb' if r.model.startswith('Hyb') else 'On'}"
             for c in ("max_rhat", "min_ess_bulk", "ms", "ms_lo", "ms_hi", "G60", "G60_lo", "G60_hi", "ri_ms", "ri_lo", "ri_hi", "warm_ms", "high_k"):
-                N.add(f"{k}.{c}", getattr(r, c), src, "hierarchical model, RI and warm-up can only slow each person (plan 10, C)")
+                if pd.notna(getattr(r, c)):              # no gain in the model without offline learning
+                    N.add(f"{k}.{c}", getattr(r, c), src, "hierarchical model, RI and warm-up can only slow each person (plan 10, C)")
             N.add(f"{k}.passed", bool(str(r.fit).startswith("NUTS")), src, "NUTS passed its diagnostics")
         s, src = json.loads((RESULTS / "review_hier.json").read_text()), "results/review_hier.json"
         for ds, r in s.items():
             for c in ("d_elpd", "d_elpd_se", "upper_covers", "n_check", "usable", "favours"):
-                if r[c] is None:                     # no comparison: one of the two fits did not pass
+                if r[c] == "not compared":                     # no comparison: one of the two fits did not pass
                     continue
                 N.add(f"t10.hier.{SHORT[ds]}.{c}", r[c], src, "leave-one-participant-out comparison; recovery check")
         nodes = pd.read_csv(RESULTS / "review_hier_nodes.csv")

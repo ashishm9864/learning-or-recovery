@@ -14774,36 +14774,6 @@
   "source": "results/review_hier.csv",
   "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
  },
- "t10.hier.gr2024.On.ms": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2024.On.ms_lo": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2024.On.ms_hi": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2024.On.G60": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2024.On.G60_lo": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2024.On.G60_hi": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
  "t10.hier.gr2024.On.ri_ms": {
   "value": 295.9168387046128,
   "source": "results/review_hier.csv",
@@ -14911,36 +14881,6 @@
  },
  "t10.hier.gr2022.On.min_ess_bulk": {
   "value": 794.7253378496625,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.ms": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.ms_lo": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.ms_hi": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.G60": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.G60_lo": {
-  "value": null,
-  "source": "results/review_hier.csv",
-  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
- },
- "t10.hier.gr2022.On.G60_hi": {
-  "value": null,
   "source": "results/review_hier.csv",
   "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
  },
@@ -15056,11 +14996,6 @@
  },
  "t10.hier.gr2024.usable": {
   "value": false,
-  "source": "results/review_hier.json",
-  "note": "leave-one-participant-out comparison; recovery check"
- },
- "t10.hier.gr2024.favours": {
-  "value": "not compared",
   "source": "results/review_hier.json",
   "note": "leave-one-participant-out comparison; recovery check"
  },

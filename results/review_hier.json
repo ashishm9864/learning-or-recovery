@@ -1,7 +1,7 @@
 {
  "gupta_rickard_2024": {
-  "d_elpd": null,
-  "d_elpd_se": null,
+  "d_elpd": "not compared",
+  "d_elpd_se": "not compared",
   "favours": "not compared",
   "high_k_left": 111,
   "passed": false,
