@@ -48,7 +48,7 @@ def main() -> None:
     ax.set_xlabel("LR, light search (as used)")
     ax.set_ylabel("LR, heavy search")
     same = int((np.abs(C.lr_heavy - C.lr_light) < 0.5).sum())
-    panel(ax, "f", f"Optimizer check: {same}/{len(C)} agree")
+    panel(ax, "f", f"Optimiser check: {same}/{len(C)} agree")
     fig.legend(handles=[Line2D([], [], color=c, lw=1.1, label=l) for l, c in VAR.values()]
                + [Line2D([], [], color=INK, lw=1.0, ls=(0, (3, 1.5)), label="observed LR (dashed, same colour)"),
                   Line2D([], [], color=MUTED, lw=0.6, ls=":", label="χ² mixture 5% point (2.71)")],
@@ -62,7 +62,7 @@ def main() -> None:
             "is the textbook threshold, which the null LR exceeds in "
             + ", ".join(f"{DSL[d]} {100 * p.loc[d, 'false_pos_271']:.0f}%" for d in DS_ORDER if d in p.index)
             + " of the primary null data sets. Without person spread the null is much narrower, so the test would be "
-            "anti-conservative. (f) Optimizer check: LR of null data sets refitted with a heavier multistart search against "
+            "anti-conservative. (f) Optimiser check: LR of null data sets refitted with a heavier multistart search against "
             "the light search used for the null distributions.",
             dict(false_pos_271={DSL[d]: float(p.loc[d, "false_pos_271"]) for d in p.index}, optcheck_agree=same,
                  optcheck_n=int(len(C))))
