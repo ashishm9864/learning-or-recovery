@@ -39,9 +39,9 @@ The author asked an AI system (Gemini) to review the finished draft of 11 Decemb
 ## 3. Scientific points
 
 ### 3.1 In the hierarchical model, "fatigue" could speed people up
-**Right.** The draft said so, but kept three sets of sizes side by side. We fitted a new model in which fatigue and warm-up can only slow each person (`src/hier_sign.py`).
+**Right.** The draft said so, but kept three sets of sizes side by side. We built a new model in which fatigue and warm-up can only slow each person (`src/hier_sign.py`).
 
-@@HIER@@
+**Not finished.** The run was stopped on 14 Dec to finish the paper: it was slow and the computer overheated. Only the two Gupta & Rickard data sets were done, one of those four fits narrowly failed its quality check, and the test of whether the method recovers a known gain was not run. By the rule fixed beforehand, none of these sizes can be used. The paper says this in the Methods, the Limitations and Table S8, and keeps its statement that the size of the gain is not established. The criticism is therefore answered by not relying on any size, not by a better estimate.
 
 ### 3.2 Use 1,000 simulations for all data sets, not only where p was near 0.05
 **Right.** Done. Holm p: Das Exp. 2 0.005, G&R 2024 0.008, G&R 2022 0.099, Das Exp. 1 0.128, ds006502 0.395. The planned rejection of G&R 2022 came from the small number of simulations.

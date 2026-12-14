@@ -89,8 +89,8 @@ def effects(ds: str, post: dict, g: dict, n: int = 200) -> dict:
 
 def check_table() -> tuple[pd.DataFrame, pd.DataFrame]:
     R = pd.DataFrame([json.loads(f.read_text()) for f in sorted(P.CK.glob("check_*.json"))])
-    if not len(R):
-        return R, R
+    if not len(R):                                  # not run (plan 10, addendum 3): files with a header and no rows
+        return pd.DataFrame(columns=["dataset", "world", "rep"]), pd.DataFrame(columns=["dataset", "world", "n", "upper_covers"])
     R = R.sort_values(["dataset", "world", "rep"])
     rows = []
     for (ds, w), g in R.groupby(["dataset", "world"]):
@@ -103,6 +103,11 @@ def check_table() -> tuple[pd.DataFrame, pd.DataFrame]:
     return R, pd.DataFrame(rows)
 
 
+def finished() -> list[str]:
+    """Data sets in which both models have all their chains (plan 10, addendum 3: the sampling was stopped early)."""
+    return [ds for ds in P.DATASETS if all(P.merged(ds, m) is not None for m in (P.ON, P.HYB))]
+
+
 def summarise() -> dict:
     from .task4_report import das_diff, das_window, slowing_masks, stat_long_rest, stat_slowing
     R, C = check_table()
@@ -112,7 +117,7 @@ def summarise() -> dict:
         RESULTS / "review_hier_nodes.csv", index=False, float_format="%.6g")       # plan 10, addendum 2: accuracy of the orthant integral
     rows, pp, das, out = [], [], [], {}
     q = lambda x, p: float(np.quantile(np.asarray(x)[np.isfinite(x)], p))
-    for ds in P.DATASETS:
+    for ds in finished():
         data = P.setup(ds, P.HYB)["data"]
         late, early, _ = slowing_masks(data)
         Yo = np.where(data["m"], data["y"], np.nan)
@@ -152,14 +157,17 @@ def summarise() -> dict:
         dif = E[P.HYB][0] - E[P.ON][0]
         se = float(np.sqrt(len(dif)) * dif.std(ddof=1))
         tot = float(dif.sum())
-        out[ds] = dict(d_elpd=tot, d_elpd_se=se, favours=("hybrid" if tot > 0 else "online") if abs(tot) > max(4, 2 * se) else "neither",
+        both = all(P.best(ds, m)[1].startswith("NUTS") for m in E)        # no comparison from a Laplace approximation
+        if not both:
+            tot = se = float("nan")
+        out[ds] = dict(d_elpd=tot, d_elpd_se=se, favours=("hybrid" if tot > 0 else "online") if abs(tot) > max(4, 2 * se) else "neither" if both else "not compared",
                        high_k_left=int(sum(E[m][1] - E[m][2] for m in E)))
     T = pd.DataFrame(rows)
     T.to_csv(RESULTS / "review_hier.csv", index=False)
     pd.DataFrame(pp).to_csv(RESULTS / "review_hier_ppc.csv", index=False)
     if das:
         pd.DataFrame(das).to_csv(RESULTS / "review_hier_das.csv", index=False)
-    for ds in P.DATASETS:                                        # plan 10, C: is the size (or its upper bound) usable?
+    for ds in finished():                                        # plan 10, C: is the size (or its upper bound) usable?
         h = T[(T.dataset == ds) & (T.model == P.HYB)].iloc[0]
         c = C[(C.dataset == ds) & (C.world == "gain, spread")] if len(C) else C
         ok = int(c.upper_covers.iloc[0]) if len(c) else 0

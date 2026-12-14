@@ -457,6 +457,8 @@ Numbers: `results/gain_sizes.csv`. Within one data set the three differ by a fac
 
 *What we did not finish.* Plan 09 was to simulate data from the planned hierarchical model and refit them, 600 times. It was stopped after 92, because the result would only describe a model we no longer interpret.
 
+*A fourth version, not finished.* After the second review we built the version that makes most sense: fatigue and warm-up can only slow **each** person (`src/hier_sign.py`). We stopped the run on 14 Dec, before looking at any size, because it needed many more hours. Only the two G&R data sets were done (Table S8): about 50 ms for 2022 and 55 ms for 2024. The 2024 fit narrowly failed its quality check. We also never ran the test that shows whether the method finds a known gain. So we do not use these sizes. If asked, say: "It was not finished, the paper says so, and no conclusion depends on it."
+
 **In one sentence (the author's wording of 10 Dec, updated 11 Dec).** A model without offline learning is rejected in two data sets, but the missing process is not identified (it could be offline learning, slow fatigue or restart effects), and its size cannot be pinned down. We do not claim offline consolidation.
 
 **The headline stays on design** (author's decision, 10 Dec): short-rest experiments cannot separate offline consolidation from fatigue recovery, and the paper gives a design that can test one form of it. G60, the gain over a 60 s rest, is the better-defined quantity to estimate, but it is *not* well recovered in realistic simulations (r = 0.28 under D4 with 40 people), and detecting a 50 ms gain needs about 143 people under the recommended design. All sample sizes come from simulation; the Fisher-information shortcut predicted 32, which is far too optimistic.
@@ -554,7 +556,7 @@ A: Every power value carries its Monte Carlo standard error, and the false-alarm
 
 ## 10. The paper (Task 6)
 
-**Where it is.** `paper/main.pdf`, built from `paper/main.src.tex` by `python -m src.manuscript`. About 6,200 words of main text plus about 1,800 words of Methods, 6 figures, 3 tables and supplementary figures S1–S8 and tables S1–S4.
+**Where it is.** `paper/main.pdf`, built from `paper/main.src.tex` by `python -m src.manuscript`. About 7,000 words of main text plus about 2,900 words of Methods, 6 figures, 3 tables and supplementary figures S1–S9 and tables S1–S8.
 
 **Title (proposed 14 Dec, for you to approve).** "Learning or recovery? Experiments with one short rest length cannot separate offline consolidation from fatigue recovery: what a better design could test, and what five data sets show." The old title promised "a design that can". The new simulations show that the design can test one form of consolidation but not every form (section 11b), so the title no longer promises that.
 

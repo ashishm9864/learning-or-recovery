@@ -123,9 +123,9 @@ def table2_human_evidence() -> None:
     boot = {r["dataset"]: r for r in s["bootstrap"]["rows"] if r["pair"] == "RI2" and r["spread"]}
     f = RESULTS / "task4_bootstrap_ext.csv"
     ext = {r["dataset"]: r for r in pd.read_csv(f).query("pair == 'RI2'").to_dict("records")} if f.exists() else {}
-    gf, hf = RESULTS / "gain_sizes.csv", RESULTS / "review_hier.csv"
+    gf = RESULTS / "gain_sizes.csv"
     size = {r.dataset: r for r in pd.read_csv(gf).itertuples() if r.estimator == "pooled"} if gf.exists() else {}
-    hier = {r.dataset: r for r in pd.read_csv(hf).itertuples() if r.model == "Hyb_RI2_R1"} if hf.exists() else {}
+    hier = {r.dataset: r for r in pd.read_csv(gf).itertuples() if r.estimator == "hier_pos"} if gf.exists() else {}
     stab = stability()
     n = pd.read_csv(RESULTS / "data_summary.csv").groupby("dataset").analysed.sum()
     rows, nums, B, Be = [], {}, None, None
@@ -155,9 +155,9 @@ def table2_human_evidence() -> None:
           "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC "
           "upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the "
           "extended test and the variants that change one modelling choice at a time (Table S6), the number with Holm p < 0.05. Gains: "
-          "time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning; in "
-          "both, RI and warm-up can only slow people. Pooled fits: people differ in speed and fatigue, and the interval comes from "
-          "resampling participants. Hierarchical model: Table S8.",
+          "time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning. "
+          "Pooled fits: RI and warm-up can only slow each person, and the interval comes from resampling participants. Hierarchical "
+          "model: RI and warm-up slow people on average (Laplace approximation). The planned version is in Table S4.",
           align="lrrrrrrrr")
 
 
@@ -484,16 +484,16 @@ def tableS8_hier_constrained() -> None:
                      "G60 [90% CrI]": f"{h.G60:.2f} [{h.G60_lo:.2f}, {h.G60_hi:.2f}]", "Gain, ms [90% CrI]": f"{_num(h.ms)} [{_num(h.ms_lo)}, {_num(h.ms_hi)}]",
                      "Slowing by RI, ms": f"{_num(h.ri_ms)} [{_num(h.ri_lo)}, {_num(h.ri_hi)}]",
                      "Warm-up cost, ms": f"{_num(h.warm_ms)} [{_num(h.warm_lo)}, {_num(h.warm_hi)}]",
-                     "ΔLOO ± SE": f"{_num(j['d_elpd'], 1)} ± {_num(j['d_elpd_se'], 1)}{' †' if j['high_k_left'] else ''}",
-                     "Bound covers truth": f"{j['upper_covers']} of {j['n_check']}", "Usable": "yes" if j["usable"] else "no"})
+                     "ΔLOO ± SE": f"{_num(j['d_elpd'], 1)} ± {_num(j['d_elpd_se'], 1)}{' †' if j['high_k_left'] else ''}" if j["d_elpd"] is not None else "–",
+                     "Recovery check": f"{j['upper_covers']} of {j['n_check']}" if j["n_check"] else "not run", "Usable": "yes" if j["usable"] else "no"})
         nums[DS[ds][0]] = dict(ms=float(h.ms), G60=float(h.G60), usable=bool(j["usable"]))
     write("tableS8_hier_constrained", pd.DataFrame(rows),
-          "The hierarchical model in which RI and warm-up can only slow each person, with offline learning (exploratory).", nums,
+          "The unfinished hierarchical fits in which RI and warm-up can only slow each person, with offline learning (exploratory).", nums,
           "CrI: credible interval. Slowing by RI: average over the scored sequences. Warm-up cost: at the second sequence of a block. "
           "ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline "
-          "learning; † some participants with Pareto-k > 0.7 could not be refitted. Bound covers truth: simulated data sets, with people "
-          "who differ in learning and recovery, in which the 95% upper bound was above the true gain. Usable: the fit passed its "
-          "diagnostics and the bound covered the truth in at least 18 of 20 simulated data sets.", align="llrrrrrrrl")
+          "learning; † some participants have Pareto-k > 0.7 and were not refitted. A fit that failed its diagnostics uses a Laplace "
+          "approximation and is not compared. The run was stopped early to save time, so there are no fits for the other three data "
+          "sets and no recovery check. By the rule of the plan, no size in this table is usable.", align="llrrrrrrrl")
 
 
 def main() -> None:

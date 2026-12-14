@@ -1,0 +1,22 @@
+{
+ "gupta_rickard_2024": {
+  "d_elpd": null,
+  "d_elpd_se": null,
+  "favours": "not compared",
+  "high_k_left": 111,
+  "passed": false,
+  "upper_covers": 0,
+  "n_check": 0,
+  "usable": false
+ },
+ "gupta_rickard_2022": {
+  "d_elpd": 41.45131956004878,
+  "d_elpd_se": 42.11317527729116,
+  "favours": "neither",
+  "high_k_left": 5,
+  "passed": true,
+  "upper_covers": 0,
+  "n_check": 0,
+  "usable": false
+ }
+}

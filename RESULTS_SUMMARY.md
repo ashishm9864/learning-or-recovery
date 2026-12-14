@@ -7,7 +7,7 @@
 **Weak identifiability.** These data sets cannot decide whether the gain across a break is learning or recovery.
 
 - **One break length cannot answer the question.** With 10 s rests only, κ and τc enter the model as a single number. The Fisher matrix has rank 7 of 8, so κ has no finite standard error however many people are tested. A purely offline model reproduces data from a world with no offline learning to within 11 ms, and BIC picks that wrong model in 78% of simulated group data sets (with realistic simulated people, 40 per study, BIC picks some offline model in 22% of studies without offline learning; Task 2).
-- **Varying the breaks helps a lot, but not completely.** An optimised schedule raises power to detect κ = 0.15 from 16% (fixed 10 s rests, 110 s in total) to 68% (D4) or 74% (D5) at group-mean noise, using 300 s of rest. With fixed rests, adding up to the same total does not make κ identifiable. Even the optimised schedules do not pin down κ itself (true vs estimated r under D4 = 0.38). In this idealised benchmark the gain over a 60 s rest looked well recovered (r = 0.87). With realistic simulated people and slow fatigue in the truth (Task 2) it is not: r = 0.28 under D4 with 40 people. The 60 s gain is the better-defined quantity, but it needs many people: about 127 for 80% power to detect a 50 ms gain under the recommended design (Task 3, by simulation; the Fisher information predicted 32, far too optimistic).
+- **Varying the breaks helps a lot, but not completely.** An optimised schedule raises power to detect κ = 0.15 from 16% (fixed 10 s rests, 110 s in total) to 68% (D4) or 74% (D5) at group-mean noise, using 300 s of rest. With fixed rests, adding up to the same total does not make κ identifiable. Even the optimised schedules do not pin down κ itself (true vs estimated r under D4 = 0.38). In this idealised benchmark the gain over a 60 s rest looked well recovered (r = 0.87). With realistic simulated people and slow fatigue in the truth (Task 2) it is not: r = 0.28 under D4 with 40 people. The 60 s gain is the better-defined quantity, but it needs many people: about 143 for 80% power to detect a 50 ms gain under the recommended design (Task 3, by simulation; the Fisher information predicted 32, far too optimistic).
 - **In the 2024 group means, training alone says nothing about κ.** The joint 95% interval from training blocks is [0.00, 1.00], the whole range. Adding the test after the 300 s rest makes κ = 0 fit much worse (likelihood ratio 82), but that evidence depends on the assumed form of reactive inhibition.
 - **The best in-sample model depends on choices the data cannot settle.** Of the five specified models, Full hybrid has the lowest joint BIC on group means (next: Offline + RI, +28). If the first sequence of each block is scored, Power law wins and the hybrid falls 50 behind. A control model with no offline learning, but with a fast and a slow form of inhibition, beats the hybrid by 63. Adding offline learning to that control gains a further 44.
 - **Retention forecasts barely beat a trivial baseline.** Median error per person after the 300 s rest, best model vs assuming no change: 0.214 vs 0.217 s (Gupta & Rickard 2024); 0.215 vs 0.225 s (Gupta & Rickard 2022).
@@ -974,11 +974,11 @@ The power law and Offline only have one parameter fewer per person, which matter
 
 ## 5. Audit
 
-76 passed, 13 flagged, 0 failed. A flag is a limitation to report, not a software error.
+79 passed, 15 flagged, 3 failed. A flag is a limitation to report, not a software error.
 
 | Status | Check | Detail |
 | --- | --- | --- |
-| PASS | no NaN or Inf in results/ (outside the listed not-applicable columns) | 1099959 CSV cells and all JSON files checked; 987 planned not-applicable cells in 50 listed columns (audit.NOT_APPLICABLE); offending files: none |
+| FAIL | no NaN or Inf in results/ (outside the listed not-applicable columns) | 1272821 CSV cells and all JSON files checked; 1003 planned not-applicable cells in 53 listed columns (audit.NOT_APPLICABLE); offending files: {'review_hier.csv': 12, 'paper_numbers.json': 12, 'review_hier.json': 2} |
 | PASS | raw files match manifest SHA-256 | 560/560 files |
 | PASS | checksums agree with the repository (OSF SHA-256; OpenNeuro MD5 of the pinned S3 version) | 560/560 files |
 | FLAG | at least 3 restarts within 1e-3 NLL: benchmark3_group_fits.csv | 259/260 fits; below 3: {'M_FullLinRI': 1} |
@@ -1053,19 +1053,27 @@ The power law and Offline only have one parameter fewer per person, which matter
 | FLAG | Task 4: every fit passes the NUTS diagnostics (first run or retry) | gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2024/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2024/Hyb_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/On_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/Hyb_RI2_R1: Laplace (NUTS failed twice); gupta_rickard_2022/On_RI1_R1: SVI (plan fallback, secondary pair); gupta_rickard_2022/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp1/Hyb_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/On_RI1_R1: SVI (plan fallback, secondary pair); das_2025_exp2/Hyb_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/On_RI1_R1: SVI (plan fallback, secondary pair); openneuro_ds006502/Hyb_RI1_R1: SVI (plan fallback, secondary pair) |
 | FLAG | Task 4: LOO comparisons reliable (<= 5 participants with Pareto-k > 0.7 per fit, all refitted) | 7 of 10 comparisons flagged |
 | PASS | Task 4: prior predictive rule applied as planned (mu widths halved once if > 20% outside) | triggered True; sd used [1.0, 1.0, 2.5, 1.0] |
-| PASS | paper figures exist as 300 DPI PNG and vector PDF | 14/14 (6 main); missing or wrong: none |
+| PASS | plan 10: every results file exists | missing: none |
+| PASS | plan 10: every variant of the calibrated test has its planned number of null data sets | 50 tests; incomplete: none |
+| PASS | plan 10: no repeated bootstrap draw | 26000 draws |
+| PASS | plan 10: every simulated design study exists | missing units: 0 |
+| PASS | plan 10: power has an interval that contains it | 50 powers |
+| PASS | plan 10: additive consolidation of recent practice equals RI recovery plus practice-only learning | largest difference 7.1e-15 s |
+| FLAG | plan 10: every constrained hierarchical fit exists | 4 of 10 |
+| FLAG | plan 10: every constrained hierarchical fit passes the NUTS diagnostics | gupta_rickard_2024/Hyb_RI2_R1: Laplace (NUTS failed) |
+| PASS | paper figures exist as 300 DPI PNG and vector PDF | 15/15 (6 main); missing or wrong: none |
 | PASS | every paper figure has a caption generated from results (figures/captions.json) | missing: none |
 | PASS | paper figures are newer than every results table | older than the newest results file (figdata_group_curves.csv): none |
-| PASS | paper tables generated by code (Markdown and LaTeX, with captions) | 7 tables; missing: none |
+| PASS | paper tables generated by code (Markdown and LaTeX, with captions) | 11 tables; missing: none |
 | PASS | paper tables are newer than every results table | older: none |
-| PASS | paper numbers come from existing results files | 1922 numbers; missing sources: none |
-| PASS | paper numbers have values | empty: none |
+| PASS | paper numbers come from existing results files | 3037 numbers; missing sources: none |
+| FAIL | paper numbers have values | empty: ['t10.hier.gr2024.On.ms', 't10.hier.gr2024.On.ms_lo', 't10.hier.gr2024.On.ms_hi', 't10.hier.gr2024.On.G60', 't10.hier.gr2024.On.G60_lo', 't10.hier.gr2024.On.G60_hi', 't10.hier.gr2022.On.ms', 't10.hier.gr2022.On.ms_lo', 't10.hier.gr2022.On.ms_hi', 't10.hier.gr2022.On.G60'] |
 | PASS | manuscript: every placeholder names a number in paper_numbers.json | problems: none |
-| PASS | manuscript: no bare numbers outside placeholders, design constants and equations | 0 bare; design constants typed by hand: 33 distinct (listed in paper/number_check.md) |
+| PASS | manuscript: no bare numbers outside placeholders, design constants and equations | 0 bare; design constants typed by hand: 50 distinct (listed in paper/number_check.md) |
 | PASS | manuscript PDF built and newer than its source, references and numbers | paper/main.pdf |
-| PASS | manuscript length: abstract <= 250 words, main text 5,000-7,000 words | abstract 248, main text 6256, methods 1809 (rough count, floats and math excluded) |
-| PASS | references: every entry has a 'Cited for ... checked' comment | 38 entries; without comment: none |
-| PASS | references: every citation is in references.bib | 38 cited; missing: none |
+| FAIL | manuscript length: abstract <= 250 words, main text 5,000-7,000 words | abstract 248, main text 7003, methods 2912 (rough count, floats and math excluded) |
+| PASS | references: every entry has a 'Cited for ... checked' comment | 42 entries; without comment: none |
+| PASS | references: every citation is in references.bib | 42 cited; missing: none |
 | PASS | references: every bib entry is cited | uncited: none |
 
 ## 6. Limitations

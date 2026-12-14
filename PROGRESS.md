@@ -540,3 +540,11 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 - Table S8 and Fig. 6 need `results/review_hier.csv`.
 - Full rebuild, audit, pytest, then look at every page of the PDF.
 - Only the author can supply: name, affiliation, e-mail, repository link, Zenodo DOI, licence, approval of the new title, confirmation of the AI statement.
+
+## 14 Dec 2026, about 12:30 IST: second review, paper finished without the constrained hierarchical model
+
+- **Decision.** The author asked to finish fast. The sampling of plan 10 C was stopped after 17 of 40 chains (addendum 3, written before any size was seen). Only G&R 2022 and 2024 finished; 3 of 4 fits passed; the recovery check was not run, so no size is usable.
+- **Changed.** Results (size of the gain), Limitations, Methods, Table 2 and Fig. 6 (back to the plan 09 estimates), Table S8 (unfinished fits), audit flags, study guide 7.6, review response 3.1.
+- **Key numbers.** `results/review_hier.csv`, `results/review_hier.json`; audit counts in `results/audit.json`; word counts in `paper/wordcount.json`.
+- **Open.** Full pytest not rerun since 11 Dec (only the manuscript, kit and review tests). The new PDF pages have not been looked at. The author must supply name, affiliation, e-mail, licence, code link, DOI and approve the title.
+- **Next step.** Run `pytest`, look at the pages with Table 2, Fig. 6 and Table S8, then fill in the author details.

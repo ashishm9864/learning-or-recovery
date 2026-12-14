@@ -188,7 +188,7 @@
   }
  },
  "figS6_bootstrap": {
-  "text": "Calibrated likelihood-ratio tests of G60 = 0. (a–e) Null distributions of the LR (Hyb vs On) from parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and (except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 is the textbook threshold, which the null LR exceeds in G&R 2024 54%, G&R 2022 78%, Das Exp. 1 69%, Das Exp. 2 100%, ds006502 95% of the primary null data sets. Without person spread the null is much narrower, so the test would be anti-conservative. (f) Optimizer check: LR of null data sets refitted with a heavier multistart search against the light search used for the null distributions.",
+  "text": "Calibrated likelihood-ratio tests of G60 = 0. (a–e) Null distributions of the LR (Hyb vs On) from parametric bootstrap data sets simulated from the fitted no-offline model, with people resampled, AR(1) noise and (except the sky-blue variant) between-person spread in η and τr. Dashed lines: observed LR. The dotted line at 2.71 is the textbook threshold, which the null LR exceeds in G&R 2024 54%, G&R 2022 78%, Das Exp. 1 69%, Das Exp. 2 100%, ds006502 95% of the primary null data sets. Without person spread the null is much narrower, so the test would be anti-conservative. (f) Optimiser check: LR of null data sets refitted with a heavier multistart search against the light search used for the null distributions.",
   "numbers": {
    "false_pos_271": {
     "Das Exp. 1": 0.69,
@@ -438,13 +438,18 @@
   }
  },
  "fig6_sizes": {
-  "text": "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to 95th percentile over 100 resamples of the participants). Squares: the hierarchical model in which RI and warm-up can only slow each person (median and 90% credible interval; Table S8). Diamonds: the hierarchical model as planned, in which the average RI term came out with the wrong sign in 5 of 5 data sets. (a) In milliseconds, on a log axis. (b) As a fraction of the skill gap still to be learned.",
+  "text": "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to 95th percentile over 100 resamples of the participants). Squares: the hierarchical model with the average RI and warm-up terms constrained to slow people (median and 90% credible interval). Diamonds: the hierarchical model as planned, in which the average RI term came out with the wrong sign in 5 of 5 data sets. (a) In milliseconds, on a log axis. (b) As a fraction of the skill gap still to be learned.",
   "numbers": {
    "estimates": {
     "G&R 2024 pooled ms": [
      91.254,
      36.079,
      194.15
+    ],
+    "G&R 2024 hier_pos ms": [
+     49.0,
+     38.0,
+     63.0
     ],
     "G&R 2024 hier_planned ms": [
      53.922,
@@ -456,6 +461,11 @@
      34.486,
      113.25
     ],
+    "G&R 2022 hier_pos ms": [
+     64.0,
+     55.0,
+     76.0
+    ],
     "G&R 2022 hier_planned ms": [
      83.963,
      53.554,
@@ -465,6 +475,11 @@
      190.1,
      82.642,
      323.43
+    ],
+    "Das Exp. 1 hier_pos ms": [
+     288.0,
+     199.0,
+     402.0
     ],
     "Das Exp. 1 hier_planned ms": [
      243.85,
@@ -476,6 +491,11 @@
      222.28,
      313.35
     ],
+    "Das Exp. 2 hier_pos ms": [
+     304.0,
+     263.0,
+     350.0
+    ],
     "Das Exp. 2 hier_planned ms": [
      144.38,
      117.48,
@@ -485,6 +505,11 @@
      581.73,
      138.47,
      1593.3
+    ],
+    "ds006502 hier_pos ms": [
+     90.0,
+     18.0,
+     322.0
     ],
     "ds006502 hier_planned ms": [
      22.873,
@@ -496,6 +521,11 @@
      0.048793,
      0.253
     ],
+    "G&R 2024 hier_pos G60": [
+     0.069,
+     0.053,
+     0.091
+    ],
     "G&R 2024 hier_planned G60": [
      0.27767,
      0.15174,
@@ -505,6 +535,11 @@
      0.059428,
      0.045214,
      0.12783
+    ],
+    "G&R 2022 hier_pos G60": [
+     0.107,
+     0.097,
+     0.118
     ],
     "G&R 2022 hier_planned G60": [
      0.34711,
@@ -516,6 +551,11 @@
      0.08679,
      0.25783
     ],
+    "Das Exp. 1 hier_pos G60": [
+     0.25,
+     0.178,
+     0.337
+    ],
     "Das Exp. 1 hier_planned G60": [
      0.25418,
      0.1439,
@@ -526,6 +566,11 @@
      0.2269,
      0.30692
     ],
+    "Das Exp. 2 hier_pos G60": [
+     0.382,
+     0.334,
+     0.432
+    ],
     "Das Exp. 2 hier_planned G60": [
      0.62129,
      0.55315,
@@ -535,6 +580,11 @@
      0.27889,
      0.12142,
      0.55891
+    ],
+    "ds006502 hier_pos G60": [
+     0.285,
+     0.077,
+     0.657
     ],
     "ds006502 hier_planned G60": [
      0.13611,

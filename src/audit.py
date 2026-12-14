@@ -37,6 +37,13 @@ def ok(name: str, good: bool, detail: str, bad: str = "FAIL") -> None:
 # Why each FLAG is acceptable (CLAUDE.md §5: "the audit passes, with every flag explained"). Matched by check-name prefix.
 # A FLAG without an entry here turns into a FAIL.
 FLAG_EXPLAINED = [
+    ("plan 10: every constrained hierarchical fit exists",
+     "The sampling was stopped early to finish the paper (plan 10, addendum 3, written before any size was seen). The two Gupta "
+     "and Rickard data sets are complete; the other three data sets and the recovery check were not run. The Methods and Table S8 "
+     "say so, and no conclusion uses these fits."),
+    ("plan 10: every constrained hierarchical fit passes",
+     "The hybrid fit of Gupta and Rickard 2024 narrowly missed the limits and was not rerun with longer chains (plan 10, addendum "
+     "3). It is shown in Table S8 as a Laplace approximation, marked as failed, and no conclusion uses it."),
     ("kit: power of the pre-registered analysis",
      "This is a property of the future experiment, not of the preprint's results. The preregistration draft states the "
      "estimated power next to the target N and asks the author to choose a larger N before registering (CLAUDE.md §4: "
@@ -569,7 +576,7 @@ def audit_review() -> None:
     ok("plan 10: additive consolidation of recent practice equals RI recovery plus practice-only learning",
        s["equivalence_max_difference_s"] < 1e-9, f"largest difference {s['equivalence_max_difference_s']:.1e} s")
     h = pd.read_csv(RESULTS / "review_hier.csv")
-    ok("plan 10: every constrained hierarchical fit exists", len(h) == 2 * len(P.DATASETS), f"{len(h)} of {2 * len(P.DATASETS)}")
+    ok("plan 10: every constrained hierarchical fit exists", len(h) == 2 * len(P.DATASETS), f"{len(h)} of {2 * len(P.DATASETS)}", "FLAG")
     bad = [f"{r.dataset}/{r.model}: {r.fit}" for r in h.itertuples() if not str(r.fit).startswith("NUTS")]
     ok("plan 10: every constrained hierarchical fit passes the NUTS diagnostics", not bad, "; ".join(bad) or "all pass", "FLAG")
 

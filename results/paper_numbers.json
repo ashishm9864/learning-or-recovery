@@ -14764,6 +14764,366 @@
   "source": "results/review_design_5s.json",
   "note": "recommended design with no rest shorter than 5 s"
  },
+ "t10.hier.gr2024.On.max_rhat": {
+  "value": 1.0040887726631018,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.min_ess_bulk": {
+  "value": 982.3166755263327,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ms": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ms_lo": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ms_hi": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.G60": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.G60_lo": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.G60_hi": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ri_ms": {
+  "value": 295.9168387046128,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ri_lo": {
+  "value": 267.04379116792677,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.ri_hi": {
+  "value": 332.2291972601874,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.warm_ms": {
+  "value": 246.88326456360176,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.high_k": {
+  "value": 1,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.On.passed": {
+  "value": true,
+  "source": "results/review_hier.csv",
+  "note": "NUTS passed its diagnostics"
+ },
+ "t10.hier.gr2024.Hyb.max_rhat": {
+  "value": 1.0150628203109173,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.min_ess_bulk": {
+  "value": 226.37827548818726,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ms": {
+  "value": 54.88652777765408,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ms_lo": {
+  "value": 36.78943026116538,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ms_hi": {
+  "value": 81.18112252246642,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.G60": {
+  "value": 0.07421697636044955,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.G60_lo": {
+  "value": 0.050390601854836334,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.G60_hi": {
+  "value": 0.10811167425613888,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ri_ms": {
+  "value": 322.3565522418089,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ri_lo": {
+  "value": 284.326956790217,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.ri_hi": {
+  "value": 394.2165550704,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.warm_ms": {
+  "value": 248.76007180960187,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.high_k": {
+  "value": 110,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2024.Hyb.passed": {
+  "value": false,
+  "source": "results/review_hier.csv",
+  "note": "NUTS passed its diagnostics"
+ },
+ "t10.hier.gr2022.On.max_rhat": {
+  "value": 1.007115807972793,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.min_ess_bulk": {
+  "value": 794.7253378496625,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ms": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ms_lo": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ms_hi": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.G60": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.G60_lo": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.G60_hi": {
+  "value": null,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ri_ms": {
+  "value": 338.93603186890516,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ri_lo": {
+  "value": 299.50931037169,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.ri_hi": {
+  "value": 379.7510971650703,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.warm_ms": {
+  "value": 349.46884457397186,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.high_k": {
+  "value": 3,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.On.passed": {
+  "value": true,
+  "source": "results/review_hier.csv",
+  "note": "NUTS passed its diagnostics"
+ },
+ "t10.hier.gr2022.Hyb.max_rhat": {
+  "value": 1.0068867566868922,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.min_ess_bulk": {
+  "value": 915.476677747094,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ms": {
+  "value": 49.5136834630152,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ms_lo": {
+  "value": 40.617354218454444,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ms_hi": {
+  "value": 58.65857921018025,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.G60": {
+  "value": 0.05842651362103481,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.G60_lo": {
+  "value": 0.049514133841519294,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.G60_hi": {
+  "value": 0.06733223711116948,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ri_ms": {
+  "value": 359.2622672325499,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ri_lo": {
+  "value": 317.58758729707404,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.ri_hi": {
+  "value": 398.3752375634796,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.warm_ms": {
+  "value": 395.2214694252252,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.high_k": {
+  "value": 2,
+  "source": "results/review_hier.csv",
+  "note": "hierarchical model, RI and warm-up can only slow each person (plan 10, C)"
+ },
+ "t10.hier.gr2022.Hyb.passed": {
+  "value": true,
+  "source": "results/review_hier.csv",
+  "note": "NUTS passed its diagnostics"
+ },
+ "t10.hier.gr2024.upper_covers": {
+  "value": 0,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2024.n_check": {
+  "value": 0,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2024.usable": {
+  "value": false,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2024.favours": {
+  "value": "not compared",
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.d_elpd": {
+  "value": 41.45131956004878,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.d_elpd_se": {
+  "value": 42.11317527729116,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.upper_covers": {
+  "value": 0,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.n_check": {
+  "value": 0,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.usable": {
+  "value": false,
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.gr2022.favours": {
+  "value": "neither",
+  "source": "results/review_hier.json",
+  "note": "leave-one-participant-out comparison; recovery check"
+ },
+ "t10.hier.nodes_worst": {
+  "value": 0.227145,
+  "source": "results/review_hier_nodes.csv",
+  "note": "largest change of the total log-likelihood at a mode when the orthant integral uses 48 instead of 8 nodes"
+ },
+ "t10.hier.nodes_fine": {
+  "value": 48,
+  "source": "results/review_hier_nodes.csv",
+  "note": "nodes per dimension of the accuracy check (src/hier_sign.node_check)"
+ },
+ "t10.hier.n_fits": {
+  "value": 4,
+  "source": "results/review_hier.csv",
+  "note": "constrained fits whose chains all finished"
+ },
+ "t10.hier.n_fits_passed": {
+  "value": 3,
+  "source": "results/review_hier.csv",
+  "note": "of these, passed the NUTS diagnostics"
+ },
+ "t10.hier.n_usable": {
+  "value": 0,
+  "source": "results/review_hier.json",
+  "note": "data sets whose size estimate is usable (plan 10, C)"
+ },
+ "t10.hier.n_passed": {
+  "value": 1,
+  "source": "results/review_hier.json",
+  "note": "hybrid fits that passed the NUTS diagnostics"
+ },
  "t10.neural.D1.correlation_min": {
   "value": -0.9898154477855857,
   "source": "results/review_neural.json",

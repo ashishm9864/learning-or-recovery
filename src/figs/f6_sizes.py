@@ -1,8 +1,8 @@
 """Figure 6: the size of the offline gain depends on the version of the model. Three estimates per data set (exploratory):
-the pooled fits behind the calibrated tests, the hierarchical model in which RI and warm-up can only slow each person
-(plan 10, C), and the hierarchical model as planned (signs free).
+the pooled fits behind the calibrated tests, the hierarchical model in which RI and warm-up can only slow people on
+average (plan 09), and the hierarchical model as planned (signs free).
 
-Reads results/gain_sizes.csv (src/gain_sizes.py) and results/review_hier.csv (src/hier_sign_report.py).
+Reads results/gain_sizes.csv (src/gain_sizes.py). The unfinished fits of plan 10, C are in Table S8 only.
 """
 from __future__ import annotations
 
@@ -13,16 +13,12 @@ from ..config import RESULTS
 from .style import DS_ORDER, DSL, GREEN, LIGHT, MUTED, VERM, W2, caption, panel, save
 
 EST = (("pooled", VERM, "o", "-", "pooled fits (as in the tests)"),
-       ("hier_sign", GREEN, "s", "-", "hierarchical, RI and warm-up can only slow people"),
+       ("hier_pos", GREEN, "s", "-", "hierarchical, RI and warm-up slow people on average"),
        ("hier_planned", MUTED, "D", "-", "hierarchical as planned, RI may speed people up"))
 
 
 def main() -> None:
     d = pd.read_csv(RESULTS / "gain_sizes.csv")
-    f = RESULTS / "review_hier.csv"
-    if f.exists():
-        h = pd.read_csv(f).query("model == 'Hyb_RI2_R1'").assign(estimator="hier_sign")
-        d = pd.concat([d, h[["dataset", "estimator", "G60", "G60_lo", "G60_hi", "ms", "ms_lo", "ms_hi"]]], ignore_index=True)
     d = d.set_index(["dataset", "estimator"])
     fig, axes = plt.subplots(1, 2, figsize=(W2, 2.9), sharey=True, gridspec_kw=dict(wspace=0.08, width_ratios=[1.35, 1]))
     nums = {}
@@ -60,8 +56,8 @@ def main() -> None:
             "The data do not pin down the size of the offline gain (exploratory). Three estimates of the gain over a 60 s rest "
             "in each data set, from models that differ in whether reactive inhibition (RI) and warm-up may speed people up. "
             "Circles: the pooled fits behind the calibrated tests, in which they can only slow each person (interval: 5th to "
-            f"95th percentile over {B} resamples of the participants). Squares: the hierarchical model in which RI and "
-            "warm-up can only slow each person (median and 90% credible interval; Table S8). Diamonds: the hierarchical model as "
+            f"95th percentile over {B} resamples of the participants). Squares: the hierarchical model with the average RI and "
+            "warm-up terms constrained to slow people (median and 90% credible interval). Diamonds: the hierarchical model as "
             "planned, in which the average RI term came out with the wrong sign in "
             f"{int(neg.sum())} of {len(neg)} data sets. (a) In milliseconds, on a "
             "log axis. (b) As a fraction of the skill gap still to be learned.", dict(estimates=nums))

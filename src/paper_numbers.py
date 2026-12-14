@@ -535,13 +535,20 @@ def review(N: Numbers) -> None:
         s, src = json.loads((RESULTS / "review_hier.json").read_text()), "results/review_hier.json"
         for ds, r in s.items():
             for c in ("d_elpd", "d_elpd_se", "upper_covers", "n_check", "usable", "favours"):
+                if r[c] is None:                     # no comparison: one of the two fits did not pass
+                    continue
                 N.add(f"t10.hier.{SHORT[ds]}.{c}", r[c], src, "leave-one-participant-out comparison; recovery check")
         nodes = pd.read_csv(RESULTS / "review_hier_nodes.csv")
         N.add("t10.hier.nodes_worst", float(nodes.total.abs().max()), "results/review_hier_nodes.csv",
               "largest change of the total log-likelihood at a mode when the orthant integral uses 48 instead of 8 nodes")
+        N.add("t10.hier.nodes_fine", 48, "results/review_hier_nodes.csv", "nodes per dimension of the accuracy check (src/hier_sign.node_check)")
+        T = pd.read_csv(f)
+        N.add("t10.hier.n_fits", len(T), "results/review_hier.csv", "constrained fits whose chains all finished")
+        N.add("t10.hier.n_fits_passed", int(T.fit.str.startswith("NUTS").sum()), "results/review_hier.csv", "of these, passed the NUTS diagnostics")
         N.add("t10.hier.n_usable", sum(r["usable"] for r in s.values()), src, "data sets whose size estimate is usable (plan 10, C)")
         N.add("t10.hier.n_passed", sum(r["passed"] for r in s.values()), src, "hybrid fits that passed the NUTS diagnostics")
-        for r in pd.read_csv(RESULTS / "review_hier_check.csv").itertuples():
+        chk = RESULTS / "review_hier_check.csv"                 # empty: the recovery check was not run (plan 10, addendum 3)
+        for r in (pd.read_csv(chk) if chk.stat().st_size > 5 else pd.DataFrame()).itertuples():
             k = f"t10.check.{SHORT[r.dataset]}.{r.world.replace(', ', '_').replace(' ', '_')}"
             for c in ("n", "true_ms", "est_ms_mean", "est_ms_median", "bias_ms", "cover90", "upper_covers", "median_upper"):
                 N.add(f"{k}.{c}", getattr(r, c), "results/review_hier_check.csv", "recovery check of the constrained hierarchical model")

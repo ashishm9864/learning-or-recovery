@@ -9,7 +9,7 @@
  },
  "table2_human_evidence": {
   "text": "A model without offline learning against the same model with it, in five data sets (two-timescale RI and restart terms in both). Planned calibrated test: Holm p < 0.05 in 3 of 5 data sets at B = 200 simulated data sets; with B = 1,000 (exploratory), 2 stay below 0.05 at the Monte Carlo upper limit. A rejection shows that something is missing from the model, not what is missing.",
-  "notes": "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the extended test and the variants that change one modelling choice at a time (Table S6), the number with Holm p < 0.05. Gains: time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning; in both, RI and warm-up can only slow people. Pooled fits: people differ in speed and fatigue, and the interval comes from resampling participants. Hierarchical model: Table S8.",
+  "notes": "LR: observed likelihood ratio. Null 95%: 95th percentile of the LR in data simulated without offline learning (larger B). MC upper: the Holm p at the upper end of the Clopper–Pearson 95% interval for the Monte Carlo error. Analyses that reject: of the extended test and the variants that change one modelling choice at a time (Table S6), the number with Holm p < 0.05. Gains: time saved over a 60 s rest after the first block, with 90% intervals, from two versions of the model with offline learning. Pooled fits: RI and warm-up can only slow each person, and the interval comes from resampling participants. Hierarchical model: RI and warm-up slow people on average (Laplace approximation). The planned version is in Table S4.",
   "numbers": {
    "G&R 2024": {
     "lr": 156.53333132399484,
@@ -19,7 +19,7 @@
     "p_holm_ext_mc_hi": 0.022235697119306688,
     "rejected": 6,
     "ms_pooled": 91.254,
-    "ms_hier": null
+    "ms_hier": 49.0
    },
    "G&R 2022": {
     "lr": 263.0679034383247,
@@ -29,7 +29,7 @@
     "p_holm_ext_mc_hi": 0.13462770850502784,
     "rejected": 5,
     "ms_pooled": 53.54,
-    "ms_hier": null
+    "ms_hier": 64.0
    },
    "Das Exp. 1": {
     "lr": 94.95850105235559,
@@ -39,7 +39,7 @@
     "p_holm_ext_mc_hi": 0.15977608374670904,
     "rejected": 1,
     "ms_pooled": 190.1,
-    "ms_hier": null
+    "ms_hier": 288.0
    },
    "Das Exp. 2": {
     "lr": 1227.9024047347207,
@@ -49,7 +49,7 @@
     "p_holm_ext_mc_hi": 0.018410419484328353,
     "rejected": 9,
     "ms_pooled": 279.34,
-    "ms_hier": null
+    "ms_hier": 304.0
    },
    "ds006502": {
     "lr": 166.55616534566798,
@@ -59,7 +59,7 @@
     "p_holm_ext_mc_hi": 0.42506119827106303,
     "rejected": 0,
     "ms_pooled": 581.73,
-    "ms_hier": null
+    "ms_hier": 90.0
    }
   }
  },
@@ -322,6 +322,22 @@
    "das_2025_exp4-Repeating first sequences scored": {
     "p_holm": 0.4835164835164835,
     "G10": 0.18138675403373544
+   }
+  }
+ },
+ "tableS8_hier_constrained": {
+  "text": "The unfinished hierarchical fits in which RI and warm-up can only slow each person, with offline learning (exploratory).",
+  "notes": "CrI: credible interval. Slowing by RI: average over the scored sequences. Warm-up cost: at the second sequence of a block. ΔLOO: leave-one-participant-out difference in expected log predictive density, positive favours the model with offline learning; † some participants have Pareto-k > 0.7 and were not refitted. A fit that failed its diagnostics uses a Laplace approximation and is not compared. The run was stopped early to save time, so there are no fits for the other three data sets and no recovery check. By the rule of the plan, no size in this table is usable.",
+  "numbers": {
+   "G&R 2024": {
+    "ms": 54.88652777765408,
+    "G60": 0.07421697636044955,
+    "usable": false
+   },
+   "G&R 2022": {
+    "ms": 49.5136834630152,
+    "G60": 0.05842651362103481,
+    "usable": false
    }
   }
  }

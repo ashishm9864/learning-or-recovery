@@ -50,6 +50,12 @@
 "t10.fisher.B\u00f6nstrup2019.rank",
 "t10.fisher.GuptaRickard2024.n_par",
 "t10.fisher.GuptaRickard2024.rank",
+"t10.hier.gr2024.Hyb.max_rhat",
+"t10.hier.gr2024.Hyb.min_ess_bulk",
+"t10.hier.n_fits",
+"t10.hier.n_fits_passed",
+"t10.hier.nodes_fine",
+"t10.hier.nodes_worst",
 "t10.n80.prec.REC.T2.std.x1.100ms.standard.n80",
 "t10.n80.prec.REC.T2.std.x1.50ms.standard.lo",
 "t10.n80.prec.REC.T2.std.x1.50ms.standard.n80",
@@ -203,9 +209,5 @@
 "t9.range.GR2024.ms_max",
 "t9.range.GR2024.ms_min",
 "t9.sim.n_done",
-"t9.size.GR2022.hier_best.log_units_better",
-"t9.size.GR2024.hier_best.log_units_better",
-"t9.size.GR2024.hier_planned.p_beta_neg",
-"t9.size.ds006502.hier_planned.ms",
-"t9.size.ds006502.pooled.ms"
+"t9.size.GR2024.hier_planned.p_beta_neg"
 ]

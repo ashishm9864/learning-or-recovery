@@ -354,9 +354,11 @@ def laplace_draws(ds: str, model: str, v: np.ndarray, M: np.ndarray, rng, n: int
 @lru_cache(maxsize=None)
 def best(ds: str, model: str) -> tuple[dict, str]:
     """NUTS if it passed, else the longer retry if it passed, else the Laplace approximation at the best mode (reported as failed)."""
+    last = None                                 # the failed run, kept for its diagnostics
     for tag, how in (("", "NUTS"), ("retry", "NUTS retry")):
         o = merged(ds, model, tag)
         if o is not None:
+            last = o
             o["diag"] = H.diagnostics(o)
             if o["diag"]["passed"] or SMOKE:
                 return o, how
@@ -364,7 +366,7 @@ def best(ds: str, model: str) -> tuple[dict, str]:
     post = laplace_draws(ds, model, md["z"], md["H"], np.random.default_rng([SEED, 16]))
     n = next(iter(post.values())).shape[1]
     return dict(ds=ds, model=model, post=post, diverging=np.zeros((1, n), bool), num_steps=np.zeros((1, n)),
-                diag=o["diag"] if o is not None else None), "Laplace (NUTS failed)"
+                diag=last["diag"] if last is not None else None), "Laplace (NUTS failed)"
 
 
 # ---------------------------------------------------------------------------------- derived quantities
