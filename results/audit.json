@@ -513,7 +513,7 @@
   {
    "check": "manuscript length: abstract <= 250 words, main text 5,000-7,000 words",
    "status": "PASS",
-   "detail": "abstract 249, main text 6989, methods 2698 (rough count, floats and math excluded)"
+   "detail": "abstract 249, main text 6996, methods 2698 (rough count, floats and math excluded)"
   },
   {
    "check": "references: every entry has a 'Cited for ... checked' comment",

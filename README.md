@@ -64,7 +64,7 @@ File names such as `task2_report.md` use the working names of the stages: Task 1
 
 ## Use of AI
 
-Claude (Anthropic) wrote the code, ran the analyses and drafted the text under the author's direction. The paper states this in full.
+Claude (Anthropic) was used extensively in this work. It helped write and debug the analysis and simulation code, ran and summarised analyses, and drafted and edited the text of this paper. The author chose the research question and the public data sets, wrote part of the code, directed the analyses, decided which analyses and changes to adopt, and checked the final results and text. The author takes full responsibility for the content of this paper. All code, analysis plans and their commit history are public in this repository, so every step can be checked.
 
 ## Licence
 

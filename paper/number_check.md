@@ -14,9 +14,9 @@ These are properties of the experiments or of the planned analysis, not results.
 |---|---|
 | 10 | 29 |
 | 5 | 15 |
+| 50 | 14 |
 | 60 | 13 |
 | 80 | 13 |
-| 50 | 12 |
 | 160 | 10 |
 | 2 | 10 |
 | 1.5 | 8 |
@@ -25,6 +25,7 @@ These are properties of the experiments or of the planned analysis, not results.
 | 300 | 6 |
 | 1,000 | 6 |
 | 95 | 6 |
+| 100 | 5 |
 | 20 | 5 |
 | 240 | 4 |
 | 3 | 4 |
@@ -34,7 +35,6 @@ These are properties of the experiments or of the planned analysis, not results.
 | 4 | 3 |
 | 303 | 3 |
 | 4000 | 3 |
-| 100 | 3 |
 | 0.5 | 3 |
 | 12 | 2 |
 | 0.13 | 2 |

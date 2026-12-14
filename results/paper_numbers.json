@@ -17479,33 +17479,33 @@
   "source": "results/review2_checks.json",
   "note": "response scales compared on the observed times (plan 11, F)"
  },
- "t11.scale.time.min_loglik_minus_time": {
-  "value": 0.0,
+ "t11.scale.rate.min_loglik_minus_time": {
+  "value": 754.2562835667527,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.time.max_loglik_minus_time": {
-  "value": 0.0,
+ "t11.scale.rate.max_loglik_minus_time": {
+  "value": 6033.651540673607,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
- "t11.scale.time.min_skewness": {
-  "value": 0.8791236042702022,
+ "t11.scale.rate.min_skewness": {
+  "value": -0.3937303557704796,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.time.max_skewness": {
-  "value": 1.3040956886772828,
+ "t11.scale.rate.max_skewness": {
+  "value": -0.2519578649242861,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
- "t11.scale.time.min_sd_ratio_high_low": {
-  "value": 1.2871312343706232,
+ "t11.scale.rate.min_sd_ratio_high_low": {
+  "value": 0.9793914142099251,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.time.max_sd_ratio_high_low": {
-  "value": 1.9467220728608765,
+ "t11.scale.rate.max_sd_ratio_high_low": {
+  "value": 1.063677998571936,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
@@ -17539,33 +17539,33 @@
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
- "t11.scale.rate.min_loglik_minus_time": {
-  "value": 754.2562835667527,
+ "t11.scale.time.min_loglik_minus_time": {
+  "value": 0.0,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.rate.max_loglik_minus_time": {
-  "value": 6033.651540673607,
+ "t11.scale.time.max_loglik_minus_time": {
+  "value": 0.0,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
- "t11.scale.rate.min_skewness": {
-  "value": -0.3937303557704796,
+ "t11.scale.time.min_skewness": {
+  "value": 0.8791236042702022,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.rate.max_skewness": {
-  "value": -0.2519578649242861,
+ "t11.scale.time.max_skewness": {
+  "value": 1.3040956886772828,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },
- "t11.scale.rate.min_sd_ratio_high_low": {
-  "value": 0.9793914142099251,
+ "t11.scale.time.min_sd_ratio_high_low": {
+  "value": 1.2871312343706232,
   "source": "results/review2_checks.json",
   "note": "smallest over the five data sets"
  },
- "t11.scale.rate.max_sd_ratio_high_low": {
-  "value": 1.063677998571936,
+ "t11.scale.time.max_sd_ratio_high_low": {
+  "value": 1.9467220728608765,
   "source": "results/review2_checks.json",
   "note": "largest over the five data sets"
  },

@@ -238,7 +238,7 @@ Cells that are empty or infinite because the quantity does not exist:
 - manuscript: every placeholder names a number in paper_numbers.json: problems: none
 - manuscript: no bare numbers outside placeholders, design constants and equations: 0 bare; design constants typed by hand: 53 distinct (listed in paper/number_check.md)
 - manuscript PDF built and newer than its source, references and numbers: paper/main.pdf
-- manuscript length: abstract <= 250 words, main text 5,000-7,000 words: abstract 249, main text 6989, methods 2698 (rough count, floats and math excluded)
+- manuscript length: abstract <= 250 words, main text 5,000-7,000 words: abstract 249, main text 6996, methods 2698 (rough count, floats and math excluded)
 - references: every entry has a 'Cited for ... checked' comment: 35 entries; without comment: none
 - references: every citation is in references.bib: 35 cited; missing: none
 - references: every bib entry is cited: uncited: none

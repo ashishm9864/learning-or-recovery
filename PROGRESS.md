@@ -574,3 +574,13 @@ Author: read the abstract, the two new Results paragraphs and section 7.6 of the
 - **Checks.** Audit 87 PASS, 15 FLAG, 0 FAIL; pytest 272 passed; smoke run passes; all 40 pages looked at. Main text 6,989 words, abstract 249.
 - **Open, only the author.** Create the public repository, publish the Zenodo record (the DOI gave 404 on 14 Dec), OSF preregistration, ORCID, confirm funding and competing interests.
 - **Next step.** Post the PDF on PsyArXiv or bioRxiv once the two links work.
+
+## 14 Dec 2026 (night) — last wording fixes, repository public
+- **Task:** three text fixes asked for by the author; no analysis was rerun or changed.
+- **AI-use statement** replaced with the author's new text (paper, README, study guide question 29).
+- **Single-rest designs:** "detects nothing, whatever the size of the gain" claimed more than was tested. It now says that power did not exceed the false-alarm rate, beyond simulation error, for gains of 50 or 100 ms. The abstract agrees.
+- **Das Exp. 1, own spread:** the text was wrong and the table right. The upper Monte Carlo limit of the Holm p is 0.0455 (Das Exp. 1) and 0.0459 (Das Exp. 2), both below 0.05 (`results/review2_bootstrap.csv`, variant `spread_own`). The text now says "only in the two Das experiments".
+- **Checks:** audit 87 PASS, 15 FLAG, 0 FAIL; 272 tests passed; abstract 249 words, main text 6,996.
+- **Repository:** https://github.com/ashishm9864/learning-or-recovery (public).
+- **Open:** the Zenodo DOI still returns 404 until the author publishes the record.
+- **Next step:** author publishes the Zenodo record, then posts the PDF.
